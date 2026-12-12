@@ -1,0 +1,8 @@
+{
+  "description": "A TOEIC listening & reading trainer with 1,500 original high-fidelity simulation questions (not ETS test items) across real-life scenes — business/office plus travel & lodging, dining, shopping, transport, health, weather, daily life, entertainment, community, education and technology: listening 366 questions in 186 groups (Part 1 photos, Part 2 indirect responses, Part 3 conversations incl. three-speaker, graphic-integration and implied-meaning items, Part 4 talks) with listening audio generated from stored transcripts and kept in database blob storage, Part 5 vocabulary/phrases/grammar 804 questions incl. Lv4/Lv5 and recent-trend banks (hybrid work, digital services, sustainability), reading 330 questions in 81 groups (Part 6 with sentence insertion, Part 7 single/double/triple passages, text-message chains and cross-document calculation) with real-test-length passages, grouped pools counted and selected by groups rather than questions, a 50-question mock exam covering Parts 1-7 in real-test proportions, adaptive difficulty, scene-dispersed smart selection, a recalibrated predicted TOEIC score, answering-pace and hesitation analysis, word families in explanations and spaced-repetition review cards. The question bank, groups, options, explanations, and word families live in database tables seeded by migration; the client reads them through a backend API instead of bundled data files, and audio/photos are stored as blobs generated/fetched from the settings recorded in the database.",
+  "entry": "client/dist/index.html",
+  "name": "多益常見單字片語文法測驗",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "duo-yi-chang-jian-dan-zi-pian-yu-wen-fa-ce-yan"
+}

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.bun-cache/
+
+# Build output
+client/dist/
+client/dist-cvm/
+server/dist/
+.space-build/
+.space-build-cvm/
+*.tsbuildinfo
+.tsbuildinfo*
+
+# Local databases — personal learning progress must never be committed
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local tooling / audits
+.harness/
+audits/
+icon.webp
+.xmds-icon
+
+# OS / editor
+.DS_Store
