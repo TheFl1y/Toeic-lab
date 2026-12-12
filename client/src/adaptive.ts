@@ -21,6 +21,7 @@
 //   effective sample is small.
 
 import { QUESTION_BY_ID, sceneOf, type Category, type Question } from "./bank";
+import type { QState } from "./mastery";
 
 export interface StatLike {
   questionId: string;
@@ -41,8 +42,33 @@ export interface EventLike {
   difficultyB100: number | null;
   answerChanges?: number | null;
   audioPlays?: number | null;
+  firstActionMs?: number | null;
+  firstChoiceCorrect?: boolean | null;
+  chosenOption?: number | null;
+  guessed?: boolean | null;
+  explainMs?: number | null;
+  grade?: Grade | null;
+  substituteFor?: string | null;
   createdAt: string;
 }
+
+/**
+ * How solid one answer was. Right/wrong alone cannot tell a lucky guess
+ * or a 50-second struggle from real mastery, so every answer is graded:
+ * - stable: correct, within the user's usual pace, no flip-flopping
+ * - shaky:  correct but slow, changed from a wrong first choice, changed
+ *           several times, replayed the audio, or suspiciously instant
+ * - guess:  the user tapped 「猜的」 (counted as a miss)
+ * - wrong:  incorrect
+ */
+export type Grade = "stable" | "shaky" | "guess" | "wrong";
+
+export const GRADE_LABELS: Record<Grade, string> = {
+  stable: "穩",
+  shaky: "不熟",
+  guess: "猜的",
+  wrong: "錯",
+};
 
 export interface SessionLike {
   mode: string;
@@ -295,6 +321,9 @@ export function computeEstimate(
   now: Date = new Date(),
 ): Estimate {
   const totalSeen = stats.reduce((n, s) => n + s.seen, 0);
+  // Pace is judged against the user's own recent speed (bounded by what
+  // the real test allows), so recompute the baseline before grading.
+  setPaceBaseline(events);
   const obs: Observation[] = [];
 
   // Timestamped events: recency decay (45-day half-life), exam weighs more.
@@ -306,12 +335,17 @@ export function computeEstimate(
       (now.getTime() - new Date(e.createdAt).getTime()) / 86400000,
     );
     const recency = Math.max(0.25, Math.pow(0.5, ageDays / 45));
+    // Evidence quality: a lucky guess is a miss, a hesitant correct
+    // answer counts only partly, so the estimate reflects exam-ready skill.
+    const grade = gradeOfEvent(q, e);
+    const [c, w] =
+      grade === "stable" ? [1, 0] : grade === "shaky" ? [0.7, 0.3] : [0, 1];
     obs.push({
       // Always recompute: stored difficultyB100 may come from the old,
       // inflated calibration and would keep the estimate too high.
       b: difficultyOf(q).b,
-      correct: e.correct ? 1 : 0,
-      wrong: e.correct ? 0 : 1,
+      correct: c,
+      wrong: w,
       weight: recency * (e.mode === "exam" ? 1.15 : 1),
       category: q.category,
     });
@@ -564,6 +598,11 @@ export interface SelectionContext {
   /** Offset added to target difficulty: negative = consolidate, positive = challenge. */
   strategyOffset: number;
   now?: Date;
+  /** Per-question mastery schedule (mastery.ts); when given, it replaces
+   *  the plain seen/cooldown heuristics below. */
+  states?: Map<string, QState>;
+  /** Topics already mastered: new items there get less room. */
+  graduatedTopics?: Set<string>;
 }
 
 /**
@@ -658,6 +697,22 @@ export function candidateScore(
     }
   }
 
+  if (ctx.graduatedTopics?.has(`${q.category}:${q.topic}`)) score -= 0.6;
+  const st = ctx.states?.get(q.id);
+  if (ctx.states) {
+    if (!st || st.seen === 0) return score + 2.4;
+    const nowMs = now.getTime();
+    if (st.mastered) {
+      // Mastered items stay out; only an overdue spot check comes back.
+      return st.dueAt <= nowMs ? score + 0.2 : score - 6;
+    }
+    if (st.dueAt <= nowMs) {
+      const overdueDays = (nowMs - st.dueAt) / 86400000;
+      return score + 2.6 + Math.min(0.8, overdueDays * 0.1) +
+        (st.lastGrade === "wrong" || st.lastGrade === "guess" ? 0.4 : 0);
+    }
+    return score - 3; // scheduled for later: keep it out for now
+  }
   const stat = statsById.get(q.id);
   if (!stat || stat.seen === 0) {
     score += 2.4; // fresh material first, by a wide margin
@@ -806,6 +861,11 @@ export type PaceClass =
  * share of the passage. Part 5 scales with level and stem length.
  */
 export function paceBudgetSec(q: Question): number {
+  return defaultBudgetSec(q) * (paceFactor[q.part ?? 5] ?? 1);
+}
+
+/** Typical-user budget before personalisation. */
+export function defaultBudgetSec(q: Question): number {
   const part = q.part ?? 5;
   if (part === 1) return 25;
   if (part === 2) return 22;
@@ -815,6 +875,111 @@ export function paceBudgetSec(q: Question): number {
   const level = difficultyOf(q).level;
   const stemWords = q.stem.split(/\s+/).length;
   return 15 + level * 3 + (stemWords > 20 ? 5 : stemWords > 15 ? 3 : 0);
+}
+
+/* ---------- personal pace baseline ---------- */
+
+// Per-part multiplier on the default budget, learnt from the user's own
+// recent correct answers. Bounded to [0.6, 1.3]: a fast user is held to
+// their own faster norm, while a slow user is never allowed to normalise
+// a pace the real test's time limit would not survive.
+let paceFactor: Record<number, number> = {};
+let paceBaselineInfo: Record<number, { factor: number; n: number }> = {};
+
+export function computePaceBaseline(
+  events: EventLike[],
+): Record<number, { factor: number; n: number }> {
+  const ratiosByPart = new Map<number, number[]>();
+  for (let i = events.length - 1; i >= 0; i--) {
+    const e = events[i];
+    if (!e || !e.correct || e.guessed) continue;
+    if (e.responseMs === null || e.responseMs < 800 || e.responseMs > 600000) continue;
+    const q = QUESTION_BY_ID.get(e.questionId);
+    if (!q) continue;
+    const part = q.part ?? 5;
+    const arr = ratiosByPart.get(part) ?? [];
+    if (arr.length >= 80) continue; // most recent 80 per part
+    arr.push(e.responseMs / 1000 / defaultBudgetSec(q));
+    ratiosByPart.set(part, arr);
+  }
+  const out: Record<number, { factor: number; n: number }> = {};
+  for (const [part, ratios] of ratiosByPart) {
+    if (ratios.length < 10) continue;
+    const m = median(ratios) ?? 1;
+    out[part] = { factor: Math.max(0.6, Math.min(1.3, m)), n: ratios.length };
+  }
+  return out;
+}
+
+export function setPaceBaseline(events: EventLike[]): void {
+  paceBaselineInfo = computePaceBaseline(events);
+  paceFactor = Object.fromEntries(
+    Object.entries(paceBaselineInfo).map(([k, v]) => [k, v.factor]),
+  );
+}
+
+export function paceBaseline(): Record<number, { factor: number; n: number }> {
+  return paceBaselineInfo;
+}
+
+/* ---------- answer grading ---------- */
+
+export interface AnswerSignals {
+  correct: boolean;
+  responseMs: number | null;
+  answerChanges?: number | null;
+  firstChoiceCorrect?: boolean | null;
+  guessed?: boolean | null;
+  audioPlays?: number | null;
+  mode?: string;
+}
+
+export function gradeAnswer(
+  q: Question,
+  a: AnswerSignals,
+): { grade: Grade; reason: string | null } {
+  if (!a.correct) return { grade: "wrong", reason: null };
+  if (a.guessed) return { grade: "guess", reason: "你標記為猜的" };
+  const budget = paceBudgetSec(q);
+  const sec =
+    a.responseMs !== null && a.responseMs >= 800 && a.responseMs <= 900000
+      ? a.responseMs / 1000
+      : null;
+  if (a.firstChoiceCorrect === false && (a.answerChanges ?? 0) >= 1) {
+    return { grade: "shaky", reason: "原本選錯，改了才對" };
+  }
+  if ((a.answerChanges ?? 0) >= 2) {
+    return { grade: "shaky", reason: `改了 ${a.answerChanges} 次答案` };
+  }
+  if (sec !== null && sec > budget * 1.5) {
+    return {
+      grade: "shaky",
+      reason: `想了 ${Math.round(sec)} 秒（你平常約 ${Math.round(budget)} 秒）`,
+    };
+  }
+  if (q.category === "listening" && a.mode !== "exam" && (a.audioPlays ?? 0) >= 2) {
+    return { grade: "shaky", reason: `重播 ${(a.audioPlays ?? 0) - 1} 次才答對` };
+  }
+  const part = q.part ?? 5;
+  if (sec !== null && part >= 5 && sec < 2.5 && sec < budget * 0.18) {
+    return { grade: "shaky", reason: "答得異常快，可能是蒙對的" };
+  }
+  return { grade: "stable", reason: null };
+}
+
+/** Stored grade when present (graded at answer time), else derived. */
+export function gradeOfEvent(q: Question, e: EventLike): Grade {
+  if (e.grade) return e.grade;
+  if (e.guessed && e.correct) return "guess";
+  return gradeAnswer(q, {
+    correct: e.correct,
+    responseMs: e.responseMs,
+    answerChanges: e.answerChanges ?? null,
+    firstChoiceCorrect: e.firstChoiceCorrect ?? null,
+    guessed: e.guessed ?? null,
+    audioPlays: e.audioPlays ?? null,
+    mode: e.mode,
+  }).grade;
 }
 
 export interface PaceVerdict {
@@ -841,9 +1006,9 @@ export function classifyPace(
   const ratio = sec / budgetSec;
   let cls: PaceClass;
   if (correct) {
-    cls = ratio <= 0.75 ? "fluent" : ratio > 1.6 ? "slowCorrect" : "steady";
+    cls = ratio <= 0.75 ? "fluent" : ratio > 1.5 ? "slowCorrect" : "steady";
   } else {
-    cls = ratio < 0.55 ? "fastWrong" : ratio > 1.6 ? "slowWrong" : "wrong";
+    cls = ratio < 0.55 ? "fastWrong" : ratio > 1.5 ? "slowWrong" : "wrong";
   }
   return { cls, ratio, sec, budgetSec, hesitant };
 }

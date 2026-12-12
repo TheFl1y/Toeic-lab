@@ -16,6 +16,7 @@ const statSchema = z.object({
   favorite: z.boolean(),
   inWrongBook: z.boolean(),
   lastCorrect: z.boolean().nullable(),
+  flagged: z.boolean(),
   updatedAt: z.string(),
 });
 
@@ -37,8 +38,34 @@ const eventSchema = z.object({
   difficultyB100: z.number().nullable(),
   answerChanges: z.number().nullable(),
   audioPlays: z.number().nullable(),
+  firstActionMs: z.number().nullable(),
+  firstChoiceCorrect: z.boolean().nullable(),
+  chosenOption: z.number().nullable(),
+  guessed: z.boolean().nullable(),
+  explainMs: z.number().nullable(),
+  grade: z.enum(["stable", "shaky", "guess", "wrong"]).nullable(),
+  substituteFor: z.string().nullable(),
   createdAt: z.string(),
 });
+
+const settingsSchema = z.object({
+  targetScore: z.number().nullable(),
+  examDate: z.string().nullable(),
+  dailyMinutes: z.number().nullable(),
+  onboarded: z.boolean(),
+  seenListeningIntro: z.boolean(),
+});
+
+const SETTING_KEYS = [
+  "targetScore",
+  "examDate",
+  "dailyMinutes",
+  "onboarded",
+  "seenListeningIntro",
+] as const;
+
+const gradeEnum = z.enum(["stable", "shaky", "guess", "wrong"]);
+const toBool = (v: number | null) => (v === null ? null : v === 1);
 
 const cardSchema = z.object({
   id: z.number(),
@@ -423,13 +450,14 @@ export const Actions = {
 
   getProgress: defineAction({
     description:
-      "Returns per-question stats, recent sessions, recent timestamped answer events (for the adaptive ability/score model), and spaced-repetition review cards.",
+      "Returns per-question stats, recent sessions, the full timestamped answer-event history (the mastery engine replays it to schedule every question), spaced-repetition review cards, and study settings.",
     request: z.object({}),
     response: z.object({
       stats: z.array(statSchema),
       sessions: z.array(sessionSchema),
       events: z.array(eventSchema),
       cards: z.array(cardSchema),
+      settings: settingsSchema,
     }),
     async handler(ctx) {
       const db = ctx.db<typeof schema>();
@@ -438,16 +466,25 @@ export const Actions = {
         .select()
         .from(schema.sessions)
         .orderBy(desc(schema.sessions.id))
-        .limit(60);
+        .limit(400);
       const events = await db
         .select()
         .from(schema.answerEvents)
         .orderBy(desc(schema.answerEvents.id))
-        .limit(1200);
+        .limit(30000);
       const cards = await db
         .select()
         .from(schema.reviewCards)
         .orderBy(schema.reviewCards.dueAt);
+      const settingRows = await db.select().from(schema.settings);
+      const kv = new Map<string, string>(
+        settingRows.map((r: { key: string; value: string }) => [r.key, r.value]),
+      );
+      const num = (k: string) => {
+        const v = kv.get(k);
+        const n = v === undefined ? NaN : Number(v);
+        return Number.isFinite(n) ? n : null;
+      };
       return {
         stats: stats.map((s) => ({
           questionId: s.questionId,
@@ -457,6 +494,7 @@ export const Actions = {
           favorite: s.favorite === 1,
           inWrongBook: s.inWrongBook === 1,
           lastCorrect: s.lastCorrect === null ? null : s.lastCorrect === 1,
+          flagged: s.flagged === 1,
           updatedAt: s.updatedAt.toISOString(),
         })),
         sessions: sessions.map((s) => ({
@@ -477,16 +515,30 @@ export const Actions = {
           difficultyB100: e.difficultyB100,
           answerChanges: e.answerChanges,
           audioPlays: e.audioPlays,
+          firstActionMs: e.firstActionMs ?? null,
+          firstChoiceCorrect: toBool(e.firstChoiceCorrect ?? null),
+          chosenOption: e.chosenOption ?? null,
+          guessed: toBool(e.guessed ?? null),
+          explainMs: e.explainMs ?? null,
+          grade: gradeEnum.safeParse(e.grade).success ? e.grade : null,
+          substituteFor: e.substituteFor ?? null,
           createdAt: e.createdAt.toISOString(),
         })),
         cards: cards.map(serializeCard),
+        settings: {
+          targetScore: num("targetScore"),
+          examDate: kv.get("examDate") || null,
+          dailyMinutes: num("dailyMinutes"),
+          onboarded: kv.get("onboarded") === "1",
+          seenListeningIntro: kv.get("seenListeningIntro") === "1",
+        },
       };
     },
   }),
 
   recordSession: defineAction({
     description:
-      "Records a finished quiz session with per-question answer events (timing and difficulty), updates question stats, and moves wrong answers into the wrong-question book.",
+      "Records a finished quiz session with per-question answer events (active timing, first-choice timing, change direction, chosen option, guess flag, explanation time, grade), updates question stats, and sets wrong-book membership as decided by the client mastery engine (a lucky guess or a hesitant first fix stays in; only repeated stable answers graduate).",
     request: z.object({
       mode: z.enum(["practice", "exam"]),
       category: z.string().min(1).max(30),
@@ -500,10 +552,25 @@ export const Actions = {
             difficultyB100: z.number().int().min(-400).max(400).optional(),
             answerChanges: z.number().int().min(0).max(50).optional(),
             audioPlays: z.number().int().min(0).max(50).optional(),
+            firstActionMs: z.number().int().min(0).max(1800000).nullable().optional(),
+            firstChoiceCorrect: z.boolean().nullable().optional(),
+            chosenOption: z.number().int().min(0).max(3).nullable().optional(),
+            guessed: z.boolean().optional(),
+            explainMs: z.number().int().min(0).max(1800000).nullable().optional(),
+            grade: gradeEnum.optional(),
+            substituteFor: z.string().min(1).max(10).nullable().optional(),
+            // Wrong-book membership after this answer (mastery engine).
+            inWrongBook: z.boolean().optional(),
           }),
         )
         .min(1)
         .max(200),
+      // Wrong-book changes for questions not answered in this set (a due
+      // question whose same-topic sibling was answered in its place).
+      wrongBookUpdates: z
+        .array(z.object({ questionId: z.string().min(1).max(10), inWrongBook: z.boolean() }))
+        .max(200)
+        .optional(),
     }),
     response: z.object({ ok: z.boolean(), correctCount: z.number() }),
     async handler(ctx, args) {
@@ -511,6 +578,7 @@ export const Actions = {
       const now = new Date();
       const correctCount = args.results.filter((r) => r.correct).length;
       for (const r of args.results) {
+        const wrongBook = (r.inWrongBook ?? !r.correct) ? 1 : 0;
         await db
           .insert(schema.questionStats)
           .values({
@@ -519,7 +587,7 @@ export const Actions = {
             correct: r.correct ? 1 : 0,
             wrong: r.correct ? 0 : 1,
             favorite: 0,
-            inWrongBook: r.correct ? 0 : 1,
+            inWrongBook: wrongBook,
             lastCorrect: r.correct ? 1 : 0,
             updatedAt: now,
           })
@@ -529,7 +597,7 @@ export const Actions = {
               seen: sql`${schema.questionStats.seen} + 1`,
               correct: sql`${schema.questionStats.correct} + ${r.correct ? 1 : 0}`,
               wrong: sql`${schema.questionStats.wrong} + ${r.correct ? 0 : 1}`,
-              inWrongBook: r.correct ? 0 : 1,
+              inWrongBook: wrongBook,
               lastCorrect: r.correct ? 1 : 0,
               updatedAt: now,
             },
@@ -542,8 +610,26 @@ export const Actions = {
           difficultyB100: r.difficultyB100 ?? null,
           answerChanges: r.answerChanges ?? null,
           audioPlays: r.audioPlays ?? null,
+          firstActionMs: r.firstActionMs ?? null,
+          firstChoiceCorrect:
+            r.firstChoiceCorrect === undefined || r.firstChoiceCorrect === null
+              ? null
+              : r.firstChoiceCorrect
+                ? 1
+                : 0,
+          chosenOption: r.chosenOption ?? null,
+          guessed: r.guessed === undefined ? null : r.guessed ? 1 : 0,
+          explainMs: r.explainMs ?? null,
+          grade: r.grade ?? null,
+          substituteFor: r.substituteFor ?? null,
           createdAt: now,
         });
+      }
+      for (const u of args.wrongBookUpdates ?? []) {
+        await db
+          .update(schema.questionStats)
+          .set({ inWrongBook: u.inWrongBook ? 1 : 0 })
+          .where(eq(schema.questionStats.questionId, u.questionId));
       }
       await db.insert(schema.sessions).values({
         mode: args.mode,
@@ -584,6 +670,78 @@ export const Actions = {
           target: schema.questionStats.questionId,
           set: { favorite: args.favorite ? 1 : 0, updatedAt: now },
         });
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  toggleFlag: defineAction({
+    description: "Marks or unmarks a question as suspicious (wrong key / unclear explanation).",
+    request: z.object({
+      questionId: z.string().min(1).max(10),
+      flagged: z.boolean(),
+    }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      const now = new Date();
+      await db
+        .insert(schema.questionStats)
+        .values({
+          questionId: args.questionId,
+          seen: 0,
+          correct: 0,
+          wrong: 0,
+          favorite: 0,
+          inWrongBook: 0,
+          lastCorrect: null,
+          flagged: args.flagged ? 1 : 0,
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: schema.questionStats.questionId,
+          // updatedAt is left alone: it drives review cooldowns.
+          set: { flagged: args.flagged ? 1 : 0 },
+        });
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  saveSettings: defineAction({
+    description:
+      "Saves study settings: target score, exam date (YYYY-MM-DD), daily minutes, and onboarding / intro flags.",
+    request: z.object({
+      targetScore: z.number().int().min(10).max(990).nullable().optional(),
+      examDate: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .nullable()
+        .optional(),
+      dailyMinutes: z.number().int().min(5).max(240).nullable().optional(),
+      onboarded: z.boolean().optional(),
+      seenListeningIntro: z.boolean().optional(),
+    }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      const now = new Date();
+      for (const key of SETTING_KEYS) {
+        const v = args[key];
+        if (v === undefined) continue;
+        if (v === null) {
+          await db.delete(schema.settings).where(eq(schema.settings.key, key));
+          continue;
+        }
+        const value = typeof v === "boolean" ? (v ? "1" : "0") : String(v);
+        await db
+          .insert(schema.settings)
+          .values({ key, value, updatedAt: now })
+          .onConflictDoUpdate({
+            target: schema.settings.key,
+            set: { value, updatedAt: now },
+          });
+      }
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -723,7 +881,7 @@ export const Actions = {
 
   resetProgress: defineAction({
     description:
-      "Deletes all learning progress: question stats, favorites, wrong book, session history, answer events, and review cards.",
+      "Deletes all learning progress: question stats, favorites, wrong book, session history, answer events, and review cards. Study settings (goal, exam date) are kept.",
     request: z.object({}),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx) {

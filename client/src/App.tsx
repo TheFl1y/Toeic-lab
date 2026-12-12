@@ -1,194 +1,234 @@
-import { useEffect, useMemo, useRef, useState} from "react";
-import { useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import { SafeAreaTopScrim} from "@hatch/space-sdk/client";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import {
-BookOpen,
-Bookmark,
-Brain,
-Check,
-ChevronDown,
-ChevronLeft,
-ChevronRight,
-Clock,
-Copy,
-Download,
-FileText,
-Flame,
-Gauge,
-GraduationCap,
-Headphones,
-Home,
-Layers,
-Library,
-ListChecks,
-Pause,
-Play,
-Plus,
-RotateCcw,
-Search,
-Sparkles,
-Star,
-Target,
-Timer,
-Trash2,
-TrendingDown,
-TrendingUp,
-Trophy,
-Volume2,
-X,
-Zap,
-Hourglass,
+  BarChart3,
+  BookOpen,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleHelp,
+  Flag,
+  Layers,
+  Library,
+  ListChecks,
+  MoreHorizontal,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Star,
+  Target,
+  Timer,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  Trophy,
+  Volume2,
+  X,
+  FileText,
+  Home,
+  Plus,
 } from "lucide-react";
-import { api, type ApiResponse} from "./api";
 import {
-CATEGORY_LABELS,
-LISTENING_QUESTIONS,
-PART5_QUESTIONS,
-QUESTIONS,
-QUESTION_BY_ID,
-READING_QUESTIONS,
-SCENE_LABELS,
-applyMedia,
-familyForWord,
-familyText,
-initBank,
-isBankLoaded,
-questionGroups,
-sceneCounts,
-sceneOf,
-type CardKind,
-type Category,
-type Question,
-type Scene,
-type WordFamily,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { api, type ApiResponse } from "./api";
+import {
+  CATEGORY_LABELS,
+  LISTENING_QUESTIONS,
+  PART5_QUESTIONS,
+  QUESTIONS,
+  QUESTION_BY_ID,
+  READING_QUESTIONS,
+  SCENE_LABELS,
+  applyMedia,
+  familyForWord,
+  familyText,
+  initBank,
+  isBankLoaded,
+  questionGroups,
+  sceneCounts,
+  sceneOf,
+  type CardKind,
+  type Category,
+  type Question,
+  type Scene,
+  type WordFamily,
 } from "./bank";
 import {
-DIFFICULTY_LABELS,
-PACE_LABELS,
-analyzeSessionPace,
-computeEstimate,
-difficultyOf,
-levelForB,
-pickFixedSet,
-pickNext,
-updateTheta,
-type Estimate,
-type PaceClass,
-type SelectionContext,
+  DIFFICULTY_LABELS,
+  GRADE_LABELS,
+  computeEstimate,
+  difficultyOf,
+  gradeAnswer,
+  paceBaseline,
+  pickFixedSet,
+  type Estimate,
+  type EventLike,
+  type Grade,
 } from "./adaptive";
 import {
-CLAUDE_PROMPT,
-buildHandoffMarkdown,
-deliverHandoffFile,
-handoffFilename,
-} from "./handoff";
+  TRAP_LABELS,
+  belongsInWrongBook,
+  buildEngine,
+  buildRetrySet,
+  buildSmartSet,
+  changeStats,
+  dailyPlan,
+  masteryCounts,
+  orderGroupsByScene,
+  reasonForDue,
+  replayStates,
+  selectionContext,
+  timeOfDay,
+  weakTopicList,
+  weeklyTrend,
+  type Engine,
+  type PlannedItem,
+} from "./mastery";
 
 type Progress = ApiResponse<typeof api, "getProgress">;
 type Stat = Progress["stats"][number];
 type Card = Progress["cards"][number];
+type Settings = Progress["settings"];
 type Mode = "practice" | "exam";
 type PoolKind = "smart" | Category | "wrong" | "fav";
-type Strategy = "auto" | "easy" | "hard";
 
 const LETTERS = ["A", "B", "C", "D"];
-const COUNTS = [10, 20, 30, 50];
 const KIND_LABELS: Record<CardKind, string> = {
-vocab: "單字卡",
-phrase: "片語卡",
-grammar: "文法卡",
+  vocab: "單字卡",
+  phrase: "片語卡",
+  grammar: "文法卡",
 };
 
 /** Listening/reading key points are saved as vocabulary cards. */
 function cardKindFor(q: Question): CardKind {
-return q.category === "phrase" ? "phrase" : q.category === "grammar" ? "grammar" : "vocab";
+  return q.category === "phrase" ? "phrase" : q.category === "grammar" ? "grammar" : "vocab";
 }
 
 interface QuizSetup {
-mode: Mode;
-pool: PoolKind;
-count: number;
-/** Listening/reading sets are chosen by number of groups, not questions. */
-groupCount?: number;
-adaptive: boolean;
-strategy: Strategy;
-/** The 50-question TOEIC-style mock exam (listening 25 + reading 25). */
-mock?: boolean;
+  mode: Mode;
+  /** Shown in the quiz header and saved as the session category. */
+  title: string;
+  /** Mock exam size (TOEIC-style full-part paper). */
+  mock?: 50 | 200;
+  /** Wall-clock limit for timed modes. */
+  timeLimitSec: number | null;
+  /** Whether the "why this question" line is shown (off in mock exams). */
+  showReasons: boolean;
+  /** How to rebuild "another set" from the result screen. */
+  again: { kind: "today" } | { kind: "custom"; pool: PoolKind; size: number; mode: Mode } | { kind: "mock"; size: 50 | 200 };
 }
 
 interface QuizResult {
-setup: QuizSetup;
-questions: Question[];
-answers: (number | null)[];
-responseMs: (number | null)[];
-answerChanges: number[];
-audioPlays: number[];
-durationSec: number;
-thetaBefore: number;
-thetaAfter: number;
+  setup: QuizSetup;
+  items: PlannedItem[];
+  answers: (number | null)[];
+  /** Active time (hidden / idle excluded) to the final choice. */
+  responseMs: (number | null)[];
+  /** Active time to the first choice. */
+  firstActionMs: (number | null)[];
+  firstChoice: (number | null)[];
+  answerChanges: number[];
+  audioPlays: number[];
+  guessed: boolean[];
+  explainMs: (number | null)[];
+  durationSec: number;
+}
+
+/** Result enriched by the engine at the moment the set is submitted. */
+interface GradedResult extends QuizResult {
+  grades: Grade[];
+  gradeReasons: (string | null)[];
+  /** Ids that became mastered with this set. */
+  newlyMastered: string[];
+  /** Ids that left the wrong book with this set. */
+  graduated: string[];
+  /** Wrong-book membership after this set. */
+  inWrongBook: boolean[];
+  cardsAdded: number;
+  fatigue: boolean;
+  nextSetLength: number;
 }
 
 interface CardPayload {
-cardKey: string;
-questionId: string;
-kind: CardKind;
-front: string;
-back: string;
-example: string;
+  cardKey: string;
+  questionId: string;
+  kind: CardKind;
+  front: string;
+  back: string;
+  example: string;
 }
 
 type Screen =
-| { name: "home"}
-| { name: "quiz"; setup: QuizSetup; candidates: Question[]; total: number; nonce: number}
-| { name: "result"; result: QuizResult}
-| { name: "browse"}
-| { name: "review"; tab: "wrong" | "fav"}
-| { name: "cards"};
+  | { name: "home" }
+  | { name: "goal"; first: boolean }
+  | { name: "custom" }
+  | { name: "stats" }
+  | { name: "help" }
+  | { name: "quiz"; setup: QuizSetup; items: PlannedItem[]; nonce: number }
+  | { name: "result"; result: GradedResult }
+  | { name: "browse" }
+  | { name: "review"; tab: "wrong" | "fav" | "flag" }
+  | { name: "cards" };
 
 function shuffle<T>(arr: T[]): T[] {
-const a = [...arr];
-for (let i = a.length - 1; i > 0; i--) {
-const j = Math.floor(Math.random() * (i + 1));
-const tmp = a[i] as T;
-a[i] = a[j] as T;
-a[j] = tmp;
-}
-return a;
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i] as T;
+    a[i] = a[j] as T;
+    a[j] = tmp;
+  }
+  return a;
 }
 
 function fmtTime(sec: number): string {
-const m = Math.floor(sec / 60);
-const s = sec % 60;
-return `${m}:${String(s).padStart(2, "0")}`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 function poolLabel(pool: PoolKind): string {
-if (pool === "smart") return "智能推薦（Part 5・分散情境）";
-if (pool === "wrong") return "錯題本";
-if (pool === "fav") return "收藏題";
-return CATEGORY_LABELS[pool];
+  if (pool === "smart") return "智能推薦";
+  if (pool === "wrong") return "錯題本";
+  if (pool === "fav") return "收藏題";
+  return CATEGORY_LABELS[pool];
 }
 
-function strategyOffset(strategy: Strategy): number {
-return strategy === "easy"? -0.65: strategy === "hard"? 0.65: 0;
-}
-
-function poolQuestions(pool: PoolKind, statsById: Map<string, Stat>): Question[] {
-if (pool === "smart") return PART5_QUESTIONS;
-if (pool === "wrong")
-return QUESTIONS.filter((q) => statsById.get(q.id)?.inWrongBook);
-if (pool === "fav")
-return QUESTIONS.filter((q) => statsById.get(q.id)?.favorite);
-return QUESTIONS.filter((q) => q.category === pool);
-}
-
-/** Number of question groups (a Part 3 conversation, a Part 7 passage set,
- *  or a single Part 1/2 item) in a pool. Grouped pools are counted and
- *  chosen by groups, the way the real test is built. */
+/** Number of question groups in a pool (a Part 3 conversation, a Part 7
+ *  passage set, or a single item). */
 function groupCountOf(questions: Question[]): number {
-return questionGroups(questions).length;
+  return questionGroups(questions).length;
+}
+
+const GRADE_STYLES: Record<Grade, string> = {
+  stable: "bg-[var(--green-bg)] text-[var(--green)]",
+  shaky: "bg-[var(--amber-bg)] text-[var(--amber)]",
+  guess: "bg-[var(--amber-bg)] text-[var(--amber)]",
+  wrong: "bg-[var(--red-bg)] text-[var(--red)]",
+};
+
+function GradeBadge({ grade }: { grade: Grade }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-xs font-bold ${GRADE_STYLES[grade]}`}>
+      {GRADE_LABELS[grade]}
+    </span>
+  );
 }
 
 /* ---------- 複習卡內容 ---------- */
+
 
 function filledStem(q: Question): string {
 return q.stem.replace("______", q.options[q.answer]?? "");
@@ -255,23 +295,6 @@ example: `${filledStem(q)}\n${q.translation}`,
 };
 }
 
-function buildOptionCard(q: Question, i: number): CardPayload {
-const text = q.options[i]?? "";
-const gloss = q.glosses[i]?? "";
-const isAnswer = i === q.answer;
-const fam = familyForWord(text);
-const baseBack = isAnswer
-? `${gloss}\n${q.keyPoint}`
-: `${gloss}\n注意：${q.id} 這題的正確答案是「${q.options[q.answer]?? ""}」，這個選項不適合該句，別混淆。`;
-return {
-cardKey: `w:${q.id}:${text.toLowerCase()}`,
-questionId: q.id,
-kind: cardKindFor(q),
-front: text,
-back: fam ? `${baseBack}\n\n${familyText(fam)}` : baseBack,
-example: `${filledStem(q)}\n${q.translation}`,
-};
-}
 
 function isDue(card: Card): boolean {
 // Brand-new cards are due immediately, regardless of clock skew
@@ -575,157 +598,142 @@ function GraphicBox({ question }: { question: Question }) {
   );
 }
 
-/* ---------- 詳解區塊（含複習卡） ---------- */
+/* ---------- 詳解區塊 ---------- */
 
 function Explanation({
-question,
-userAnswer,
-cardKeys,
-onAddCards,
-hideAudio = false,
-hideStimulus = false,
+  question,
+  userAnswer,
+  cardKeys,
+  onAddCards,
+  onRemoveCard,
+  flagged,
+  onToggleFlag,
+  hideAudio = false,
+  hideStimulus = false,
 }: {
-question: Question;
-userAnswer?: number | null;
-cardKeys: Set<string>;
-onAddCards: (cards: CardPayload[]) => void;
-hideAudio?: boolean;
-hideStimulus?: boolean;
+  question: Question;
+  userAnswer?: number | null;
+  cardKeys: Set<string>;
+  onAddCards: (cards: CardPayload[]) => void;
+  onRemoveCard?: (cardKey: string) => void;
+  flagged?: boolean;
+  onToggleFlag?: (q: Question, flagged: boolean) => void;
+  hideAudio?: boolean;
+  hideStimulus?: boolean;
 }) {
-const q = question;
-const [, setMediaVersion] = useState(0);
-useEffect(() => {
-if (questionNeedsMedia(q)) {
-ensureGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1));
+  const q = question;
+  const [, setMediaVersion] = useState(0);
+  useEffect(() => {
+    if (questionNeedsMedia(q)) {
+      ensureGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.id, q.audio, q.image]);
+  const mainCard = buildMainCard(q);
+  const inDeck = cardKeys.has(mainCard.cardKey);
+  return (
+    <div className="mt-4 space-y-4 border-t border-[var(--border)] pt-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="text-sm font-semibold text-[var(--green)]">
+          正確答案 ({LETTERS[q.answer]}){" "}
+          <span className="font-exam text-base">{q.options[q.answer]}</span>
+        </span>
+        <span className="text-sm text-[var(--dim)]">{q.glosses[q.answer]}</span>
+        {userAnswer !== undefined && userAnswer !== null && userAnswer !== q.answer && (
+          <span className="text-sm font-semibold text-[var(--red)]">
+            你的答案 ({LETTERS[userAnswer]}) {q.options[userAnswer]}
+          </span>
+        )}
+        {userAnswer === null && (
+          <span className="text-sm font-semibold text-[var(--red)]">未作答</span>
+        )}
+      </div>
+
+      {q.image ? (
+        <img src={q.image} alt="Part 1 照片描述題的照片" className="mx-auto max-h-[360px] w-full rounded-2xl object-contain" />
+      ) : q.part === 1 ? (
+        <MediaPlaceholder kind="image" status={q.imageStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
+      ) : null}
+      {q.audio && !hideAudio ? (
+        <AudioPlayer src={q.audio} label="聽力音檔" />
+      ) : q.category === "listening" && !hideAudio ? (
+        <MediaPlaceholder kind="audio" status={q.audioStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
+      ) : null}
+      {q.graphic && !hideStimulus && <GraphicBox question={q} />}
+      {q.stimulus && !hideStimulus && <StimulusBox question={q} />}
+
+      <div>
+        <p className="text-xs font-semibold tracking-wide text-[var(--dim)]">中文翻譯</p>
+        <p className="mt-1 text-[15px] leading-relaxed">{q.translation}</p>
+      </div>
+
+      <div>
+        <p className="text-xs font-semibold tracking-wide text-[var(--dim)]">詳解</p>
+        <p className="mt-1 text-[15px] leading-relaxed">{q.why}</p>
+      </div>
+
+      <ul className="space-y-1.5">
+        {q.options.map((opt, i) => {
+          const isAnswer = i === q.answer;
+          const isUser = userAnswer === i;
+          return (
+            <li
+              key={i}
+              className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg px-3 py-2 text-sm ${
+                isAnswer ? "bg-[var(--green-bg)]" : isUser ? "bg-[var(--red-bg)]" : "bg-[var(--surface-alt)]"
+              }`}
+            >
+              <span className="font-bold">({LETTERS[i]})</span>
+              <span className="font-exam">{opt}</span>
+              <span className="text-[var(--dim)]">{q.glosses[i]}</span>
+              {isAnswer && <Check size={15} className="text-[var(--green)]" />}
+              {!isAnswer && isUser && <X size={15} className="text-[var(--red)]" />}
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="rounded-xl bg-[var(--amber-bg)] px-4 py-3">
+        <p className="text-xs font-semibold tracking-wide text-[var(--amber)]">記憶點</p>
+        <p className="font-exam mt-1 text-[15px] font-semibold">{q.keyPoint}</p>
+      </div>
+
+      <WordFamilyBox question={q} />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          aria-label={inDeck ? `從複習卡移除這題重點` : `把這題重點加入${KIND_LABELS[cardKindFor(q)]}`}
+          onClick={() =>
+            inDeck ? onRemoveCard?.(mainCard.cardKey) : onAddCards([mainCard])
+          }
+          disabled={inDeck && !onRemoveCard}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${
+            inDeck
+              ? "bg-[var(--green-bg)] text-[var(--green)]"
+              : "border border-[var(--border)] bg-[var(--surface)]"
+          }`}
+        >
+          {inDeck ? <Check size={15} /> : <Plus size={15} />}
+          {inDeck ? (onRemoveCard ? "已在複習卡（點一下移除）" : "已在複習卡") : "加入複習卡"}
+        </button>
+        {onToggleFlag && (
+          <button
+            type="button"
+            aria-pressed={flagged ?? false}
+            onClick={() => onToggleFlag(q, !(flagged ?? false))}
+            className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm ${
+              flagged ? "bg-[var(--red-bg)] font-semibold text-[var(--red)]" : "text-[var(--dim)]"
+            }`}
+          >
+            <Flag size={14} /> {flagged ? "已標記有問題" : "這題有問題？"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
-// eslint-disable-next-line react-hooks/exhaustive-deps
-}, [q.id, q.audio, q.image]);
-const mainCard = buildMainCard(q);
-const mainAdded = cardKeys.has(mainCard.cardKey);
-return (
-<div className="mt-4 space-y-4 border-t border-[var(--border)] pt-4">
-<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-<span className="text-sm font-semibold text-[var(--green)]">
-正確答案 ({LETTERS[q.answer]}){" "}
-<span className="font-exam text-base">{q.options[q.answer]}</span>
-</span>
-<span className="text-sm text-[var(--dim)]">{q.glosses[q.answer]}</span>
-{userAnswer!== undefined && userAnswer!== null && userAnswer!== q.answer && (
-<span className="text-sm font-semibold text-[var(--red)]">
-你的答案 ({LETTERS[userAnswer]}) {q.options[userAnswer]}
-</span>
-)}
-{userAnswer === null && (
-<span className="text-sm font-semibold text-[var(--red)]">未作答</span>
-)}
-<button
-type="button"
-disabled={mainAdded}
-aria-label={
-mainAdded
-? `已加入${KIND_LABELS[cardKindFor(q)]}：${q.id}`
-: `把 ${q.id} 的重點加入${KIND_LABELS[cardKindFor(q)]}`
-}
-onClick={() => onAddCards([mainCard])}
-className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold ${
-mainAdded
-? "bg-[var(--green-bg)] text-[var(--green)]"
-: "bg-[var(--accent)] text-[var(--on-accent)]"
-}`}
->
-{mainAdded? <Check size={15} />: <Layers size={15} />}
-{mainAdded? "已加入複習卡": `加入${KIND_LABELS[cardKindFor(q)]}`}
-</button>
-</div>
 
-{q.image ? (
-<img src={q.image} alt="Part 1 照片描述題的照片" className="mx-auto max-h-[360px] w-full rounded-2xl object-contain" />
-) : q.part === 1 ? (
-<MediaPlaceholder kind="image" status={q.imageStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
-) : null}
-{q.audio && !hideAudio ? (
-<AudioPlayer src={q.audio} label={`${q.groupLabel ?? "聽力"}音檔`} />
-) : q.category === "listening" && !hideAudio ? (
-<MediaPlaceholder kind="audio" status={q.audioStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
-) : null}
-{q.graphic && !hideStimulus && <GraphicBox question={q} />}
-{q.stimulus && !hideStimulus && <StimulusBox question={q} />}
-
-<div>
-<p className="text-xs font-semibold tracking-wide text-[var(--dim)]">中文翻譯</p>
-<p className="mt-1 text-[15px] leading-relaxed">{q.translation}</p>
-</div>
-
-<div>
-<p className="text-xs font-semibold tracking-wide text-[var(--dim)]">詳解</p>
-<p className="mt-1 text-[15px] leading-relaxed">{q.why}</p>
-</div>
-
-<div>
-<p className="text-xs font-semibold tracking-wide text-[var(--dim)]">
-選項解析（點 + 可把該字詞也加入複習卡）
-</p>
-<ul className="mt-2 space-y-1.5">
-{q.options.map((opt, i) => {
-const isAnswer = i === q.answer;
-const isUser = userAnswer === i;
-const optCard = buildOptionCard(q, i);
-const added = cardKeys.has(optCard.cardKey) || (isAnswer && mainAdded);
-return (
-<li
-key={i}
-className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${
-isAnswer
-? "bg-[var(--green-bg)]"
-: isUser
-? "bg-[var(--red-bg)]"
-: "bg-[var(--surface-alt)]"
-}`}
->
-<span className="font-bold">({LETTERS[i]})</span>
-<span className="font-exam">{opt}</span>
-<span className="text-[var(--dim)]">{q.glosses[i]}</span>
-{isAnswer && (
-<span className="inline-flex items-center gap-1 font-semibold text-[var(--green)]">
-<Check size={15} /> 正確
-</span>
-)}
-{!isAnswer && isUser && (
-<span className="inline-flex items-center gap-1 font-semibold text-[var(--red)]">
-<X size={15} /> 你的答案
-</span>
-)}
-<button
-type="button"
-disabled={added}
-aria-label={
-added? `${opt} 已在複習卡中`: `把 ${opt} 加入複習卡`
-}
-onClick={() => onAddCards([optCard])}
-className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-added
-? "text-[var(--green)]"
-: "border border-[var(--border)] bg-[var(--surface)]"
-}`}
->
-{added? <Check size={13} />: <Plus size={13} />}
-{added? "已加入": "複習卡"}
-</button>
-</li>
-);
-})}
-</ul>
-</div>
-
-<div className="rounded-xl bg-[var(--amber-bg)] px-4 py-3">
-<p className="text-xs font-semibold tracking-wide text-[var(--amber)]">記憶點</p>
-<p className="font-exam mt-1 text-[15px] font-semibold">{q.keyPoint}</p>
-</div>
-
-<WordFamilyBox question={q} />
-</div>
-);
-}
 
 
 /* ---------- 單字家族（原型／變形／相關字） ---------- */
@@ -818,17 +826,8 @@ return (
 );
 }
 
-function DifficultyChip({ question}: { question: Question}) {
-const d = difficultyOf(question);
-return (
-<span
-className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-bold"
-title={`系統依考點、選項陷阱與句長估計的難度`}
->
-<Gauge size={12} /> Lv{d.level} {d.label}
-</span>
-);
-}
+
+/* ---------- 題目列（題庫瀏覽／錯題本共用） ---------- */
 
 /* ---------- 題目列（題庫瀏覽／錯題本共用） ---------- */
 
@@ -900,894 +899,440 @@ className={stat?.favorite? "fill-[var(--amber)] text-[var(--amber)]": ""}
 );
 }
 
+
 /* ---------- 首頁 ---------- */
+
+function TrendIcon({ trend }: { trend: Estimate["trend"] }) {
+  if (trend === "up") return <TrendingUp size={16} className="text-[var(--green)]" aria-label="進步中" />;
+  if (trend === "down") return <TrendingDown size={16} className="text-[var(--red)]" aria-label="近期下滑" />;
+  return null;
+}
 
 function HomeScreen({
   progress,
   estimate,
-  onStart,
-  onStartMock,
-  onBrowse,
-  onReview,
+  engine,
+  onStartToday,
   onCards,
+  onReview,
+  onCustom,
+  onMock,
+  onBrowse,
+  onStats,
+  onGoal,
+  onHelp,
   onReset,
 }: {
   progress: Progress | undefined;
   estimate: Estimate;
-  onStart: (setup: QuizSetup) => void;
-  onStartMock: () => void;
-  onBrowse: () => void;
-  onReview: (tab: "wrong" | "fav") => void;
+  engine: Engine;
+  onStartToday: () => void;
   onCards: () => void;
+  onReview: (tab: "wrong" | "fav") => void;
+  onCustom: () => void;
+  onMock: (size: 50 | 200) => void;
+  onBrowse: () => void;
+  onStats: () => void;
+  onGoal: () => void;
+  onHelp: () => void;
   onReset: () => void;
 }) {
-  const [mode, setMode] = useState<Mode>("practice");
-  const [pool, setPool] = useState<PoolKind>("smart");
-  const [count, setCount] = useState(20);
-  const [adaptive, setAdaptive] = useState(true);
-  const [strategy, setStrategy] = useState<Strategy>("auto");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
-  const [handoffNote, setHandoffNote] = useState("");
-  const [handoffBusy, setHandoffBusy] = useState(false);
-  // Only shown when sharing, downloading, and copying are all blocked, so
-  // the user can still long-press to copy the brief by hand.
-  const [handoffFallbackText, setHandoffFallbackText] = useState("");
-
-  const downloadHandoff = async (includeBank: boolean) => {
-    if (handoffBusy) return;
-    setHandoffBusy(true);
-    setHandoffFallbackText("");
-    const filename = handoffFilename(includeBank);
-    const content = buildHandoffMarkdown({ progress, estimate, includeBank });
-    const sizeKb = Math.max(1, Math.round(new Blob([content]).size / 1024));
-    const label = includeBank ? "完整版（含全部 1500 題題庫）" : "說明版";
-    try {
-      const outcome = await deliverHandoffFile(filename, content);
-      if (outcome === "shared") {
-        setHandoffNote(
-          `${label}交接檔已送出（約 ${sizeKb} KB）。若你選了「儲存到檔案」，到 Claude App 開新對話、上傳這個檔案，再貼上開場提示詞；若直接傳給 Claude App，貼上開場提示詞即可。`,
-        );
-      } else if (outcome === "cancelled") {
-        setHandoffNote("已取消分享，檔案還沒送出。再點一次按鈕就能重新開啟分享選單。");
-      } else if (outcome === "copied") {
-        setHandoffNote(
-          `這個畫面擋住了檔案下載，已把${label}交接檔全文複製到剪貼簿（約 ${sizeKb} KB）。到 Claude App 開新對話直接貼上送出即可，不用上傳檔案。`,
-        );
-      } else if (outcome === "downloaded") {
-        setHandoffNote(
-          `已開始下載「${filename}」（約 ${sizeKb} KB）。下載完成後到 Claude App 開新對話、上傳這個檔案，再貼上開場提示詞。`,
-        );
-      } else {
-        setHandoffFallbackText(content);
-        setHandoffNote(
-          `分享、下載和複製都被這個畫面擋住了，下面是${label}交接檔全文（約 ${sizeKb} KB），長按全選複製後貼到 Claude App 即可。`,
-        );
-      }
-    } finally {
-      setHandoffBusy(false);
-    }
-  };
-  const copyClaudePrompt = async () => {
-    try {
-      await navigator.clipboard.writeText(CLAUDE_PROMPT);
-      setHandoffNote("開場提示詞已複製，上傳交接檔後貼上送出即可。");
-    } catch {
-      setHandoffNote("複製失敗，提示詞也寫在交接檔最前面，可以直接從檔案裡複製。");
-    }
-  };
-
+  const settings = progress?.settings;
+  const events = progress?.events ?? [];
   const stats = progress?.stats ?? [];
-  const sessions = progress?.sessions ?? [];
   const cards = progress?.cards ?? [];
-  const totalSeen = stats.reduce((n, s) => n + s.seen, 0);
-  const totalCorrect = stats.reduce((n, s) => n + s.correct, 0);
-  const practiced = stats.filter((s) => s.seen > 0).length;
+  const dueCards = cards.filter(isDue).length;
   const wrongCount = stats.filter((s) => s.inWrongBook).length;
   const favCount = stats.filter((s) => s.favorite).length;
-  const dueCards = cards.filter(isDue).length;
-  const accuracy = totalSeen > 0 ? Math.round((totalCorrect / totalSeen) * 100) : null;
-
-  const isGroupedPool = pool === "listening" || pool === "reading";
-  // Grouped pools are chosen by number of groups (conversations / talks /
-  // passage sets), not by question count.
-  const countOptions =
-    pool === "reading"
-      ? [2, 4, 6, 10]
-      : pool === "listening"
-        ? [5, 10, 15, 20]
-        : COUNTS;
-  const selectedCount = countOptions.includes(count)
-    ? count
-    : (countOptions[1] ?? count);
-  const poolSize =
-    pool === "smart"
-      ? PART5_QUESTIONS.length
-      : pool === "wrong"
-        ? wrongCount
-        : pool === "fav"
-          ? favCount
-          : isGroupedPool
-            ? groupCountOf(QUESTIONS.filter((q) => q.category === pool))
-            : QUESTIONS.filter((q) => q.category === pool).length;
-
-  const weakest = [...estimate.categories]
-    .filter((c) => c.seen >= 5)
-    .sort((a, b) => b.deficit - a.deficit)[0];
-  const topWeakTopic = estimate.weakTopics[0];
-
-  const poolOptions: { value: PoolKind; label: string; sub: string }[] = [
-    { value: "smart", label: "智能推薦", sub: "Part 5 優先新題・分散考點與情境" },
-    { value: "vocab", label: "單字", sub: `Part 5・${QUESTIONS.filter((q) => q.category === "vocab").length} 題` },
-    { value: "phrase", label: "片語", sub: `Part 5・${QUESTIONS.filter((q) => q.category === "phrase").length} 題` },
-    { value: "grammar", label: "文法", sub: `Part 5・${QUESTIONS.filter((q) => q.category === "grammar").length} 題` },
-    { value: "listening", label: "聽力", sub: `Part 1–4・${groupCountOf(LISTENING_QUESTIONS)} 組` },
-    { value: "reading", label: "閱讀", sub: `Part 6/7・${groupCountOf(READING_QUESTIONS)} 組` },
-    { value: "wrong", label: "錯題本", sub: `${wrongCount} 題` },
-    { value: "fav", label: "收藏題", sub: `${favCount} 題` },
-  ];
-
-  const smartSetup: QuizSetup = {
-    mode: "practice",
-    pool: "smart",
-    count: 20,
-    adaptive: true,
-    strategy: "auto",
-  };
+  const plan = dailyPlan(engine, events, {
+    dailyMinutes: settings?.dailyMinutes ?? null,
+    examDate: settings?.examDate ?? null,
+  });
+  const counts = masteryCounts(engine);
+  const showScore = estimate.score !== null && estimate.confidence !== "診斷中";
+  const pct = Math.min(100, Math.round((plan.doneToday / plan.targetQuestions) * 100));
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-10">
-      <section className="pt-6">
-        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--red)]">
-          <Brain size={16} /> TOEIC 聽力・閱讀智能適應測驗
-        </p>
-        <h1 className="mt-1 text-3xl font-bold leading-tight">
-          多益聽力・單字・片語
-          <br />
-          文法・閱讀完整詳解題庫
-        </h1>
-        <p className="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">
-          全題庫 {QUESTIONS.length} 題：Part 5 單字／片語／文法 {PART5_QUESTIONS.length} 題、
-          聽力 Part 1–4 共 {groupCountOf(LISTENING_QUESTIONS)} 組、閱讀 Part 6/7 共 {groupCountOf(READING_QUESTIONS)} 組
-          （題組以「組」計算與選題）。聽力與閱讀依近年多益趨勢加重
-          Part 3 對話與 Part 6/7 多篇整合：三人對話、圖表整合、言外之意、
-          簡訊與線上聊天、句子插入、雙篇與三篇閱讀，情境涵蓋商務辦公與旅遊、餐飲、購物、交通、健康、
-          天氣、日常、娛樂、社區等生活場景，難度 Lv1–Lv5 依你的答題表現自動調整。
-          智能推薦優先出沒做過的題、分散考點與情境，弱點只小幅加重，不會一直做到類似題；
-          每題都有完整詳解，多數題目附單字家族（原型／變形／相關單字），聽力附逐字稿。
-          Part 3/4/6/7 題組整組題目一起顯示，答案一起送出。題目為比照正式多益難度與題型的原創仿真題，非 ETS 真題。
-        </p>
-      </section>
-
-      {/* 預估多益成績 */}
-      <section
-        aria-label="預估多益成績"
-        className="mt-5 rounded-3xl bg-[var(--accent)] px-5 py-5 text-[var(--on-accent)]"
-      >
-        <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
-          <div className="min-w-[150px]">
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold opacity-85">
-              <Sparkles size={15} /> 預估多益成績
-            </p>
-            {estimate.score !== null ? (
-              <>
-                <p className="font-exam mt-1 text-6xl font-bold leading-none">
-                  {estimate.score}
-                </p>
-                <p className="mt-2 text-sm opacity-85">
-                  預估區間 {estimate.rangeLow}–{estimate.rangeHigh}・
-                  {estimate.levelLabel}（約 CEFR {estimate.cefr}）
-                </p>
-                <p className="mt-1 inline-flex items-center gap-1 text-sm opacity-85">
-                  {estimate.trend === "up" ? (
-                    <>
-                      <TrendingUp size={15} /> 近期狀態上升中
-                    </>
-                  ) : estimate.trend === "down" ? (
-                    <>
-                      <TrendingDown size={15} /> 近期狀態下滑，加強弱點可拉回
-                    </>
-                  ) : estimate.trend === "flat" ? (
-                    "近期狀態穩定"
-                  ) : (
-                    `信心度：${estimate.confidence}`
-                  )}
-                  {estimate.trend !== null && `・信心度 ${estimate.confidence}`}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-exam mt-1 text-6xl font-bold leading-none">—</p>
-                <p className="mt-2 text-sm opacity-85">
-                  完成第一組智能診斷後，這裡會依你的表現即時推估分數。
-                </p>
-              </>
-            )}
-          </div>
-          <div className="min-w-[200px] flex-1">
-            <div className="space-y-3">
-              {(
-                [
-                  ["閱讀 Reading", estimate.reading, 495],
-                  [
-                    (estimate.categories.find((c) => c.category === "listening")?.seen ?? 0) < 10
-                      ? "聽力 Listening（尚無足夠作答，暫以整體能力粗估）"
-                      : "聽力 Listening",
-                    estimate.listening,
-                    495,
-                  ],
-                ] as const
-              ).map(([label, value, max]) => (
-                <div key={label}>
-                  <div className="flex items-baseline justify-between text-sm">
-                    <span className="opacity-85">{label}</span>
-                    <span className="font-exam font-bold">
-                      {value === null ? "—" : value}
-                      <span className="text-xs font-normal opacity-70"> / {max}</span>
-                    </span>
-                  </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/20">
-                    <div
-                      className="h-full rounded-full bg-[var(--red)] transition-all"
-                      style={{ width: `${value === null ? 0 : (value / max) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-xs leading-relaxed opacity-75">
-              依五大類答題推估（聽力／閱讀分開計算）：答對難題加權較高、近期表現權重較重
-              {estimate.medianSec !== null &&
-                `、Part 5 每題中位數 ${Math.round(estimate.medianSec)} 秒`}
-              {estimate.pace.n >= 15 &&
-                `、答題速度調整 ${estimate.speedAdj >= 0 ? "+" : ""}${estimate.speedAdj} 分（慢但對的題會打折，因為正式考試有時間壓力）`}
-              。
-              {(estimate.categories.find((c) => c.category === "listening")?.seen ?? 0) < 10 &&
-                "聽力做滿 10 題後會依聽力表現分開校準；"}
-              非官方成績，僅供練習參考。
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => onStart(smartSetup)}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3.5 text-lg font-bold text-white"
-        >
-          <Play size={20} />
-          {estimate.hasData
-            ? `智能練習 20 題（目前目標難度 Lv${estimate.targetLevel}）`
-            : "開始智能診斷（20 題，難度自動調整）"}
-        </button>
-      </section>
-
-      {/* 總模擬考 50 題 */}
-      <section
-        aria-label="總模擬考 50 題"
-        className="mt-5 rounded-3xl border-2 border-[var(--red)] bg-[var(--surface)] px-5 py-5"
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="inline-flex items-center gap-2 text-xl font-bold">
-            <Trophy size={22} className="text-[var(--red)]" /> 總模擬考 50 題
-          </h2>
-          <span className="rounded-full bg-[var(--red-bg)] px-2.5 py-1 text-xs font-bold text-[var(--red)]">
-            Part 1–7 全涵蓋・比照多益比例・限時 40 分鐘
-          </span>
-        </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-3">
-            <p className="inline-flex items-center gap-1.5 font-bold">
-              <Headphones size={17} /> 聽力 25 題
-            </p>
-            <ul className="mt-1.5 space-y-0.5 text-sm text-[var(--dim)]">
-              <li>Part 1 照片描述 ×2（四個敘述只唸不印）</li>
-              <li>Part 2 應答問題 ×5（選項只唸不印，依序唸 Option A/B/C）</li>
-              <li>Part 3 對話 3 組（含三人對話／圖表／言外之意）</li>
-              <li>Part 4 短講 3 組（含圖表／言外之意）</li>
-            </ul>
-          </div>
-          <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-3">
-            <p className="inline-flex items-center gap-1.5 font-bold">
-              <BookOpen size={17} /> 閱讀 25 題
-            </p>
-            <ul className="mt-1.5 space-y-0.5 text-sm text-[var(--dim)]">
-              <li>Part 5 單字／片語／文法 ×9（各 3 題，含 Lv5 難題）</li>
-              <li>Part 6 段落填空 1 組（含句子插入）</li>
-              <li>Part 7 閱讀理解 3–4 組（含雙篇／三篇對照）</li>
-            </ul>
-          </div>
-        </div>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--dim)]">
-          依正式多益各 Part 題數比例縮小為 50 題：先聽力 Part 1–4、後閱讀 Part 5–7；
-          題組整組題目一起顯示、一起作答，交卷後逐題詳解（含聽力逐字稿），並推估本次聽力／閱讀分數與各 Part 正確率。
-          每段音檔最多播放 2 次（正式多益只播 1 次）。
-        </p>
-        <button
-          type="button"
-          onClick={onStartMock}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3.5 text-lg font-bold text-white"
-        >
-          <Play size={20} /> 開始總模擬考（50 題・40 分鐘）
-        </button>
-      </section>
-
-      {/* 能力分析 */}
-      <section className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="inline-flex items-center gap-2 font-semibold">
-            <Target size={18} /> 能力分析
-          </h2>
-          <span className="ml-auto inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--dim)]">
-            {estimate.streakDays > 0 && (
-              <span className="inline-flex items-center gap-1 font-semibold text-[var(--red)]">
-                <Flame size={15} /> 連續 {estimate.streakDays} 天
-              </span>
-            )}
-            <span>今日 {estimate.todayCount} 題</span>
-            <span>
-              已練習 {practiced} / {QUESTIONS.length} 題
-              {accuracy !== null && `・正確率 ${accuracy}%`}
-            </span>
-          </span>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          {estimate.categories.map((c) => (
-            <div key={c.category}>
-              <div className="flex items-baseline gap-2 text-sm">
-                <span className="font-semibold">{CATEGORY_LABELS[c.category]}</span>
-                <span className="text-xs text-[var(--dim)]">
-                  權重 {Math.round(c.weight * 100)}%・智能配題{" "}
-                  {Math.round(estimate.desiredMix[c.category] * 100)}%
-                </span>
-                {c.seen >= 5 && c.deficit > 0.25 && (
-                  <span className="rounded-md bg-[var(--red-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--red)]">
-                    弱點加強
-                  </span>
-                )}
-                {c.seen >= 5 && c.deficit < -0.25 && (
-                  <span className="rounded-md bg-[var(--green-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--green)]">
-                    相對優勢
-                  </span>
-                )}
-                <span className="ml-auto font-semibold">
-                  {c.accuracy === null
-                    ? "尚未練習"
-                    : `${Math.round(c.accuracy * 100)}%（${c.correct}/${c.seen}）`}
-                </span>
-              </div>
-              <div
-                className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--surface-alt)]"
-                role="progressbar"
-                aria-valuenow={c.accuracy === null ? 0 : Math.round(c.accuracy * 100)}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`${CATEGORY_LABELS[c.category]}正確率`}
-              >
-                <div
-                  className={`h-full rounded-full transition-all ${
-                    c.seen >= 5 && c.deficit > 0.25
-                      ? "bg-[var(--red)]"
-                      : "bg-[var(--green)]"
-                  }`}
-                  style={{ width: `${c.accuracy === null ? 0 : c.accuracy * 100}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {(topWeakTopic || dueCards > 0 || wrongCount > 0) && (
-          <div className="mt-4 rounded-xl bg-[var(--surface-alt)] px-4 py-3 text-sm leading-relaxed">
-            <p className="inline-flex items-center gap-1.5 font-bold">
-              <Brain size={15} /> 系統建議
-            </p>
-            <p className="mt-1">
-              {dueCards > 0 && `先複習到期的 ${dueCards} 張複習卡；`}
-              {weakest && weakest.deficit > 0.15
-                ? `智能出題會稍微加重「${CATEGORY_LABELS[weakest.category]}」，但以沒做過的新題為主、考點分散`
-                : "智能出題會維持各類均衡，以沒做過的新題為主、考點分散"}
-              {topWeakTopic &&
-                `；考點「${topWeakTopic.topic}」目前正確率 ${Math.round(topWeakTopic.accuracy * 100)}%，會適量補強`}
-              {wrongCount > 0 &&
-                `；錯題本 ${wrongCount} 題約一週後才會少量間隔重出，不會馬上重複`}
-              。
-            </p>
-            {estimate.weakTopics.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {estimate.weakTopics.map((t) => (
-                  <span
-                    key={t.topic}
-                    className="rounded-full bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold"
-                  >
-                    {CATEGORY_LABELS[t.category]}・{t.topic}{" "}
-                    {Math.round(t.accuracy * 100)}%
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        <details className="mt-3 text-sm text-[var(--dim)]">
-          <summary className="cursor-pointer font-semibold">
-            預估分數與難度怎麼算？（權重說明）
-          </summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed">
-            <li>難度已重新校準：原本的題庫偏基礎到中等，多數標為 Lv1–Lv3；Lv4–Lv5 保留給比照正式多益高分段的仿真題（長句幹、同詞性陷阱選項、聽力間接回應與改寫選項）。答對難題對能力估計的加分比答對簡單題高。</li>
-            <li>類別權重：聽力 25%、閱讀 25%、單字 17.5%、文法 17.5%、片語 15%；聽力分數由聽力能力推估，閱讀分數由單字／片語／文法／閱讀推估，各 495 分。資料少的類別會先向整體能力收縮，避免少量題目造成分數暴衝。</li>
-            <li>近期表現權重較重（45 天半衰期衰減），模擬考答案權重為練習的 1.15 倍。</li>
-            <li>答題速度會影響預估：每題依題型有時間預算（Part 5 約 20–30 秒、Part 7 約 65 秒），「慢但對」表示懂但不熟，在正式考試可能來不及寫完，所以預估分會打折（最多約 −28 分）、區間變寬；「快又對」則小幅加分。作答中系統不會給提示、也不會換下一題，速度只在結算後反應在預估分數、複習建議與之後題組的配題比例。</li>
-            <li>只答對簡單題無法證明高分：Lv4–Lv5 作答不足 25 題時，預估區間會維持較寬、信心度最高只到「中」，多做 Lv4–Lv5 題與總模擬考後推估才會收斂。</li>
-            <li>練習時目標難度約讓你有六成答對率：連續答對會升難度，答錯會先降難度鞏固再爬回來。</li>
-            <li>智能推薦抽題以沒做過的新題為最優先，同一組會分散考點、答案與情境（旅遊／餐飲／購物／交通／健康／天氣／日常／娛樂／社區等，商務辦公題在一組裡最多約占三分之一）、難度取一個區間而不是只挑最接近目標的那幾題；弱點類別與考點只小幅加重，錯題約一週後才少量間隔重出，避免一直做到類似題。</li>
-          </ul>
-        </details>
-
-        {sessions.length > 0 && (
-          <ul className="mt-4 space-y-1.5 border-t border-[var(--border)] pt-3">
-            {sessions.slice(0, 5).map((s) => (
-              <li key={s.id} className="flex items-center gap-2 text-sm">
-                <span className="text-[var(--dim)]">
-                  {new Date(s.createdAt).toLocaleDateString("zh-TW", {
-                    month: "numeric",
-                    day: "numeric",
-                  })}
-                </span>
-                <span>
-                  {s.mode === "exam" ? "模擬考" : "練習"}・{s.category}
-                </span>
-                <span className="ml-auto font-semibold">
-                  {s.correct}/{s.total}（{Math.round((s.correct / s.total) * 100)}%）
-                </span>
-                <span className="inline-flex items-center gap-1 text-[var(--dim)]">
-                  <Clock size={13} /> {fmtTime(s.durationSec)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-
-      {/* 答題速度與熟練度 */}
-      <section
-        aria-label="答題速度與熟練度"
-        className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="inline-flex items-center gap-2 font-semibold">
-            <Zap size={18} className="text-[var(--red)]" /> 答題速度與熟練度
-          </h2>
-          <span className="ml-auto text-sm text-[var(--dim)]">
-            {estimate.pace.n >= 15
-              ? `已分析 ${estimate.pace.n} 題計時作答`
-              : `再做 ${Math.max(0, 15 - estimate.pace.n)} 題計時作答，系統開始分析你的節奏`}
-          </span>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
-          系統默默記錄每題用時、改答案與聽力重播次數，作答中不打擾你、不給提示、也不換下一題。
-          「太久」依題型預算判斷：Part 5 約 20–30 秒、Part 3/4 約 38 秒、Part 7 約 65 秒。
-          結算後才反應：慢但對會讓預估分打折並建議加入複習卡，快而錯會在之後用新題確認是粗心還是真不懂。
-        </p>
-        {estimate.pace.n >= 15 ? (
-          <>
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <div className="rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-center">
-                <p className="font-exam text-3xl font-bold text-[var(--green)]">
-                  {estimate.pace.fluency === null ? "—" : `${estimate.pace.fluency}%`}
-                </p>
-                <p className="text-sm font-semibold">熟練度</p>
-                <p className="text-xs text-[var(--dim)]">答對題中不慢的比例</p>
-              </div>
-              <div className="rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-center">
-                <p className="font-exam text-3xl font-bold text-[var(--amber)]">
-                  {Math.round(estimate.pace.slowCorrectShare * 100)}%
-                </p>
-                <p className="text-sm font-semibold">慢但對</p>
-                <p className="text-xs text-[var(--dim)]">懂但不熟・預估打折中</p>
-              </div>
-              <div className="rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-center">
-                <p className="font-exam text-3xl font-bold text-[var(--red)]">
-                  {Math.round(estimate.pace.fastWrongShare * 100)}%
-                </p>
-                <p className="text-sm font-semibold">快而錯</p>
-                <p className="text-xs text-[var(--dim)]">疑似猜測／粗心／陷阱</p>
-              </div>
-              <div className="rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-center">
-                <p className="font-exam text-3xl font-bold">
-                  {estimate.pace.medianRatio === null
-                    ? "—"
-                    : `${Math.round(estimate.pace.medianRatio * 100)}%`}
-                </p>
-                <p className="text-sm font-semibold">節奏中位數</p>
-                <p className="text-xs text-[var(--dim)]">用時佔題型預算比例</p>
-              </div>
-            </div>
-            <div className="mt-4 space-y-2.5">
-              {estimate.pace.byCategory
-                .filter((c) => c.n >= 5)
-                .map((c) => (
-                  <div key={c.category} className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                    <span className="font-semibold">{CATEGORY_LABELS[c.category]}</span>
-                    <span className="text-[var(--dim)]">
-                      節奏 {c.medianRatio === null ? "—" : `${Math.round(c.medianRatio * 100)}% 預算`}
-                      ・慢但對 {Math.round(c.slowCorrectRate * 100)}%
-                      ・快而錯 {Math.round(c.fastWrongRate * 100)}%
-                    </span>
-                    {c.slowCorrectRate >= 0.25 && (
-                      <span className="rounded-md bg-[var(--amber-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--amber)]">
-                        懂但不熟・之後題組會多給一點這類新題練速度
-                      </span>
-                    )}
-                    {c.fastWrongRate >= 0.15 && (
-                      <span className="rounded-md bg-[var(--red-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--red)]">
-                        常被陷阱騙或太急
-                      </span>
-                    )}
-                  </div>
-                ))}
-            </div>
-            {(estimate.pace.slowTopics.length > 0 ||
-              estimate.pace.fastWrongTopics.length > 0 ||
-              estimate.pace.hesitation.changedAccuracy !== null ||
-              estimate.pace.replay.avgPlays !== null ||
-              (estimate.pace.fatigue.ratioDelta ?? 0) > 0.35) && (
-              <div className="mt-4 rounded-xl bg-[var(--surface-alt)] px-4 py-3 text-sm leading-relaxed">
-                <p className="inline-flex items-center gap-1.5 font-bold">
-                  <Brain size={15} /> 系統學到的事
-                </p>
-                <ul className="mt-1.5 list-disc space-y-1 pl-5">
-                  {estimate.pace.slowTopics.map((t) => (
-                    <li key={`slow-${t.topic}`}>
-                      「{CATEGORY_LABELS[t.category]}・{t.topic}」常慢但對（{t.slowCorrect}/{t.n} 題）：
-                      觀念有、速度還沒跟上，適合加入複習卡並用新題練熟練度。
-                    </li>
-                  ))}
-                  {estimate.pace.fastWrongTopics.map((t) => (
-                    <li key={`fast-${t.topic}`}>
-                      「{CATEGORY_LABELS[t.category]}・{t.topic}」常快而錯（{t.fastWrong}/{t.n} 題）：
-                      可能被陷阱選項騙了，系統之後會用不同題目確認，不會馬上降難度。
-                    </li>
-                  ))}
-                  {estimate.pace.hesitation.changedAccuracy !== null &&
-                    estimate.pace.hesitation.keptAccuracy !== null && (
-                      <li>
-                        你改答案後答對率 {Math.round(estimate.pace.hesitation.changedAccuracy * 100)}%，
-                        不改答案時 {Math.round(estimate.pace.hesitation.keptAccuracy * 100)}%
-                        {estimate.pace.hesitation.changedAccuracy >=
-                        estimate.pace.hesitation.keptAccuracy
-                          ? "——改答案對你通常是好事，猶豫時值得再想一次。"
-                          : "——改答案常常把對的改錯，第一直覺比較可靠。"}
-                      </li>
-                    )}
-                  {estimate.pace.replay.avgPlays !== null && estimate.pace.replay.n >= 5 && (
-                    <li>
-                      聽力平均每段播 {estimate.pace.replay.avgPlays.toFixed(1)} 次
-                      {estimate.pace.replay.replayAccuracy !== null &&
-                      estimate.pace.replay.onceAccuracy !== null
-                        ? `；重播後答對率 ${Math.round(estimate.pace.replay.replayAccuracy * 100)}%，只播一次時 ${Math.round(estimate.pace.replay.onceAccuracy * 100)}%。正式多益只播一次，這是之後要練的重點。`
-                        : "。正式多益只播一次，之後可以試著只聽一遍就作答。"}
-                    </li>
-                  )}
-                  {(estimate.pace.fatigue.ratioDelta ?? 0) > 0.35 &&
-                    estimate.pace.fatigue.sessions >= 2 && (
-                      <li>
-                        你做長題組時後半段會明顯變慢，像是疲勞；系統會把那段表現打折看待，
-                        不當成真實程度。拆成 20 題一組效果可能更好。
-                      </li>
-                    )}
-                </ul>
-              </div>
-            )}
-          </>
-        ) : (
-          <p className="mt-3 rounded-xl bg-[var(--surface-alt)] px-4 py-3 text-sm leading-relaxed">
-            先做一組智能練習，系統就會開始分辨你哪些題是「快又對」（真熟練）、
-            哪些是「慢但對」（懂但不熟）、哪些是「快而錯」（猜測或被陷阱騙），
-            並據此調整預估分數與複習安排。
-          </p>
-        )}
-      </section>
-
-      {/* 開始練習設定 */}
-      <section className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-5">
-        <h2 className="inline-flex items-center gap-2 text-lg font-bold">
-          <GraduationCap size={20} /> 自訂練習
-        </h2>
-
-        <p className="mt-4 text-sm text-[var(--dim)]">模式</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          {(
-            [
-              ["practice", "練習模式", "智能適應難度，題組一起送出看詳解"],
-              ["exam", "模擬考模式", "依能力配難度，計時交卷檢討"],
-            ] as const
-          ).map(([value, label, sub]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={mode === value}
-              onClick={() => setMode(value)}
-              className={`rounded-xl px-3 py-3 text-left ${
-                mode === value
-                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                  : "bg-[var(--surface-alt)]"
-              }`}
-            >
-              <span className="block font-semibold">{label}</span>
-              <span className="block text-xs opacity-75">{sub}</span>
-            </button>
-          ))}
-        </div>
-
-        <p className="mt-4 text-sm text-[var(--dim)]">題目範圍</p>
-        <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {poolOptions.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              aria-pressed={pool === opt.value}
-              onClick={() => setPool(opt.value)}
-              className={`rounded-xl px-2 py-2.5 text-center ${
-                pool === opt.value
-                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                  : "bg-[var(--surface-alt)]"
-              }`}
-            >
-              <span className="block text-sm font-semibold">{opt.label}</span>
-              <span className="block text-xs opacity-75">{opt.sub}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-sm">
-            <span className="font-semibold">動態難度</span>
-            <span className="block text-xs text-[var(--dim)]">
-              {adaptive
-                ? "依每題答對／答錯即時升降，優先新題並分散考點，弱點小幅加重"
-                : "隨機抽題，優先沒練過的題目"}
-            </span>
-          </span>
+      <div className="flex items-center gap-2 pt-5">
+        <h1 className="text-xl font-bold">多益練習</h1>
+        <div className="relative ml-auto">
           <button
             type="button"
-            role="switch"
-            aria-checked={adaptive}
-            aria-label="動態難度"
-            onClick={() => setAdaptive((v) => !v)}
-            className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${
-              adaptive ? "bg-[var(--green)]" : "bg-[var(--surface-alt)]"
-            }`}
+            aria-label="更多選項"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]"
           >
-            <span
-              className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${
-                adaptive ? "left-7" : "left-1"
-              }`}
-            />
+            <MoreHorizontal size={20} />
           </button>
-        </div>
-
-        {adaptive && (
-          <>
-            <p className="mt-4 text-sm text-[var(--dim)]">難度策略</p>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+          {menuOpen && (
+            <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-lg">
               {(
                 [
-                  ["easy", "鞏固基礎", "比目前能力低一階"],
-                  ["auto", "自動適應", "約六成答對率"],
-                  ["hard", "挑戰進階", "比目前能力高一階"],
+                  [BarChart3, "詳細數據", onStats],
+                  [Target, "目標設定", onGoal],
+                  [CircleHelp, "系統怎麼運作", onHelp],
                 ] as const
-              ).map(([value, label, sub]) => (
+              ).map(([Icon, label, fn]) => (
                 <button
-                  key={value}
+                  key={label}
                   type="button"
-                  aria-pressed={strategy === value}
-                  onClick={() => setStrategy(value)}
-                  className={`rounded-xl px-2 py-2.5 text-center ${
-                    strategy === value
-                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                      : "bg-[var(--surface-alt)]"
-                  }`}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    fn();
+                  }}
+                  className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm hover:bg-[var(--surface-alt)]"
                 >
-                  <span className="block text-sm font-semibold">{label}</span>
-                  <span className="block text-xs opacity-75">{sub}</span>
+                  <Icon size={17} /> {label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="flex w-full items-center gap-2.5 border-t border-[var(--border)] px-4 py-3 text-left text-sm text-[var(--red)]"
+              >
+                <Trash2 size={17} /> 重置學習進度
+              </button>
             </div>
-          </>
-        )}
+          )}
+        </div>
+      </div>
 
-        <p className="mt-4 text-sm text-[var(--dim)]">
-          {isGroupedPool ? "組數（題組整組作答）" : "題數"}
-        </p>
-        <div className="mt-2 grid grid-cols-4 gap-2">
-          {countOptions.map((n) => (
+      {confirmReset && (
+        <div role="alertdialog" className="mt-3 rounded-2xl bg-[var(--red-bg)] px-4 py-3 text-sm">
+          <p className="font-semibold text-[var(--red)]">確定清除所有作答紀錄、錯題本和複習卡？目標設定會保留。</p>
+          <div className="mt-2 flex gap-2">
             <button
-              key={n}
               type="button"
-              aria-pressed={selectedCount === n}
-              onClick={() => setCount(n)}
-              className={`rounded-xl px-2 py-2.5 text-center font-semibold ${
-                selectedCount === n
-                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                  : "bg-[var(--surface-alt)]"
-              }`}
+              className="rounded-full bg-[var(--red)] px-4 py-1.5 font-semibold text-white"
+              onClick={() => {
+                onReset();
+                setConfirmReset(false);
+                setMenuOpen(false);
+              }}
             >
-              {n} {isGroupedPool ? "組" : "題"}
+              確定清除
             </button>
-          ))}
+            <button
+              type="button"
+              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5"
+              onClick={() => setConfirmReset(false)}
+            >
+              取消
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 狀態列：倒數、目標、預估 */}
+      <button
+        type="button"
+        onClick={showScore ? onStats : onGoal}
+        className="mt-3 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-left text-sm text-[var(--dim)]"
+      >
+        {plan.daysLeft !== null && plan.daysLeft >= 0 ? (
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--text)]">
+            <CalendarDays size={15} /> 距離考試 {plan.daysLeft} 天
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 underline">
+            <CalendarDays size={15} /> 設定考試日期
+          </span>
+        )}
+        {settings?.targetScore ? <span>目標 {settings.targetScore}</span> : null}
+        {showScore ? (
+          <span className="inline-flex items-center gap-1">
+            預估 <b className="text-[var(--text)]">{estimate.rangeLow}–{estimate.rangeHigh}</b>
+            <TrendIcon trend={estimate.trend} />
+          </span>
+        ) : (
+          <span>多做幾組後顯示預估分數</span>
+        )}
+      </button>
+
+      {/* 今日任務 */}
+      <section className="mt-4 rounded-3xl bg-[var(--accent)] px-5 py-5 text-[var(--on-accent)]">
+        <div className="flex items-baseline gap-2">
+          <h2 className="text-lg font-bold">今日任務</h2>
+          <span className="ml-auto text-sm opacity-85">
+            {plan.doneToday} / {plan.targetQuestions} 題
+          </span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="今日進度">
+          <div className="h-full rounded-full bg-[var(--red)]" style={{ width: `${pct}%` }} />
         </div>
 
-        {poolSize === 0 ? (
-          <p className="mt-4 rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-sm">
-            {pool === "wrong"
-              ? "錯題本目前是空的，先做一組練習，答錯的題目會自動收進來。"
-              : "還沒有收藏題，在題目詳解裡點「收藏」即可加入。"}
-          </p>
-        ) : (
+        {dueCards > 0 && (
           <button
             type="button"
-            onClick={() =>
-              onStart({
-                mode,
-                pool,
-                count: Math.min(selectedCount, poolSize),
-                groupCount: isGroupedPool
-                  ? Math.min(selectedCount, poolSize)
-                  : undefined,
-                adaptive,
-                strategy,
-              })
-            }
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3.5 text-lg font-bold text-white"
+            onClick={onCards}
+            className="mt-4 flex w-full items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-left"
           >
-            <Play size={20} />
-            開始{mode === "exam" ? "模擬考" : "練習"}（
-            {Math.min(selectedCount, poolSize)} {isGroupedPool ? "組" : "題"}
-            {mode === "exam"
-              ? `・約 ${fmtTime(Math.min(selectedCount, poolSize) * (pool === "reading" ? 250 : pool === "listening" ? 95 : 45))}`
-              : ""}
-            ）
+            <Layers size={20} className="shrink-0" />
+            <span className="flex-1">
+              <span className="block font-semibold">先複習 {dueCards} 張到期的卡片</span>
+              <span className="block text-xs opacity-80">約 {Math.max(1, Math.round(dueCards / 6))} 分鐘</span>
+            </span>
+            <ChevronRight size={18} />
           </button>
         )}
-      </section>
 
-      {/* 入口 */}
-      <section className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <button
           type="button"
-          onClick={onCards}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-left"
+          onClick={onStartToday}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--red)] px-4 py-4 text-lg font-bold text-white"
         >
-          <Layers size={20} className="text-[var(--green)]" />
-          <span className="mt-2 block font-semibold">複習卡</span>
-          <span className="block text-xs text-[var(--dim)]">
-            {cards.length === 0
-              ? "從詳解加入單字／片語／文法卡"
-              : dueCards > 0
-                ? `${dueCards} 張到期・共 ${cards.length} 張`
-                : `共 ${cards.length} 張，暫無到期`}
-          </span>
+          <Play size={20} />
+          {plan.complete ? "今日已完成，想再練一組" : plan.doneToday > 0 ? "繼續今日題組" : "開始今日題組"}
         </button>
+        <p className="mt-2 text-center text-xs opacity-80">
+          {plan.complete
+            ? "今天的量已經達標，多練的題目一樣會被記錄。"
+            : `這組約 ${plan.nextSetSize} 題${counts.due > 0 ? `，含到期複習` : ""}`}
+        </p>
+      </section>
+
+      {/* 錯題、收藏 */}
+      <div className="mt-3 grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => onReview("wrong")}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-left"
+          className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
         >
-          <Flame size={20} className="text-[var(--red)]" />
-          <span className="mt-2 block font-semibold">錯題本</span>
-          <span className="block text-xs text-[var(--dim)]">{wrongCount} 題待複習</span>
+          <span className="font-semibold">錯題本</span>
+          <span className="text-sm text-[var(--dim)]">{wrongCount} 題</span>
         </button>
         <button
           type="button"
-          onClick={() => onReview("fav")}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-left"
+          onClick={onCards}
+          className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
         >
-          <Bookmark size={20} className="text-[var(--amber)]" />
-          <span className="mt-2 block font-semibold">收藏題</span>
-          <span className="block text-xs text-[var(--dim)]">{favCount} 題</span>
+          <span className="font-semibold">複習卡</span>
+          <span className="text-sm text-[var(--dim)]">{dueCards > 0 ? `${dueCards} 張到期` : `${cards.length} 張`}</span>
         </button>
-        <button
-          type="button"
-          onClick={onBrowse}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-left"
-        >
-          <Library size={20} />
-          <span className="mt-2 block font-semibold">題庫瀏覽</span>
-          <span className="block text-xs text-[var(--dim)]">搜尋 {QUESTIONS.length} 題・依難度篩選</span>
-        </button>
-      </section>
+      </div>
 
-      {/* 交給 Claude：下載交接檔，上傳到 Claude App 讓它接手 */}
-      <section
-        aria-label="交給 Claude"
-        className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
-      >
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Download size={18} /> 交給 Claude
-        </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">
-          點下面按鈕，手機會開啟分享選單：選「儲存到檔案」存檔，或直接傳給 Claude App，
-          再貼上開場提示詞，Claude 就能依規格重建或接手這個程式。檔案包含產品規格、
-          你的偏好、智能出題邏輯與目前的學習進度快照；完整版另外附全部 {QUESTIONS.length} 題題庫。
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+      {/* 其他入口 */}
+      <h2 className="mt-6 text-sm font-semibold text-[var(--dim)]">其他練習</h2>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {(
+          [
+            [SlidersHorizontal, "自訂練習", "選範圍與題數", onCustom],
+            [Timer, "模擬考 50 題", "40 分鐘・Part 1–7", () => onMock(50)],
+            [Trophy, "完整模擬考", "200 題・120 分鐘", () => onMock(200)],
+            [Library, "題庫", favCount > 0 ? `含收藏 ${favCount} 題` : "瀏覽與搜尋", onBrowse],
+          ] as const
+        ).map(([Icon, label, sub, fn]) => (
           <button
+            key={label}
             type="button"
-            disabled={handoffBusy}
-            onClick={() => void downloadHandoff(false)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] disabled:opacity-50"
+            onClick={fn}
+            className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left"
           >
-            <Download size={15} /> {handoffBusy ? "準備中…" : "取得說明版（建議先上傳）"}
-          </button>
-          <button
-            type="button"
-            disabled={handoffBusy}
-            onClick={() => void downloadHandoff(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold disabled:opacity-50"
-          >
-            <Download size={15} /> 取得完整版（含題庫）
-          </button>
-          <button
-            type="button"
-            onClick={copyClaudePrompt}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold"
-          >
-            <Copy size={15} /> 複製開場提示詞
-          </button>
-        </div>
-        {handoffNote && (
-          <p role="status" className="mt-3 text-sm text-[var(--green)]">
-            {handoffNote}
-          </p>
-        )}
-        {handoffFallbackText && (
-          <textarea
-            aria-label="交接檔全文"
-            readOnly
-            value={handoffFallbackText}
-            onFocus={(e) => e.currentTarget.select()}
-            className="mt-3 h-48 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-3 text-xs leading-relaxed"
-          />
-        )}
-      </section>
-
-      {totalSeen > 0 && (
-        <div className="mt-8 text-center">
-          {confirmReset ? (
-            <span className="inline-flex flex-wrap items-center justify-center gap-2 text-sm">
-              確定要清除全部進度、錯題本、收藏與複習卡？
-              <button
-                type="button"
-                className="rounded-full bg-[var(--red)] px-3 py-1 font-semibold text-white"
-                onClick={() => {
-                  onReset();
-                  setConfirmReset(false);
-                }}
-              >
-                確定清除
-              </button>
-              <button
-                type="button"
-                className="rounded-full border border-[var(--border)] px-3 py-1"
-                onClick={() => setConfirmReset(false)}
-              >
-                取消
-              </button>
+            <Icon size={20} className="mt-0.5 shrink-0" />
+            <span>
+              <span className="block font-semibold">{label}</span>
+              <span className="block text-xs text-[var(--dim)]">{sub}</span>
             </span>
-          ) : (
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 text-sm text-[var(--dim)]"
-              onClick={() => setConfirmReset(true)}
-            >
-              <Trash2 size={14} /> 重置學習進度
-            </button>
-          )}
-        </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 目標設定 ---------- */
+
+function GoalScreen({
+  settings,
+  first,
+  onSave,
+  onBack,
+}: {
+  settings: Settings | undefined;
+  first: boolean;
+  onSave: (s: { targetScore: number | null; examDate: string | null; dailyMinutes: number }) => void;
+  onBack: () => void;
+}) {
+  const [target, setTarget] = useState<number | null>(settings?.targetScore ?? null);
+  const [date, setDate] = useState(settings?.examDate ?? "");
+  const [minutes, setMinutes] = useState(settings?.dailyMinutes ?? 20);
+  const targets = [500, 600, 700, 750, 800, 850, 900, 950];
+  return (
+    <div className="mx-auto w-full max-w-xl px-4 pb-10">
+      <div className="flex items-center gap-2 pt-4">
+        {!first && (
+          <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
+            <ChevronLeft size={15} /> 首頁
+          </button>
+        )}
+        <h1 className="text-lg font-bold">{first ? "先設定你的目標" : "目標設定"}</h1>
+      </div>
+      {first && (
+        <p className="mt-2 text-sm text-[var(--dim)]">系統會依照考試日期和每天能讀的時間，幫你排好每天該做的量。</p>
+      )}
+
+      <h2 className="mt-6 font-semibold">目標分數</h2>
+      <div className="mt-2 grid grid-cols-4 gap-2">
+        {targets.map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={target === t}
+            onClick={() => setTarget(t)}
+            className={`rounded-xl px-2 py-2.5 font-semibold ${target === t ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"}`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      <h2 className="mt-6 font-semibold">考試日期</h2>
+      <input
+        type="date"
+        aria-label="考試日期"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
+      />
+      <p className="mt-1 text-xs text-[var(--dim)]">還沒報名可以先空著。</p>
+
+      <h2 className="mt-6 font-semibold">每天大約能讀多久</h2>
+      <div className="mt-2 grid grid-cols-5 gap-2">
+        {[10, 20, 30, 45, 60].map((m) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={minutes === m}
+            onClick={() => setMinutes(m)}
+            className={`rounded-xl px-2 py-2.5 font-semibold ${minutes === m ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"}`}
+          >
+            {m} 分
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onSave({ targetScore: target, examDate: date || null, dailyMinutes: minutes })}
+        className="mt-8 w-full rounded-2xl bg-[var(--red)] px-4 py-4 text-lg font-bold text-white"
+      >
+        {first ? "開始" : "儲存"}
+      </button>
+      {first && (
+        <button type="button" onClick={() => onSave({ targetScore: null, examDate: null, dailyMinutes: 20 })} className="mt-2 w-full py-2 text-sm text-[var(--dim)]">
+          先跳過
+        </button>
       )}
     </div>
   );
 }
+
+/* ---------- 自訂練習 ---------- */
+
+function CustomScreen({
+  statsById,
+  onStart,
+  onBack,
+}: {
+  statsById: Map<string, Stat>;
+  onStart: (pool: PoolKind, size: number, mode: Mode) => void;
+  onBack: () => void;
+}) {
+  const [pool, setPool] = useState<PoolKind>("smart");
+  const [mode, setMode] = useState<Mode>("practice");
+  const [size, setSize] = useState(20);
+  const wrongCount = QUESTIONS.filter((q) => statsById.get(q.id)?.inWrongBook).length;
+  const favCount = QUESTIONS.filter((q) => statsById.get(q.id)?.favorite).length;
+  const pools: [PoolKind, string, string][] = [
+    ["smart", "智能推薦", "全部題型，依弱點配題"],
+    ["vocab", "單字", "Part 5"],
+    ["phrase", "片語", "Part 5"],
+    ["grammar", "文法", "Part 5"],
+    ["listening", "聽力", "Part 1–4"],
+    ["reading", "閱讀", "Part 6–7"],
+    ["wrong", "錯題本", `${wrongCount} 題`],
+    ["fav", "收藏題", `${favCount} 題`],
+  ];
+  const sizes = pool === "listening" ? [9, 15, 24] : pool === "reading" ? [8, 16, 24] : [10, 20, 30];
+  const chosenSize = sizes.includes(size) ? size : (sizes[1] ?? 20);
+  const disabled = (pool === "wrong" && wrongCount === 0) || (pool === "fav" && favCount === 0);
+  return (
+    <div className="mx-auto w-full max-w-xl px-4 pb-10">
+      <div className="flex items-center gap-2 pt-4">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
+          <ChevronLeft size={15} /> 首頁
+        </button>
+        <h1 className="text-lg font-bold">自訂練習</h1>
+      </div>
+
+      <h2 className="mt-5 font-semibold">範圍</h2>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {pools.map(([value, label, sub]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={pool === value}
+            onClick={() => setPool(value)}
+            className={`rounded-xl px-3 py-2.5 text-left ${pool === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"}`}
+          >
+            <span className="block font-semibold">{label}</span>
+            <span className="block text-xs opacity-75">{sub}</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="mt-5 font-semibold">題數</h2>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {sizes.map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={chosenSize === n}
+            onClick={() => setSize(n)}
+            className={`rounded-xl px-2 py-2.5 font-semibold ${chosenSize === n ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"}`}
+          >
+            約 {n} 題
+          </button>
+        ))}
+      </div>
+
+      <h2 className="mt-5 font-semibold">方式</h2>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {(
+          [
+            ["practice", "練習", "每題（組）作答後看詳解"],
+            ["exam", "限時測驗", "計時作答，交卷後看詳解"],
+          ] as const
+        ).map(([value, label, sub]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={mode === value}
+            onClick={() => setMode(value)}
+            className={`rounded-xl px-3 py-2.5 text-left ${mode === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"}`}
+          >
+            <span className="block font-semibold">{label}</span>
+            <span className="block text-xs opacity-75">{sub}</span>
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => onStart(pool, chosenSize, mode)}
+        className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--red)] px-4 py-4 text-lg font-bold text-white disabled:opacity-40"
+      >
+        <Play size={20} /> 開始
+      </button>
+    </div>
+  );
+}
+
 
 /* ---------- 作答畫面（題組一起顯示、答案一起送出） ---------- */
 
@@ -1812,177 +1357,143 @@ function blocksOf(questions: Question[]): QuizBlock[] {
   return blocks;
 }
 
-/**
- * Reorders a fixed set so questions from the same conversation / passage sit
- * next to each other (stable: groups keep their first-appearance order).
- */
-function groupTogether(questions: Question[]): Question[] {
-  const emitted = new Set<string>();
-  const out: Question[] = [];
-  for (const q of questions) {
-    if (!q.groupId || q.part === 1 || q.part === 2) {
-      out.push(q);
-    } else if (!emitted.has(q.groupId)) {
-      emitted.add(q.groupId);
-      out.push(...questions.filter((x) => x.groupId === q.groupId));
-    }
-  }
-  return out;
-}
 
-/** A picked grouped question brings its unpicked siblings along as one block. */
-function expandGroup(picked: Question, pool: Question[]): Question[] {
-  if (!picked.groupId || picked.part === 1 || picked.part === 2) return [picked];
-  const siblings = pool.filter((q) => q.groupId === picked.groupId);
-  return siblings.length > 1 ? siblings : [picked];
+/** Idle threshold per part: past this long without any input (or audio
+ *  playing), the clock stops counting toward the answer time. */
+function idleLimitMs(q: Question | undefined): number {
+  const part = q?.part ?? 5;
+  if (part === 7) return 180000;
+  if (part === 6 || part === 3 || part === 4) return 120000;
+  return 75000;
 }
 
 function QuizScreen({
   setup,
-  candidates,
-  total,
-  estimate,
+  items,
   statsById,
   cardKeys,
+  showListeningIntro,
+  onListeningIntroSeen,
   onAddCards,
+  onRemoveCard,
   onToggleFavorite,
+  onToggleFlag,
   onFinish,
   onQuit,
 }: {
   setup: QuizSetup;
-  candidates: Question[];
-  total: number;
-  estimate: Estimate;
+  items: PlannedItem[];
   statsById: Map<string, Stat>;
   cardKeys: Set<string>;
+  showListeningIntro: boolean;
+  onListeningIntroSeen: () => void;
   onAddCards: (cards: CardPayload[]) => void;
+  onRemoveCard: (cardKey: string) => void;
   onToggleFavorite: (q: Question, fav: boolean) => void;
+  onToggleFlag: (q: Question, flagged: boolean) => void;
   onFinish: (result: QuizResult) => void;
   onQuit: () => void;
 }) {
-  const adaptivePractice =
-    setup.adaptive &&
-    setup.mode === "practice" &&
-    setup.pool !== "listening" &&
-    setup.pool !== "reading" &&
-    !setup.mock;
-  const ctx: SelectionContext = useMemo(
-    () => ({
-      estimate,
-      statsById,
-      strategyOffset: strategyOffset(setup.strategy),
-    }),
-    [estimate, statsById, setup.strategy],
-  );
-  const offset = strategyOffset(setup.strategy);
-
-  const [theta, setTheta] = useState(estimate.theta);
-  const [selected, setSelected] = useState<Question[]>(() => {
-    if (!adaptivePractice) return groupTogether(candidates.slice(0, total));
-    const first = pickNext(
-      candidates,
-      ctx,
-      estimate.theta - 0.5 + offset,
-      { vocab: 0, phrase: 0, grammar: 0, listening: 0, reading: 0 },
-      0,
-    );
-    return first
-      ? expandGroup(first, candidates)
-      : groupTogether(candidates.slice(0, 1));
-  });
+  const selected = useMemo(() => items.map((i) => i.q), [items]);
+  const n = selected.length;
+  const isPractice = setup.mode === "practice";
   const [currentBlock, setCurrentBlock] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() =>
-    Array(selected.length).fill(null) as null[],
-  );
-  const [revealed, setRevealed] = useState<boolean[]>(
-    () => Array(selected.length).fill(false) as boolean[],
-  );
-  const [responseMs, setResponseMs] = useState<(number | null)[]>(() =>
-    Array(selected.length).fill(null) as null[],
-  );
-  // Hesitation signals for the pace analysis: answer changes per question.
-  const [answerChanges, setAnswerChanges] = useState<number[]>(() =>
-    Array(selected.length).fill(0) as number[],
-  );
+  const [answers, setAnswers] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
+  const [revealed, setRevealed] = useState<boolean[]>(() => Array(n).fill(false) as boolean[]);
+  const [responseMs, setResponseMs] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
+  const [firstActionMs, setFirstActionMs] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
+  const [firstChoice, setFirstChoice] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
+  const [answerChanges, setAnswerChanges] = useState<number[]>(() => Array(n).fill(0) as number[]);
+  const [guessed, setGuessed] = useState<boolean[]>(() => Array(n).fill(false) as boolean[]);
+  const [explainMs, setExplainMs] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
   const [elapsed, setElapsed] = useState(0);
   const [audioPlays, setAudioPlays] = useState<Record<string, number>>({});
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const finishedRef = useRef(false);
   const startRef = useRef(Date.now());
-  const blockStartRef = useRef(Date.now());
-  // Incremental per-question timing: time since the previous first answer
-  // in this block (or block start), so grouped questions each get their
-  // own pace instead of all sharing the block clock.
-  const lastFirstAnswerAtRef = useRef(Date.now());
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  // Keeping a group intact can push an adaptive set a few questions past the
-  // requested count; the displayed total follows the real set size.
-  const totalTarget = Math.max(total, selected.length);
-  const timeLimit =
-    setup.mode !== "exam"
-      ? null
-      : setup.mock
-        ? 40 * 60
-        : total * (setup.pool === "reading" ? 60 : setup.pool === "listening" ? 50 : 45);
-  const remaining = timeLimit === null ? null : Math.max(0, timeLimit - elapsed);
+  // Active clock: advances only while the page is visible and the user is
+  // actually engaged (input, scrolling or audio playing within the idle
+  // limit). Answer times use it, so stepping away for a message never
+  // looks like hesitation.
+  const activeRef = useRef(0);
+  const lastTickRef = useRef(Date.now());
+  const lastInputRef = useRef(Date.now());
+  const idleRef = useRef(75000);
+  // Mark for incremental per-question timing inside a block.
+  const markRef = useRef(0);
+  // When the current block's explanations were revealed (active clock).
+  const revealAtRef = useRef<number | null>(null);
 
-  const blocks = blocksOf(selected);
+  const blocks = useMemo(() => blocksOf(selected), [selected]);
   const block = blocks[currentBlock] ?? blocks[0] ?? { key: "empty", indices: [] };
   const firstIndex = block.indices[0] ?? 0;
-  const lastIndex = block.indices[block.indices.length - 1] ?? firstIndex;
   const firstQ = selected[firstIndex] as Question;
   const blockSize = block.indices.length;
   const isGroup = blockSize > 1;
   const answeredCount = answers.filter((a) => a !== null).length;
   const blockAnswered = block.indices.filter((i) => answers[i] !== null).length;
-  const blockRevealed =
-    setup.mode === "practice" && block.indices.every((i) => revealed[i]);
-  const blockCorrect = block.indices.filter(
-    (i) => answers[i] === selected[i]?.answer,
-  ).length;
-  const targetB = theta - 0.5 + offset;
-  const targetLevel = levelForB(targetB);
-  const atFrontier = currentBlock === blocks.length - 1;
-  const poolExhausted = adaptivePractice && selected.length >= candidates.length;
-  const isLastOverall =
-    atFrontier && (selected.length >= totalTarget || poolExhausted);
-  const unanswered = selected.length - answeredCount;
-  const groupBaseLabel = firstQ.groupLabel?.replace(/・第 \d+\/\d+ 題$/, "");
+  const blockRevealed = isPractice && block.indices.every((i) => revealed[i]);
+  const blockCorrect = block.indices.filter((i) => answers[i] === selected[i]?.answer).length;
+  const isLast = currentBlock === blocks.length - 1;
+  const unanswered = n - answeredCount;
+  const remaining = setup.timeLimitSec === null ? null : Math.max(0, setup.timeLimitSec - elapsed);
+  const playLimit = setup.mock === 200 ? 1 : setup.mock === 50 ? 2 : null;
+
+  useEffect(() => {
+    const touch = () => {
+      lastInputRef.current = Date.now();
+    };
+    const opts = { capture: true, passive: true } as const;
+    const evts = ["pointerdown", "keydown", "scroll", "touchstart", "wheel", "timeupdate"];
+    for (const e of evts) document.addEventListener(e, touch, opts);
+    const t = setInterval(() => {
+      const now = Date.now();
+      const delta = now - lastTickRef.current;
+      lastTickRef.current = now;
+      if (document.visibilityState === "visible" && now - lastInputRef.current < idleRef.current) {
+        activeRef.current += delta;
+      }
+      setElapsed(Math.floor((now - startRef.current) / 1000));
+    }, 250);
+    return () => {
+      clearInterval(t);
+      for (const e of evts) document.removeEventListener(e, touch, opts);
+    };
+  }, []);
+
+  /** Explanation time for the current block, split across its questions. */
+  const closeExplanation = (base: (number | null)[]): (number | null)[] => {
+    if (!isPractice || revealAtRef.current === null) return base;
+    const dwell = activeRef.current - revealAtRef.current;
+    revealAtRef.current = null;
+    const next = [...base];
+    for (const i of block.indices) {
+      if (revealed[i] && next[i] === null) next[i] = Math.round(dwell / blockSize);
+    }
+    return next;
+  };
 
   const finish = (finalAnswers: (number | null)[]) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    let thetaAfter = theta;
-    if (setup.mode === "exam") {
-      let t = estimate.theta;
-      selected.forEach((qq, i) => {
-        t = updateTheta(t, difficultyOf(qq).b, finalAnswers[i] === qq.answer, i);
-      });
-      thetaAfter = t;
-    }
+    const ex = closeExplanation(explainMs);
     onFinish({
       setup,
-      questions: selected,
+      items,
       answers: finalAnswers,
       responseMs,
+      firstActionMs,
+      firstChoice,
       answerChanges,
-      audioPlays: selected.map(
-        (qq) => audioPlays[qq.groupId ?? qq.id] ?? 0,
-      ),
+      audioPlays: selected.map((qq) => audioPlays[qq.groupId ?? qq.id] ?? 0),
+      guessed,
+      explainMs: ex,
       durationSec: Math.round((Date.now() - startRef.current) / 1000),
-      thetaBefore: estimate.theta,
-      thetaAfter,
     });
   };
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      setElapsed(Math.floor((Date.now() - startRef.current) / 1000));
-    }, 500);
-    return () => clearInterval(t);
-  }, []);
 
   useEffect(() => {
     if (remaining === 0) finish(answers);
@@ -1990,21 +1501,18 @@ function QuizScreen({
   }, [remaining]);
 
   useEffect(() => {
-    blockStartRef.current = Date.now();
-    lastFirstAnswerAtRef.current = Date.now();
-    // A group page is long; always start it from the audio / passage.
+    markRef.current = activeRef.current;
+    lastInputRef.current = Date.now();
+    idleRef.current = idleLimitMs(firstQ);
     window.scrollTo({ top: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentBlock]);
 
-  // Listening media comes from database blob storage; generate this
-  // group's clip/photo on first use and prefetch the next group so it
-  // is ready when the user moves on.
+  // Media from blob storage: generate on first use, prefetch the next group.
   const [, setMediaVersion] = useState(0);
   useEffect(() => {
     if (questionNeedsMedia(firstQ)) {
-      ensureGroupMedia(firstQ.groupId, () =>
-        setMediaVersion((v) => v + 1),
-      );
+      ensureGroupMedia(firstQ.groupId, () => setMediaVersion((v) => v + 1));
     }
     const nextBlock = blocks[currentBlock + 1];
     const nextQ = nextBlock ? selected[nextBlock.indices[0] ?? 0] : undefined;
@@ -2014,127 +1522,91 @@ function QuizScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentBlock, firstQ.id, firstQ.audio, firstQ.image]);
 
-  /** Practice mode: reveal a whole block at once and update ability from it. */
-  const revealBlock = (
-    indices: number[],
-    finalAnswers: (number | null)[],
-    baseAnswered: number,
-  ) => {
+  const introShown = showListeningIntro && (firstQ.part === 1 || firstQ.part === 2);
+  useEffect(() => {
+    if (introShown) onListeningIntroSeen();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [introShown]);
+
+  const reveal = (indices: number[]) => {
     setRevealed((prev) => {
       const next = [...prev];
       for (const i of indices) next[i] = true;
       return next;
     });
-    if (setup.adaptive) {
-      setTheta((t) => {
-        let nt = t;
-        indices.forEach((qi, k) => {
-          const qq = selected[qi];
-          if (qq) {
-            nt = updateTheta(
-              nt,
-              difficultyOf(qq).b,
-              finalAnswers[qi] === qq.answer,
-              baseAnswered + k,
-            );
-          }
-        });
-        return nt;
-      });
-    }
+    revealAtRef.current = activeRef.current;
   };
 
   const choose = (qIndex: number, optIdx: number) => {
-    if (setup.mode === "practice" && revealed[qIndex]) return;
-    const isFirstAnswer = answers[qIndex] === null;
+    if (isPractice && revealed[qIndex]) return;
+    const prevAnswer = answers[qIndex] ?? null;
+    if (prevAnswer === optIdx) return;
     const next = [...answers];
     next[qIndex] = optIdx;
     setAnswers(next);
-    if (isFirstAnswer) {
-      const now = Date.now();
-      const times = [...responseMs];
-      times[qIndex] =
-        now - Math.max(blockStartRef.current, lastFirstAnswerAtRef.current);
-      lastFirstAnswerAtRef.current = now;
-      setResponseMs(times);
-    } else if (answers[qIndex] !== optIdx) {
-      // Changing an answer is a hesitation signal, recorded silently;
-      // it never triggers a hint or changes the next question.
+    const elapsedActive = activeRef.current - markRef.current;
+    setResponseMs((prev) => {
+      const t = [...prev];
+      t[qIndex] = elapsedActive;
+      return t;
+    });
+    if (prevAnswer === null) {
+      setFirstActionMs((prev) => {
+        const t = [...prev];
+        t[qIndex] = elapsedActive;
+        return t;
+      });
+      setFirstChoice((prev) => {
+        const t = [...prev];
+        t[qIndex] = optIdx;
+        return t;
+      });
+      // The next question in a group is timed from this first answer.
+      markRef.current = activeRef.current;
+    } else {
       setAnswerChanges((prev) => {
-        const nextChanges = [...prev];
-        nextChanges[qIndex] = (nextChanges[qIndex] ?? 0) + 1;
-        return nextChanges;
+        const c = [...prev];
+        c[qIndex] = (c[qIndex] ?? 0) + 1;
+        return c;
       });
     }
-    // Single questions reveal instantly as before; a group waits until the
-    // whole set is answered and submitted together.
-    if (setup.mode === "practice" && !isGroup) {
-      revealBlock([qIndex], next, answeredCount);
-    }
+    if (isPractice && !isGroup) reveal([qIndex]);
     setConfirmSubmit(false);
   };
 
+  const toggleGuess = (qIndex: number) =>
+    setGuessed((prev) => {
+      const g = [...prev];
+      g[qIndex] = !g[qIndex];
+      return g;
+    });
+
   const submitBlock = () => {
     if (blockAnswered < blockSize) return;
-    revealBlock(block.indices, answers, answeredCount - blockSize);
-    requestAnimationFrame(() => {
-      sectionRef.current?.scrollIntoView({ block: "start" });
-    });
+    reveal(block.indices);
+    requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: "start" }));
   };
 
-  const goNext = () => {
-    if (!atFrontier) {
-      setCurrentBlock((c) => c + 1);
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    if (selected.length >= totalTarget) return;
-    // Adaptive practice: choose the next question (or whole group) now,
-    // based on the ability estimate updated by the block just submitted.
-    // The per-slot difficulty offset cycles around the target so a set
-    // samples a band of difficulties instead of only the narrow slice of
-    // the bank sitting exactly at the target; `selected` lets the picker
-    // avoid repeating the same topic / answer within the set.
-    const slotOffsets = [0, -0.35, 0.35, -0.15, 0.6, -0.5, 0.15, -0.25];
-    const slotOffset = slotOffsets[selected.length % slotOffsets.length] ?? 0;
-    const counts: Record<Category, number> = { vocab: 0, phrase: 0, grammar: 0, listening: 0, reading: 0 };
-    for (const s of selected) counts[s.category]++;
-    const chosenIds = new Set(selected.map((s) => s.id));
-    const rest = candidates.filter((c) => !chosenIds.has(c.id));
-    const nextQ =
-      pickNext(rest, ctx, targetB + slotOffset, counts, selected.length, selected) ??
-      rest[0];
-    if (!nextQ) return;
-    const groupQs = expandGroup(nextQ, rest);
-    setSelected((prev) => [...prev, ...groupQs]);
-    setAnswers((prev) => [...prev, ...groupQs.map(() => null)]);
-    setRevealed((prev) => [...prev, ...groupQs.map(() => false)]);
-    setResponseMs((prev) => [...prev, ...groupQs.map(() => null)]);
-    setAnswerChanges((prev) => [...prev, ...groupQs.map(() => 0)]);
-    setCurrentBlock(blocks.length);
+  const goTo = (target: number) => {
+    setExplainMs(closeExplanation(explainMs));
+    setCurrentBlock(target);
     window.scrollTo({ top: 0 });
   };
 
   const unitLabel = isGroup ? "組" : "題";
+  const lastIndex = block.indices[block.indices.length - 1] ?? firstIndex;
+  const reasonFor = (i: number) => (setup.showReasons ? items[i]?.reason : undefined);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-10">
       <div className="flex flex-wrap items-center gap-2 pt-4">
         {confirmQuit ? (
           <>
-            <span className="text-sm font-semibold">結束測驗？未交卷的作答不會記錄。</span>
-            <button
-              type="button"
-              className="rounded-full bg-[var(--red)] px-3 py-1 text-sm font-semibold text-white"
-              onClick={onQuit}
-            >
+            <span className="text-sm font-semibold">結束這組？還沒交卷的作答不會記錄。</span>
+            <button type="button" className="rounded-full bg-[var(--red)] px-3 py-1 text-sm font-semibold text-white" onClick={onQuit}>
               結束
             </button>
-            <button
-              type="button"
-              className="rounded-full border border-[var(--border)] px-3 py-1 text-sm"
-              onClick={() => setConfirmQuit(false)}
-            >
+            <button type="button" className="rounded-full border border-[var(--border)] px-3 py-1 text-sm" onClick={() => setConfirmQuit(false)}>
               繼續作答
             </button>
           </>
@@ -2142,30 +1614,16 @@ function QuizScreen({
           <>
             <button
               type="button"
-              aria-label="結束測驗"
+              aria-label="結束這組"
               className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm"
               onClick={() => setConfirmQuit(true)}
             >
               <X size={15} /> 結束
             </button>
-            <span className="text-sm text-[var(--dim)]">
-              {setup.mock
-                ? `總模擬考・${firstQ.category === "listening" ? "聽力" : "閱讀"}`
-                : `${setup.mode === "exam" ? "模擬考" : "練習"}・${poolLabel(setup.pool)}`}
-            </span>
-            {setup.adaptive && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--green-bg)] px-2.5 py-1 text-xs font-bold text-[var(--green)]">
-                <Brain size={13} />
-                {adaptivePractice
-                  ? `智能適應中・目標 Lv${targetLevel} ${DIFFICULTY_LABELS[targetLevel - 1]}`
-                  : "已依能力配難度"}
-              </span>
-            )}
+            <span className="truncate text-sm text-[var(--dim)]">{setup.title}</span>
             <span
               className={`ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold ${
-                remaining !== null && remaining <= 60
-                  ? "bg-[var(--red-bg)] text-[var(--red)]"
-                  : "bg-[var(--surface)]"
+                remaining !== null && remaining <= 60 ? "bg-[var(--red-bg)] text-[var(--red)]" : "bg-[var(--surface)]"
               }`}
             >
               <Timer size={15} />
@@ -2176,113 +1634,53 @@ function QuizScreen({
       </div>
 
       <div className="mt-4 flex items-center gap-3">
-        <span className="text-sm font-semibold">
-          {setup.pool === "listening" || setup.pool === "reading"
-            ? `第 ${currentBlock + 1} / ${blocks.length} 組`
-            : `第 ${firstIndex + 1}${isGroup ? `–${lastIndex + 1}` : ""} / ${totalTarget} 題`}
-        </span>
         <div
           className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-alt)]"
           role="progressbar"
           aria-valuenow={answeredCount}
           aria-valuemin={0}
-          aria-valuemax={totalTarget}
+          aria-valuemax={n}
           aria-label="作答進度"
         >
-          <div
-            className="h-full rounded-full bg-[var(--accent)] transition-all"
-            style={{ width: `${(answeredCount / totalTarget) * 100}%` }}
-          />
+          <div className="h-full rounded-full bg-[var(--accent)] transition-all" style={{ width: `${(answeredCount / n) * 100}%` }} />
         </div>
-        <span className="text-sm text-[var(--dim)]">
-          {setup.pool === "listening" || setup.pool === "reading"
-            ? `已完成 ${blocks.filter((b) => b.indices.every((i) => answers[i] !== null)).length} 組`
-            : `已答 ${answeredCount}`}
+        <span className="text-sm font-semibold tabular-nums">
+          {firstIndex + 1}
+          {isGroup ? `–${lastIndex + 1}` : ""} / {n}
         </span>
       </div>
 
-      <section
-        ref={sectionRef}
-        className="mt-4 scroll-mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-5 py-5"
-      >
-        {isGroup && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--red-bg)] px-3 py-1 text-xs font-bold text-[var(--red)]">
-              <Layers size={13} />
-              題組{groupBaseLabel ? `・${groupBaseLabel}` : ""}・本組 {blockSize} 題
-            </span>
-            <span className="text-xs text-[var(--dim)]">
-              {setup.mode === "practice"
-                ? blockRevealed
-                  ? "本組答案已一起送出，詳解在每題下方"
-                  : "整組題目一起顯示，全部填完後一起送出答案"
-                : "整組題目一起顯示，可自由修改本組答案"}
-            </span>
-            <span className="ml-auto text-xs font-semibold text-[var(--dim)]">
-              本組已答 {blockAnswered} / {blockSize}
-            </span>
-          </div>
+      <section ref={sectionRef} className="mt-4 scroll-mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-5 py-5">
+        {isGroup && reasonFor(firstIndex) && (
+          <p className="mb-3 text-xs text-[var(--dim)]">為什麼出這組：{reasonFor(firstIndex)}</p>
         )}
 
         {firstQ.category === "listening" && !firstQ.audio && (
-          <div className={isGroup ? "mt-4" : ""}>
-            <MediaPlaceholder
-              kind="audio"
-              status={firstQ.audioStatus}
-              onRetry={() =>
-                retryGroupMedia(firstQ.groupId, () =>
-                  setMediaVersion((v) => v + 1),
-                )
-              }
-            />
-          </div>
+          <MediaPlaceholder kind="audio" status={firstQ.audioStatus} onRetry={() => retryGroupMedia(firstQ.groupId, () => setMediaVersion((v) => v + 1))} />
         )}
         {firstQ.audio && (
-          <div className={isGroup ? "mt-4" : ""}>
-            <AudioPlayer
-              key={firstQ.groupId ?? firstQ.id}
-              src={firstQ.audio}
-              label={
-                firstQ.part === 1
-                  ? "聽四個敘述"
-                  : firstQ.part === 2
-                    ? "聽問題與三個回應"
-                    : firstQ.part === 3
-                      ? `聽對話（本組 ${blockSize} 題共用）`
-                      : `聽短講（本組 ${blockSize} 題共用）`
-              }
-              playLimit={setup.mock ? 2 : null}
-              playsUsed={audioPlays[firstQ.groupId ?? firstQ.id] ?? 0}
-              onPlayStart={() =>
-                setAudioPlays((prev) => ({
-                  ...prev,
-                  [firstQ.groupId ?? firstQ.id]:
-                    (prev[firstQ.groupId ?? firstQ.id] ?? 0) + 1,
-                }))
-              }
-            />
-          </div>
+          <AudioPlayer
+            key={firstQ.groupId ?? firstQ.id}
+            src={firstQ.audio}
+            label={isGroup ? `聽力音檔（本組 ${blockSize} 題）` : "聽力音檔"}
+            playLimit={playLimit}
+            playsUsed={audioPlays[firstQ.groupId ?? firstQ.id] ?? 0}
+            onPlayStart={() =>
+              setAudioPlays((prev) => ({
+                ...prev,
+                [firstQ.groupId ?? firstQ.id]: (prev[firstQ.groupId ?? firstQ.id] ?? 0) + 1,
+              }))
+            }
+          />
         )}
         {firstQ.part === 1 && !firstQ.image && (
           <div className="mt-4">
-            <MediaPlaceholder
-              kind="image"
-              status={firstQ.imageStatus}
-              onRetry={() =>
-                retryGroupMedia(firstQ.groupId, () =>
-                  setMediaVersion((v) => v + 1),
-                )
-              }
-            />
+            <MediaPlaceholder kind="image" status={firstQ.imageStatus} onRetry={() => retryGroupMedia(firstQ.groupId, () => setMediaVersion((v) => v + 1))} />
           </div>
         )}
         {firstQ.image && (
           <div className="mt-4">
-            <img
-              src={firstQ.image}
-              alt="Part 1 照片描述題的照片"
-              className="mx-auto max-h-[420px] w-full rounded-2xl object-contain"
-            />
+            <img src={firstQ.image} alt="Part 1 照片描述題的照片" className="mx-auto max-h-[420px] w-full rounded-2xl object-contain" />
           </div>
         )}
         {firstQ.graphic && (
@@ -2291,37 +1689,17 @@ function QuizScreen({
           </div>
         )}
         {firstQ.category === "reading" && firstQ.stimulus && (
-          <div className={isGroup ? "mt-4" : ""}>
-            <StimulusBox
-              question={firstQ}
-              highlightBlanks={block.indices
-                .map((i) => selected[i]?.blankIndex)
-                .filter((n): n is number => n !== undefined)}
-            />
-          </div>
+          <StimulusBox
+            question={firstQ}
+            highlightBlanks={block.indices.map((i) => selected[i]?.blankIndex).filter((x): x is number => x !== undefined)}
+          />
         )}
 
         {blockRevealed && isGroup && (
           <div className="mt-4 rounded-2xl bg-[var(--surface-alt)] px-4 py-3">
-            <p
-              className={`text-lg font-bold ${
-                blockCorrect === blockSize
-                  ? "text-[var(--green)]"
-                  : "text-[var(--text)]"
-              }`}
-              role="status"
-            >
+            <p className={`text-lg font-bold ${blockCorrect === blockSize ? "text-[var(--green)]" : ""}`} role="status">
               本組答對 {blockCorrect} / {blockSize} 題
-              {blockCorrect === blockSize
-                ? "，全對！"
-                : "，看每題下方詳解複習一下"}
             </p>
-            {adaptivePractice && !isLastOverall && (
-              <p className="mt-1 text-sm text-[var(--dim)]">
-                系統已依本組表現調整，下一題目標難度 Lv{targetLevel}{" "}
-                {DIFFICULTY_LABELS[targetLevel - 1]}。
-              </p>
-            )}
             {firstQ.category === "listening" && firstQ.stimulus && (
               <div className="mt-3">
                 <StimulusBox question={firstQ} />
@@ -2332,8 +1710,22 @@ function QuizScreen({
 
         {block.indices.map((qIndex, posInBlock) => {
           const q = selected[qIndex] as Question;
-          const qRevealed = setup.mode === "practice" && (revealed[qIndex] ?? false);
-          const fav = statsById.get(q.id)?.favorite ?? false;
+          const qRevealed = isPractice && (revealed[qIndex] ?? false);
+          const stat = statsById.get(q.id);
+          const fav = stat?.favorite ?? false;
+          const hiddenOptions = (q.part === 1 || q.part === 2) && !qRevealed;
+          const verdict =
+            qRevealed && answers[qIndex] === q.answer
+              ? gradeAnswer(q, {
+                  correct: true,
+                  responseMs: responseMs[qIndex] ?? null,
+                  answerChanges: answerChanges[qIndex] ?? 0,
+                  firstChoiceCorrect: firstChoice[qIndex] === null ? null : firstChoice[qIndex] === q.answer,
+                  guessed: guessed[qIndex] ?? false,
+                  audioPlays: audioPlays[q.groupId ?? q.id] ?? 0,
+                  mode: setup.mode,
+                })
+              : null;
           return (
             <div
               key={q.id}
@@ -2345,44 +1737,35 @@ function QuizScreen({
                   : "mt-7 border-t border-[var(--border)] pt-5"
               }
             >
-              <div className="flex flex-wrap items-center gap-2">
-                {isGroup && (
-                  <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-[var(--on-accent)]">
-                    第 {qIndex + 1} 題
-                  </span>
-                )}
-                <span className="rounded-md bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-bold">
-                  {q.id}
-                </span>
-                <span className="text-xs font-semibold text-[var(--dim)]">
-                  {!isGroup && q.groupLabel ? `${q.groupLabel}・` : ""}
-                  {CATEGORY_LABELS[q.category]}・{q.topic}
-                </span>
-                <DifficultyChip question={q} />
+              <div className="flex items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  {isGroup && <span className="text-xs font-bold text-[var(--dim)]">第 {qIndex + 1} 題</span>}
+                  {!isGroup && reasonFor(qIndex) && (
+                    <p className="text-xs text-[var(--dim)]">為什麼出這題：{reasonFor(qIndex)}</p>
+                  )}
+                </div>
                 <button
                   type="button"
-                  aria-label={fav ? `取消收藏 ${q.id}` : `收藏 ${q.id}`}
-                  className="ml-auto inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-3 py-1 text-sm"
+                  aria-label={fav ? "取消收藏" : "收藏"}
+                  aria-pressed={fav}
+                  className="shrink-0 rounded-full p-1.5"
                   onClick={() => onToggleFavorite(q, !fav)}
                 >
-                  <Star size={15} className={fav ? "fill-[var(--amber)] text-[var(--amber)]" : ""} />
-                  {fav ? "已收藏" : "收藏"}
+                  <Star size={18} className={fav ? "fill-[var(--amber)] text-[var(--amber)]" : "text-[var(--dim)]"} />
                 </button>
               </div>
 
-              {(q.part === 1 || q.part === 2) && !qRevealed ? (
-                <p className="mt-4 text-lg leading-relaxed">
-                  {q.part === 1
-                    ? "看照片，聽四個敘述，選出最符合照片的一個。"
-                    : "聽問題與三個回應，選出最適合的回答。"}
-                  <span className="block text-sm text-[var(--dim)]">
-                    {q.part === 1
-                      ? "比照多益 Part 1：四個敘述只會唸出，不會印在題目上。音檔會依序唸 Option A、Option B、Option C、Option D，每個敘述之間有停頓區隔。"
-                      : "比照多益 Part 2：問題與選項只會唸出，不會印在題目上。音檔會依序唸 Option A、Option B、Option C，每個選項之間有停頓區隔。"}
-                  </span>
+              {hiddenOptions ? (
+                <p className="mt-2 text-lg leading-relaxed">
+                  {q.part === 1 ? "聽音檔，選出最符合照片的敘述。" : "聽音檔，選出最適合的回應。"}
+                  {introShown && (
+                    <span className="block text-sm text-[var(--dim)]">
+                      和正式多益一樣，選項只會唸出、不會印出來。音檔依序唸 Option A、B、C{q.part === 1 ? "、D" : ""}，中間有停頓。
+                    </span>
+                  )}
                 </p>
               ) : (
-                <p className="font-exam mt-4 text-xl leading-relaxed">{q.stem}</p>
+                <p className="font-exam mt-2 text-xl leading-relaxed">{q.stem}</p>
               )}
 
               <div className="mt-5 space-y-2.5">
@@ -2401,11 +1784,7 @@ function QuizScreen({
                       key={i}
                       type="button"
                       aria-pressed={selectedOpt}
-                      aria-label={
-                        (q.part === 1 || q.part === 2) && !qRevealed
-                          ? `第 ${qIndex + 1} 題 Option ${LETTERS[i]}（聽音檔中的敘述）`
-                          : `第 ${qIndex + 1} 題選項 ${LETTERS[i]} ${opt}`
-                      }
+                      aria-label={hiddenOptions ? `Option ${LETTERS[i]}` : `選項 ${LETTERS[i]} ${opt}`}
                       onClick={() => choose(qIndex, i)}
                       className={`flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-colors ${cls}`}
                     >
@@ -2420,36 +1799,44 @@ function QuizScreen({
                                 : "bg-[var(--surface-alt)]"
                         }`}
                       >
-                        {qRevealed && i === q.answer ? (
-                          <Check size={16} />
-                        ) : qRevealed && selectedOpt ? (
-                          <X size={16} />
-                        ) : (
-                          LETTERS[i]
-                        )}
+                        {qRevealed && i === q.answer ? <Check size={16} /> : qRevealed && selectedOpt ? <X size={16} /> : LETTERS[i]}
                       </span>
                       <span className={`font-exam ${opt.length > 40 ? "text-[15px] leading-snug" : "text-lg"}`}>
-                        {(q.part === 1 || q.part === 2) && !qRevealed ? `Option ${LETTERS[i]}` : opt}
+                        {hiddenOptions ? `Option ${LETTERS[i]}` : opt}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
+              {/* 「猜的」：可在作答前後標記，直到離開這題（組） */}
+              {!setup.mock && (
+                <div className="mt-3 flex justify-end">
+                  <button
+                    type="button"
+                    aria-pressed={guessed[qIndex] ?? false}
+                    onClick={() => toggleGuess(qIndex)}
+                    className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${
+                      guessed[qIndex]
+                        ? "bg-[var(--amber)] text-white"
+                        : "border border-[var(--border)] text-[var(--dim)]"
+                    }`}
+                  >
+                    {guessed[qIndex] ? "✓ 這題是猜的" : "猜的"}
+                  </button>
+                </div>
+              )}
+
               {qRevealed && (
                 <>
                   <p
-                    className={`mt-4 text-lg font-bold ${
-                      answers[qIndex] === q.answer ? "text-[var(--green)]" : "text-[var(--red)]"
-                    }`}
+                    className={`mt-3 text-lg font-bold ${answers[qIndex] === q.answer ? "text-[var(--green)]" : "text-[var(--red)]"}`}
                     role="status"
                   >
-                    {answers[qIndex] === q.answer ? "答對了！" : "答錯了，看詳解複習一下"}
-                    {!isGroup && adaptivePractice && !isLastOverall && (
-                      <span className="ml-2 text-sm font-semibold text-[var(--dim)]">
-                        {answers[qIndex] === q.answer
-                          ? `下一題難度將提升（目標 Lv${targetLevel}）`
-                          : `下一題先降一點難度鞏固（目標 Lv${targetLevel}）`}
+                    {answers[qIndex] === q.answer ? "答對了" : "答錯了"}
+                    {verdict && verdict.grade !== "stable" && (
+                      <span className="ml-2 text-sm font-semibold text-[var(--amber)]">
+                        但還不熟：{verdict.reason}，之後會再確認
                       </span>
                     )}
                   </p>
@@ -2458,6 +1845,9 @@ function QuizScreen({
                     userAnswer={answers[qIndex] ?? null}
                     cardKeys={cardKeys}
                     onAddCards={onAddCards}
+                    onRemoveCard={onRemoveCard}
+                    flagged={stat?.flagged ?? false}
+                    onToggleFlag={onToggleFlag}
                     hideAudio
                     hideStimulus={isGroup}
                   />
@@ -2472,30 +1862,19 @@ function QuizScreen({
         <button
           type="button"
           disabled={currentBlock === 0}
-          onClick={() => {
-            setCurrentBlock((c) => Math.max(0, c - 1));
-            window.scrollTo({ top: 0 });
-          }}
+          onClick={() => goTo(Math.max(0, currentBlock - 1))}
           className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-semibold disabled:opacity-40"
         >
           <ChevronLeft size={18} /> 上一{unitLabel}
         </button>
-        {setup.mode === "exam" ? (
-          !isLastOverall ? (
-            <button
-              type="button"
-              onClick={goNext}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent)] px-4 py-3 font-bold text-[var(--on-accent)]"
-            >
+        {!isPractice ? (
+          !isLast ? (
+            <button type="button" onClick={() => goTo(currentBlock + 1)} className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent)] px-4 py-3 font-bold text-[var(--on-accent)]">
               下一{unitLabel} <ChevronRight size={18} />
             </button>
           ) : confirmSubmit ? (
-            <button
-              type="button"
-              onClick={() => finish(answers)}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3 font-bold text-white"
-            >
-              {unanswered > 0 ? `還有 ${unanswered} 題未答，確定交卷` : "確定交卷"}
+            <button type="button" onClick={() => finish(answers)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3 font-bold text-white">
+              {unanswered > 0 ? `還有 ${unanswered} 題沒答，確定交卷` : "確定交卷"}
             </button>
           ) : (
             <button
@@ -2514,15 +1893,13 @@ function QuizScreen({
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3 font-bold text-white disabled:opacity-40"
           >
             <ListChecks size={18} />
-            {blockAnswered < blockSize
-              ? `本組還剩 ${blockSize - blockAnswered} 題未答，填完一起送出`
-              : `送出本組答案（${blockSize} 題一起送出）`}
+            {blockAnswered < blockSize ? `還有 ${blockSize - blockAnswered} 題沒答` : "送出這組"}
           </button>
-        ) : !isLastOverall ? (
+        ) : !isLast ? (
           <button
             type="button"
             disabled={!blockRevealed}
-            onClick={goNext}
+            onClick={() => goTo(currentBlock + 1)}
             className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[var(--accent)] px-4 py-3 font-bold text-[var(--on-accent)] disabled:opacity-40"
           >
             下一{unitLabel} <ChevronRight size={18} />
@@ -2539,45 +1916,39 @@ function QuizScreen({
         )}
       </div>
 
-      {setup.mode === "exam" && (
-        <div className="mt-5">
-          <p className="text-xs font-semibold text-[var(--dim)]">
-            題號導航（點選跳到該題所在的題組）
-          </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {selected.map((qq, i) => {
-              const inCurrentBlock = block.indices.includes(i);
-              return (
-                <button
-                  key={qq.id}
-                  type="button"
-                  aria-label={`跳到第 ${i + 1} 題${answers[i] !== null ? "（已作答）" : ""}`}
-                  aria-current={inCurrentBlock}
-                  onClick={() => {
-                    const target = blocks.findIndex((b) => b.indices.includes(i));
-                    if (target >= 0) setCurrentBlock(target);
-                    window.scrollTo({ top: 0 });
-                  }}
-                  className={`h-9 w-9 rounded-lg text-sm font-semibold ${
-                    inCurrentBlock
-                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                      : answers[i] !== null
-                        ? "bg-[var(--surface-alt)]"
-                        : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)]"
-                  }`}
-                >
-                  {i + 1}
-                </button>
-              );
-            })}
-          </div>
+      {!isPractice && (
+        <div className="mt-5 flex flex-wrap gap-1.5" aria-label="題號">
+          {selected.map((qq, i) => {
+            const inCurrentBlock = block.indices.includes(i);
+            return (
+              <button
+                key={qq.id}
+                type="button"
+                aria-label={`跳到第 ${i + 1} 題${answers[i] !== null ? "（已作答）" : ""}`}
+                aria-current={inCurrentBlock}
+                onClick={() => {
+                  const target = blocks.findIndex((b) => b.indices.includes(i));
+                  if (target >= 0) goTo(target);
+                }}
+                className={`h-9 w-9 rounded-lg text-sm font-semibold ${
+                  inCurrentBlock
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                    : answers[i] !== null
+                      ? "bg-[var(--surface-alt)]"
+                      : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)]"
+                }`}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
   );
 }
 
-/* ---------- 結果與詳解 ---------- */
+/* ---------- 結果 ---------- */
 
 /**
  * Rough TOEIC-style conversion of a section percent-correct to the 5-495
@@ -2601,79 +1972,46 @@ function mockSectionScore(correct: number, total: number): number {
   return 495;
 }
 
-
 function ResultScreen({
   result,
-  estimate,
   statsById,
   cardKeys,
   onAddCards,
+  onRemoveCard,
   onToggleFavorite,
-  onRetryWrong,
+  onToggleFlag,
+  onRetry,
   onAgain,
   onHome,
-  onCards,
 }: {
-  result: QuizResult;
-  estimate: Estimate;
+  result: GradedResult;
   statsById: Map<string, Stat>;
   cardKeys: Set<string>;
   onAddCards: (cards: CardPayload[]) => void;
+  onRemoveCard: (cardKey: string) => void;
   onToggleFavorite: (q: Question, fav: boolean) => void;
-  onRetryWrong: (wrong: Question[]) => void;
+  onToggleFlag: (q: Question, flagged: boolean) => void;
+  onRetry: (missed: Question[]) => void;
   onAgain: () => void;
   onHome: () => void;
-  onCards: () => void;
 }) {
-  const [filter, setFilter] = useState<"all" | "wrong">("all");
+  const questions = result.items.map((i) => i.q);
+  const [filter, setFilter] = useState<"all" | "review">("review");
   const [openIds, setOpenIds] = useState<Set<string>>(
-    () =>
-      new Set(
-        result.questions
-          .filter((q, i) => result.answers[i] !== q.answer)
-          .map((q) => q.id),
-      ),
+    () => new Set(questions.filter((_, i) => result.grades[i] === "wrong").map((q) => q.id)),
   );
-  const total = result.questions.length;
-  const correct = result.questions.filter(
-    (q, i) => result.answers[i] === q.answer,
-  ).length;
-  const wrongQuestions = result.questions.filter(
-    (q, i) => result.answers[i] !== q.answer,
-  );
+  const total = questions.length;
+  const correct = questions.filter((q, i) => result.answers[i] === q.answer).length;
   const pct = Math.round((correct / total) * 100);
-  const avgLevel =
-    result.questions.reduce((n, q) => n + difficultyOf(q).level, 0) / total;
-  const paceSec = total > 0 ? Math.round(result.durationSec / total) : 0;
-  const wrongCardsToAdd = wrongQuestions
-    .map(buildMainCard)
-    .filter((c) => !cardKeys.has(c.cardKey));
-  const sessionPace = analyzeSessionPace(
-    result.questions.map((q, i) => ({
-      question: q,
-      correct: result.answers[i] === q.answer,
-      responseMs: result.responseMs[i] ?? null,
-      answerChanges: result.answerChanges[i] ?? 0,
-      audioPlays: result.audioPlays[i] ?? 0,
-    })),
-  );
-  const slowCardsToAdd = sessionPace.slowCorrectQuestions
-    .map(buildMainCard)
-    .filter((c) => !cardKeys.has(c.cardKey));
+  const idxBy = (g: Grade[]) => questions.map((_, i) => i).filter((i) => g.includes(result.grades[i] as Grade));
+  const missed = idxBy(["wrong", "guess"]);
+  const shaky = idxBy(["shaky"]);
+  const notSolid = [...missed, ...shaky].sort((a, b) => a - b);
+  const firstShakyReason = shaky.map((i) => result.gradeReasons[i]).find((r) => !!r);
 
-  const catBreakdown = (Object.keys(CATEGORY_LABELS) as Category[])
-    .map((cat) => {
-      const idx = result.questions
-        .map((q, i) => ({ q, i }))
-        .filter(({ q }) => q.category === cat);
-      const c = idx.filter(({ q, i }) => result.answers[i] === q.answer).length;
-      return { cat, total: idx.length, correct: c };
-    })
-    .filter((c) => c.total > 0);
-
-  const shown = result.questions
+  const shown = questions
     .map((q, i) => ({ q, i }))
-    .filter(({ q, i }) => filter === "all" || result.answers[i] !== q.answer);
+    .filter(({ i }) => filter === "all" || result.grades[i] !== "stable");
 
   const toggleOpen = (id: string) =>
     setOpenIds((prev) => {
@@ -2683,111 +2021,122 @@ function ResultScreen({
       return next;
     });
 
+  const mock = result.setup.mock
+    ? (() => {
+        const section = (cats: Category[]) => {
+          const idx = questions.map((q, i) => ({ q, i })).filter(({ q }) => cats.includes(q.category));
+          const c = idx.filter(({ q, i }) => result.answers[i] === q.answer).length;
+          return { correct: c, total: idx.length, score: mockSectionScore(c, idx.length) };
+        };
+        const listening = section(["listening"]);
+        const reading = section(["vocab", "phrase", "grammar", "reading"]);
+        const parts = [1, 2, 3, 4, 5, 6, 7].map((part) => {
+          const idx = questions.map((q, i) => ({ q, i })).filter(({ q }) => (q.part ?? 5) === part);
+          const c = idx.filter(({ q, i }) => result.answers[i] === q.answer).length;
+          return { part, correct: c, total: idx.length };
+        });
+        return { listening, reading, parts };
+      })()
+    : null;
+
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-10">
       <section className="mt-6 rounded-3xl bg-[var(--accent)] px-5 py-6 text-center text-[var(--on-accent)]">
-        <Trophy size={28} className="mx-auto" />
-        <p className="font-exam mt-2 text-5xl font-bold">{pct}%</p>
-        <p className="mt-1 text-sm opacity-85">
-          答對 {correct} / {total} 題・
-          {result.setup.mock
-            ? "總模擬考 50 題"
-            : `${result.setup.mode === "exam" ? "模擬考" : "練習"}・${poolLabel(result.setup.pool)}`}
-          ・用時 {fmtTime(result.durationSec)}
-          （平均每題 {paceSec} 秒）・平均難度 Lv{avgLevel.toFixed(1)}
-        </p>
-        {estimate.score !== null && (
-          <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">
-            <Sparkles size={15} />
-            預估多益成績更新為 {estimate.score} 分（區間 {estimate.rangeLow}–
-            {estimate.rangeHigh}）
-          </p>
-        )}
-        <div className="mx-auto mt-4 flex max-w-lg flex-wrap justify-center gap-2">
-          {catBreakdown.map(({ cat, total: t, correct: c }) => (
-            <div key={cat} className="min-w-[72px] flex-1 rounded-xl bg-white/10 px-2 py-2">
-              <p className="text-xs opacity-80">{CATEGORY_LABELS[cat]}</p>
-              <p className="font-semibold">
-                {c}/{t}
-              </p>
+        {mock ? (
+          <>
+            <p className="text-sm opacity-85">模擬考換算分數</p>
+            <p className="font-exam mt-1 text-5xl font-bold">{mock.listening.score + mock.reading.score}</p>
+            <div className="mx-auto mt-3 grid max-w-sm grid-cols-2 gap-2">
+              {(
+                [
+                  ["聽力", mock.listening],
+                  ["閱讀", mock.reading],
+                ] as const
+              ).map(([label, sec]) => (
+                <div key={label} className="rounded-xl bg-white/10 px-2 py-2">
+                  <p className="text-xs opacity-80">{label}</p>
+                  <p className="font-exam text-2xl font-bold">{sec.score}</p>
+                  <p className="text-xs opacity-80">答對 {sec.correct}/{sec.total}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        {result.setup.mock &&
-          (() => {
-            const section = (cats: Category[]) => {
-              const idx = result.questions
-                .map((q, i) => ({ q, i }))
-                .filter(({ q }) => cats.includes(q.category));
-              const c = idx.filter(({ q, i }) => result.answers[i] === q.answer).length;
-              return { correct: c, total: idx.length, score: mockSectionScore(c, idx.length) };
-            };
-            const listening = section(["listening"]);
-            const reading = section(["vocab", "phrase", "grammar", "reading"]);
-            const parts = [1, 2, 3, 4, 5, 6, 7].map((part) => {
-              const idx = result.questions
-                .map((q, i) => ({ q, i }))
-                .filter(({ q }) => (q.part ?? 5) === part);
-              const c = idx.filter(({ q, i }) => result.answers[i] === q.answer).length;
-              return { part, correct: c, total: idx.length };
-            });
-            return (
-              <div className="mx-auto mt-4 max-w-lg">
-                <div className="grid grid-cols-3 gap-2">
-                  {(
-                    [
-                      ["聽力 Listening", listening],
-                      ["閱讀 Reading", reading],
-                    ] as const
-                  ).map(([label, sec]) => (
-                    <div key={label} className="rounded-xl bg-white/10 px-2 py-3">
-                      <p className="text-xs opacity-80">{label}</p>
-                      <p className="font-exam text-3xl font-bold">{sec.score}</p>
-                      <p className="text-xs opacity-80">
-                        答對 {sec.correct}/{sec.total}・/ 495
-                      </p>
-                    </div>
-                  ))}
-                  <div className="rounded-xl bg-[var(--red)] px-2 py-3 text-white">
-                    <p className="text-xs opacity-85">總分推估</p>
-                    <p className="font-exam text-3xl font-bold">
-                      {listening.score + reading.score}
-                    </p>
-                    <p className="text-xs opacity-85">/ 990・僅供參考</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-                  {parts.map(({ part, correct: c, total: t }) => (
-                    <span
-                      key={part}
-                      className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold"
-                    >
-                      Part {part}：{c}/{t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            );
-          })()}
-        <p className="mt-4 text-sm opacity-85">
-          {pct >= 90
-            ? "非常出色，接近滿分水準！下一組系統會再拉高難度。"
-            : pct >= 70
-              ? "表現不錯，把錯題詳解看完會更穩。"
-              : pct >= 50
-                ? "有基礎了，錯題已收進錯題本，系統會間隔重出幫你鞏固。"
-                : "別灰心，先把下面每一題詳解看懂，再重練錯題；下一組難度會先降一點。"}
-        </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+              {mock.parts
+                .filter((p) => p.total > 0)
+                .map(({ part, correct: c, total: t }) => (
+                  <span key={part} className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold">
+                    Part {part}：{c}/{t}
+                  </span>
+                ))}
+            </div>
+            <p className="mt-3 text-xs opacity-75">依答對率換算，僅供參考</p>
+          </>
+        ) : (
+          <>
+            <p className="font-exam text-5xl font-bold">{pct}%</p>
+            <p className="mt-1 text-sm opacity-85">
+              答對 {correct} / {total} 題・用時 {fmtTime(result.durationSec)}
+            </p>
+          </>
+        )}
+      </section>
+
+      {/* 系統安排：講結果與接下來會發生什麼，不講機制 */}
+      <section aria-label="接下來的安排" className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4">
+        <h2 className="font-bold">接下來的安排</h2>
+        <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+          {missed.length > 0 && (
+            <li className="flex gap-2">
+              <GradeBadge grade="wrong" />
+              <span>{missed.length} 題答錯或是猜的，明天會再出現，或換一題同考點的新題。</span>
+            </li>
+          )}
+          {shaky.length > 0 && (
+            <li className="flex gap-2">
+              <GradeBadge grade="shaky" />
+              <span>
+                {shaky.length} 題答對但還不熟{firstShakyReason ? `（例如${firstShakyReason}）` : ""}，1–4 天後再確認。
+              </span>
+            </li>
+          )}
+          {result.newlyMastered.length > 0 && (
+            <li className="flex gap-2">
+              <GradeBadge grade="stable" />
+              <span>{result.newlyMastered.length} 題答得很穩，之後不會再出，只會偶爾抽查。</span>
+            </li>
+          )}
+          {result.graduated.length > 0 && (
+            <li className="flex gap-2">
+              <Check size={18} className="shrink-0 text-[var(--green)]" />
+              <span>{result.graduated.length} 題錯題已經練熟，移出錯題本。</span>
+            </li>
+          )}
+          {result.cardsAdded > 0 && (
+            <li className="flex gap-2">
+              <Layers size={18} className="shrink-0" />
+              <span>{result.cardsAdded} 題的重點已自動加入複習卡。</span>
+            </li>
+          )}
+          {result.fatigue && (
+            <li className="flex gap-2">
+              <Timer size={18} className="shrink-0 text-[var(--amber)]" />
+              <span>後半段明顯變慢、正確率也下滑。之後每組改為約 {result.nextSetLength} 題。</span>
+            </li>
+          )}
+          {notSolid.length === 0 && result.cardsAdded === 0 && (
+            <li>全部答得很穩，這組題目都不需要再複習。</li>
+          )}
+        </ul>
       </section>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {wrongQuestions.length > 0 && (
+        {notSolid.length > 0 && !result.setup.mock && (
           <button
             type="button"
-            onClick={() => onRetryWrong(wrongQuestions)}
+            onClick={() => onRetry(notSolid.map((i) => questions[i] as Question))}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3 font-bold text-white"
           >
-            <RotateCcw size={18} /> 重練錯題（{wrongQuestions.length} 題）
+            <RotateCcw size={18} /> 馬上再練（{notSolid.length} 題）
           </button>
         )}
         <button
@@ -2795,128 +2144,19 @@ function ResultScreen({
           onClick={onAgain}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold"
         >
-          <Play size={18} /> 再來一組
+          <Play size={18} /> 下一組
         </button>
         <button
           type="button"
           onClick={onHome}
+          aria-label="回首頁"
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold"
         >
-          <Home size={18} /> 首頁
+          <Home size={18} />
         </button>
       </div>
-
-      {wrongCardsToAdd.length > 0 && (
-        <button
-          type="button"
-          onClick={() => onAddCards(wrongCardsToAdd)}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green-bg)] px-4 py-3 font-bold text-[var(--green)]"
-        >
-          <Layers size={18} />
-          把 {wrongCardsToAdd.length} 道錯題重點加入複習卡（間隔複習）
-        </button>
-      )}
-      {wrongQuestions.length > 0 && wrongCardsToAdd.length === 0 && (
-        <button
-          type="button"
-          onClick={onCards}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green-bg)] px-4 py-3 font-bold text-[var(--green)]"
-        >
-          <Layers size={18} /> 錯題重點已在複習卡中，前往複習
-        </button>
-      )}
-
-
-      {/* 系統觀察：答題速度與猶豫（不打擾作答，結算後才反應） */}
-      {sessionPace.timed >= 5 && (
-        <section
-          aria-label="系統觀察：答題速度分析"
-          className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
-        >
-          <h2 className="inline-flex items-center gap-2 font-bold">
-            <Hourglass size={18} className="text-[var(--red)]" /> 系統觀察：這組的答題節奏
-          </h2>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-            系統默默記錄了每題用時、改答案與重播次數，作答中不給提示、也不換下一題；
-            結算後才用來調整預估分數與複習安排。每題的「太久」是依題型預算判斷
-            （Part 5 約 20–30 秒、Part 7 約 65 秒），不是固定秒數。
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {(
-              [
-                ["fluent", "快又對", "熟練", "var(--green)"],
-                ["slowCorrect", "慢但對", "懂但不熟", "var(--amber)"],
-                ["fastWrong", "快而錯", "疑似猜測／粗心", "var(--red)"],
-                ["slowWrong", "慢又錯", "觀念缺口", "var(--red)"],
-              ] as [PaceClass, string, string, string][]
-            ).map(([cls, label, sub, color]) => (
-              <div key={cls} className="rounded-xl bg-[var(--surface-alt)] px-3 py-3 text-center">
-                <p className="font-exam text-3xl font-bold" style={{ color }}>
-                  {sessionPace.counts[cls]}
-                </p>
-                <p className="text-sm font-semibold">{label}</p>
-                <p className="text-xs text-[var(--dim)]">{sub}</p>
-              </div>
-            ))}
-          </div>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-            {sessionPace.counts.slowCorrect > 0 && (
-              <li>
-                有 {sessionPace.counts.slowCorrect} 題「慢但對」：觀念懂、但還沒變成反射。
-                正式多益有時間壓力，這類題在預估分數裡會被打折；建議把這些題的重點加入複習卡，
-                之後系統也會在新的題組裡用同考點的新題驗證你有沒有變快（不會換掉下一題）。
-              </li>
-            )}
-            {sessionPace.counts.fastWrong > 0 && (
-              <li>
-                有 {sessionPace.counts.fastWrong} 題「快而錯」：可能是猜的、粗心，或被選項陷阱騙了。
-                系統不會馬上降難度，而是之後用不同題目確認你是不是真的不懂。
-              </li>
-            )}
-            {sessionPace.counts.slowWrong > 0 && (
-              <li>
-                有 {sessionPace.counts.slowWrong} 題「慢又錯」：比較像觀念或單字真的有缺口，
-                先把下面詳解看懂，錯題已進錯題本，約一週後間隔重出。
-              </li>
-            )}
-            {sessionPace.counts.fluent >= Math.max(3, total / 3) && (
-              <li>
-                「快又對」有 {sessionPace.counts.fluent} 題，熟練度不錯，預估分數的可信度因此提高。
-              </li>
-            )}
-            {sessionPace.changedCount > 0 && (
-              <li>
-                你改了 {sessionPace.changedCount} 題的答案。系統會長期追蹤「改答案後答對率」，
-                之後在首頁告訴你改答案對你到底是好是壞。
-              </li>
-            )}
-            {sessionPace.totalReplays > 0 && (
-              <li>
-                聽力共重播 {sessionPace.totalReplays} 次。正式多益只播一次，
-                系統會把重播後才答對的題目在預估時看得保守一點。
-              </li>
-            )}
-            {sessionPace.fatigue && sessionPace.fatigue.ratioDelta > 0.35 && (
-              <li>
-                後半段明顯變慢（用時約多 {Math.round(sessionPace.fatigue.ratioDelta * 100)}% 的預算）
-                {sessionPace.fatigue.accuracyDelta < -0.1
-                  ? "、正確率也下滑，像是疲勞了"
-                  : ""}
-                。這段表現系統會打折看待，不會當成你的真實程度扣分；下次可以拆成兩組做。
-              </li>
-            )}
-          </ul>
-          {slowCardsToAdd.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onAddCards(slowCardsToAdd)}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--amber-bg)] px-4 py-3 font-bold text-[var(--amber)]"
-            >
-              <Layers size={18} />
-              把 {slowCardsToAdd.length} 道「慢但對」的重點加入複習卡（練熟練度）
-            </button>
-          )}
-        </section>
+      {notSolid.length > 0 && !result.setup.mock && (
+        <p className="mt-1.5 text-center text-xs text-[var(--dim)]">單題會換成同考點的新題，避免只是記住答案。</p>
       )}
 
       <div className="mt-6 flex items-center gap-2">
@@ -2926,8 +2166,8 @@ function ResultScreen({
         <div className="ml-auto flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1">
           {(
             [
+              ["review", `要複習 ${notSolid.length}`],
               ["all", `全部 ${total}`],
-              ["wrong", `只看錯題 ${wrongQuestions.length}`],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -2936,9 +2176,7 @@ function ResultScreen({
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
               className={`rounded-full px-3 py-1.5 text-sm font-semibold ${
-                filter === value
-                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                  : "text-[var(--dim)]"
+                filter === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "text-[var(--dim)]"
               }`}
             >
               {label}
@@ -2949,79 +2187,50 @@ function ResultScreen({
 
       {shown.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-8 text-center text-[var(--dim)]">
-          全部答對，沒有錯題！
+          沒有需要複習的題目。
         </p>
       ) : (
         <div className="mt-3 space-y-2.5">
           {shown.map(({ q, i }) => {
-            const isCorrect = result.answers[i] === q.answer;
+            const grade = result.grades[i] as Grade;
             const open = openIds.has(q.id);
-            const fav = statsById.get(q.id)?.favorite ?? false;
+            const stat = statsById.get(q.id);
+            const fav = stat?.favorite ?? false;
+            const why = result.gradeReasons[i];
             return (
-              <div
-                key={q.id}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
-              >
+              <div key={q.id} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
                 <button
                   type="button"
                   aria-expanded={open}
-                  aria-label={`第 ${i + 1} 題 ${q.id} ${isCorrect ? "答對" : "答錯"}，${open ? "收合" : "展開"}詳解`}
                   className="flex w-full items-start gap-3 text-left"
                   onClick={() => toggleOpen(q.id)}
                 >
-                  <span
-                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${
-                      isCorrect ? "bg-[var(--green)]" : "bg-[var(--red)]"
-                    }`}
-                  >
-                    {isCorrect ? <Check size={15} /> : <X size={15} />}
-                  </span>
+                  <GradeBadge grade={grade} />
                   <span className="min-w-0 flex-1">
                     <span className="font-exam block text-[15px] leading-snug">
-                      {i + 1}. {q.stem}
+                      {i + 1}. {q.part === 1 || q.part === 2 ? `Part ${q.part} 聽力` : q.stem}
                     </span>
-                    <span className="mt-1 block text-xs text-[var(--dim)]">
-                      {q.id}・{q.groupLabel ? `${q.groupLabel}・` : ""}{CATEGORY_LABELS[q.category]}・{q.topic}・Lv
-                      {difficultyOf(q).level}・正確答案 ({LETTERS[q.answer]}){" "}
-                      {q.options[q.answer]}
-                      {!isCorrect &&
-                        (result.answers[i] === null
-                          ? "・未作答"
-                          : `・你的答案 (${LETTERS[result.answers[i] as number]}) ${q.options[result.answers[i] as number]}`)}
-                      {(() => {
-                        const v = sessionPace.verdicts[i];
-                        if (!v || v.sec === null) return null;
-                        return (
-                          <>
-                            {" "}・用時 {Math.round(v.sec)} 秒（預算 {v.budgetSec} 秒）・
-                            {PACE_LABELS[v.cls]}
-                            {(result.answerChanges[i] ?? 0) > 0 &&
-                              `・改答案 ${result.answerChanges[i]} 次`}
-                            {(result.audioPlays[i] ?? 0) > 1 &&
-                              `・重播 ${(result.audioPlays[i] ?? 0) - 1} 次`}
-                          </>
-                        );
-                      })()}
-                    </span>
+                    {why && <span className="mt-1 block text-xs text-[var(--dim)]">{why}</span>}
+                    {grade === "wrong" && (
+                      <span className="mt-1 block text-xs text-[var(--dim)]">
+                        {result.answers[i] === null
+                          ? "沒有作答"
+                          : `你選 (${LETTERS[result.answers[i] as number]})，正確是 (${LETTERS[q.answer]})`}
+                      </span>
+                    )}
                   </span>
-                  <ChevronDown
-                    size={18}
-                    className={`mt-1 shrink-0 text-[var(--dim)] transition-transform ${open ? "rotate-180" : ""}`}
-                  />
+                  <ChevronDown size={18} className={`mt-1 shrink-0 text-[var(--dim)] transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
                 {open && (
                   <div>
                     <div className="mt-2 flex justify-end">
                       <button
                         type="button"
-                        aria-label={fav ? `取消收藏 ${q.id}` : `收藏 ${q.id}`}
+                        aria-label={fav ? "取消收藏" : "收藏"}
                         className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-3 py-1 text-sm"
                         onClick={() => onToggleFavorite(q, !fav)}
                       >
-                        <Star
-                          size={15}
-                          className={fav ? "fill-[var(--amber)] text-[var(--amber)]" : ""}
-                        />
+                        <Star size={15} className={fav ? "fill-[var(--amber)] text-[var(--amber)]" : ""} />
                         {fav ? "已收藏" : "收藏"}
                       </button>
                     </div>
@@ -3030,6 +2239,9 @@ function ResultScreen({
                       userAnswer={result.answers[i] ?? null}
                       cardKeys={cardKeys}
                       onAddCards={onAddCards}
+                      onRemoveCard={onRemoveCard}
+                      flagged={stat?.flagged ?? false}
+                      onToggleFlag={onToggleFlag}
                     />
                   </div>
                 )}
@@ -3239,22 +2451,25 @@ function BrowseScreen({
 
 /* ---------- 錯題本／收藏 ---------- */
 
+
+/* ---------- 錯題本／收藏／有問題的題目 ---------- */
+
 function ReviewScreen({
   tab,
   statsById,
   cardKeys,
   onAddCards,
   onToggleFavorite,
-  onStartQuiz,
+  onStart,
   onClearWrong,
   onBack,
 }: {
-  tab: "wrong" | "fav";
+  tab: "wrong" | "fav" | "flag";
   statsById: Map<string, Stat>;
   cardKeys: Set<string>;
   onAddCards: (cards: CardPayload[]) => void;
   onToggleFavorite: (q: Question, fav: boolean) => void;
-  onStartQuiz: (setup: QuizSetup) => void;
+  onStart: (pool: "wrong" | "fav") => void;
   onClearWrong: () => void;
   onBack: () => void;
 }) {
@@ -3262,84 +2477,59 @@ function ReviewScreen({
   const [confirmClear, setConfirmClear] = useState(false);
   const wrongQs = QUESTIONS.filter((q) => statsById.get(q.id)?.inWrongBook);
   const favQs = QUESTIONS.filter((q) => statsById.get(q.id)?.favorite);
-  const list = activeTab === "wrong" ? wrongQs : favQs;
-  const cardsToAdd = list
-    .map(buildMainCard)
-    .filter((c) => !cardKeys.has(c.cardKey));
+  const flagQs = QUESTIONS.filter((q) => statsById.get(q.id)?.flagged);
+  const list = activeTab === "wrong" ? wrongQs : activeTab === "fav" ? favQs : flagQs;
+  const titles = { wrong: "錯題本", fav: "收藏題", flag: "有問題的題目" } as const;
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-10">
       <div className="flex items-center gap-2 pt-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm"
-        >
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
           <ChevronLeft size={15} /> 首頁
         </button>
-        <h1 className="text-lg font-bold">{activeTab === "wrong" ? "錯題本" : "收藏題"}</h1>
+        <h1 className="text-lg font-bold">{titles[activeTab]}</h1>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          aria-pressed={activeTab === "wrong"}
-          onClick={() => setActiveTab("wrong")}
-          className={`rounded-xl px-3 py-3 font-semibold ${
-            activeTab === "wrong"
-              ? "bg-[var(--red)] text-white"
-              : "border border-[var(--border)] bg-[var(--surface)]"
-          }`}
-        >
-          錯題本（{wrongQs.length}）
-        </button>
-        <button
-          type="button"
-          aria-pressed={activeTab === "fav"}
-          onClick={() => setActiveTab("fav")}
-          className={`rounded-xl px-3 py-3 font-semibold ${
-            activeTab === "fav"
-              ? "bg-[var(--accent)] text-[var(--on-accent)]"
-              : "border border-[var(--border)] bg-[var(--surface)]"
-          }`}
-        >
-          收藏題（{favQs.length}）
-        </button>
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {(
+          [
+            ["wrong", `錯題 ${wrongQs.length}`],
+            ["fav", `收藏 ${favQs.length}`],
+            ["flag", `有問題 ${flagQs.length}`],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={activeTab === value}
+            onClick={() => setActiveTab(value)}
+            className={`rounded-xl px-2 py-2.5 text-sm font-semibold ${
+              activeTab === value ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-[var(--border)] bg-[var(--surface)]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {list.length > 0 ? (
         <>
-          <button
-            type="button"
-            onClick={() =>
-              onStartQuiz({
-                mode: "practice",
-                pool: activeTab,
-                count: Math.min(20, list.length),
-                adaptive: true,
-                strategy: "auto",
-              })
-            }
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3.5 font-bold text-[var(--on-accent)]"
-          >
-            <Play size={18} />
-            {activeTab === "wrong" ? "智能重練錯題" : "練習收藏題"}（
-            {Math.min(20, list.length)} 題）
-          </button>
-          {cardsToAdd.length > 0 && (
+          {activeTab !== "flag" && (
             <button
               type="button"
-              onClick={() => onAddCards(cardsToAdd.slice(0, 60))}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green-bg)] px-4 py-3 font-bold text-[var(--green)]"
+              onClick={() => onStart(activeTab)}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--red)] px-4 py-3.5 font-bold text-white"
             >
-              <Layers size={18} />
-              把這 {Math.min(cardsToAdd.length, 60)} 題重點加入複習卡
+              <Play size={18} />
+              {activeTab === "wrong" ? "練習錯題" : "練習收藏題"}（{Math.min(20, list.length)} 題）
             </button>
           )}
           <p className="mt-2 text-center text-xs text-[var(--dim)]">
             {activeTab === "wrong"
-              ? "答對後題目會自動移出錯題本；智能出題會先出較久沒複習的錯題"
-              : "在詳解中可取消收藏"}
+              ? "要在不同天穩穩答對兩次才會移出錯題本；猜對的不算。"
+              : activeTab === "flag"
+                ? "你標記過可能有錯的題目，這些題不會再被排進練習。"
+                : "在詳解裡可以取消收藏。"}
           </p>
           <div className="mt-4 space-y-2.5">
             {list.map((q) => (
@@ -3368,20 +2558,12 @@ function ReviewScreen({
                   >
                     確定清空
                   </button>
-                  <button
-                    type="button"
-                    className="rounded-full border border-[var(--border)] px-3 py-1"
-                    onClick={() => setConfirmClear(false)}
-                  >
+                  <button type="button" className="rounded-full border border-[var(--border)] px-3 py-1" onClick={() => setConfirmClear(false)}>
                     取消
                   </button>
                 </span>
               ) : (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1 text-sm text-[var(--dim)]"
-                  onClick={() => setConfirmClear(true)}
-                >
+                <button type="button" className="inline-flex items-center gap-1 text-sm text-[var(--dim)]" onClick={() => setConfirmClear(true)}>
                   <Trash2 size={14} /> 清空錯題本
                 </button>
               )}
@@ -3391,25 +2573,21 @@ function ReviewScreen({
       ) : (
         <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-10 text-center">
           <p className="font-semibold">
-            {activeTab === "wrong" ? "錯題本是空的" : "還沒有收藏題"}
+            {activeTab === "wrong" ? "錯題本是空的" : activeTab === "fav" ? "還沒有收藏題" : "沒有標記過的題目"}
           </p>
           <p className="mt-1 text-sm text-[var(--dim)]">
             {activeTab === "wrong"
-              ? "做練習時答錯的題目會自動收進這裡，方便集中複習。"
-              : "作答或看詳解時點「收藏」，就能把重點題收進這裡。"}
+              ? "答錯或猜的題目會自動收進來。"
+              : activeTab === "fav"
+                ? "作答時點星號就能收藏。"
+                : "詳解最下面可以標記「這題有問題」。"}
           </p>
-          <button
-            type="button"
-            onClick={onBack}
-            className="mt-4 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)]"
-          >
-            回首頁開始練習
-          </button>
         </div>
       )}
     </div>
   );
 }
+
 
 /* ---------- 複習卡（間隔複習） ---------- */
 
@@ -3807,28 +2985,310 @@ function CardsScreen({
   );
 }
 
+
+/* ---------- 詳細數據 ---------- */
+
+function StatCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4">
+      <h2 className="font-bold">{title}</h2>
+      <div className="mt-2 text-sm leading-relaxed">{children}</div>
+    </section>
+  );
+}
+
+const pctText = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
+
+function StatsScreen({
+  progress,
+  estimate,
+  engine,
+  onHelp,
+  onBack,
+}: {
+  progress: Progress | undefined;
+  estimate: Estimate;
+  engine: Engine;
+  onHelp: () => void;
+  onBack: () => void;
+}) {
+  const events: EventLike[] = progress?.events ?? [];
+  const sessions = progress?.sessions ?? [];
+  const counts = masteryCounts(engine);
+  const weekly = weeklyTrend(events, engine.now);
+  const weak = weakTopicList(engine.topics).slice(0, 6);
+  const changes = changeStats(events);
+  const tod = timeOfDay(events).filter((r) => r.accuracy !== null);
+  const baseline = paceBaseline();
+  const mockTrend = sessions
+    .filter((s) => s.category.startsWith("模擬考") || s.category.startsWith("總模擬考") || s.category.startsWith("完整模擬考"))
+    .slice()
+    .reverse()
+    .map((s) => ({
+      date: new Date(s.createdAt).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" }),
+      score: mockSectionScore(s.correct, s.total) * 2,
+    }));
+  const partNames: Record<number, string> = { 1: "Part 1", 2: "Part 2", 3: "Part 3", 4: "Part 4", 5: "Part 5", 6: "Part 6", 7: "Part 7" };
+
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 pb-10">
+      <div className="flex items-center gap-2 pt-4">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
+          <ChevronLeft size={15} /> 首頁
+        </button>
+        <h1 className="text-lg font-bold">詳細數據</h1>
+        <button type="button" onClick={onHelp} className="ml-auto inline-flex items-center gap-1 text-sm text-[var(--dim)]">
+          <CircleHelp size={15} /> 怎麼算的
+        </button>
+      </div>
+
+      <StatCard title="預估成績">
+        {estimate.score === null ? (
+          <p className="text-[var(--dim)]">還沒有作答紀錄。</p>
+        ) : (
+          <>
+            <p>
+              <span className="font-exam text-3xl font-bold">{estimate.rangeLow}–{estimate.rangeHigh}</span>
+              <span className="ml-2 text-[var(--dim)]">可信度：{estimate.confidence}</span>
+            </p>
+            <p className="mt-1 text-[var(--dim)]">聽力約 {estimate.listening}・閱讀約 {estimate.reading}</p>
+            {estimate.confidence !== "高" && (
+              <p className="mt-1 text-xs text-[var(--dim)]">做更多難題和模擬考後，範圍會縮小。</p>
+            )}
+          </>
+        )}
+      </StatCard>
+
+      <StatCard title="題目掌握">
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {(
+            [
+              ["已掌握", counts.mastered, "var(--green)"],
+              ["練習中", counts.learning, "var(--amber)"],
+              ["還沒做", counts.fresh, "var(--dim)"],
+            ] as const
+          ).map(([label, v, color]) => (
+            <div key={label} className="rounded-xl bg-[var(--surface-alt)] px-2 py-3">
+              <p className="font-exam text-2xl font-bold" style={{ color }}>{v}</p>
+              <p className="text-xs">{label}</p>
+            </div>
+          ))}
+        </div>
+        {counts.due > 0 && <p className="mt-2 text-[var(--dim)]">有 {counts.due} 題到了複習時間，會排進接下來的題組。</p>}
+      </StatCard>
+
+      {mockTrend.length >= 2 && (
+        <StatCard title="模擬考趨勢">
+          <div className="h-48 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={mockTrend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                <XAxis dataKey="date" tick={{ fontSize: 12, fill: "var(--dim)" }} />
+                <YAxis domain={[10, 990]} tick={{ fontSize: 12, fill: "var(--dim)" }} />
+                <Tooltip />
+                <Line type="monotone" dataKey="score" name="換算分數" stroke="var(--red)" strokeWidth={2} dot />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </StatCard>
+      )}
+
+      <StatCard title="本週和上週比較">
+        <p className="text-xs text-[var(--dim)]">「穩定答對率」：猶豫的答對算一半，猜對不算。</p>
+        <table className="mt-2 w-full text-left">
+          <thead className="text-xs text-[var(--dim)]">
+            <tr>
+              <th className="py-1 font-normal">類別</th>
+              <th className="py-1 font-normal">上週</th>
+              <th className="py-1 font-normal">本週</th>
+            </tr>
+          </thead>
+          <tbody>
+            {weekly.map((w) => (
+              <tr key={w.category} className="border-t border-[var(--border)]">
+                <td className="py-1.5">{CATEGORY_LABELS[w.category]}</td>
+                <td className="py-1.5">{pctText(w.lastWeek)}</td>
+                <td className="py-1.5 font-semibold">
+                  {pctText(w.thisWeek)}
+                  {w.thisWeek !== null && w.lastWeek !== null && (
+                    <span className={w.thisWeek >= w.lastWeek ? "text-[var(--green)]" : "text-[var(--red)]"}>
+                      {" "}{w.thisWeek >= w.lastWeek ? "↑" : "↓"}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-xs text-[var(--dim)]">本週沒進步的類別，下週會自動多排一些。</p>
+      </StatCard>
+
+      <StatCard title="弱點考點">
+        {weak.length === 0 ? (
+          <p className="text-[var(--dim)]">目前沒有明顯的弱點考點（每個考點至少要做 5 題才會判斷）。</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {weak.map((t) => (
+              <li key={t.key} className="flex items-center gap-2">
+                <span className="flex-1">{CATEGORY_LABELS[t.category]}・{t.topic}</span>
+                <span className="text-[var(--dim)]">{t.n} 題</span>
+                <span className="w-12 text-right font-semibold text-[var(--red)]">{Math.round(t.mastery * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </StatCard>
+
+      <StatCard title="常掉進的陷阱">
+        {engine.traps.length === 0 ? (
+          <p className="text-[var(--dim)]">最近 30 天沒有重複出現的陷阱類型。</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {engine.traps.map((t) => (
+              <li key={t.type} className="flex items-center gap-2">
+                <span className="flex-1">{TRAP_LABELS[t.type]}</span>
+                <span className="text-[var(--dim)]">錯 {t.misses} 次</span>
+                {t.active && <span className="rounded-md bg-[var(--red-bg)] px-2 py-0.5 text-xs font-bold text-[var(--red)]">特訓中</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </StatCard>
+
+      <StatCard title="答題速度">
+        {Object.keys(baseline).length === 0 ? (
+          <p className="text-[var(--dim)]">每個 Part 答對 10 題後，系統會學會你平常的速度。</p>
+        ) : (
+          <ul className="space-y-1">
+            {Object.entries(baseline).map(([part, b]) => (
+              <li key={part} className="flex gap-2">
+                <span className="flex-1">{partNames[Number(part)] ?? `Part ${part}`}</span>
+                <span className={b.factor > 1.15 ? "text-[var(--amber)]" : b.factor < 0.85 ? "text-[var(--green)]" : ""}>
+                  {b.factor > 1.15 ? "比一般考生慢" : b.factor < 0.85 ? "比一般考生快" : "速度正常"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {estimate.pace.fluency !== null && (
+          <p className="mt-2">答對的題目裡，有 <b>{estimate.pace.fluency}%</b> 是不用猶豫就答對的。</p>
+        )}
+        {changes.tracked >= 5 && (
+          <p className="mt-2">
+            改答案 {changes.tracked} 次：改對 {changes.wrongToRight} 次、改錯 {changes.rightToWrong} 次。
+            {changes.rightToWrong > changes.wrongToRight
+              ? "你的第一直覺比較準，沒把握時別急著改。"
+              : changes.wrongToRight > changes.rightToWrong
+                ? "檢查對你有幫助，猶豫時值得再想一下。"
+                : ""}
+          </p>
+        )}
+      </StatCard>
+
+      <StatCard title="每組題數">
+        <p>
+          目前每組約 <b>{engine.setLength.length}</b> 題。
+          {engine.setLength.basis === "fatigue"
+            ? "你的練習在這個長度之後常常變慢、正確率下滑。"
+            : engine.setLength.basis === "stamina"
+              ? "你做完整組都很穩，所以題數往上加。"
+              : "做幾組之後，系統會依你的專注時間調整。"}
+        </p>
+      </StatCard>
+
+      {tod.length >= 2 && (
+        <StatCard title="不同時段的表現">
+          <ul className="space-y-1">
+            {tod.map((r) => (
+              <li key={r.label} className="flex gap-2">
+                <span className="flex-1">{r.label}</span>
+                <span className="text-[var(--dim)]">{r.n} 題</span>
+                <span className="w-12 text-right font-semibold">{pctText(r.accuracy)}</span>
+              </li>
+            ))}
+          </ul>
+        </StatCard>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 系統怎麼運作 ---------- */
+
+function HelpScreen({ onBack }: { onBack: () => void }) {
+  const items: [string, string][] = [
+    ["每題會被評成四級", "穩（答對、速度正常、沒改答案）、不熟（答對但想很久、從錯改對、改很多次、重播多次，或快到不合理）、猜的（你按了「猜的」）、錯。"],
+    ["「慢」是跟你自己比", "每個 Part 答對 10 題後，系統以你最近的速度當基準。但基準最多放寬到一般考生的 1.3 倍，因為正式考試有時間限制。"],
+    ["切出畫面不算時間", "切到別的 App，或超過一段時間沒有任何操作，計時會暫停，不會被誤判成猶豫。"],
+    ["每題都有自己的複習日期", "錯或猜的：隔天再出（詳解只看幾秒就跳過的，當天就再出）。不熟：1–4 天後。第一次就答得很穩：直接算掌握，不再出現。曾經錯過的題目，要在不同天穩穩答對兩次才算掌握。"],
+    ["同一天重做不算學會", "剛看完詳解就重做答對，多半只是記得答案，所以不會因此移出錯題本。重練時，單題會換成同考點的新題。"],
+    ["弱點和陷阱", "系統會統計每個考點的穩定度，弱的多排、已經很穩的少排。同一種陷阱（例如詞性變化）30 天內錯 3 次以上，會自動插入特訓題。"],
+    ["每天該做多少", "依你設定的每日時間換算題數；每組的題數依你的專注時間調整：常在第 N 題後變慢，之後每組就出 N 題左右。"],
+    ["預估分數", "以每題難度和作答品質估計能力：猜對當作答錯，不熟的答對只算一部分。題目做得少、或難題做得少時，範圍會比較寬。題庫是仿真題，分數僅供參考。"],
+  ];
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 pb-10">
+      <div className="flex items-center gap-2 pt-4">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
+          <ChevronLeft size={15} /> 返回
+        </button>
+        <h1 className="text-lg font-bold">系統怎麼運作</h1>
+      </div>
+      <div className="mt-3 space-y-2">
+        {items.map(([title, body]) => (
+          <section key={title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+            <h2 className="font-semibold">{title}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ---------- App ---------- */
+
+/** Seconds per question for timed custom tests. */
+function timedSeconds(q: Question): number {
+  if (q.category === "listening") return 45;
+  if (q.category === "reading") return 60;
+  return 30;
+}
+
+/** Keeps questions of the same group next to each other (stable order). */
+function keepGroupsTogether(items: PlannedItem[]): PlannedItem[] {
+  const out: PlannedItem[] = [];
+  const done = new Set<string>();
+  for (const it of items) {
+    const g = it.q.groupId;
+    if (!g || it.q.part === 1 || it.q.part === 2) {
+      out.push(it);
+    } else if (!done.has(g)) {
+      done.add(g);
+      out.push(...items.filter((x) => x.q.groupId === g));
+    }
+  }
+  return out;
+}
 
 export function App() {
   const queryClient = useQueryClient();
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [notice, setNotice] = useState("");
   const [localCardKeys, setLocalCardKeys] = useState<Set<string>>(new Set());
+  // Events of sets just submitted, shown to the engine until the server
+  // copy arrives, so "next set" never repeats what was just answered.
+  const [pending, setPending] = useState<{ base: number; events: EventLike[] }>({ base: 0, events: [] });
   const nonceRef = useRef(0);
+  const onboardCheckedRef = useRef(false);
+  const introSavedRef = useRef(false);
 
-  // Start every screen at the top after it renders; scrolling in the click
-  // handler happens before the new screen exists, so a long reading passage
-  // would otherwise begin above the fold.
   useEffect(() => {
     window.scrollTo({ top: 0 });
     document.scrollingElement?.scrollTo({ top: 0 });
-    document
-      .querySelector<HTMLElement>("[data-generated-space-root]")
-      ?.scrollTo({ top: 0 });
+    document.querySelector<HTMLElement>("[data-generated-space-root]")?.scrollTo({ top: 0 });
   }, [screen]);
 
-  // The question bank lives in the database; load it once and populate
-  // the shared collections before any screen renders.
   const bank = useQuery({
     queryKey: ["bank"],
     queryFn: () => api.getQuestionBank({}),
@@ -3841,11 +3301,8 @@ export function App() {
     }
     return isBankLoaded();
   }, [bank.data]);
-
-  // Background media seeding: any listening clip / Part 1 photo not yet
-  // generated into blob storage is produced in batches after load, so
-  // practice rarely waits on first-use generation. No UI entry point;
-  // failures simply leave the lazy per-group path in place.
+  // Background media seeding: clips/photos not yet generated are produced
+  // in small batches after load, so practice rarely waits on generation.
   const seedStartedRef = useRef(false);
   useEffect(() => {
     if (!bank.data || seedStartedRef.current) return;
@@ -3853,8 +3310,6 @@ export function App() {
     seedStartedRef.current = true;
     void (async () => {
       try {
-        // One modest batch per load; the post-submit seed covers the
-        // bulk, and getMedia covers any group opened before its turn.
         await api.seedMedia({ limit: 8 });
         const fresh = await api.getQuestionBank({});
         applyMedia(fresh.media);
@@ -3868,56 +3323,69 @@ export function App() {
     queryKey: ["progress"],
     queryFn: () => api.getProgress({}),
   });
+  const serverEvents: EventLike[] = progress.data?.events ?? [];
+  useEffect(() => {
+    if (pending.events.length > 0 && serverEvents.length >= pending.base + pending.events.length) {
+      setPending({ base: 0, events: [] });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progress.data]);
+  const events = useMemo(
+    () => (pending.events.length > 0 ? [...serverEvents, ...pending.events] : serverEvents),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [progress.data, pending],
+  );
+  const stats = progress.data?.stats ?? [];
+  const settings = progress.data?.settings;
   const statsById = useMemo(
     () => new Map((progress.data?.stats ?? []).map((s) => [s.questionId, s])),
     [progress.data],
   );
   const estimate = useMemo(
-    () =>
-      computeEstimate(
-        progress.data?.stats ?? [],
-        progress.data?.events ?? [],
-        progress.data?.sessions ?? [],
-      ),
-    // bankReady: the ability model looks questions up in the bank.
+    () => computeEstimate(stats, events, progress.data?.sessions ?? []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [progress.data, bankReady],
+    [progress.data, events, bankReady],
+  );
+  const engine = useMemo(
+    () => buildEngine(events, stats, estimate),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [estimate],
+  );
+  const cardByKey = useMemo(
+    () => new Map((progress.data?.cards ?? []).map((c) => [c.cardKey, c])),
+    [progress.data],
   );
   const cardKeys = useMemo(() => {
-    const keys = new Set((progress.data?.cards ?? []).map((c) => c.cardKey));
+    const keys = new Set(cardByKey.keys());
     for (const k of localCardKeys) keys.add(k);
     return keys;
-  }, [progress.data, localCardKeys]);
+  }, [cardByKey, localCardKeys]);
 
-  const invalidate = () =>
-    queryClient.invalidateQueries({ queryKey: ["progress"] });
+  // First visit: ask for the goal before anything else.
+  useEffect(() => {
+    if (onboardCheckedRef.current || !progress.data || !bankReady) return;
+    onboardCheckedRef.current = true;
+    if (!progress.data.settings.onboarded && progress.data.events.length === 0) {
+      setScreen({ name: "goal", first: true });
+    }
+  }, [progress.data, bankReady]);
 
+  const invalidate = () => queryClient.invalidateQueries({ queryKey: ["progress"] });
   const record = useMutation({
-    mutationFn: (result: QuizResult) =>
-      api.recordSession({
-        mode: result.setup.mode,
-        category: result.setup.mock ? "總模擬考50題" : poolLabel(result.setup.pool),
-        durationSec: result.durationSec,
-        results: result.questions.map((q, i) => ({
-          questionId: q.id,
-          correct: result.answers[i] === q.answer,
-          responseMs: result.responseMs[i] ?? null,
-          difficultyB100: Math.round(difficultyOf(q).b * 100),
-          answerChanges: result.answerChanges[i] ?? 0,
-          audioPlays: result.audioPlays[i] ?? 0,
-        })),
-      }),
+    mutationFn: (payload: Parameters<typeof api.recordSession>[0]) => api.recordSession(payload),
     onError: () => setNotice("成績儲存失敗，進度可能沒有更新，請檢查網路後再試。"),
     onSettled: invalidate,
   });
-
   const favorite = useMutation({
-    mutationFn: (args: { questionId: string; favorite: boolean }) =>
-      api.toggleFavorite(args),
+    mutationFn: (args: { questionId: string; favorite: boolean }) => api.toggleFavorite(args),
     onError: () => setNotice("收藏儲存失敗，請再試一次。"),
     onSettled: invalidate,
   });
-
+  const flag = useMutation({
+    mutationFn: (args: { questionId: string; flagged: boolean }) => api.toggleFlag(args),
+    onError: () => setNotice("標記失敗，請再試一次。"),
+    onSettled: invalidate,
+  });
   const addCards = useMutation({
     mutationFn: (cards: CardPayload[]) => api.addCards({ cards }),
     onMutate: (cards) =>
@@ -3936,236 +3404,323 @@ export function App() {
     },
     onSettled: invalidate,
   });
-
   const gradeCard = useMutation({
     mutationFn: (args: { id: number; grade: 0 | 1 | 2 }) => api.gradeCard(args),
     onError: () => setNotice("複習進度儲存失敗，請再試一次。"),
     onSettled: invalidate,
   });
-
   const deleteCard = useMutation({
     mutationFn: (id: number) => api.deleteCard({ id }),
     onError: () => setNotice("刪除卡片失敗，請再試一次。"),
     onSettled: invalidate,
   });
-
   const clearWrong = useMutation({
     mutationFn: () => api.clearWrongBook({}),
     onError: () => setNotice("清空錯題本失敗，請再試一次。"),
     onSettled: invalidate,
   });
-
   const reset = useMutation({
     mutationFn: () => api.resetProgress({}),
-    onSuccess: () => setLocalCardKeys(new Set()),
+    onSuccess: () => {
+      setLocalCardKeys(new Set());
+      setPending({ base: 0, events: [] });
+    },
     onError: () => setNotice("重置進度失敗，請再試一次。"),
     onSettled: invalidate,
   });
+  const saveSettings = useMutation({
+    mutationFn: (args: Parameters<typeof api.saveSettings>[0]) => api.saveSettings(args),
+    onError: () => setNotice("設定儲存失敗，請再試一次。"),
+    onSettled: invalidate,
+  });
 
-  // Listening/reading sets keep each conversation/passage group together.
-  // Groups are ordered least-seen first, then longest-ago-seen, so the
-  // same conversation/passage does not keep coming back while others in
-  // the (small) grouped pool are still untouched.
-  const sortGroupsByFreshness = (groups: Question[][]): Question[][] => {
-    const seenOf = (g: Question[]) =>
-      g.reduce((n, q) => n + (statsById.get(q.id)?.seen ?? 0), 0);
-    const lastSeenOf = (g: Question[]) =>
-      Math.max(
-        0,
-        ...g.map((q) => {
-          const at = statsById.get(q.id)?.updatedAt;
-          return at ? new Date(at).getTime() : 0;
-        }),
-      );
-    return groups.sort(
-      (a, b) => seenOf(a) - seenOf(b) || lastSeenOf(a) - lastSeenOf(b),
-    );
-  };
-  // Reorder freshness-sorted groups so a set spreads real-life scenes
-  // (travel / dining / health / community...) instead of stacking
-  // business groups, while unseen groups still come first overall.
-  const orderGroupsByScene = (groups: Question[][]): Question[][] => {
-    const remaining = groups.map((g, rank) => ({ g, rank }));
-    const ordered: Question[][] = [];
-    const sceneUse = new Map<string, number>();
-    let businessGroups = 0;
-    while (remaining.length > 0) {
-      let bestIdx = 0;
-      let bestScore = -Infinity;
-      remaining.forEach(({ g, rank }, i) => {
-        const scene = g[0] ? sceneOf(g[0]) : "business";
-        const same = sceneUse.get(scene) ?? 0;
-        let score = -rank * 0.15 - same * 2 + (same === 0 ? 0.5 : 0);
-        if (
-          scene === "business" &&
-          ordered.length > 0 &&
-          businessGroups / ordered.length >= 0.34
-        ) {
-          score -= 3;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestIdx = i;
-        }
-      });
-      const picked = remaining.splice(bestIdx, 1)[0];
-      if (!picked) break;
-      ordered.push(picked.g);
-      const scene = picked.g[0] ? sceneOf(picked.g[0]) : "business";
-      sceneUse.set(scene, (sceneUse.get(scene) ?? 0) + 1);
-      if (scene === "business") businessGroups++;
-    }
-    return ordered;
-  };
-  // Grouped pools are chosen by number of groups: pick whole conversations /
-  // talks / passage sets, never a partial group.
-  const pickGroupedSet = (pool: Question[], groupCount: number): Question[] => {
-    const groups = orderGroupsByScene(sortGroupsByFreshness(shuffle(questionGroups(pool))));
-    return groups.slice(0, groupCount).flat();
-  };
+  const goHome = () => setScreen({ name: "home" });
 
-  const startQuiz = (setup: QuizSetup) => {
-    const pool = poolQuestions(setup.pool, statsById);
-    if (pool.length === 0) return;
-    let count = Math.min(setup.count, pool.length);
-    let candidates: Question[];
-    if (setup.pool === "listening" || setup.pool === "reading") {
-      candidates = pickGroupedSet(pool, setup.groupCount ?? count);
-      count = candidates.length;
-    } else if (setup.adaptive && setup.mode === "practice") {
-      // Whole pool stays available; each next question is chosen live.
-      candidates = pool;
-    } else if (setup.adaptive && setup.mode === "exam") {
-      candidates = pickFixedSet(pool, count, {
-        estimate,
-        statsById,
-        strategyOffset: strategyOffset(setup.strategy),
-      });
-    } else {
-      const shuffled = shuffle(pool);
-      const lastSeen = (q: Question) => {
-        const at = statsById.get(q.id)?.updatedAt;
-        return at ? new Date(at).getTime() : 0;
-      };
-      shuffled.sort(
-        (a, b) =>
-          (statsById.get(a.id)?.seen ?? 0) - (statsById.get(b.id)?.seen ?? 0) ||
-          lastSeen(a) - lastSeen(b),
-      );
-      candidates = shuffled.slice(0, count);
+  const startSet = (setup: QuizSetup, items: PlannedItem[]) => {
+    if (items.length === 0) {
+      setNotice("這個範圍目前沒有可以出的題目。");
+      return;
     }
     setNotice("");
     nonceRef.current += 1;
-    setScreen({
-      name: "quiz",
-      setup: { ...setup, count },
-      candidates,
-      total: count,
-      nonce: nonceRef.current,
-    });
-    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+    setScreen({ name: "quiz", setup, items: keepGroupsTogether(items), nonce: nonceRef.current });
   };
 
-  // 50-question TOEIC-style mock covering every part, scaled from the real
-  // 200-question proportions: Listening 25 (Part 1 x2, Part 2 x5, Part 3 x9,
-  // Part 4 x9) then Reading 25 (Part 5 x9, Part 6 x4, Part 7 x12).
-  // Groups stay together; unseen groups first.
-  const startMock = () => {
+  const startToday = () => {
+    const plan = dailyPlan(engine, events, {
+      dailyMinutes: settings?.dailyMinutes ?? null,
+      examDate: settings?.examDate ?? null,
+    });
+    startSet(
+      { mode: "practice", title: "今日題組", timeLimitSec: null, showReasons: true, again: { kind: "today" } },
+      buildSmartSet(engine, { size: plan.nextSetSize, scope: "all", events }),
+    );
+  };
+
+  const listItems = (qs: Question[], size: number): PlannedItem[] => {
+    const now = engine.now.getTime();
+    const sorted = qs
+      .filter((q) => !statsById.get(q.id)?.flagged)
+      .map((q) => ({ q, st: engine.states.get(q.id) }))
+      .sort((a, b) => (a.st?.dueAt ?? 0) - (b.st?.dueAt ?? 0));
+    return sorted.slice(0, size).map(({ q, st }) => ({
+      q,
+      reason: st && st.seen > 0 ? reasonForDue(st, now) : "你收藏的題目",
+    }));
+  };
+
+  const startCustom = (pool: PoolKind, size: number, mode: Mode) => {
+    let items: PlannedItem[];
+    if (pool === "wrong") {
+      items = listItems(QUESTIONS.filter((q) => statsById.get(q.id)?.inWrongBook), size);
+    } else if (pool === "fav") {
+      items = listItems(QUESTIONS.filter((q) => statsById.get(q.id)?.favorite), size);
+    } else {
+      items = buildSmartSet(engine, { size, scope: pool === "smart" ? "all" : pool, events });
+    }
+    const timeLimitSec = mode === "exam" ? items.reduce((n, it) => n + timedSeconds(it.q), 0) : null;
+    startSet(
+      {
+        mode,
+        title: `${mode === "exam" ? "限時測驗" : "練習"}・${poolLabel(pool)}`,
+        timeLimitSec,
+        showReasons: mode === "practice",
+        again: { kind: "custom", pool, size, mode },
+      },
+      items,
+    );
+  };
+
+  // TOEIC-style paper scaled from the real 200-question proportions.
+  // 50: L 25 (P1×2, P2×5, P3 3 sets, P4 3 sets) + R 25 (P5×9, P6 1 set, P7 ≈12)
+  // 200: L 100 (P1×6, P2×25, P3 13 sets, P4 10 sets) + R 100 (P5×30, P6 4 sets, P7 ≈54)
+  const startMock = (size: 50 | 200) => {
+    const full = size === 200;
+    const ctx = selectionContext(engine);
+    const fresh = (groups: Question[][]) => {
+      const seenOf = (g: Question[]) => g.reduce((n, q) => n + (engine.states.get(q.id)?.seen ?? 0), 0);
+      return orderGroupsByScene(
+        shuffle(groups.filter((g) => !g.some((q) => statsById.get(q.id)?.flagged))).sort(
+          (a, b) => seenOf(a) - seenOf(b),
+        ),
+      );
+    };
     const byPart = (part: number) =>
       LISTENING_QUESTIONS.concat(READING_QUESTIONS).filter((q) => q.part === part);
-    const pickGroups = (part: number, groupCount: number): Question[] => {
-      const groups = orderGroupsByScene(
-        sortGroupsByFreshness(shuffle(questionGroups(byPart(part)))),
-      );
-      return groups.slice(0, groupCount).flat();
-    };
-    // Part 7 groups vary in size (3-5 questions); pick a fresh-first
-    // combination that totals exactly 12, like the real proportions.
-    const pickPart7 = (): Question[] => {
-      const groups = orderGroupsByScene(
-        sortGroupsByFreshness(shuffle(questionGroups(byPart(7)))),
-      );
+    const pickGroups = (part: number, groupCount: number) =>
+      fresh(questionGroups(byPart(part))).slice(0, groupCount).flat();
+    const pickPart7 = (target: number): Question[] => {
+      const groups = fresh(questionGroups(byPart(7)));
       const picked: Question[][] = [];
       let total = 0;
       for (const g of groups) {
-        if (total + g.length <= 12) {
+        if (total + g.length <= target) {
           picked.push(g);
           total += g.length;
         }
-        if (total === 12) break;
+        if (total === target) break;
       }
-      if (total < 12) {
-        // Fill with the smallest remaining group even if it overshoots,
-        // rather than leaving the mock short.
-        const rest = groups
-          .filter((g) => !picked.includes(g))
-          .sort((a, b) => a.length - b.length);
-        if (rest[0]) picked.push(rest[0]);
+      if (total < target) {
+        const rest = groups.filter((g) => !picked.includes(g));
+        const gap = target - total;
+        // Exact fit: add one group of the missing size, or swap one picked
+        // group for a larger one; otherwise accept the smallest overshoot.
+        const exact = rest.find((g) => g.length === gap);
+        let swapped = false;
+        if (!exact) {
+          outer: for (let i = picked.length - 1; i >= 0; i--) {
+            for (const g of rest) {
+              if (g.length - (picked[i]?.length ?? 0) === gap) {
+                picked[i] = g;
+                swapped = true;
+                break outer;
+              }
+            }
+          }
+        }
+        if (exact) picked.push(exact);
+        else if (!swapped) {
+          const smallest = rest.sort((a, b) => a.length - b.length)[0];
+          if (smallest) picked.push(smallest);
+        }
       }
       return picked.flat();
     };
-    const part5: Question[] = (
-      ["vocab", "phrase", "grammar"] as Category[]
-    ).flatMap((cat) =>
+    const perCat = full ? 10 : 3;
+    const part5 = (["vocab", "phrase", "grammar"] as Category[]).flatMap((cat) =>
       pickFixedSet(
-        PART5_QUESTIONS.filter((q) => q.category === cat),
-        3,
-        { estimate, statsById, strategyOffset: 0 },
+        PART5_QUESTIONS.filter((q) => q.category === cat && !statsById.get(q.id)?.flagged),
+        perCat,
+        ctx,
       ),
     );
     const questions = [
-      ...pickGroups(1, 2),
-      ...pickGroups(2, 5),
-      ...pickGroups(3, 3),
-      ...pickGroups(4, 3),
+      ...pickGroups(1, full ? 6 : 2),
+      ...pickGroups(2, full ? 25 : 5),
+      ...pickGroups(3, full ? 13 : 3),
+      ...pickGroups(4, full ? 10 : 3),
       ...shuffle(part5),
-      ...pickGroups(6, 1),
-      ...pickPart7(),
+      ...pickGroups(6, full ? 4 : 1),
+      ...pickPart7(full ? 54 : 12),
     ];
-    setNotice("");
-    nonceRef.current += 1;
-    setScreen({
-      name: "quiz",
-      setup: {
+    startSet(
+      {
         mode: "exam",
-        pool: "smart",
-        count: questions.length,
-        adaptive: false,
-        strategy: "auto",
-        mock: true,
+        title: full ? "完整模擬考 200 題" : "模擬考 50 題",
+        mock: size,
+        timeLimitSec: full ? 120 * 60 : 40 * 60,
+        showReasons: false,
+        again: { kind: "mock", size },
       },
-      candidates: questions,
-      total: questions.length,
-      nonce: nonceRef.current,
+      questions.map((q) => ({ q, reason: "" })),
+    );
+  };
+
+  const handleFinish = (r: QuizResult) => {
+    const questions = r.items.map((i) => i.q);
+    const nowIso = new Date().toISOString();
+    const graded = questions.map((q, i) => {
+      const answer = r.answers[i] ?? null;
+      const g = gradeAnswer(q, {
+        correct: answer === q.answer,
+        responseMs: r.responseMs[i] ?? null,
+        answerChanges: r.answerChanges[i] ?? 0,
+        firstChoiceCorrect: r.firstChoice[i] === null || r.firstChoice[i] === undefined ? null : r.firstChoice[i] === q.answer,
+        guessed: r.guessed[i] ?? false,
+        audioPlays: r.audioPlays[i] ?? 0,
+        mode: r.setup.mode,
+      });
+      return { ...g, reason: answer === null ? "沒有作答" : g.reason };
     });
-    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+    const newEvents: EventLike[] = questions.map((q, i) => ({
+      questionId: q.id,
+      correct: r.answers[i] === q.answer,
+      mode: r.setup.mode,
+      responseMs: r.responseMs[i] ?? null,
+      difficultyB100: Math.round(difficultyOf(q).b * 100),
+      answerChanges: r.answerChanges[i] ?? 0,
+      audioPlays: r.audioPlays[i] ?? 0,
+      firstActionMs: r.firstActionMs[i] ?? null,
+      firstChoiceCorrect: r.firstChoice[i] === null || r.firstChoice[i] === undefined ? null : r.firstChoice[i] === q.answer,
+      chosenOption: r.answers[i] ?? null,
+      guessed: r.guessed[i] ?? false,
+      explainMs: r.explainMs[i] ?? null,
+      grade: graded[i]?.grade ?? "wrong",
+      substituteFor: r.items[i]?.substituteFor ?? null,
+      createdAt: nowIso,
+    }));
+
+    // Schedules before vs. after this set.
+    const before = engine.states;
+    const after = replayStates([...events, ...newEvents], stats);
+    const answeredIds = new Set(questions.map((q) => q.id));
+    const newlyMastered = questions
+      .filter((q) => after.get(q.id)?.mastered && !before.get(q.id)?.mastered)
+      .map((q) => q.id);
+    const touched = new Set([
+      ...answeredIds,
+      ...r.items.map((it) => it.substituteFor).filter((x): x is string => !!x),
+    ]);
+    const graduated = [...touched].filter(
+      (id) => statsById.get(id)?.inWrongBook && !belongsInWrongBook(after.get(id)),
+    );
+    const inWrongBook = questions.map((q) => belongsInWrongBook(after.get(q.id)));
+    const wrongBookUpdates = [...touched]
+      .filter((id) => !answeredIds.has(id))
+      .map((id) => ({ questionId: id, inWrongBook: belongsInWrongBook(after.get(id)) }));
+
+    // Auto review cards for anything not answered solidly.
+    const cards = questions
+      .filter((_, i) => graded[i]?.grade !== "stable")
+      .map(buildMainCard)
+      .filter((c, i, arr) => !cardKeys.has(c.cardKey) && arr.findIndex((x) => x.cardKey === c.cardKey) === i)
+      .slice(0, 60);
+    if (cards.length > 0) addCards.mutate(cards);
+
+    // Fatigue inside this set: later third slower or less accurate.
+    const timed = questions
+      .map((q, i) => ({ q, ms: r.responseMs[i] ?? null, ok: r.answers[i] === q.answer }))
+      .filter((x): x is { q: Question; ms: number; ok: boolean } => x.ms !== null);
+    let fatigue = false;
+    if (timed.length >= 12) {
+      const half = timed.slice(0, Math.floor(timed.length / 2));
+      const tail = timed.slice(Math.floor((timed.length * 2) / 3));
+      const acc = (xs: typeof timed) => xs.filter((x) => x.ok).length / xs.length;
+      const ratio = (xs: typeof timed) =>
+        xs.reduce((n, x) => n + Math.min(3, x.ms / 1000 / Math.max(1, timedSeconds(x.q))), 0) / xs.length;
+      fatigue = acc(half) - acc(tail) >= 0.15 || ratio(tail) - ratio(half) >= 0.35;
+    }
+    const nextEngine = buildEngine([...events, ...newEvents], stats, estimate);
+
+    record.mutate({
+      mode: r.setup.mode,
+      category: r.setup.title.slice(0, 30),
+      durationSec: r.durationSec,
+      results: questions.map((q, i) => ({
+        questionId: q.id,
+        correct: r.answers[i] === q.answer,
+        responseMs: r.responseMs[i] ?? null,
+        difficultyB100: Math.round(difficultyOf(q).b * 100),
+        answerChanges: r.answerChanges[i] ?? 0,
+        audioPlays: r.audioPlays[i] ?? 0,
+        firstActionMs: r.firstActionMs[i] ?? null,
+        firstChoiceCorrect: newEvents[i]?.firstChoiceCorrect ?? null,
+        chosenOption: r.answers[i] ?? null,
+        guessed: r.guessed[i] ?? false,
+        explainMs: r.explainMs[i] ?? null,
+        grade: graded[i]?.grade ?? "wrong",
+        substituteFor: r.items[i]?.substituteFor ?? null,
+        inWrongBook: inWrongBook[i] ?? false,
+      })),
+      wrongBookUpdates,
+    });
+    setPending((prev) => ({
+      base: prev.events.length > 0 ? prev.base : serverEvents.length,
+      events: [...prev.events, ...newEvents],
+    }));
+    setScreen({
+      name: "result",
+      result: {
+        ...r,
+        grades: graded.map((g) => g.grade),
+        gradeReasons: graded.map((g) => g.reason),
+        newlyMastered,
+        graduated,
+        inWrongBook,
+        cardsAdded: cards.length,
+        fatigue,
+        nextSetLength: nextEngine.setLength.length,
+      },
+    });
   };
 
-  const handleFinish = (result: QuizResult) => {
-    record.mutate(result);
-    setScreen({ name: "result", result });
-    window.scrollTo({ top: 0 });
+  const again = (setup: QuizSetup) => {
+    const a = setup.again;
+    if (a.kind === "today") startToday();
+    else if (a.kind === "mock") startMock(a.size);
+    else startCustom(a.pool, a.size, a.mode);
   };
 
-  const goHome = () => {
-    setScreen({ name: "home" });
-    window.scrollTo({ top: 0 });
-  };
-
-  const toggleFavorite = (q: Question, fav: boolean) =>
-    favorite.mutate({ questionId: q.id, favorite: fav });
+  const toggleFavorite = (q: Question, fav: boolean) => favorite.mutate({ questionId: q.id, favorite: fav });
+  const toggleFlag = (q: Question, flagged: boolean) => flag.mutate({ questionId: q.id, flagged });
   const handleAddCards = (cards: CardPayload[]) => {
     if (cards.length > 0) addCards.mutate(cards);
+  };
+  const removeCard = (cardKey: string) => {
+    const card = cardByKey.get(cardKey);
+    setLocalCardKeys((prev) => {
+      const next = new Set(prev);
+      next.delete(cardKey);
+      return next;
+    });
+    if (card) deleteCard.mutate(card.id);
   };
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
       {notice && (
-        <div
-          role="status"
-          className="mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-3xl items-center gap-2 rounded-xl bg-[var(--red-bg)] px-4 py-2.5 text-sm text-[var(--red)]"
-        >
+        <div role="status" className="mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-3xl items-center gap-2 rounded-xl bg-[var(--red-bg)] px-4 py-2.5 text-sm text-[var(--red)]">
           <span className="flex-1">{notice}</span>
           <button type="button" aria-label="關閉通知" onClick={() => setNotice("")}>
             <X size={16} />
@@ -4176,12 +3731,7 @@ export function App() {
         bank.isError ? (
           <div className="px-4 py-16 text-center">
             <p className="text-[var(--red)]">題庫載入失敗，請檢查網路後再試一次。</p>
-            <button
-              type="button"
-              onClick={() => void bank.refetch()}
-              aria-label="重新載入題庫"
-              className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)]"
-            >
+            <button type="button" onClick={() => void bank.refetch()} className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)]">
               重新載入
             </button>
           </div>
@@ -4194,64 +3744,74 @@ export function App() {
         <HomeScreen
           progress={progress.data}
           estimate={estimate}
-          onStart={startQuiz}
-          onStartMock={startMock}
-          onBrowse={() => setScreen({ name: "browse" })}
-          onReview={(tab) => setScreen({ name: "review", tab })}
+          engine={engine}
+          onStartToday={startToday}
           onCards={() => setScreen({ name: "cards" })}
+          onReview={(tab) => setScreen({ name: "review", tab })}
+          onCustom={() => setScreen({ name: "custom" })}
+          onMock={startMock}
+          onBrowse={() => setScreen({ name: "browse" })}
+          onStats={() => setScreen({ name: "stats" })}
+          onGoal={() => setScreen({ name: "goal", first: false })}
+          onHelp={() => setScreen({ name: "help" })}
           onReset={() => reset.mutate()}
         />
+      ) : screen.name === "goal" ? (
+        <GoalScreen
+          settings={settings}
+          first={screen.first}
+          onSave={(s) => {
+            saveSettings.mutate({ ...s, onboarded: true });
+            goHome();
+          }}
+          onBack={goHome}
+        />
+      ) : screen.name === "custom" ? (
+        <CustomScreen statsById={statsById} onStart={startCustom} onBack={goHome} />
+      ) : screen.name === "stats" ? (
+        <StatsScreen progress={progress.data} estimate={estimate} engine={engine} onHelp={() => setScreen({ name: "help" })} onBack={goHome} />
+      ) : screen.name === "help" ? (
+        <HelpScreen onBack={goHome} />
       ) : screen.name === "quiz" ? (
         <QuizScreen
           key={screen.nonce}
           setup={screen.setup}
-          candidates={screen.candidates}
-          total={screen.total}
-          estimate={estimate}
+          items={screen.items}
           statsById={statsById}
           cardKeys={cardKeys}
+          showListeningIntro={!(settings?.seenListeningIntro ?? false)}
+          onListeningIntroSeen={() => {
+            if (introSavedRef.current) return;
+            introSavedRef.current = true;
+            saveSettings.mutate({ seenListeningIntro: true });
+          }}
           onAddCards={handleAddCards}
+          onRemoveCard={removeCard}
           onToggleFavorite={toggleFavorite}
+          onToggleFlag={toggleFlag}
           onFinish={handleFinish}
           onQuit={goHome}
         />
       ) : screen.name === "result" ? (
         <ResultScreen
           result={screen.result}
-          estimate={estimate}
           statsById={statsById}
           cardKeys={cardKeys}
           onAddCards={handleAddCards}
+          onRemoveCard={removeCard}
           onToggleFavorite={toggleFavorite}
-          onRetryWrong={(wrong) => {
-            nonceRef.current += 1;
-            setScreen({
-              name: "quiz",
-              setup: {
-                mode: "practice",
-                pool: "wrong",
-                count: wrong.length,
-                adaptive: true,
-                strategy: "auto",
-              },
-              candidates: wrong,
-              total: wrong.length,
-              nonce: nonceRef.current,
-            });
-            window.scrollTo({ top: 0 });
-          }}
-          onAgain={() => (screen.result.setup.mock ? startMock() : startQuiz(screen.result.setup))}
+          onToggleFlag={toggleFlag}
+          onRetry={(missed) =>
+            startSet(
+              { mode: "practice", title: "再練一次", timeLimitSec: null, showReasons: true, again: screen.result.setup.again },
+              buildRetrySet(engine, missed, new Set(screen.result.items.map((i) => i.q.id))),
+            )
+          }
+          onAgain={() => again(screen.result.setup)}
           onHome={goHome}
-          onCards={() => setScreen({ name: "cards" })}
         />
       ) : screen.name === "browse" ? (
-        <BrowseScreen
-          statsById={statsById}
-          cardKeys={cardKeys}
-          onAddCards={handleAddCards}
-          onToggleFavorite={toggleFavorite}
-          onBack={goHome}
-        />
+        <BrowseScreen statsById={statsById} cardKeys={cardKeys} onAddCards={handleAddCards} onToggleFavorite={toggleFavorite} onBack={goHome} />
       ) : screen.name === "cards" ? (
         <CardsScreen
           cards={progress.data?.cards ?? []}
@@ -4266,7 +3826,7 @@ export function App() {
           cardKeys={cardKeys}
           onAddCards={handleAddCards}
           onToggleFavorite={toggleFavorite}
-          onStartQuiz={startQuiz}
+          onStart={(pool) => startCustom(pool, 20, "practice")}
           onClearWrong={() => clearWrong.mutate()}
           onBack={goHome}
         />

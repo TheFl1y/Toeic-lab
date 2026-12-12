@@ -16,6 +16,8 @@ export const questionStats = sqliteTable("question_stats", {
   favorite: integer("favorite").notNull().default(0),
   inWrongBook: integer("in_wrong_book").notNull().default(0),
   lastCorrect: integer("last_correct"),
+  // User marked this item as suspicious (wrong key, unclear explanation).
+  flagged: integer("flagged").notNull().default(0),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
@@ -47,6 +49,21 @@ export const answerEvents = sqliteTable("answer_events", {
   // and how many times the listening audio was played. Null on old rows.
   answerChanges: integer("answer_changes"),
   audioPlays: integer("audio_plays"),
+  // Richer process signals (migration 0006). Null on older rows.
+  // response_ms is active time to the final choice (hidden / idle time
+  // excluded); first_action_ms is active time to the first choice.
+  firstActionMs: integer("first_action_ms"),
+  // Whether the first choice was already the correct one (change direction).
+  firstChoiceCorrect: integer("first_choice_correct"),
+  chosenOption: integer("chosen_option"),
+  // User tapped "猜的" for this answer.
+  guessed: integer("guessed"),
+  // Time spent on the explanation after the answer was revealed.
+  explainMs: integer("explain_ms"),
+  // Answer grade at answer time: stable / shaky / guess / wrong.
+  grade: text("grade"),
+  // When a same-topic sibling replaced a due question, the original id.
+  substituteFor: text("substitute_for"),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
@@ -72,6 +89,15 @@ export const reviewCards = sqliteTable("review_cards", {
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Study settings: target score, exam date, daily minutes, onboarding flag.
+export const settings = sqliteTable("settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
