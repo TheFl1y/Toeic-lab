@@ -43,6 +43,13 @@
       "when": 1797150000000,
       "tag": "0006_mastery_signals_and_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797160000000,
+      "tag": "0007_causes_lookups_card_links",
+      "breakpoints": true
     }
   ]
 }

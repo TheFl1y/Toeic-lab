@@ -49,6 +49,10 @@ export interface EventLike {
   explainMs?: number | null;
   grade?: Grade | null;
   substituteFor?: string | null;
+  id?: number;
+  cause?: string | null;
+  causeConfidence?: string | null;
+  causeOverride?: string | null;
   createdAt: string;
 }
 
@@ -932,6 +936,8 @@ export interface AnswerSignals {
   guessed?: boolean | null;
   audioPlays?: number | null;
   mode?: string;
+  /** A word in this question's passage was looked up before answering. */
+  lookedUp?: boolean;
 }
 
 export function gradeAnswer(
@@ -940,6 +946,7 @@ export function gradeAnswer(
 ): { grade: Grade; reason: string | null } {
   if (!a.correct) return { grade: "wrong", reason: null };
   if (a.guessed) return { grade: "guess", reason: "你標記為猜的" };
+  if (a.lookedUp) return { grade: "shaky", reason: "查了單字才答對" };
   const budget = paceBudgetSec(q);
   const sec =
     a.responseMs !== null && a.responseMs >= 800 && a.responseMs <= 900000

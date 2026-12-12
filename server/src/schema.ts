@@ -64,6 +64,12 @@ export const answerEvents = sqliteTable("answer_events", {
   grade: text("grade"),
   // When a same-topic sibling replaced a due question, the original id.
   substituteFor: text("substitute_for"),
+  // Why a miss happened (migration 0007): the engine's guess, its
+  // confidence, and the user's correction when they changed it.
+  // Values: time / trap / concept / vocab / misread / careless / unknown.
+  cause: text("cause"),
+  causeConfidence: text("cause_confidence"),
+  causeOverride: text("cause_override"),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
@@ -86,10 +92,25 @@ export const reviewCards = sqliteTable("review_cards", {
   dueAt: integer("due_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
+  // Last review result (0 forgot / 1 fuzzy / 2 remembered) and when, so a
+  // forgotten card can pull its source question forward (migration 0007).
+  lastGrade: integer("last_grade"),
+  lastReviewedAt: integer("last_reviewed_at", { mode: "timestamp_ms" }),
   createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// Words the user tapped in a passage to look up (migration 0007). Used as
+// evidence for vocabulary gaps and to bring those words back in later sets.
+export const wordLookups = sqliteTable("word_lookups", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  word: text("word").notNull(),
+  questionId: text("question_id"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
     .notNull()
     .$defaultFn(() => new Date()),
 });

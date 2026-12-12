@@ -4,7 +4,7 @@ import {
   type ActionsModule,
   type Ctx,
 } from "@hatch/space-sdk";
-import { asc, desc, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, ne, sql } from "drizzle-orm";
 import { mediaPrivileged } from "@space/privileged";
 import * as schema from "./schema";
 
@@ -30,7 +30,10 @@ const sessionSchema = z.object({
   createdAt: z.string(),
 });
 
+const causeEnum = z.enum(["time", "trap", "concept", "vocab", "misread", "careless", "unknown"]);
+
 const eventSchema = z.object({
+  id: z.number(),
   questionId: z.string(),
   correct: z.boolean(),
   mode: z.string(),
@@ -45,6 +48,9 @@ const eventSchema = z.object({
   explainMs: z.number().nullable(),
   grade: z.enum(["stable", "shaky", "guess", "wrong"]).nullable(),
   substituteFor: z.string().nullable(),
+  cause: causeEnum.nullable(),
+  causeConfidence: z.enum(["high", "low"]).nullable(),
+  causeOverride: causeEnum.nullable(),
   createdAt: z.string(),
 });
 
@@ -54,6 +60,8 @@ const settingsSchema = z.object({
   dailyMinutes: z.number().nullable(),
   onboarded: z.boolean(),
   seenListeningIntro: z.boolean(),
+  /** When the user last answered a daily-goal adjustment suggestion. */
+  goalNudgeAt: z.string().nullable(),
 });
 
 const SETTING_KEYS = [
@@ -62,6 +70,7 @@ const SETTING_KEYS = [
   "dailyMinutes",
   "onboarded",
   "seenListeningIntro",
+  "goalNudgeAt",
 ] as const;
 
 const gradeEnum = z.enum(["stable", "shaky", "guess", "wrong"]);
@@ -80,6 +89,8 @@ const cardSchema = z.object({
   reps: z.number(),
   lapses: z.number(),
   dueAt: z.string(),
+  lastGrade: z.number().nullable(),
+  lastReviewedAt: z.string().nullable(),
   createdAt: z.string(),
 });
 
@@ -99,6 +110,8 @@ function serializeCard(c: CardRow) {
     reps: c.reps,
     lapses: c.lapses,
     dueAt: c.dueAt.toISOString(),
+    lastGrade: c.lastGrade ?? null,
+    lastReviewedAt: c.lastReviewedAt ? c.lastReviewedAt.toISOString() : null,
     createdAt: c.createdAt.toISOString(),
   };
 }
@@ -458,6 +471,7 @@ export const Actions = {
       events: z.array(eventSchema),
       cards: z.array(cardSchema),
       settings: settingsSchema,
+      lookups: z.array(z.object({ word: z.string(), questionId: z.string().nullable(), createdAt: z.string() })),
     }),
     async handler(ctx) {
       const db = ctx.db<typeof schema>();
@@ -477,6 +491,11 @@ export const Actions = {
         .from(schema.reviewCards)
         .orderBy(schema.reviewCards.dueAt);
       const settingRows = await db.select().from(schema.settings);
+      const lookupRows = await db
+        .select()
+        .from(schema.wordLookups)
+        .orderBy(desc(schema.wordLookups.id))
+        .limit(3000);
       const kv = new Map<string, string>(
         settingRows.map((r: { key: string; value: string }) => [r.key, r.value]),
       );
@@ -508,6 +527,7 @@ export const Actions = {
         })),
         // Oldest first so the client model can read them chronologically.
         events: events.reverse().map((e) => ({
+          id: e.id,
           questionId: e.questionId,
           correct: e.correct === 1,
           mode: e.mode,
@@ -522,6 +542,9 @@ export const Actions = {
           explainMs: e.explainMs ?? null,
           grade: gradeEnum.safeParse(e.grade).success ? e.grade : null,
           substituteFor: e.substituteFor ?? null,
+          cause: causeEnum.safeParse(e.cause).success ? e.cause : null,
+          causeConfidence: e.causeConfidence === "high" || e.causeConfidence === "low" ? e.causeConfidence : null,
+          causeOverride: causeEnum.safeParse(e.causeOverride).success ? e.causeOverride : null,
           createdAt: e.createdAt.toISOString(),
         })),
         cards: cards.map(serializeCard),
@@ -531,7 +554,13 @@ export const Actions = {
           dailyMinutes: num("dailyMinutes"),
           onboarded: kv.get("onboarded") === "1",
           seenListeningIntro: kv.get("seenListeningIntro") === "1",
+          goalNudgeAt: kv.get("goalNudgeAt") || null,
         },
+        lookups: lookupRows.reverse().map((l: { word: string; questionId: string | null; createdAt: Date }) => ({
+          word: l.word,
+          questionId: l.questionId,
+          createdAt: l.createdAt.toISOString(),
+        })),
       };
     },
   }),
@@ -561,6 +590,9 @@ export const Actions = {
             substituteFor: z.string().min(1).max(10).nullable().optional(),
             // Wrong-book membership after this answer (mastery engine).
             inWrongBook: z.boolean().optional(),
+            // Engine's guess at why a miss happened.
+            cause: causeEnum.optional(),
+            causeConfidence: z.enum(["high", "low"]).optional(),
           }),
         )
         .min(1)
@@ -571,12 +603,18 @@ export const Actions = {
         .array(z.object({ questionId: z.string().min(1).max(10), inWrongBook: z.boolean() }))
         .max(200)
         .optional(),
+      // Words looked up in passages during this set.
+      lookups: z
+        .array(z.object({ word: z.string().min(1).max(40), questionId: z.string().min(1).max(10).nullable() }))
+        .max(200)
+        .optional(),
     }),
-    response: z.object({ ok: z.boolean(), correctCount: z.number() }),
+    response: z.object({ ok: z.boolean(), correctCount: z.number(), eventIds: z.array(z.number()) }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
       const now = new Date();
       const correctCount = args.results.filter((r) => r.correct).length;
+      const eventIds: number[] = [];
       for (const r of args.results) {
         const wrongBook = (r.inWrongBook ?? !r.correct) ? 1 : 0;
         await db
@@ -602,7 +640,7 @@ export const Actions = {
               updatedAt: now,
             },
           });
-        await db.insert(schema.answerEvents).values({
+        const inserted = await db.insert(schema.answerEvents).values({
           questionId: r.questionId,
           correct: r.correct ? 1 : 0,
           mode: args.mode,
@@ -622,6 +660,24 @@ export const Actions = {
           explainMs: r.explainMs ?? null,
           grade: r.grade ?? null,
           substituteFor: r.substituteFor ?? null,
+          cause: r.cause ?? null,
+          causeConfidence: r.causeConfidence ?? null,
+          createdAt: now,
+        }).returning({ id: schema.answerEvents.id });
+        eventIds.push(inserted[0]?.id ?? 0);
+        // A miss, guess or hesitant answer makes this question's review
+        // card due now, so the card and the question reinforce each other.
+        if (r.grade && r.grade !== "stable") {
+          await db
+            .update(schema.reviewCards)
+            .set({ dueAt: now })
+            .where(and(eq(schema.reviewCards.questionId, r.questionId), gt(schema.reviewCards.dueAt, now)));
+        }
+      }
+      for (const l of args.lookups ?? []) {
+        await db.insert(schema.wordLookups).values({
+          word: l.word.toLowerCase(),
+          questionId: l.questionId,
           createdAt: now,
         });
       }
@@ -640,7 +696,7 @@ export const Actions = {
         createdAt: now,
       });
       ctx.invalidateQueries();
-      return { ok: true, correctCount };
+      return { ok: true, correctCount, eventIds };
     },
   }),
 
@@ -670,6 +726,22 @@ export const Actions = {
           target: schema.questionStats.questionId,
           set: { favorite: args.favorite ? 1 : 0, updatedAt: now },
         });
+      ctx.invalidateQueries();
+      return { ok: true };
+    },
+  }),
+
+  setCause: defineAction({
+    description:
+      "Records the user's correction of why a missed answer happened (or clears it with null); the engine learns from these corrections.",
+    request: z.object({ eventId: z.number().int().positive(), cause: causeEnum.nullable() }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      await db
+        .update(schema.answerEvents)
+        .set({ causeOverride: args.cause })
+        .where(eq(schema.answerEvents.id, args.eventId));
       ctx.invalidateQueries();
       return { ok: true };
     },
@@ -721,6 +793,7 @@ export const Actions = {
       dailyMinutes: z.number().int().min(5).max(240).nullable().optional(),
       onboarded: z.boolean().optional(),
       seenListeningIntro: z.boolean().optional(),
+      goalNudgeAt: z.string().max(40).nullable().optional(),
     }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
@@ -860,7 +933,7 @@ export const Actions = {
       const dueAt = new Date(now.getTime() + intervalDays * 24 * 60 * 60 * 1000);
       await db
         .update(schema.reviewCards)
-        .set({ ease, intervalDays, reps, lapses, dueAt, updatedAt: now })
+        .set({ ease, intervalDays, reps, lapses, dueAt, lastGrade: args.grade, lastReviewedAt: now, updatedAt: now })
         .where(eq(schema.reviewCards.id, args.id));
       ctx.invalidateQueries();
       return { ok: true, dueAt: dueAt.toISOString(), intervalDays };
@@ -890,6 +963,7 @@ export const Actions = {
       await db.delete(schema.sessions);
       await db.delete(schema.answerEvents);
       await db.delete(schema.reviewCards);
+      await db.delete(schema.wordLookups);
       ctx.invalidateQueries();
       return { ok: true };
     },

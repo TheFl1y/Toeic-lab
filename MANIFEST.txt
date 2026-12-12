@@ -19,6 +19,7 @@ drizzle/0003_review_cards_and_answer_events.sql
 drizzle/0004_answer_events_hesitation_signals.sql
 drizzle/0005_question_bank_tables_and_seed.sql
 drizzle/0006_mastery_signals_and_settings.sql
+drizzle/0007_causes_lookups_card_links.sql
 drizzle/meta/_journal.json
 package.json
 server/src/actions.ts

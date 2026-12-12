@@ -135,9 +135,16 @@ export function applyGrade(
 }
 
 /** Replays the full history into per-question states. */
+export interface CardLike {
+  questionId: string;
+  lastGrade?: number | null;
+  lastReviewedAt?: string | null;
+}
+
 export function replayStates(
   events: EventLike[],
   stats: StatLike[],
+  cards: CardLike[] = [],
 ): Map<string, QState> {
   const states = new Map<string, QState>();
   const get = (id: string) => {
@@ -181,6 +188,14 @@ export function replayStates(
       st.intervalDays = 1;
     }
     st.dueAt = at + st.intervalDays * DAY;
+  }
+  // A review card marked "forgot" after the question was last answered
+  // pulls the question forward (a mastered one gets an early spot check).
+  for (const c of cards) {
+    if (c.lastGrade !== 0 || !c.lastReviewedAt) continue;
+    const st = states.get(c.questionId);
+    const at = new Date(c.lastReviewedAt).getTime();
+    if (st && at > st.lastAt) st.dueAt = Math.min(st.dueAt, at);
   }
   return states;
 }
@@ -545,6 +560,9 @@ export function weeklyTrend(events: EventLike[], now: Date): WeeklyRow[] {
 
 export interface Engine {
   now: Date;
+  lookups: LookupLike[];
+  calibration: Map<Cause, Cause>;
+  target: number | null;
   states: Map<string, QState>;
   topics: Map<string, TopicMastery>;
   graduated: Set<string>;
@@ -559,11 +577,15 @@ export function buildEngine(
   stats: (StatLike & { flagged?: boolean })[],
   estimate: Estimate,
   now: Date = new Date(),
+  extra: { cards?: CardLike[]; lookups?: LookupLike[]; target?: number | null } = {},
 ): Engine {
   const topics = topicMastery(events, now);
   return {
     now,
-    states: replayStates(events, stats),
+    lookups: extra.lookups ?? [],
+    calibration: causeCalibration(events),
+    target: extra.target ?? null,
+    states: replayStates(events, stats, extra.cards ?? []),
     topics,
     graduated: graduatedTopics(topics),
     traps: trapStats(events, now),
@@ -716,6 +738,11 @@ export function siblingFor(
  *  nudged toward categories that did not improve this week. */
 export function planMix(engine: Engine, weekly: WeeklyRow[]): Record<Category, number> {
   const raw = { ...engine.estimate.desiredMix };
+  const gain = gainWeights(engine);
+  if (gain) {
+    const gsum = Object.values(gain).reduce((a, b) => a + b, 0) || 1;
+    for (const c of Object.keys(raw) as Category[]) raw[c] = 0.5 * raw[c] + 0.5 * (gain[c] / gsum);
+  }
   for (const w of weekly) {
     if (w.thisWeek !== null && w.lastWeek !== null && w.thisWeek - w.lastWeek <= 0) {
       raw[w.category] *= 1.15;
@@ -732,6 +759,9 @@ export interface SmartSetOptions {
   /** Which material may appear. */
   scope: "all" | "part5" | Category;
   events: EventLike[];
+  phase?: Phase;
+  /** Coming back after a break: easier new items first. */
+  warmup?: boolean;
 }
 
 /**
@@ -772,7 +802,8 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     .map((st) => ({ st, q: QUESTION_BY_ID.get(st.id) }))
     .filter((r): r is { st: QState; q: Question } => !!r.q && inScope(r.q) && !isFlagged(engine, r.q.id))
     .sort((a, b) => priority(b.st) - priority(a.st));
-  const dueCap = Math.ceil(size * 0.4);
+  const phase = opts.phase ?? "none";
+  const dueCap = Math.ceil(size * PHASE_INFO[phase].dueShare);
   for (const { st, q } of due) {
     if (count() >= dueCap || used.has(q.id)) continue;
     if ((q.part ?? 5) === 5) {
@@ -800,7 +831,7 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
   }
 
   // 2. Trap drill.
-  const trap = allowPart5 && size >= 10 ? engine.traps.find((t) => t.active) : undefined;
+  const trap = allowPart5 && size >= 10 && phase !== "taper" ? engine.traps.find((t) => t.active) : undefined;
   if (trap) {
     const target = engine.estimate.targetB;
     const pool = PART5_QUESTIONS.filter(
@@ -817,6 +848,57 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     for (const q of shuffled(pool.slice(0, 12)).slice(0, 4)) {
       used.add(q.id);
       items.push({ q, reason: `${TRAP_LABELS[trap.type]}最近錯了 ${trap.misses} 次・特訓` });
+    }
+  }
+
+  // 2b. Follow-ups chosen by why recent answers were missed.
+  if (phase !== "taper" && allowPart5) {
+    const since = now - 14 * DAY;
+    const recent = opts.events.filter((e) => !e.correct && new Date(e.createdAt).getTime() >= since);
+    const unseenP5 = (q: Question) =>
+      (q.part ?? 5) === 5 && inScope(q) && !used.has(q.id) && !isFlagged(engine, q.id) &&
+      (engine.states.get(q.id)?.seen ?? 0) === 0;
+    const take = (pool: Question[], n: number, reason: (q: Question) => string) => {
+      for (const q of shuffled(pool).slice(0, n)) {
+        if (count() >= size) break;
+        used.add(q.id);
+        items.push({ q, reason: reason(q) });
+      }
+    };
+    // Concept gaps: a few fresh items on the topics missed for that reason.
+    const conceptTopics = new Map<string, number>();
+    for (const e of recent) {
+      if (effectiveCause(e) !== "concept") continue;
+      const q = QUESTION_BY_ID.get(e.questionId);
+      if (q && (q.part ?? 5) === 5) conceptTopics.set(`${q.category}:${q.topic}`, (conceptTopics.get(`${q.category}:${q.topic}`) ?? 0) + 1);
+    }
+    const topConcept = [...conceptTopics.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    for (const [key] of topConcept) {
+      take(PART5_QUESTIONS.filter((q) => unseenP5(q) && `${q.category}:${q.topic}` === key), 2, (q) => `觀念補強：${q.topic}`);
+    }
+    // Vocabulary: bring looked-up / missed words back in other questions.
+    const words = new Set<string>();
+    for (const l of engine.lookups) if (now - new Date(l.createdAt).getTime() < 30 * DAY) words.add(l.word.toLowerCase());
+    for (const e of recent) {
+      if (effectiveCause(e) !== "vocab") continue;
+      const q = QUESTION_BY_ID.get(e.questionId);
+      const w = q ? (q.options[q.answer] ?? "").toLowerCase() : "";
+      if (/^[a-z-]+$/.test(w)) words.add(w);
+    }
+    const hasWord = (q: Question, w: string) =>
+      new RegExp(`\\b${w}\\b`, "i").test(`${q.stem} ${q.options.join(" ")}`);
+    let vocabAdded = 0;
+    for (const w of shuffled([...words])) {
+      if (vocabAdded >= 3) break;
+      const hit = PART5_QUESTIONS.find((q) => unseenP5(q) && hasWord(q, w));
+      if (hit) {
+        take([hit], 1, () => `再見一次「${w}」`);
+        vocabAdded++;
+      }
+    }
+    // Misreading: practise reading the whole stem before answering.
+    if (recent.filter((e) => effectiveCause(e) === "misread").length >= 3) {
+      take(PART5_QUESTIONS.filter((q) => unseenP5(q) && q.stem.split(/\s+/).length >= 18), 2, () => "長句練習：讀完整句再作答");
     }
   }
 
@@ -886,8 +968,12 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
 
     if (allowPart5) {
       const ctx = selectionContext(engine);
+      if (opts.warmup) ctx.estimate = { ...engine.estimate, targetB: engine.estimate.targetB - 0.5 };
       const pool = PART5_QUESTIONS.filter(
-        (q) => inScope(q) && !used.has(q.id) && !isFlagged(engine, q.id),
+        (q) =>
+          inScope(q) && !used.has(q.id) && !isFlagged(engine, q.id) &&
+          // Sprint / taper: no new topics, only ones already practised.
+          (phase !== "sprint" && phase !== "taper" ? true : engine.topics.has(`${q.category}:${q.topic}`)),
       );
       const counts: Record<Category, number> = { vocab: 0, phrase: 0, grammar: 0, listening: 0, reading: 0 };
       const picked: Question[] = items.map((i) => i.q).filter((q) => (q.part ?? 5) === 5);
@@ -896,7 +982,7 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
       while (count() < size) {
         const rest = pool.filter((q) => !used.has(q.id));
         const offset = slotOffsets[count() % slotOffsets.length] ?? 0;
-        const next = pickNext(rest, ctx, engine.estimate.targetB + offset, counts, picked.length, picked);
+        const next = pickNext(rest, ctx, ctx.estimate.targetB + offset, counts, picked.length, picked);
         if (!next) break;
         used.add(next.id);
         picked.push(next);
@@ -910,7 +996,9 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
               : reasonForDue(st, now)
             : weak && weak.n >= 5 && weak.mastery < 0.6
               ? `新題・弱點考點：${next.topic}`
-              : "新題";
+              : opts.warmup
+                ? "暖身題"
+                : "新題";
         items.push({ q: next, reason });
       }
     }
@@ -960,6 +1048,10 @@ export function buildRetrySet(
 /* ------------------------------------------------------------------ */
 
 export interface DailyPlan {
+  phase: Phase;
+  warmup: boolean;
+  /** Days since the last practice when coming back from a break. */
+  breakDays: number | null;
   targetQuestions: number;
   doneToday: number;
   remaining: number;
@@ -976,31 +1068,342 @@ export function dailyPlan(
   settings: { dailyMinutes: number | null; examDate: string | null },
 ): DailyPlan {
   const minutes = settings.dailyMinutes ?? 20;
-  // ~45 s per question including reading the explanation.
-  const targetQuestions = Math.max(8, Math.round((minutes * 60) / 45));
+  const daysLeftNow = daysUntil(settings.examDate, engine.now);
+  const phase = phaseOf(daysLeftNow);
+  // ~45 s per question including reading the explanation; lighter in the
+  // last days before the exam.
+  const base = Math.max(8, Math.round((minutes * 60) / 45));
+  const targetQuestions = phase === "taper" ? Math.max(8, Math.round(base / 2)) : base;
   const today = dayKey(engine.now);
   const doneToday = events.filter((e) => dayKey(new Date(e.createdAt)) === today).length;
   const remaining = Math.max(0, targetQuestions - doneToday);
-  const setLen = engine.setLength.length;
-  let daysLeft: number | null = null;
-  if (settings.examDate) {
-    const [y, m, d] = settings.examDate.split("-").map(Number);
-    if (y && m && d) {
-      const exam = new Date(y, m - 1, d).getTime();
-      const start = new Date(
-        engine.now.getFullYear(),
-        engine.now.getMonth(),
-        engine.now.getDate(),
-      ).getTime();
-      daysLeft = Math.round((exam - start) / DAY);
-    }
-  }
+  const breakDays = daysSinceLastPractice(events, engine.now);
+  const warmup = doneToday === 0 && breakDays !== null && breakDays >= 3;
+  const setLen = warmup ? Math.max(8, Math.round(engine.setLength.length * 0.7)) : engine.setLength.length;
+  const daysLeft = daysLeftNow;
   return {
+    phase,
+    warmup,
+    breakDays: warmup ? breakDays : null,
     targetQuestions,
     doneToday,
     remaining,
     nextSetSize: remaining > 0 ? Math.min(setLen, Math.max(8, remaining)) : setLen,
     complete: remaining === 0,
     daysLeft,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Why a miss happened                                                  */
+/* ------------------------------------------------------------------ */
+
+export type Cause = "time" | "trap" | "concept" | "vocab" | "misread" | "careless" | "unknown";
+
+export const CAUSE_LABELS: Record<Cause, string> = {
+  time: "時間不夠",
+  trap: "被陷阱騙",
+  concept: "觀念不懂",
+  vocab: "單字不熟",
+  misread: "看錯題意",
+  careless: "粗心",
+  unknown: "原因不明",
+};
+
+export const CAUSE_ORDER: Cause[] = ["concept", "vocab", "trap", "misread", "careless", "time"];
+
+export interface CauseVerdict {
+  cause: Cause;
+  confidence: "high" | "low";
+  detail: string;
+}
+
+export interface LookupLike {
+  word: string;
+  questionId: string | null;
+  createdAt: string;
+}
+
+export interface CauseContext {
+  mode: string;
+  timedOut: boolean;
+  /** 0..1 position of the question in the set. */
+  position: number;
+  /** Words looked up for this question (or its passage) before answering. */
+  lookedUp: string[];
+  topics: Map<string, TopicMastery>;
+  /** Misses on the same topic in the last 14 days (before this set). */
+  recentTopicMisses: number;
+  calibration: Map<Cause, Cause>;
+}
+
+const INFERENCE_TOPIC = /NOT|推論|言外之意|意圖|主旨/;
+
+/**
+ * The engine's guess at why an answer was missed, from signals already
+ * recorded: time pressure, the kind of distractor chosen, topic history,
+ * reading time vs. stem length, and looked-up words. Low-confidence
+ * guesses are shown as "可能是…" and the user can correct them; repeated
+ * corrections retrain the mapping (see causeCalibration).
+ */
+export function causeFor(
+  q: Question,
+  a: { answer: number | null; responseMs: number | null; firstActionMs: number | null },
+  ctx: CauseContext,
+): CauseVerdict | null {
+  if (a.answer === q.answer) return null;
+  const verdict = rawCause(q, a, ctx);
+  const remap = ctx.calibration.get(verdict.cause);
+  if (remap && remap !== verdict.cause && verdict.cause !== "time") {
+    return { cause: remap, confidence: "low", detail: `依你過去的修正，這類錯誤多半是${CAUSE_LABELS[remap]}` };
+  }
+  return verdict;
+}
+
+function rawCause(
+  q: Question,
+  a: { answer: number | null; responseMs: number | null; firstActionMs: number | null },
+  ctx: CauseContext,
+): CauseVerdict {
+  const budget = paceBudgetSec(q);
+  const sec = a.responseMs !== null && a.responseMs >= 300 ? a.responseMs / 1000 : null;
+  const ratio = sec === null ? null : sec / budget;
+  if (a.answer === null) {
+    return ctx.timedOut
+      ? { cause: "time", confidence: "high", detail: "時間到了還沒作答" }
+      : { cause: "unknown", confidence: "low", detail: "沒有作答" };
+  }
+  if (ctx.mode === "exam" && ctx.timedOut && ctx.position >= 0.85 && ratio !== null && ratio < 0.35) {
+    return { cause: "time", confidence: "high", detail: `最後趕著作答，只用了 ${Math.round(sec ?? 0)} 秒` };
+  }
+  // A looked-up word that appears in this question (stem or options) is
+  // strong evidence; one elsewhere in the passage is only a hint.
+  const qText = `${q.stem} ${q.options.join(" ")}`.toLowerCase();
+  const inQuestion = ctx.lookedUp.filter((w) => new RegExp(`\\b${w.toLowerCase()}\\b`).test(qText));
+  if (inQuestion.length > 0) {
+    return { cause: "vocab", confidence: "high", detail: `作答時查了「${inQuestion.slice(0, 2).join("、")}」` };
+  }
+  const chosen = q.options[a.answer] ?? "";
+  const trap = trapTypeOf(q, a.answer);
+  if (trap === "wordForm" || trap === "lookalike") {
+    const what = trap === "wordForm" ? `同字根的「${chosen}」，詞性不對` : `拼字相近的「${chosen}」`;
+    return { cause: "trap", confidence: ratio !== null && ratio < 1 ? "high" : "low", detail: `選了${what}` };
+  }
+  const tm = ctx.topics.get(`${q.category}:${q.topic}`);
+  if ((tm && tm.n >= 4 && tm.mastery < 0.5) || ctx.recentTopicMisses >= 2) {
+    const misses = ctx.recentTopicMisses + 1;
+    return {
+      cause: "concept",
+      confidence: ratio !== null && ratio > 1 ? "high" : "low",
+      detail: misses >= 2 ? `「${q.topic}」最近錯了 ${misses} 次` : `「${q.topic}」目前還不穩`,
+    };
+  }
+  if (tm && tm.n >= 5 && tm.mastery >= 0.75 && ratio !== null && ratio < 0.8) {
+    return { cause: "careless", confidence: ratio < 0.6 ? "high" : "low", detail: `平常很穩的「${q.topic}」，這題答得比平常快` };
+  }
+  const words = q.stem.split(/\s+/).length;
+  if ((q.part ?? 5) >= 5 && words > 20 && a.firstActionMs !== null && a.firstActionMs / 1000 < words * 0.25) {
+    return { cause: "misread", confidence: "low", detail: `題目 ${words} 個字，${Math.round(a.firstActionMs / 1000)} 秒就作答` };
+  }
+  if (q.category === "reading" && INFERENCE_TOPIC.test(q.topic)) {
+    return { cause: "misread", confidence: "low", detail: "推論、NOT 這類題目容易看錯題意" };
+  }
+  if (trap === "meaning" && (q.category === "vocab" || q.category === "phrase")) {
+    return { cause: "vocab", confidence: "low", detail: `「${q.options[q.answer] ?? ""}」可能是還不熟的字` };
+  }
+  if (trap === "function" || trap === "verbForm") {
+    return { cause: "concept", confidence: "low", detail: `「${q.topic}」的用法` };
+  }
+  if (ctx.lookedUp.length > 0) {
+    return { cause: "vocab", confidence: "low", detail: `作答時查了「${ctx.lookedUp.slice(0, 2).join("、")}」` };
+  }
+  return { cause: "unknown", confidence: "low", detail: "系統判斷不出原因" };
+}
+
+export const effectiveCause = (e: EventLike): Cause | null =>
+  ((e.causeOverride ?? e.cause) as Cause | null | undefined) ?? null;
+
+/** Learns from the user's corrections: when an automatic cause has been
+ *  corrected to the same other cause at least 3 times (60%+ of its
+ *  corrections), future guesses of that cause are remapped. */
+export function causeCalibration(events: EventLike[]): Map<Cause, Cause> {
+  const pairs = new Map<Cause, Map<Cause, number>>();
+  const totals = new Map<Cause, number>();
+  for (const e of events) {
+    if (!e.cause || !e.causeOverride || e.cause === e.causeOverride) continue;
+    const from = e.cause as Cause;
+    const to = e.causeOverride as Cause;
+    const m = pairs.get(from) ?? new Map<Cause, number>();
+    m.set(to, (m.get(to) ?? 0) + 1);
+    pairs.set(from, m);
+    totals.set(from, (totals.get(from) ?? 0) + 1);
+  }
+  const out = new Map<Cause, Cause>();
+  for (const [from, m] of pairs) {
+    const confirmed = events.filter((e) => e.cause === from && !e.causeOverride && e.correct === false).length;
+    const total = (totals.get(from) ?? 0) + Math.floor(confirmed * 0.25);
+    for (const [to, n] of m) {
+      if (n >= 3 && n / Math.max(1, total) >= 0.6) out.set(from, to);
+    }
+  }
+  return out;
+}
+
+export function causeStats(events: EventLike[], now: Date, days = 30): { cause: Cause; n: number }[] {
+  const since = now.getTime() - days * DAY;
+  const counts = new Map<Cause, number>();
+  for (const e of events) {
+    if (e.correct || new Date(e.createdAt).getTime() < since) continue;
+    const c = effectiveCause(e);
+    if (!c || c === "unknown") continue;
+    counts.set(c, (counts.get(c) ?? 0) + 1);
+  }
+  return CAUSE_ORDER.map((cause) => ({ cause, n: counts.get(cause) ?? 0 })).filter((r) => r.n > 0);
+}
+
+/** Recent misses per topic (for the concept check), before `before`. */
+export function recentTopicMissCounts(events: EventLike[], before: number): Map<string, number> {
+  const since = before - 14 * DAY;
+  const out = new Map<string, number>();
+  for (const e of events) {
+    const at = new Date(e.createdAt).getTime();
+    if (e.correct || at < since || at >= before) continue;
+    const q = QUESTION_BY_ID.get(e.questionId);
+    if (!q) continue;
+    const key = `${q.category}:${q.topic}`;
+    out.set(key, (out.get(key) ?? 0) + 1);
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Exam phase, target gap, warm-up, daily-goal nudge, guess calibration */
+/* ------------------------------------------------------------------ */
+
+export type Phase = "none" | "build" | "consolidate" | "sprint" | "taper";
+
+export const PHASE_INFO: Record<Phase, { label: string; note: string; dueShare: number }> = {
+  none: { label: "", note: "", dueShare: 0.4 },
+  build: { label: "累積期", note: "新題為主，補強弱點", dueShare: 0.4 },
+  consolidate: { label: "鞏固期", note: "新題減少，每週做一次完整模擬考", dueShare: 0.5 },
+  sprint: { label: "衝刺期", note: "不再開新考點，複習錯題和不熟的題目", dueShare: 0.7 },
+  taper: { label: "考前調整", note: "輕量複習，保持手感就好", dueShare: 0.9 },
+};
+
+export function phaseOf(daysLeft: number | null): Phase {
+  if (daysLeft === null || daysLeft < 0) return "none";
+  if (daysLeft <= 3) return "taper";
+  if (daysLeft <= 14) return "sprint";
+  if (daysLeft <= 28) return "consolidate";
+  return "build";
+}
+
+export function daysUntil(examDate: string | null, now: Date): number | null {
+  if (!examDate) return null;
+  const [y, m, d] = examDate.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  const exam = new Date(y, m - 1, d).getTime();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((exam - start) / DAY);
+}
+
+export interface TargetGap {
+  target: number;
+  total: number;
+  gap: number;
+  listeningGap: number;
+  readingGap: number;
+  /** The section to prioritise, when one clearly lags. */
+  focus: "listening" | "reading" | null;
+}
+
+export function targetGap(estimate: Estimate, target: number | null): TargetGap | null {
+  if (!target || estimate.score === null || estimate.listening === null || estimate.reading === null) return null;
+  const half = target / 2;
+  const listeningGap = Math.max(0, half - estimate.listening);
+  const readingGap = Math.max(0, half - estimate.reading);
+  const gap = Math.max(0, target - estimate.score);
+  const focus =
+    listeningGap - readingGap >= 20 ? "listening" : readingGap - listeningGap >= 20 ? "reading" : null;
+  return { target, total: estimate.score, gap, listeningGap, readingGap, focus };
+}
+
+/** Category weights by expected score gain per minute toward the target:
+ *  where the score curve is steep (mid ability) and items are quick, a
+ *  minute buys more points; sections further from target count more. */
+function gainWeights(engine: Engine): Record<Category, number> | null {
+  const tg = targetGap(engine.estimate, engine.target);
+  if (!tg || tg.gap <= 0) return null;
+  const secPer: Record<Category, number> = { vocab: 30, phrase: 30, grammar: 30, listening: 45, reading: 60 };
+  const out = {} as Record<Category, number>;
+  for (const c of engine.estimate.categories) {
+    const s = 1 / (1 + Math.exp(-(0.95 * c.theta + 0.18)));
+    const slope = 490 * 0.95 * s * (1 - s);
+    const sectionGap = c.category === "listening" ? tg.listeningGap : tg.readingGap;
+    out[c.category] = (slope / secPer[c.category]) * (1 + sectionGap / 100) * c.weight;
+  }
+  return out;
+}
+
+export function daysSinceLastPractice(events: EventLike[], now: Date): number | null {
+  const last = events[events.length - 1];
+  if (!last) return null;
+  return Math.floor((now.getTime() - new Date(last.createdAt).getTime()) / DAY);
+}
+
+export interface GoalNudge {
+  direction: "lower" | "higher";
+  avgPerDay: number;
+  suggestMinutes: number;
+}
+
+/** After a week clearly under (or over) the daily goal, suggest a goal
+ *  that matches what actually happens, instead of showing "not done". */
+export function goalNudge(
+  events: EventLike[],
+  settings: { dailyMinutes: number | null; goalNudgeAt: string | null },
+  now: Date,
+): GoalNudge | null {
+  if (events.length === 0) return null;
+  if (settings.goalNudgeAt && now.getTime() - new Date(settings.goalNudgeAt).getTime() < 7 * DAY) return null;
+  const first = new Date(events[0]?.createdAt ?? now.toISOString()).getTime();
+  if (now.getTime() - first < 8 * DAY) return null;
+  const minutes = settings.dailyMinutes ?? 20;
+  const target = Math.max(8, Math.round((minutes * 60) / 45));
+  const perDay: number[] = [];
+  for (let d = 1; d <= 7; d++) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - d);
+    const key = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`;
+    perDay.push(events.filter((e) => {
+      const t = new Date(e.createdAt);
+      return `${t.getFullYear()}-${t.getMonth()}-${t.getDate()}` === key;
+    }).length);
+  }
+  const avg = perDay.reduce((a, b) => a + b, 0) / 7;
+  const under = perDay.filter((n) => n < target * 0.6).length;
+  const over = perDay.filter((n) => n > target * 1.5).length;
+  const options = [10, 20, 30, 45, 60];
+  const closest = (m: number) => options.reduce((a, b) => (Math.abs(b - m) < Math.abs(a - m) ? b : a));
+  const fit = closest((avg * 45) / 60);
+  if (under >= 5 && fit < minutes) return { direction: "lower", avgPerDay: Math.round(avg), suggestMinutes: fit };
+  if (over >= 5 && fit > minutes) return { direction: "higher", avgPerDay: Math.round(avg), suggestMinutes: fit };
+  return null;
+}
+
+export interface GuessCalibration {
+  n: number;
+  accuracy: number;
+  chance: number;
+}
+
+export function guessCalibration(events: EventLike[]): GuessCalibration | null {
+  const rows = events.filter((e) => e.guessed);
+  if (rows.length < 8) return null;
+  let chance = 0;
+  for (const e of rows) chance += 1 / Math.max(2, QUESTION_BY_ID.get(e.questionId)?.options.length ?? 4);
+  return {
+    n: rows.length,
+    accuracy: rows.filter((e) => e.correct).length / rows.length,
+    chance: chance / rows.length,
   };
 }

@@ -78,8 +78,18 @@ import {
   type Grade,
 } from "./adaptive";
 import {
+  CAUSE_LABELS,
+  PHASE_INFO,
   TRAP_LABELS,
   belongsInWrongBook,
+  causeFor,
+  causeStats,
+  goalNudge,
+  guessCalibration,
+  recentTopicMissCounts,
+  targetGap,
+  type Cause,
+  type CauseVerdict,
   buildEngine,
   buildRetrySet,
   buildSmartSet,
@@ -143,6 +153,10 @@ interface QuizResult {
   audioPlays: number[];
   guessed: boolean[];
   explainMs: (number | null)[];
+  /** Words looked up in passages (practice mode). */
+  lookups: { word: string; questionId: string }[];
+  /** Per question: words looked up in its passage before it was answered. */
+  lookedUp: string[][];
   durationSec: number;
 }
 
@@ -159,6 +173,12 @@ interface GradedResult extends QuizResult {
   cardsAdded: number;
   fatigue: boolean;
   nextSetLength: number;
+  /** Engine's (or the user's corrected) reason for each miss. */
+  causes: (CauseVerdict | null)[];
+  corrected: boolean[];
+  /** Server ids of the recorded answers, once saved (for corrections). */
+  eventIds: number[] | null;
+  token: number;
 }
 
 interface CardPayload {
@@ -520,22 +540,112 @@ function AudioPlayer({
   );
 }
 
-/** Reading passage with the current Part 6 blank(s) highlighted. */
+/* ---------- 文章查字 ---------- */
+
+// Built-in glossary: every single-word option in the bank with its gloss,
+// plus word families (base, forms, related words). Covers the vocabulary
+// the bank itself teaches; other words say so honestly.
+let GLOSS_INDEX: Map<string, { gloss: string; pos: string }> | null = null;
+
+function glossFor(word: string): { gloss: string; pos: string } | null {
+  if (!GLOSS_INDEX) {
+    GLOSS_INDEX = new Map();
+    for (const q of QUESTIONS) {
+      q.options.forEach((o, i) => {
+        const w = o.trim().toLowerCase();
+        const g = (q.glosses[i] ?? "").trim();
+        if (/^[a-z][a-z-]*$/.test(w) && g && !GLOSS_INDEX?.has(w)) GLOSS_INDEX?.set(w, { gloss: g, pos: "" });
+      });
+    }
+  }
+  const w = word.toLowerCase();
+  const fam = familyForWord(w);
+  if (fam) {
+    if (fam.base.toLowerCase() === w) return { gloss: fam.baseGloss, pos: fam.basePos };
+    const f = [...fam.forms, ...fam.related].find((x) => x.word.toLowerCase() === w);
+    if (f) return { gloss: f.gloss, pos: f.pos };
+  }
+  return GLOSS_INDEX.get(w) ?? (fam ? { gloss: `${fam.base}（${fam.baseGloss}）的變化形`, pos: "" } : null);
+}
+
+function lookupCard(word: string, q: Question, sentence: string): CardPayload {
+  const g = glossFor(word);
+  const fam = familyForWord(word);
+  const back = `${g ? `${g.pos ? `${g.pos} ` : ""}${g.gloss}` : "（題庫內沒有這個字的解釋，複習時可自行查詢）"}${fam ? `\n\n${familyText(fam)}` : ""}`;
+  return {
+    cardKey: `look:${word.toLowerCase()}`,
+    questionId: q.id,
+    kind: "vocab",
+    front: word,
+    back,
+    example: sentence,
+  };
+}
+
+/** Reading passage with the current Part 6 blank(s) highlighted. With
+ *  onLookup, every word can be tapped to see its meaning and save it. */
 function StimulusBox({
   question,
   highlightBlanks,
+  onLookup,
+  cardKeys,
+  onAddCards,
 }: {
   question: Question;
   highlightBlanks?: number[];
+  onLookup?: (word: string) => void;
+  cardKeys?: Set<string>;
+  onAddCards?: (cards: CardPayload[]) => void;
 }) {
   const q = question;
+  const [picked, setPicked] = useState<{ word: string; sentence: string } | null>(null);
   if (!q.stimulus) return null;
   const parts = q.stimulus.split(/(\(\d\) ______)/g);
+  const sentenceAround = (text: string, idx: number) => {
+    const startIdx = Math.max(text.lastIndexOf(".", idx), text.lastIndexOf("\n", idx)) + 1;
+    const ends = [text.indexOf(".", idx), text.indexOf("\n", idx)].filter((x) => x >= 0);
+    const endIdx = ends.length ? Math.min(...ends) + 1 : text.length;
+    return text.slice(startIdx, endIdx).trim();
+  };
+  const renderText = (text: string, key: number) => {
+    if (!onLookup) return <span key={key}>{text}</span>;
+    const tokens = text.split(/([A-Za-z][A-Za-z'-]*)/g);
+    let offset = 0;
+    return (
+      <span key={key}>
+        {tokens.map((t, j) => {
+          const at = offset;
+          offset += t.length;
+          if (!/^[A-Za-z]/.test(t)) return <span key={j}>{t}</span>;
+          const active = picked?.word.toLowerCase() === t.toLowerCase();
+          return (
+            <span
+              key={j}
+              role="button"
+              tabIndex={-1}
+              onClick={() => {
+                const word = t.replace(/'s$/, "");
+                setPicked({ word, sentence: sentenceAround(text, at) });
+                onLookup(word);
+              }}
+              className={active ? "rounded bg-[var(--amber-bg)] text-[var(--amber)]" : "cursor-pointer"}
+            >
+              {t}
+            </span>
+          );
+        })}
+      </span>
+    );
+  };
+  const g = picked ? glossFor(picked.word) : null;
+  const card = picked ? lookupCard(picked.word, q, picked.sentence) : null;
+  const saved = card ? (cardKeys?.has(card.cardKey) ?? false) : false;
   return (
     <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-3">
       {q.stimulusTitle && (
         <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--dim)]">
           <FileText size={13} /> {q.stimulusTitle}
+          {onLookup && <span className="font-normal">・點單字可查意思</span>}
         </p>
       )}
       <div className="font-exam max-h-[58dvh] overflow-y-auto whitespace-pre-line text-[15px] leading-relaxed md:max-h-[70dvh]">
@@ -558,9 +668,30 @@ function StimulusBox({
               </span>
             );
           }
-          return <span key={i}>{part}</span>;
+          return renderText(part, i);
         })}
       </div>
+      {picked && card && (
+        <div role="status" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-[var(--surface)] px-3 py-2.5">
+          <span className="font-exam text-lg font-bold">{picked.word}</span>
+          <span className="text-sm">{g ? `${g.pos ? `${g.pos} ` : ""}${g.gloss}` : "題庫內沒有這個字的解釋"}</span>
+          <span className="ml-auto flex gap-2">
+            {onAddCards && (
+              <button
+                type="button"
+                disabled={saved}
+                onClick={() => onAddCards([card])}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold ${saved ? "text-[var(--green)]" : "bg-[var(--accent)] text-[var(--on-accent)]"}`}
+              >
+                {saved ? "已在單字卡" : "加入單字卡"}
+              </button>
+            )}
+            <button type="button" aria-label="關閉查字" onClick={() => setPicked(null)} className="px-1.5">
+              <X size={16} />
+            </button>
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -922,10 +1053,12 @@ function HomeScreen({
   onGoal,
   onHelp,
   onReset,
+  onNudge,
 }: {
   progress: Progress | undefined;
   estimate: Estimate;
   engine: Engine;
+  onNudge: (minutes: number | null) => void;
   onStartToday: () => void;
   onCards: () => void;
   onReview: (tab: "wrong" | "fav") => void;
@@ -952,6 +1085,16 @@ function HomeScreen({
   });
   const counts = masteryCounts(engine);
   const showScore = estimate.score !== null && estimate.confidence !== "診斷中";
+  const gap = showScore ? targetGap(estimate, settings?.targetScore ?? null) : null;
+  const nudge = goalNudge(
+    events,
+    { dailyMinutes: settings?.dailyMinutes ?? null, goalNudgeAt: settings?.goalNudgeAt ?? null },
+    engine.now,
+  );
+  const recentMock = (progress?.sessions ?? []).some(
+    (s) => s.category.includes("模擬考") && engine.now.getTime() - new Date(s.createdAt).getTime() < 7 * 86400000,
+  );
+  const suggestMock = (plan.phase === "consolidate" || plan.phase === "sprint") && !recentMock;
   const pct = Math.min(100, Math.round((plan.doneToday / plan.targetQuestions) * 100));
 
   return (
@@ -1053,6 +1196,43 @@ function HomeScreen({
         )}
       </button>
 
+      {(plan.phase !== "none" || gap) && (
+        <div className="mt-2 space-y-0.5 text-sm">
+          {plan.phase !== "none" && (
+            <p>
+              <b>{PHASE_INFO[plan.phase].label}</b>・{PHASE_INFO[plan.phase].note}
+            </p>
+          )}
+          {gap && (
+            <p className="text-[var(--dim)]">
+              {gap.gap > 0
+                ? `離目標 ${gap.target} 還差約 ${Math.round(gap.gap / 5) * 5} 分${
+                    gap.focus ? `，主要差在${gap.focus === "listening" ? "聽力" : "閱讀"}，題組會多排一些` : ""
+                  }`
+                : `預估已達目標 ${gap.target}，保持手感就好`}
+            </p>
+          )}
+        </div>
+      )}
+
+      {nudge && (
+        <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm">
+          <p>
+            {nudge.direction === "lower"
+              ? `最近一週平均每天做 ${nudge.avgPerDay} 題，比目標少不少。要把每天的時間調成 ${nudge.suggestMinutes} 分鐘嗎？`
+              : `最近一週平均每天做 ${nudge.avgPerDay} 題，超過目標很多。要把每天的時間調成 ${nudge.suggestMinutes} 分鐘嗎？`}
+          </p>
+          <div className="mt-2 flex gap-2">
+            <button type="button" onClick={() => onNudge(nudge.suggestMinutes)} className="rounded-full bg-[var(--accent)] px-4 py-1.5 font-semibold text-[var(--on-accent)]">
+              好，調整
+            </button>
+            <button type="button" onClick={() => onNudge(null)} className="rounded-full border border-[var(--border)] px-4 py-1.5">
+              維持不變
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* 今日任務 */}
       <section className="mt-4 rounded-3xl bg-[var(--accent)] px-5 py-5 text-[var(--on-accent)]">
         <div className="flex items-baseline gap-2">
@@ -1091,8 +1271,19 @@ function HomeScreen({
         <p className="mt-2 text-center text-xs opacity-80">
           {plan.complete
             ? "今天的量已經達標，多練的題目一樣會被記錄。"
-            : `這組約 ${plan.nextSetSize} 題${counts.due > 0 ? `，含到期複習` : ""}`}
+            : plan.warmup
+              ? `隔了 ${plan.breakDays} 天，這組先暖身，約 ${plan.nextSetSize} 題`
+              : `這組約 ${plan.nextSetSize} 題${counts.due > 0 ? `，含到期複習` : ""}`}
         </p>
+        {suggestMock && (
+          <button
+            type="button"
+            onClick={() => onMock(200)}
+            className="mt-3 flex w-full items-center justify-center gap-1 rounded-2xl bg-white/10 px-4 py-2.5 text-sm font-semibold"
+          >
+            這週還沒做完整模擬考，找時間做一次 <ChevronRight size={16} />
+          </button>
+        )}
       </section>
 
       {/* 錯題、收藏 */}
@@ -1406,6 +1597,7 @@ function QuizScreen({
   const [answerChanges, setAnswerChanges] = useState<number[]>(() => Array(n).fill(0) as number[]);
   const [guessed, setGuessed] = useState<boolean[]>(() => Array(n).fill(false) as boolean[]);
   const [explainMs, setExplainMs] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
+  const [lookups, setLookups] = useState<{ word: string; questionId: string; block: string; before: boolean }[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [audioPlays, setAudioPlays] = useState<Record<string, number>>({});
   const [confirmQuit, setConfirmQuit] = useState(false);
@@ -1491,6 +1683,11 @@ function QuizScreen({
       audioPlays: selected.map((qq) => audioPlays[qq.groupId ?? qq.id] ?? 0),
       guessed,
       explainMs: ex,
+      lookups: lookups.map((l) => ({ word: l.word, questionId: l.questionId })),
+      lookedUp: selected.map((_, i) => {
+        const key = blocks.find((b) => b.indices.includes(i))?.key;
+        return [...new Set(lookups.filter((l) => l.block === key && l.before).map((l) => l.word))];
+      }),
       durationSec: Math.round((Date.now() - startRef.current) / 1000),
     });
   };
@@ -1692,6 +1889,17 @@ function QuizScreen({
           <StimulusBox
             question={firstQ}
             highlightBlanks={block.indices.map((i) => selected[i]?.blankIndex).filter((x): x is number => x !== undefined)}
+            onLookup={
+              isPractice
+                ? (word) =>
+                    setLookups((prev) => [
+                      ...prev,
+                      { word, questionId: firstQ.id, block: block.key, before: !blockRevealed },
+                    ])
+                : undefined
+            }
+            cardKeys={cardKeys}
+            onAddCards={onAddCards}
           />
         )}
 
@@ -1724,6 +1932,7 @@ function QuizScreen({
                   guessed: guessed[qIndex] ?? false,
                   audioPlays: audioPlays[q.groupId ?? q.id] ?? 0,
                   mode: setup.mode,
+                  lookedUp: lookups.some((l) => l.block === block.key && l.before),
                 })
               : null;
           return (
@@ -1980,6 +2189,7 @@ function ResultScreen({
   onRemoveCard,
   onToggleFavorite,
   onToggleFlag,
+  onCorrectCause,
   onRetry,
   onAgain,
   onHome,
@@ -1991,11 +2201,24 @@ function ResultScreen({
   onRemoveCard: (cardKey: string) => void;
   onToggleFavorite: (q: Question, fav: boolean) => void;
   onToggleFlag: (q: Question, flagged: boolean) => void;
+  onCorrectCause: (index: number, cause: Cause) => void;
   onRetry: (missed: Question[]) => void;
   onAgain: () => void;
   onHome: () => void;
 }) {
   const questions = result.items.map((i) => i.q);
+  const [editing, setEditing] = useState<number | null>(null);
+  const causeCounts = new Map<Cause, number>();
+  for (const c of result.causes) if (c && c.cause !== "unknown") causeCounts.set(c.cause, (causeCounts.get(c.cause) ?? 0) + 1);
+  const CAUSE_PLAN: Record<Cause, string> = {
+    concept: "之後會多出這個考點的新題",
+    vocab: "這些字會在其他題目再出現，重點已加入單字卡",
+    trap: "同類陷阱累積幾次後會安排特訓",
+    misread: "之後會多練長句，記得讀完整句再選",
+    careless: "這些考點你其實會，下次放慢一點",
+    time: "下一組可以試試「自訂練習」的限時測驗",
+    unknown: "",
+  };
   const [filter, setFilter] = useState<"all" | "review">("review");
   const [openIds, setOpenIds] = useState<Set<string>>(
     () => new Set(questions.filter((_, i) => result.grades[i] === "wrong").map((q) => q.id)),
@@ -2091,6 +2314,12 @@ function ResultScreen({
               <span>{missed.length} 題答錯或是猜的，明天會再出現，或換一題同考點的新題。</span>
             </li>
           )}
+          {[...causeCounts.entries()].map(([cause, n]) => (
+            <li key={cause} className="flex gap-2 pl-1">
+              <span className="shrink-0 font-semibold">{CAUSE_LABELS[cause]} {n} 題：</span>
+              <span>{CAUSE_PLAN[cause]}</span>
+            </li>
+          ))}
           {shaky.length > 0 && (
             <li className="flex gap-2">
               <GradeBadge grade="shaky" />
@@ -2211,6 +2440,16 @@ function ResultScreen({
                       {i + 1}. {q.part === 1 || q.part === 2 ? `Part ${q.part} 聽力` : q.stem}
                     </span>
                     {why && <span className="mt-1 block text-xs text-[var(--dim)]">{why}</span>}
+                    {result.causes[i] && (
+                      <span className="mt-1 block text-xs">
+                        <b>
+                          {result.causes[i]?.confidence === "low" && !result.corrected[i] ? "可能是" : ""}
+                          {CAUSE_LABELS[result.causes[i]?.cause ?? "unknown"]}
+                        </b>
+                        {!result.corrected[i] && result.causes[i]?.detail ? `：${result.causes[i]?.detail}` : ""}
+                        {result.corrected[i] ? "（已修正）" : ""}
+                      </span>
+                    )}
                     {grade === "wrong" && (
                       <span className="mt-1 block text-xs text-[var(--dim)]">
                         {result.answers[i] === null
@@ -2221,6 +2460,43 @@ function ResultScreen({
                   </span>
                   <ChevronDown size={18} className={`mt-1 shrink-0 text-[var(--dim)] transition-transform ${open ? "rotate-180" : ""}`} />
                 </button>
+                {result.causes[i] && (
+                  <div className="mt-2">
+                    {editing === i ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {(["concept", "vocab", "trap", "misread", "careless", "time"] as Cause[]).map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => {
+                              onCorrectCause(i, c);
+                              setEditing(null);
+                            }}
+                            className={`rounded-full px-3 py-1.5 text-sm ${
+                              result.causes[i]?.cause === c
+                                ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
+                                : "border border-[var(--border)] bg-[var(--surface)]"
+                            }`}
+                          >
+                            {CAUSE_LABELS[c]}
+                          </button>
+                        ))}
+                        <button type="button" onClick={() => setEditing(null)} className="px-2 text-sm text-[var(--dim)]">
+                          取消
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!result.eventIds}
+                        onClick={() => setEditing(i)}
+                        className="text-xs text-[var(--dim)] underline disabled:no-underline disabled:opacity-60"
+                      >
+                        {result.eventIds ? "原因不對？點這裡改" : "儲存中…"}
+                      </button>
+                    )}
+                  </div>
+                )}
                 {open && (
                   <div>
                     <div className="mt-2 flex justify-end">
@@ -3020,6 +3296,10 @@ function StatsScreen({
   const changes = changeStats(events);
   const tod = timeOfDay(events).filter((r) => r.accuracy !== null);
   const baseline = paceBaseline();
+  const causes = causeStats(events, engine.now);
+  const causeTotal = causes.reduce((n, c) => n + c.n, 0);
+  const guessCal = guessCalibration(events);
+  const gap = targetGap(estimate, progress?.settings.targetScore ?? null);
   const mockTrend = sessions
     .filter((s) => s.category.startsWith("模擬考") || s.category.startsWith("總模擬考") || s.category.startsWith("完整模擬考"))
     .slice()
@@ -3052,6 +3332,13 @@ function StatsScreen({
               <span className="ml-2 text-[var(--dim)]">可信度：{estimate.confidence}</span>
             </p>
             <p className="mt-1 text-[var(--dim)]">聽力約 {estimate.listening}・閱讀約 {estimate.reading}</p>
+            {gap && (
+              <p className="mt-1">
+                {gap.gap > 0
+                  ? `目標 ${gap.target}：聽力還差約 ${Math.round(gap.listeningGap / 5) * 5} 分、閱讀還差約 ${Math.round(gap.readingGap / 5) * 5} 分。題組會優先排「每分鐘最能加分」的部分。`
+                  : `已達目標 ${gap.target}。`}
+              </p>
+            )}
             {estimate.confidence !== "高" && (
               <p className="mt-1 text-xs text-[var(--dim)]">做更多難題和模擬考後，範圍會縮小。</p>
             )}
@@ -3139,6 +3426,24 @@ function StatsScreen({
         )}
       </StatCard>
 
+      <StatCard title="最近 30 天答錯的原因">
+        {causeTotal === 0 ? (
+          <p className="text-[var(--dim)]">還沒有足夠的資料。結果頁可以修正系統判斷的原因，系統會依你的修正調整判斷方式。</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {causes.map((c) => (
+              <li key={c.cause} className="flex items-center gap-2">
+                <span className="w-20 shrink-0">{CAUSE_LABELS[c.cause]}</span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-alt)]">
+                  <span className="block h-full rounded-full bg-[var(--red)]" style={{ width: `${(c.n / causeTotal) * 100}%` }} />
+                </span>
+                <span className="w-10 text-right text-[var(--dim)]">{c.n}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </StatCard>
+
       <StatCard title="常掉進的陷阱">
         {engine.traps.length === 0 ? (
           <p className="text-[var(--dim)]">最近 30 天沒有重複出現的陷阱類型。</p>
@@ -3172,6 +3477,16 @@ function StatsScreen({
         )}
         {estimate.pace.fluency !== null && (
           <p className="mt-2">答對的題目裡，有 <b>{estimate.pace.fluency}%</b> 是不用猶豫就答對的。</p>
+        )}
+        {guessCal && (
+          <p className="mt-2">
+            標記為「猜的」{guessCal.n} 題，其實答對 <b>{Math.round(guessCal.accuracy * 100)}%</b>（隨便選約 {Math.round(guessCal.chance * 100)}%）。
+            {guessCal.accuracy >= guessCal.chance + 0.2
+              ? "你的直覺比你以為的準，沒把握時先相信第一印象。"
+              : guessCal.accuracy <= guessCal.chance + 0.05
+                ? "猜的時候和亂選差不多，先用刪去法排除明顯錯的選項再猜。"
+                : "猜的時候略有優勢，搭配刪去法會更好。"}
+          </p>
         )}
         {changes.tracked >= 5 && (
           <p className="mt-2">
@@ -3224,6 +3539,12 @@ function HelpScreen({ onBack }: { onBack: () => void }) {
     ["同一天重做不算學會", "剛看完詳解就重做答對，多半只是記得答案，所以不會因此移出錯題本。重練時，單題會換成同考點的新題。"],
     ["弱點和陷阱", "系統會統計每個考點的穩定度，弱的多排、已經很穩的少排。同一種陷阱（例如詞性變化）30 天內錯 3 次以上，會自動插入特訓題。"],
     ["每天該做多少", "依你設定的每日時間換算題數；每組的題數依你的專注時間調整：常在第 N 題後變慢，之後每組就出 N 題左右。"],
+    ["答錯的原因", "系統會從時間、選了哪種錯誤選項、這個考點的歷史、讀題時間和查過的單字，判斷是觀念不懂、單字不熟、被陷阱騙、看錯題意、粗心還是時間不夠，並安排對應的練習。判斷不對時在結果頁點一下修正；同一種修正累積 3 次以上，系統之後就會照你的修正來判斷。"],
+    ["點單字查意思", "練習模式下，閱讀文章裡的單字點一下就能看意思、存成單字卡。查過的字會在之後的題目再出現；作答前查了字才答對，會算成「不熟」。"],
+    ["依考試日期調整", "距離考試 4 週以上：新題為主。2–4 週：新題減少，每週提醒做一次完整模擬考。最後 2 週：不再開新考點，以複習為主。最後 3 天：每日量減半，輕量複習。"],
+    ["依目標分數分配", "系統估算每個類別再進步一點能加多少分、每題要花多久，優先排每分鐘最能加分、離目標最遠的部分。"],
+    ["暖身與每日量", "隔了 3 天以上回來，第一組題數較少、難度較低。連續一週明顯少於或多於每日目標時，首頁會建議調整每日時間。"],
+    ["複習卡和題目連動", "題目答錯、猜的或不熟，對應的複習卡會立刻到期；複習卡按「忘記」，對應的題目也會提早出現。"],
     ["預估分數", "以每題難度和作答品質估計能力：猜對當作答錯，不熟的答對只算一部分。題目做得少、或難題做得少時，範圍會比較寬。題庫是仿真題，分數僅供參考。"],
   ];
   return (
@@ -3347,7 +3668,12 @@ export function App() {
     [progress.data, events, bankReady],
   );
   const engine = useMemo(
-    () => buildEngine(events, stats, estimate),
+    () =>
+      buildEngine(events, stats, estimate, new Date(), {
+        cards: progress.data?.cards ?? [],
+        lookups: progress.data?.lookups ?? [],
+        target: progress.data?.settings.targetScore ?? null,
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [estimate],
   );
@@ -3372,8 +3698,20 @@ export function App() {
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["progress"] });
   const record = useMutation({
-    mutationFn: (payload: Parameters<typeof api.recordSession>[0]) => api.recordSession(payload),
+    mutationFn: (v: { payload: Parameters<typeof api.recordSession>[0]; token: number }) =>
+      api.recordSession(v.payload),
+    onSuccess: (res, v) =>
+      setScreen((s) =>
+        s.name === "result" && s.result.token === v.token
+          ? { ...s, result: { ...s.result, eventIds: res.eventIds } }
+          : s,
+      ),
     onError: () => setNotice("成績儲存失敗，進度可能沒有更新，請檢查網路後再試。"),
+    onSettled: invalidate,
+  });
+  const setCause = useMutation({
+    mutationFn: (args: { eventId: number; cause: Cause | null }) => api.setCause(args),
+    onError: () => setNotice("錯因修正儲存失敗，請再試一次。"),
     onSettled: invalidate,
   });
   const favorite = useMutation({
@@ -3453,7 +3791,7 @@ export function App() {
     });
     startSet(
       { mode: "practice", title: "今日題組", timeLimitSec: null, showReasons: true, again: { kind: "today" } },
-      buildSmartSet(engine, { size: plan.nextSetSize, scope: "all", events }),
+      buildSmartSet(engine, { size: plan.nextSetSize, scope: "all", events, phase: plan.phase, warmup: plan.warmup }),
     );
   };
 
@@ -3589,8 +3927,32 @@ export function App() {
         guessed: r.guessed[i] ?? false,
         audioPlays: r.audioPlays[i] ?? 0,
         mode: r.setup.mode,
+        lookedUp: (r.lookedUp[i]?.length ?? 0) > 0,
       });
       return { ...g, reason: answer === null ? "沒有作答" : g.reason };
+    });
+    // Why each miss happened (guesses count as misses for this purpose).
+    const nowMs = Date.now();
+    const topicMisses = recentTopicMissCounts(events, nowMs);
+    const timedOut = r.setup.timeLimitSec !== null && r.durationSec >= r.setup.timeLimitSec - 1;
+    const causes = questions.map((q, i) => {
+      const missed = r.answers[i] !== q.answer || graded[i]?.grade === "guess";
+      if (!missed) return null;
+      const answer = r.answers[i] ?? null;
+      return causeFor(
+        q,
+        // A lucky guess is diagnosed as if the chosen option were unknown.
+        { answer: answer === q.answer ? -1 : answer, responseMs: r.responseMs[i] ?? null, firstActionMs: r.firstActionMs[i] ?? null },
+        {
+          mode: r.setup.mode,
+          timedOut,
+          position: questions.length > 1 ? i / (questions.length - 1) : 1,
+          lookedUp: r.lookedUp[i] ?? [],
+          topics: engine.topics,
+          recentTopicMisses: topicMisses.get(`${q.category}:${q.topic}`) ?? 0,
+          calibration: engine.calibration,
+        },
+      );
     });
     const newEvents: EventLike[] = questions.map((q, i) => ({
       questionId: q.id,
@@ -3607,6 +3969,8 @@ export function App() {
       explainMs: r.explainMs[i] ?? null,
       grade: graded[i]?.grade ?? "wrong",
       substituteFor: r.items[i]?.substituteFor ?? null,
+      cause: causes[i]?.cause ?? null,
+      causeConfidence: causes[i]?.confidence ?? null,
       createdAt: nowIso,
     }));
 
@@ -3652,7 +4016,9 @@ export function App() {
     }
     const nextEngine = buildEngine([...events, ...newEvents], stats, estimate);
 
-    record.mutate({
+    nonceRef.current += 1;
+    const token = nonceRef.current;
+    record.mutate({ token, payload: {
       mode: r.setup.mode,
       category: r.setup.title.slice(0, 30),
       durationSec: r.durationSec,
@@ -3671,9 +4037,12 @@ export function App() {
         grade: graded[i]?.grade ?? "wrong",
         substituteFor: r.items[i]?.substituteFor ?? null,
         inWrongBook: inWrongBook[i] ?? false,
+        cause: causes[i]?.cause,
+        causeConfidence: causes[i]?.confidence,
       })),
       wrongBookUpdates,
-    });
+      lookups: r.lookups.slice(0, 200).map((l) => ({ word: l.word.slice(0, 40), questionId: l.questionId })),
+    } });
     setPending((prev) => ({
       base: prev.events.length > 0 ? prev.base : serverEvents.length,
       events: [...prev.events, ...newEvents],
@@ -3690,8 +4059,26 @@ export function App() {
         cardsAdded: cards.length,
         fatigue,
         nextSetLength: nextEngine.setLength.length,
+        causes,
+        corrected: questions.map(() => false),
+        eventIds: null,
+        token,
       },
     });
+  };
+
+  const correctCause = (index: number, cause: Cause) => {
+    if (screen.name !== "result") return;
+    const res = screen.result;
+    const eventId = res.eventIds?.[index];
+    if (!eventId) return;
+    setCause.mutate({ eventId, cause });
+    const causes = [...res.causes];
+    const prev = causes[index];
+    causes[index] = { cause, confidence: "high", detail: prev?.detail ?? "" };
+    const corrected = [...res.corrected];
+    corrected[index] = true;
+    setScreen({ name: "result", result: { ...res, causes, corrected } });
   };
 
   const again = (setup: QuizSetup) => {
@@ -3755,6 +4142,13 @@ export function App() {
           onGoal={() => setScreen({ name: "goal", first: false })}
           onHelp={() => setScreen({ name: "help" })}
           onReset={() => reset.mutate()}
+          onNudge={(minutes) =>
+            saveSettings.mutate(
+              minutes === null
+                ? { goalNudgeAt: new Date().toISOString() }
+                : { dailyMinutes: minutes, goalNudgeAt: new Date().toISOString() },
+            )
+          }
         />
       ) : screen.name === "goal" ? (
         <GoalScreen
@@ -3801,6 +4195,7 @@ export function App() {
           onRemoveCard={removeCard}
           onToggleFavorite={toggleFavorite}
           onToggleFlag={toggleFlag}
+          onCorrectCause={correctCause}
           onRetry={(missed) =>
             startSet(
               { mode: "practice", title: "再練一次", timeLimitSec: null, showReasons: true, again: screen.result.setup.again },
