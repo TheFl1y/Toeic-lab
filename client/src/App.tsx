@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import {
   BarChart3,
   BookOpen,
@@ -42,7 +41,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { api, type ApiResponse } from "./api";
+import { ApiError, api, savePassword, type ApiResponse } from "./api";
 import {
   CATEGORY_LABELS,
   LISTENING_QUESTIONS,
@@ -56,6 +55,7 @@ import {
   familyText,
   initBank,
   isBankLoaded,
+  type BankPayload,
   questionGroups,
   sceneCounts,
   sceneOf,
@@ -781,14 +781,18 @@ function Explanation({
       </div>
 
       {q.image ? (
-        <img src={q.image} alt="Part 1 照片描述題的照片" className="mx-auto max-h-[360px] w-full rounded-2xl object-contain" />
+        <PhotoImg src={q.image} className="mx-auto max-h-[360px] w-full rounded-2xl object-contain" />
       ) : q.part === 1 ? (
         <MediaPlaceholder kind="image" status={q.imageStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
       ) : null}
       {q.audio && !hideAudio ? (
         <AudioPlayer src={q.audio} label="聽力音檔" />
       ) : q.category === "listening" && !hideAudio ? (
-        <MediaPlaceholder kind="audio" status={q.audioStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
+        q.audioStatus === "failed" ? (
+          <TtsPlayer question={q} />
+        ) : (
+          <MediaPlaceholder kind="audio" status={q.audioStatus} onRetry={() => retryGroupMedia(q.groupId, () => setMediaVersion((v) => v + 1))} />
+        )
       ) : null}
       {q.graphic && !hideStimulus && <GraphicBox question={q} />}
       {q.stimulus && !hideStimulus && <StimulusBox question={q} />}
@@ -1853,7 +1857,22 @@ function QuizScreen({
         )}
 
         {firstQ.category === "listening" && !firstQ.audio && (
-          <MediaPlaceholder kind="audio" status={firstQ.audioStatus} onRetry={() => retryGroupMedia(firstQ.groupId, () => setMediaVersion((v) => v + 1))} />
+          firstQ.audioStatus === "failed" ? (
+            <TtsPlayer
+              key={firstQ.groupId ?? firstQ.id}
+              question={firstQ}
+              playLimit={playLimit}
+              playsUsed={audioPlays[firstQ.groupId ?? firstQ.id] ?? 0}
+              onPlayStart={() =>
+                setAudioPlays((prev) => ({
+                  ...prev,
+                  [firstQ.groupId ?? firstQ.id]: (prev[firstQ.groupId ?? firstQ.id] ?? 0) + 1,
+                }))
+              }
+            />
+          ) : (
+            <MediaPlaceholder kind="audio" status={firstQ.audioStatus} onRetry={() => retryGroupMedia(firstQ.groupId, () => setMediaVersion((v) => v + 1))} />
+          )
         )}
         {firstQ.audio && (
           <AudioPlayer
@@ -1877,7 +1896,7 @@ function QuizScreen({
         )}
         {firstQ.image && (
           <div className="mt-4">
-            <img src={firstQ.image} alt="Part 1 照片描述題的照片" className="mx-auto max-h-[420px] w-full rounded-2xl object-contain" />
+            <PhotoImg src={firstQ.image} className="mx-auto max-h-[420px] w-full rounded-2xl object-contain" />
           </div>
         )}
         {firstQ.graphic && (
@@ -3612,7 +3631,17 @@ export function App() {
 
   const bank = useQuery({
     queryKey: ["bank"],
-    queryFn: () => api.getQuestionBank({}),
+    // The bank itself is a static file; only media status comes from the
+    // database.
+    queryFn: async (): Promise<BankPayload> => {
+      const [res, media] = await Promise.all([
+        fetch("/bank.json"),
+        api.listMedia({}).catch(() => ({ media: [] as BankPayload["media"] })),
+      ]);
+      if (!res.ok) throw new Error(`bank.json ${res.status}`);
+      const bankData = (await res.json()) as Omit<BankPayload, "media">;
+      return { ...bankData, media: media.media };
+    },
     staleTime: Infinity,
   });
   const bankReady = useMemo(() => {
@@ -3622,24 +3651,6 @@ export function App() {
     }
     return isBankLoaded();
   }, [bank.data]);
-  // Background media seeding: clips/photos not yet generated are produced
-  // in small batches after load, so practice rarely waits on generation.
-  const seedStartedRef = useRef(false);
-  useEffect(() => {
-    if (!bank.data || seedStartedRef.current) return;
-    if (!bank.data.media.some((m) => m.status !== "ready")) return;
-    seedStartedRef.current = true;
-    void (async () => {
-      try {
-        await api.seedMedia({ limit: 8 });
-        const fresh = await api.getQuestionBank({});
-        applyMedia(fresh.media);
-      } catch {
-        seedStartedRef.current = false;
-      }
-    })();
-  }, [bank.data]);
-
   const progress = useQuery({
     queryKey: ["progress"],
     queryFn: () => api.getProgress({}),
@@ -4105,7 +4116,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SafeAreaTopScrim backgroundColor="var(--bg)" />
       {notice && (
         <div role="status" className="mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-3xl items-center gap-2 rounded-xl bg-[var(--red-bg)] px-4 py-2.5 text-sm text-[var(--red)]">
           <span className="flex-1">{notice}</span>
@@ -4114,7 +4124,21 @@ export function App() {
           </button>
         </div>
       )}
-      {!bankReady ? (
+      {progress.error instanceof ApiError && progress.error.needsPassword ? (
+        <PasswordScreen
+          onSubmit={(pw) => {
+            savePassword(pw);
+            void progress.refetch();
+          }}
+        />
+      ) : progress.error instanceof ApiError && !progress.data ? (
+        <div className="px-4 py-16 text-center">
+          <p className="text-[var(--red)]">{progress.error.message}</p>
+          <button type="button" onClick={() => void progress.refetch()} className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)]">
+            重新連線
+          </button>
+        </div>
+      ) : !bankReady ? (
         bank.isError ? (
           <div className="px-4 py-16 text-center">
             <p className="text-[var(--red)]">題庫載入失敗，請檢查網路後再試一次。</p>
@@ -4227,5 +4251,168 @@ export function App() {
         />
       )}
     </div>
+  );
+}
+
+
+/* ---------- 照片：原網址載入失敗時的說明 ---------- */
+
+function PhotoImg({ src, className }: { src: string; className: string }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) {
+    return (
+      <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-6 text-center text-sm text-[var(--dim)]">
+        照片的原始網站目前無法載入，請依聽到的敘述作答。
+      </div>
+    );
+  }
+  return <img src={src} alt="Part 1 照片描述題的照片" className={className} referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
+}
+
+/* ---------- 免費語音額度用完時：用瀏覽器語音朗讀逐字稿 ---------- */
+
+function TtsPlayer({
+  question,
+  playLimit = null,
+  playsUsed = 0,
+  onPlayStart,
+}: {
+  question: Question;
+  playLimit?: number | null;
+  playsUsed?: number;
+  onPlayStart?: () => void;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const [lineIdx, setLineIdx] = useState(0);
+  const pulseRef = useRef<number | null>(null);
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
+  const lines = (question.stimulus ?? "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const limitReached = playLimit !== null && playsUsed >= playLimit && !playing;
+
+  useEffect(
+    () => () => {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        /* ignore */
+      }
+      if (pulseRef.current !== null) clearInterval(pulseRef.current);
+    },
+    [],
+  );
+
+  const stop = () => {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      /* ignore */
+    }
+    setPlaying(false);
+    if (pulseRef.current !== null) clearInterval(pulseRef.current);
+    pulseRef.current = null;
+  };
+
+  const play = () => {
+    if (!supported || limitReached) return;
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const voices = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+    const speakers = new Map<string, SpeechSynthesisVoice | undefined>();
+    const pick = (name: string) => {
+      if (!speakers.has(name)) speakers.set(name, voices[speakers.size % Math.max(1, voices.length)]);
+      return speakers.get(name);
+    };
+    onPlayStart?.();
+    setPlaying(true);
+    setLineIdx(0);
+    // Counts as activity for the answer-time clock.
+    pulseRef.current = window.setInterval(() => document.dispatchEvent(new Event("timeupdate")), 1000);
+    lines.forEach((line, i) => {
+      const m = line.match(/^([A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?):\s*(.*)$/);
+      const u = new SpeechSynthesisUtterance(m ? (m[2] ?? "") : line);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      const v = pick(m ? (m[1] ?? "narrator") : "narrator");
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      }
+      u.onstart = () => setLineIdx(i);
+      if (i === lines.length - 1) u.onend = stop;
+      synth.speak(u);
+    });
+  };
+
+  if (!supported || lines.length === 0) {
+    return (
+      <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-4 text-sm text-[var(--dim)]">
+        {question.audioError ?? "音檔暫時無法產生"}，這個瀏覽器也不支援語音朗讀。
+      </div>
+    );
+  }
+  return (
+    <div className="flex items-center gap-3 rounded-2xl bg-[var(--surface-alt)] px-3 py-3">
+      <button
+        type="button"
+        onClick={playing ? stop : play}
+        disabled={limitReached}
+        aria-label={playing ? "停止播放" : "播放聽力"}
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white ${limitReached ? "bg-[var(--dim)] opacity-60" : "bg-[var(--red)]"}`}
+      >
+        {playing ? <Pause size={22} /> : <Play size={22} className="ml-0.5" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 text-sm font-semibold">
+          <Volume2 size={15} className="shrink-0" />
+          <span className="truncate">聽力（瀏覽器語音）</span>
+          {playLimit !== null && (
+            <span className="shrink-0 text-xs font-normal text-[var(--dim)]">已播放 {playsUsed}/{playLimit} 次</span>
+          )}
+        </p>
+        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--surface)]">
+          <div className="h-full rounded-full bg-[var(--red)]" style={{ width: `${playing ? ((lineIdx + 1) / lines.length) * 100 : 0}%` }} />
+        </div>
+        <p className="mt-1 text-xs text-[var(--dim)]">
+          {limitReached ? "已達播放次數上限" : `${question.audioError ?? "音檔暫時無法產生"}，先用瀏覽器語音代替。`}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+
+/* ---------- 密碼（部署時設定 APP_PASSWORD 才會出現） ---------- */
+
+function PasswordScreen({ onSubmit }: { onSubmit: (password: string) => void }) {
+  const [value, setValue] = useState("");
+  const [tried, setTried] = useState(false);
+  return (
+    <form
+      className="mx-auto w-full max-w-sm px-4 py-16"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!value) return;
+        setTried(true);
+        onSubmit(value);
+      }}
+    >
+      <h1 className="text-xl font-bold">輸入密碼</h1>
+      <p className="mt-1 text-sm text-[var(--dim)]">這個網站設了密碼，輸入一次後這台裝置會記住。</p>
+      <input
+        type="password"
+        aria-label="密碼"
+        autoFocus
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        className="mt-4 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base"
+      />
+      {tried && <p className="mt-2 text-sm text-[var(--red)]">密碼不對，請再試一次。</p>}
+      <button type="submit" className="mt-4 w-full rounded-2xl bg-[var(--red)] px-4 py-3.5 font-bold text-white">
+        進入
+      </button>
+    </form>
   );
 }

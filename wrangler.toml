@@ -1,0 +1,11 @@
+# Cloudflare Pages settings (read when the project builds from GitHub).
+name = "toeic-lab"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+# Workers AI, for generating listening audio (free daily allowance).
+[ai]
+binding = "AI"
+
+# TURSO_DATABASE_URL and TURSO_AUTH_TOKEN are set in the Pages dashboard
+# (Settings -> Variables and Secrets), never in this file.

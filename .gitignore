@@ -3,13 +3,13 @@ node_modules/
 .bun-cache/
 
 # Build output
-client/dist/
-client/dist-cvm/
-server/dist/
-.space-build/
-.space-build-cvm/
+dist/
+.wrangler/
 *.tsbuildinfo
 .tsbuildinfo*
+
+# Secrets for local Cloudflare development
+.dev.vars
 
 # Local databases — personal learning progress must never be committed
 *.db
@@ -17,12 +17,6 @@ server/dist/
 *.db-wal
 *.sqlite
 *.sqlite3
-
-# Local tooling / audits
-.harness/
-audits/
-icon.webp
-.xmds-icon
 
 # OS / editor
 .DS_Store

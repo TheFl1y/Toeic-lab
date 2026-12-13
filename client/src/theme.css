@@ -77,3 +77,9 @@
 .font-exam {
   font-family: Georgia, "Times New Roman", "Songti TC", serif;
 }
+
+/* Standalone site: keep content clear of the notch / status bar. */
+body {
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+}

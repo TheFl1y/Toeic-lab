@@ -19,6 +19,10 @@
 合計聽力 366 題（186 組）、閱讀 330 題（81 組）、Part 5 共 804 題，總計 1,500 題。
 情境涵蓋商務辦公與生活面向：旅遊住宿、餐飲、購物、交通、健康、天氣、日常生活、娛樂、社區、教育、科技。
 
+## 部署
+
+這個分支跑在 Cloudflare Pages（免費）＋ Turso 資料庫上，設定步驟見 [docs/DEPLOY.md](docs/DEPLOY.md)。
+
 ## 功能
 
 - 今日任務：設定目標分數、考試日期與每天的時間，首頁只有一顆「開始今日題組」，系統自動排好到期複習、弱點新題與陷阱特訓
@@ -42,35 +46,34 @@
 ```text
 client/
   index.html
-  build.mjs            # 由 Muse Space SDK 驅動的 client 打包
+  public/bank.json     # 題庫靜態檔（由 drizzle/0005 產生：bun scripts/build-bank.ts）
   src/
     App.tsx            # 主畫面與練習流程
     adaptive.ts        # 能力模型、個人速度基準、作答分級、預估分
-    mastery.ts         # 每題記憶排程、考點掌握、陷阱、疲勞、今日題組
-    api.ts             # 型別化 RPC client
+    mastery.ts         # 每題記憶排程、考點掌握、陷阱、錯因、考試階段、今日題組
+    api.ts             # 型別化 API client（POST /api/<動作>）
+    bank.ts            # 題庫型別與載入
     theme.css
-    bank.ts            # 題庫型別與載入（啟動時透過 API 從資料庫讀取）
-server/
-  src/
-    actions.ts         # getQuestionBank / getMedia / seedMedia / 進度與複習卡 actions
-    privileged.ts      # 主機端媒體產生（TTS 合成音檔、抓取照片）
-    schema.ts          # Drizzle schema（題庫、媒體、作答紀錄、錯題、複習卡）
+functions/
+  api/[action].ts      # Cloudflare Pages Function：API 入口、GET /api/health
+  media/[[path]].ts    # 已產生的聽力音檔
+server/core/
+  actions.ts           # 所有動作（SQL 直接透過 Turso HTTP API）
+  sql.ts               # Turso HTTP 用戶端（只用 fetch，不需驅動程式）
+  media.ts             # Workers AI（Deepgram Aura）產生聽力音檔
+  schema.ts            # 首次連線時補上缺少的欄位與資料表
+  router.ts            # 驗證參數、密碼檢查、錯誤處理
 drizzle/               # SQL migrations（0005 題庫種子；0006 作答訊號與設定；0007 錯因、查字、卡片連動）
+docs/DEPLOY.md         # 部署步驟
 docs/SPEC.md           # 產品與邏輯規格
-space.json             # Muse web artifact 設定
+wrangler.toml          # Cloudflare Pages 設定
+vite.config.ts
 ```
 
 ## 執行環境說明
 
-本程式原本是 Muse 平台的 TypeScript web artifact：client 為 React + Tailwind CSS v4，
-server actions 透過 `@hatch/space-sdk` 提供型別化 RPC 與 SQLite（Drizzle）儲存。
-`@hatch/space-sdk` 由 Muse runtime 提供，不在公開 npm 上，因此 `package.json`
-未列入該相依；要在其他環境執行，需自行提供等效的 actions runtime
-（`defineAction`、資料庫與 query invalidation）或將 `server/src/actions.ts`
-改寫為一般後端 API。題庫、選題邏輯與 UI 本身不依賴特定平台。
-
-其餘相依（React、TanStack Query、Drizzle ORM、Zod、Recharts、lucide-react）
-皆為公開 npm 套件，版本見 `package.json`。
+網頁是 React + Tailwind CSS v4（Vite 打包），API 是 Cloudflare Pages Functions，
+資料存在 Turso（libSQL／SQLite）。原本在 Muse 上執行的版本保留在 `smart-engine-ui-cleanup` 分支。
 
 ## 資料與隱私
 
@@ -78,13 +81,14 @@ server actions 透過 `@hatch/space-sdk` 提供型別化 RPC 與 SQLite（Drizzl
 沒有作答事件、進度快照、錯題本或複習卡資料（`app.db` 未納入，
 `.gitignore` 亦排除資料庫與建置產物）。題庫（題目、題組、選項、詳解、
 單字家族、媒體設定）以種子資料形式放在 migration 0005，程式啟動時
-從資料庫讀取；學習進度在執行時由使用者自己的資料庫累積。
+以靜態檔 `client/public/bank.json` 提供；學習進度在使用者自己的 Turso 資料庫累積。
 
 ## 素材來源
 
 - 聽力音檔：不以 mp3 檔案存在 repo。逐字稿與講者／語音／語速／停頓設定
-  存在資料庫（`question_groups`＋`media_assets`），後端第一次需要時
-  以語音合成產生並存入 blob 儲存（美式／英式／澳式／愛爾蘭口音）。
+  存在資料庫（`question_groups`＋`media_assets`），第一次開到該組時
+  以 Workers AI（Deepgram Aura）產生並存入資料庫的 `media_blobs`；
+  免費額度用完時改用瀏覽器內建語音朗讀逐字稿。
   Part 1／2 選項不印出文字，音檔逐段唸「Option A/B/C(/D)」並以停頓區隔。
-- Part 1 照片：來源網址存在 `media_assets.source_url`，第一次需要時
-  抓取並存入 blob 儲存；來源連結亦記錄於 `docs/SPEC.md`。
+- Part 1 照片：來源網址存在 `media_assets.source_url`，網頁直接從原網址載入；
+  來源連結亦記錄於 `docs/SPEC.md`。

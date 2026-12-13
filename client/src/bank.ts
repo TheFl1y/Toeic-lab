@@ -1,5 +1,6 @@
-// Question bank, loaded from the database through the getQuestionBank
-// action. The bank used to ship as authored data files plus mp3/jpg
+// Question bank: the static file /bank.json (generated from the SQL seed
+// in drizzle/0005, see scripts/build-bank.ts) plus media status from the
+// listMedia action. The bank used to ship as authored data files plus mp3/jpg
 // assets in the client bundle; it now lives in database tables
 // (question_groups / questions / question_options / word_families /
 // media_assets), and listening audio + Part 1 photos are stored as
@@ -11,11 +12,42 @@
 // URLs arrive with the bank when already generated; applyMedia()
 // fills in the rest as getMedia/seedMedia produce them.
 
-import type { ApiResponse} from "./api";
-import type { api} from "./api";
+import type { MediaInfo } from "../../server/core/actions";
 
-export type BankPayload = ApiResponse<typeof api, "getQuestionBank">;
-export type BankMedia = BankPayload["media"][number];
+export interface BankPayload {
+  groups: {
+    id: string;
+    part: number;
+    category: string;
+    title: string;
+    stimulus: string;
+    stimulusTitle: string;
+    graphic: string | null;
+    graphicTitle: string | null;
+    scene: string | null;
+  }[];
+  questions: {
+    id: string;
+    groupId: string | null;
+    category: Category;
+    topic: string;
+    stem: string;
+    options: string[];
+    glosses: string[];
+    answer: number;
+    translation: string;
+    why: string;
+    keyPoint: string;
+    part: number | null;
+    groupLabel: string | null;
+    blankIndex: number | null;
+    level: number | null;
+    scene: string | null;
+  }[];
+  families: WordFamily[];
+  media: BankMedia[];
+}
+export type BankMedia = MediaInfo;
 
 export type Category = "vocab" | "phrase" | "grammar" | "listening" | "reading";
 
@@ -66,6 +98,7 @@ audio?: string;
 image?: string;
 /** Media generation state, for the loading placeholder in the player. */
 audioStatus?: "pending" | "ready" | "failed";
+audioError?: string;
 imageStatus?: "pending" | "ready" | "failed";
 /** Part 6: which blank (1-4) this question asks about. */
 blankIndex?: number;
@@ -267,6 +300,7 @@ if (!rows) continue;
 for (const m of rows) {
 if (m.kind === "audio") {
 q.audioStatus = m.status;
+q.audioError = m.error ?? undefined;
 if (m.url) q.audio = m.url;
 } else {
 q.imageStatus = m.status;
@@ -292,7 +326,7 @@ answer: q.answer,
 translation: q.translation,
 why: q.why,
 keyPoint: q.keyPoint,
-part: q.part,
+part: q.part ?? undefined,
 groupId: q.groupId?? undefined,
 groupLabel: q.groupLabel?? undefined,
 stimulus: group?.stimulus,
