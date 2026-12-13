@@ -1,0 +1,214 @@
+### business | 辦公設備租賃廣告與詢問信（雙篇）
+STIM:
+[Advertisement]
+OfficeEase Equipment Rentals
+Why buy when you can rent? OfficeEase offers short- and long-term rentals of printers, copiers, and projectors for businesses of every size.
+
+Rental Rates (per month):
+Color laser printer — $45
+High-speed copier — $120
+Conference projector — $60
+
+• Free delivery and installation within 30 kilometers of our Denton warehouse; a $25 fee applies beyond that distance.
+• Maintenance and repairs are included at no extra charge.
+• Rent for 12 months or longer and receive a 10% discount on the monthly rate.
+• Ask about our rent-to-own option!
+
+[E-mail]
+To: rentals@officeease.com
+From: Mei Tanaka <mtanaka@brightpathdesign.com>
+Date: February 10
+Subject: Rental inquiry
+
+Hello,
+
+Our design firm is opening a second office in Carver Falls next month, about 45 kilometers from Denton. We would like to rent two color laser printers and one high-speed copier for at least a year. Since we are a small company, we would prefer not to make a large purchase right now, but we may want to buy the copier eventually if it works well for us.
+
+Could you confirm the total monthly cost for this equipment and let me know whether delivery could be arranged for March 3? Also, could someone explain how your rent-to-own program works?
+
+Thank you,
+Mei Tanaka
+Office Manager, Brightpath Design
+Q: 細節 | 3 | What is included in all OfficeEase rentals? | Repair service~維修服務 ; Free paper supplies~免費紙張 ; A free projector~免費投影機 ; Weekend delivery~週末送貨 | S | 問：OfficeEase 所有租賃都包含什麼？答：維修服務。 | Maintenance and repairs are included at no extra charge。 | included at no extra charge = 包含在內
+Q: 細節 | 3 | Why is Ms. Tanaka renting equipment? | Her company is opening a new office.~公司要開新辦公室。 ; Her current printer is broken.~現有印表機壞了。 ; She is planning a conference.~她在籌備研討會。 ; Her company is moving out of Denton.~公司要搬離 Denton。 | S | 問：Tanaka 小姐為什麼要租設備？答：公司要開新辦公室。 | Our design firm is opening a second office in Carver Falls。 | second office = new office
+Q: 雙篇計算 | 5 | What will Ms. Tanaka's monthly rental cost most likely be? | $189~189 美元 ; $210~210 美元 ; $165~165 美元 ; $225~225 美元 | S | 問：Tanaka 小姐每月租金最可能是多少？答：189 美元。 | 兩台印表機 45×2=90，加影印機 120，共 210；租一年以上打九折，210×0.9=189。 | 雙篇計算：價目 + 折扣條件
+Q: 雙篇推論 | 5 | What is suggested about the delivery to Carver Falls? | An additional fee will be charged.~會收額外費用。 ; It will be free of charge.~免費。 ; It cannot be arranged.~無法安排。 ; It will take two days.~需要兩天。 | S | 問：送到 Carver Falls 可推知什麼？答：會收額外費用。 | Carver Falls 距 Denton 約 45 公里，超過 30 公里免費範圍，要收 25 美元。 | 雙篇推論：距離 vs 免運範圍
+Q: 雙篇對照 | 4 | Which service mentioned in the advertisement does Ms. Tanaka ask about? | The rent-to-own option~租購方案 ; The 10% discount~九折優惠 ; Maintenance service~維修服務 ; Projector rental~投影機租賃 | S | 問：Tanaka 小姐詢問廣告中的哪項服務？答：租購方案。 | 她最後問 how your rent-to-own program works，廣告寫 Ask about our rent-to-own option。 | 兩篇對照找相同關鍵字
+
+### travel | 旅遊團行程與顧客來信（雙篇）
+STIM:
+[Tour Information]
+Highland Rail Journeys — 5-Day Scottish Highlands Tour
+
+Departures: Every Monday from May through September
+Price: $1,850 per person (double room); single room supplement: $320
+
+Day 1: Edinburgh — Welcome dinner
+Day 2: Train to Inverness via the Cairngorms
+Day 3: Loch Ness cruise and Urquhart Castle
+Day 4: Train to the Isle of Skye; free afternoon
+Day 5: Return to Edinburgh by coach
+
+Price includes: hotel accommodation, all train and coach travel, daily breakfast, and two dinners (Days 1 and 4). Lunches are not included.
+Book by March 31 and receive a 10% early-booking discount.
+
+[E-mail]
+To: bookings@highlandrail.com
+From: Robert Hayes
+Date: April 6
+Subject: Tour booking
+
+Hello,
+
+I'd like to book your 5-Day Scottish Highlands Tour for the departure on June 16. I will be traveling alone, so I will need a single room.
+
+I have a few questions. First, I noticed that Day 4 includes a free afternoon on the Isle of Skye. Are there any guided activities available that day, such as a hiking trip? Second, I have a gluten allergy. Will the meals included in the tour be able to accommodate this?
+
+Finally, I'll be arriving in Edinburgh a day early. Would it be possible to add an extra night at the tour hotel?
+
+Best regards,
+Robert Hayes
+Q: 細節 | 3 | How does the tour return to Edinburgh? | By bus~搭巴士 ; By train~搭火車 ; By plane~搭飛機 ; By boat~搭船 | S | 問：旅遊團怎麼回到愛丁堡？答：搭巴士。 | Day 5: Return to Edinburgh by coach，coach 是長途巴士。 | coach = 長途巴士
+Q: 雙篇計算 | 5 | How much will Mr. Hayes most likely pay for the tour? | $2,170~2,170 美元 ; $1,850~1,850 美元 ; $1,953~1,953 美元 ; $1,665~1,665 美元 | S | 問：Hayes 先生最可能付多少？答：2,170 美元。 | 他要單人房，1,850 + 320 = 2,170。他 4 月 6 日才訂，已過 3 月 31 日的早鳥期，沒有折扣。 | 雙篇計算：附加費 + 早鳥期限
+Q: 雙篇推論 | 4 | On which day does Mr. Hayes want to do a guided activity? | The day the group travels to Skye~去斯開島那天 ; The first day~第一天 ; The day of the Loch Ness cruise~尼斯湖遊船那天 ; The last day~最後一天 | S | 問：Hayes 先生想在哪一天參加導覽活動？答：去斯開島那天。 | 他問第四天斯開島的自由下午有沒有導覽健行；行程表上第四天是搭火車去斯開島。 | 雙篇對照：Day 4 = Isle of Skye
+Q: 細節 | 4 | What concern does Mr. Hayes mention? | A dietary restriction~飲食限制 ; Lost luggage~行李遺失 ; A late flight~班機延誤 ; The cost of lunches~午餐費用 | S | 問：Hayes 先生提到什麼顧慮？答：飲食限制。 | I have a gluten allergy，問餐點能否配合。 | allergy → dietary restriction
+Q: 細節 | 4 | What does Mr. Hayes ask to add? | An additional night of accommodation~多住一晚 ; A second traveler~第二位旅客 ; A guided castle tour~城堡導覽 ; A rental car~租車 | S | 問：Hayes 先生想加什麼？答：多住一晚。 | add an extra night at the tour hotel。 | extra night = additional night
+
+### business | 職缺公告與應徵信（雙篇）
+STIM:
+[Job Posting]
+Sunridge Foods — Quality Assurance Specialist (Full-time)
+
+Sunridge Foods, a producer of organic snacks, is seeking a Quality Assurance Specialist for its plant in Fresno.
+
+Responsibilities:
+• Inspect products at each stage of production
+• Maintain accurate records of test results
+• Train production staff on food safety procedures
+
+Requirements:
+• Bachelor's degree in food science, biology, or a related field
+• At least two years of experience in food manufacturing
+• Food safety certification (or willingness to obtain within six months of hiring)
+• Ability to work occasional weekend shifts
+
+To apply, send a résumé and cover letter to hr@sunridgefoods.com by July 15.
+
+[E-mail]
+To: hr@sunridgefoods.com
+From: Tomás Rivera
+Date: July 9
+Subject: Application — Quality Assurance Specialist
+
+Dear Hiring Manager,
+
+I am excited to apply for the Quality Assurance Specialist position at Sunridge Foods. I hold a bachelor's degree in biology and have worked for the past three years as a quality technician at Valley Fresh Juice Company, where I conduct daily product inspections and keep detailed testing records.
+
+In addition, I have trained more than forty new employees on hygiene and safety procedures. Although I do not yet have a food safety certification, I have registered for the certification exam in September.
+
+I am familiar with your products and admire Sunridge's commitment to organic ingredients. I am available to work flexible hours, including weekends.
+
+My résumé is attached. Thank you for your consideration.
+
+Sincerely,
+Tomás Rivera
+Q: 細節 | 3 | What kind of company is Sunridge Foods? | A food manufacturer~食品製造商 ; A grocery store~雜貨店 ; A restaurant chain~連鎖餐廳 ; A farm equipment supplier~農機供應商 | S | 問：Sunridge Foods 是什麼樣的公司？答：食品製造商。 | a producer of organic snacks，並且有工廠。 | producer = manufacturer
+Q: 雙篇對照 | 5 | Which job requirement does Mr. Rivera currently NOT meet? | Holding a food safety certification~持有食品安全證照 ; Having a relevant degree~具備相關學位 ; Having two years of experience~兩年經驗 ; Working weekend shifts~可上週末班 | S | 問：Rivera 先生目前不符合哪項條件？答：持有食品安全證照。 | 他有生物學位、三年經驗、可上週末班，但還沒有證照，只報名了九月考試。 | 雙篇對照：逐項比對要求與經歷
+Q: 雙篇推論 | 5 | What is suggested about Mr. Rivera's certification? | He is likely to obtain it within the required time.~他很可能在規定期限內取得。 ; He failed the exam last year.~他去年考試沒過。 ; It is not required for the job.~這個職位不需要。 ; He received it in September.~他九月已取得。 | S | 問：關於 Rivera 先生的證照可推知什麼？答：他很可能在規定期限內取得。 | 職缺說錄取後六個月內取得即可，他已報名九月的考試。 | 雙篇推論：期限條件 + 已報名
+Q: 細節 | 4 | When did Mr. Rivera submit his application? | Before the deadline~截止日前 ; On the deadline~截止日當天 ; After the deadline~截止日後 ; It is not stated.~沒有說明 | S | 問：Rivera 先生何時提交申請？答：截止日前。 | 他 7 月 9 日寄信，截止日是 7 月 15 日。 | 比較日期
+Q: 字彙 | 4 | In the job posting, the word "occasional" is closest in meaning to | infrequent~不常的 ; regular~定期的 ; required~必須的 ; extended~延長的 | S | 問：occasional 意思最接近？答：infrequent。 | occasional weekend shifts 是「偶爾的週末班」，即不常有的。 | occasional = sometimes, not often
+
+### shopping | 退貨政策與顧客聊天記錄（雙篇）
+STIM:
+[Return Policy]
+Northwind Outdoor Gear — Returns & Exchanges
+
+• Unused items in original packaging may be returned within 60 days for a full refund.
+• Used items may be returned within 30 days if they are defective. A store credit will be issued.
+• Sale items marked "Final Sale" cannot be returned or exchanged.
+• Online orders may be returned by mail or at any Northwind store. Return shipping is free for Northwind Rewards members; others will be charged $7.95.
+• Refunds are issued to the original payment method within 5–7 business days.
+
+[Online Chat Transcript]
+Customer (Lena Park): Hi, I bought a tent on your website about three weeks ago. We used it once on a camping trip last weekend, and one of the poles snapped.
+Agent (Josh): I'm sorry to hear that, Ms. Park. Was the tent a Final Sale item?
+Customer: No, it was full price.
+Agent: OK. In that case, you're eligible to return it. Would you prefer to mail it back or bring it to a store?
+Customer: There's a store near my office, so I'll bring it there. I'd really like the same tent, though. Is it in stock?
+Agent: It is. The store can exchange it for a new one directly. Please bring your order confirmation.
+Q: 細節 | 3 | According to the policy, how long do customers have to return unused items? | 60 days~60 天 ; 30 days~30 天 ; 7 days~7 天 ; 90 days~90 天 | S | 問：未使用的商品可在多久內退貨？答：60 天。 | Unused items ... within 60 days。 | 細節題找數字
+Q: 雙篇推論 | 5 | Why is Ms. Park allowed to return the tent? | It is defective and was bought within 30 days.~有瑕疵且在 30 天內購買。 ; It is unused.~沒用過。 ; It was a Final Sale item.~是最終特賣品。 ; She is a Rewards member.~她是會員。 | S | 問：為什麼 Park 小姐可以退帳篷？答：有瑕疵且在 30 天內購買。 | 帳篷用過但桿子斷了（瑕疵），購買約三週，符合「用過的瑕疵品 30 天內可退」。 | 雙篇推論：把情況套到規定
+Q: 細節 | 4 | Where will Ms. Park return the tent? | At a store~在門市 ; By mail~郵寄 ; At her office~在她辦公室 ; At a campsite~在營地 | S | 問：Park 小姐會在哪裡退帳篷？答：在門市。 | I'll bring it there，指辦公室附近的門市。 | 注意干擾：office 只是位置參考
+Q: 雙篇推論 | 5 | What would Ms. Park most likely have received if she had not asked for an exchange? | Store credit~購物金 ; A full cash refund~全額現金退款 ; Nothing~什麼都沒有 ; A discount coupon~折價券 | S | 問：如果 Park 小姐沒有要求換貨，她最可能拿到什麼？答：購物金。 | 用過的瑕疵品退貨給的是 store credit，不是退款。 | 雙篇推論：用過 → store credit
+Q: 細節 | 3 | What does the agent ask Ms. Park to bring? | Proof of her order~訂單證明 ; The tent's original box~帳篷原包裝 ; A photo ID~附照片證件 ; Her membership card~會員卡 | S | 問：客服請 Park 小姐帶什麼？答：訂單證明。 | Please bring your order confirmation。 | order confirmation = proof of order
+
+### community | 社區課程表與報名信（雙篇）
+STIM:
+[Schedule]
+Oakdale Community Center — Fall Classes (September 8 – November 14)
+
+Class | Day | Time | Fee
+Beginner Watercolor | Monday | 6:00–8:00 p.m. | $90
+Introduction to Photography | Tuesday | 7:00–9:00 p.m. | $110
+Conversational Spanish | Wednesday | 6:30–8:00 p.m. | $85
+Yoga for Beginners | Thursday | 9:00–10:00 a.m. | $70
+Home Cooking Basics | Saturday | 10:00 a.m.–1:00 p.m. | $130*
+
+*Includes all ingredients.
+Oakdale residents receive a $15 discount on each class. Register at the front desk or online.
+
+[E-mail]
+To: classes@oakdalecc.org
+From: Gregory Walsh
+Date: August 25
+Subject: Fall registration
+
+Hello,
+
+I'm a resident of Oakdale, and I'd like to register for two of your fall classes. I've always wanted to learn to paint, and I'm also hoping to improve my Spanish before a trip to Mexico in December.
+
+However, I work until 6:00 p.m. on weekdays, and my office is about twenty minutes from the community center. Do you know whether the painting instructor would mind if I arrived a little late for the first few sessions? If that's a problem, I'm also interested in the photography class instead.
+
+Thank you,
+Gregory Walsh
+Q: 細節 | 3 | Which class includes the cost of materials? | Home Cooking Basics~家常料理入門 ; Beginner Watercolor~水彩入門 ; Introduction to Photography~攝影入門 ; Yoga for Beginners~初級瑜伽 | S | 問：哪堂課包含材料費？答：家常料理入門。 | 表格中 *Includes all ingredients 標在 Home Cooking Basics。 | 星號註解
+Q: 雙篇對照 | 4 | On which days does Mr. Walsh want to attend classes? | Monday and Wednesday~週一與週三 ; Tuesday and Thursday~週二與週四 ; Monday and Tuesday~週一與週二 ; Wednesday and Saturday~週三與週六 | S | 問：Walsh 先生想在哪幾天上課？答：週一與週三。 | 他想學畫畫（水彩，週一）和西班牙語（週三）。 | 雙篇對照：興趣 → 課程 → 日期
+Q: 雙篇推論 | 5 | Why does Mr. Walsh expect to arrive late? | The class begins when he finishes work.~課程在他下班時開始。 ; He lives far from Oakdale.~他住得離 Oakdale 很遠。 ; He has another class first.~他先有另一堂課。 ; He will be traveling.~他要出差。 | S | 問：Walsh 先生為什麼預期會遲到？答：課程在他下班時開始。 | 水彩課 6 點開始，他 6 點下班，還要 20 分鐘車程。 | 雙篇推論：時間比對
+Q: 雙篇計算 | 5 | How much will Mr. Walsh pay if he takes the two classes he wants most? | $145~145 美元 ; $175~175 美元 ; $160~160 美元 ; $195~195 美元 | S | 問：如果 Walsh 先生上最想上的兩堂課，要付多少？答：145 美元。 | 水彩 90 + 西班牙語 85 = 175，他是居民每堂扣 15，共扣 30，175 − 30 = 145。 | 雙篇計算：每堂課都有折扣
+Q: 細節 | 4 | What does Mr. Walsh say about the photography class? | It is a possible alternative.~是可能的替代選擇。 ; He has taken it before.~他上過。 ; It is too expensive.~太貴了。 ; It is full.~已額滿。 | S | 問：Walsh 先生對攝影課說了什麼？答：是可能的替代選擇。 | If that's a problem, I'm also interested in the photography class instead。 | instead = 替代
+
+### business | 供應商報價與回覆（雙篇）
+STIM:
+[Quote]
+Pinewood Printing Co.
+Quote #4471 — Prepared for: Ridgeway Marketing (Attn: Alan Cho)
+Date: May 2 | Valid for 30 days
+
+Item | Quantity | Unit Price | Total
+Tri-fold brochures (full color) | 2,000 | $0.45 | $900
+Business cards (two-sided) | 1,000 | $0.08 | $80
+Vinyl banner (2 m × 1 m) | 2 | $65 | $130
+Subtotal: $1,110
+Rush production (5 business days instead of 10): add 20% to subtotal
+
+Orders over $1,000 qualify for free local delivery.
+
+[E-mail]
+To: Sophie Grant, Pinewood Printing
+From: Alan Cho, Ridgeway Marketing
+Date: May 9
+Subject: Quote #4471
+
+Hi Sophie,
+
+Thanks for sending the quote. We'd like to go ahead with the brochures and banners. However, we've decided to order the business cards from another supplier that we already use for our stationery, so please remove them from the order.
+
+Also, our client moved their product launch up by a week, so we will need the rush service. Could you send a revised invoice? I'd also like to confirm that the order still qualifies for free delivery.
+
+Best,
+Alan
+Q: 細節 | 3 | How long is the quote valid? | One month~一個月 ; One week~一週 ; Ten days~十天 ; Five days~五天 | S | 問：報價有效期多久？答：一個月。 | Valid for 30 days，約一個月。 | 30 days ≈ one month
+Q: 細節 | 4 | Why is Mr. Cho removing an item from the order? | He will buy it from a different company.~他要向別家公司買。 ; It is too expensive.~太貴了。 ; It was printed incorrectly.~印錯了。 ; His client canceled it.~客戶取消了。 | S | 問：Cho 先生為什麼刪除一項商品？答：他要向別家公司買。 | 名片要向已經合作的另一家供應商訂。 | another supplier = a different company
+Q: 雙篇計算 | 5 | What will be the new total before delivery fees? | $1,236~1,236 美元 ; $1,030~1,030 美元 ; $1,332~1,332 美元 ; $1,110~1,110 美元 | S | 問：新的總額（不含運費）是多少？答：1,236 美元。 | 去掉名片後 900 + 130 = 1,030，加急件加 20%：1,030 × 1.2 = 1,236。 | 雙篇計算：先扣項目再加成
+Q: 雙篇推論 | 5 | Will the revised order qualify for free delivery? | Yes, because it is over $1,000.~會，因為超過 1,000 美元。 ; No, because business cards were removed.~不會，因為刪了名片。 ; No, because rush orders are excluded.~不會，急件不適用。 ; It depends on the client's location.~看客戶地點而定。 | S | 問：修改後的訂單符合免運嗎？答：會，因為超過 1,000 美元。 | 修改後總額 1,236 美元，超過 1,000 美元。 | 雙篇推論：用計算結果對照條件
+Q: 細節 | 4 | Why does Ridgeway Marketing need the rush service? | A launch date was moved earlier.~上市日提前了。 ; The printer was busy.~印刷廠很忙。 ; The banners were damaged.~布條損壞了。 ; A delivery was late.~送貨遲了。 | S | 問：Ridgeway 為什麼需要急件服務？答：上市日提前了。 | our client moved their product launch up by a week。 | move up = 提前

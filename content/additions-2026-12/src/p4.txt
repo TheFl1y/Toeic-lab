@@ -1,0 +1,91 @@
+### business | 公司內部會議開場
+SPK: Woman
+STIM:
+Good morning, everyone, and thanks for coming in early. Before we start, I want to congratulate the customer support team. Last quarter, our average response time dropped from six hours to just under two, and customer satisfaction scores are the highest they've been in three years. That's a remarkable achievement. Now, the main item on today's agenda is the new ticketing software we'll be switching to next month. The vendor will run training sessions on the eighth and ninth, and everyone in the department must attend one of them. I'll pass around a sign-up sheet in a moment. Please choose a session that doesn't conflict with your scheduled shifts. If neither date works for you, let me know by Friday, and I'll arrange a recorded version.
+Q: 細節 | 3 | Why does the speaker congratulate the customer support team? | They responded to customers faster.~他們更快回覆客戶。 ; They hired new staff.~他們招募了新人。 ; They reduced costs.~他們降低了成本。 ; They won an industry award.~他們贏得業界獎項。 | S | 問：說話者為什麼恭喜客服團隊？答：他們更快回覆客戶。 | 平均回覆時間從六小時降到不到兩小時，即回覆更快。 | response time dropped = faster
+Q: 主旨 | 3 | What is the main topic of the meeting? | A change in software~軟體更換 ; A new office location~新辦公地點 ; A customer survey~顧客調查 ; A holiday schedule~假期排班 | S | 問：會議主要議題是什麼？答：軟體更換。 | the main item on today's agenda is the new ticketing software we'll be switching to。 | the main item on the agenda = 主要議題
+Q: 細節 | 4 | What should listeners do if they cannot attend either session? | Inform the speaker by Friday~週五前告知說話者 ; Contact the vendor directly~直接聯絡廠商 ; Change their shifts~調班 ; Read a user manual~閱讀使用手冊 | S | 問：兩場都不能參加的人該怎麼做？答：週五前告知說話者。 | If neither date works for you, let me know by Friday。 | let me know = inform the speaker
+
+### travel | 機場延誤廣播
+SPK: Man
+STIM:
+Attention, passengers on Coastal Airways Flight 318 to Vancouver. Due to a mechanical inspection, this flight's departure has been delayed. We now expect to begin boarding at approximately two fifteen, about ninety minutes later than originally scheduled. We apologize for the inconvenience. Passengers with connecting flights in Vancouver should speak with an agent at the customer service desk, located across from Gate 22, to discuss rebooking options. In addition, all passengers on this flight are entitled to a fifteen-dollar meal voucher, which can be used at any restaurant in the terminal. Vouchers will be distributed at the gate starting now. Please keep an eye on the departure screens for further updates. Thank you for your patience.
+Q: 細節 | 3 | What is the reason for the delay? | An aircraft inspection~飛機檢查 ; Bad weather~天候不佳 ; A crew shortage~機組人員不足 ; Heavy airport traffic~機場交通繁忙 | S | 問：延誤的原因是什麼？答：飛機檢查。 | Due to a mechanical inspection，即飛機檢查。 | due to 後面就是原因
+Q: 細節 | 4 | Who should go to the customer service desk? | Passengers with connecting flights~需要轉機的旅客 ; Passengers who want a meal voucher~想要餐券的旅客 ; Passengers with heavy luggage~行李很重的旅客 ; Passengers traveling with children~帶小孩的旅客 | S | 問：誰應該去客服櫃檯？答：需要轉機的旅客。 | Passengers with connecting flights in Vancouver should speak with an agent。餐券是在登機門發，不是客服櫃檯。 | 注意干擾：餐券在 gate 發放
+Q: 細節 | 4 | What are passengers offered? | A meal voucher~餐券 ; A seat upgrade~座位升等 ; Free Internet access~免費網路 ; A hotel room~飯店房間 | S | 問：旅客可以得到什麼？答：餐券。 | entitled to a fifteen-dollar meal voucher。 | be entitled to = 有權獲得
+
+### business | 電話留言：面試安排
+SPK: Woman
+STIM:
+Hello, Mr. Alvarez. This is Grace Lin from the human resources department at Hartwell Engineering. Thank you for applying for the project coordinator position. We were very impressed with your application, and we'd like to invite you for an interview. We're holding interviews next Wednesday and Thursday. You'll meet with me and with Mr. Davies, who leads the team you'd be joining. The interview will take about an hour, and you'll also be asked to complete a short written exercise. Please bring a copy of your portfolio, since Mr. Davies would like to see examples of past projects. Could you call me back at 555-0187 by Monday to let me know which day works better for you? I look forward to speaking with you.
+Q: 主旨 | 3 | Why is the speaker calling? | To schedule an interview~安排面試 ; To offer a job~提供工作 ; To request a reference~要求推薦人 ; To cancel a meeting~取消會議 | S | 問：說話者為什麼打電話？答：安排面試。 | we'd like to invite you for an interview，並請對方選日期。 | invite for an interview = 安排面試
+Q: 細節 | 4 | Who is Mr. Davies? | A team leader~團隊主管 ; A job applicant~應徵者 ; A human resources assistant~人資助理 ; A company client~公司客戶 | S | 問：Davies 先生是誰？答：團隊主管。 | Mr. Davies, who leads the team you'd be joining。 | leads the team = team leader
+Q: 細節 | 4 | What is the listener asked to bring? | Samples of previous work~過去作品範例 ; A list of references~推薦人名單 ; A photo ID~附照片證件 ; A signed contract~簽好的合約 | S | 問：聽者被要求帶什麼？答：過去作品範例。 | bring a copy of your portfolio... examples of past projects。 | portfolio = samples of previous work
+
+### shopping | 超市廣播促銷
+SPK: Man
+GRAPHIC:
+Weekend Specials | Discount
+Fresh produce | 20% off
+Bakery items | Buy one, get one free
+Frozen foods | 30% off
+Dairy products | 15% off
+STIM:
+Good afternoon, shoppers, and welcome to Greenway Market. Don't miss our weekend specials, available through Sunday evening. This week, we're especially excited about our bakery section, which has just been expanded. We've added a new line of whole-grain breads made fresh every morning, and all bakery items are part of this weekend's promotion. Also, members of our Greenway Rewards program earn double points on every purchase this weekend. If you're not a member yet, you can sign up in just two minutes at any checkout counter, and it's completely free. Finally, please note that starting next Monday, the store will open one hour earlier, at seven a.m., to serve our early-morning customers.
+Q: 圖表整合 | 4 | Look at the graphic. What discount is offered on the items from the recently expanded section? | Buy one, get one free~買一送一 ; 20% off~八折 ; 30% off~七折 ; 15% off~八五折 | S | 問：看圖表，最近擴大的區域商品有什麼優惠？答：買一送一。 | 剛擴大的是 bakery section，表格中 Bakery items 是買一送一。 | 圖表題：先聽出區域再查表
+Q: 細節 | 3 | What can rewards members receive this weekend? | Extra points~加倍點數 ; Free bread~免費麵包 ; A gift card~禮物卡 ; Free delivery~免運費 | S | 問：會員這個週末可以得到什麼？答：加倍點數。 | earn double points on every purchase。 | double points = extra points
+Q: 細節 | 4 | What will change next Monday? | The store's opening time~開店時間 ; The location of the bakery~麵包區位置 ; The price of membership~會員費 ; The checkout process~結帳方式 | S | 問：下週一會有什麼改變？答：開店時間。 | the store will open one hour earlier。 | open earlier = 開店時間改變
+
+### community | 社區活動通知
+SPK: Woman
+STIM:
+Hi, everyone. I'm Rachel Moore, coordinator of the Lakeside Community Center. I have a few announcements. First, our annual spring cleanup will take place on Saturday, April twelfth. Volunteers will meet at the main entrance at eight thirty, and gloves and trash bags will be provided. Last year, more than sixty residents took part, and we're hoping to beat that number this year. Second, the community garden still has five plots available for the season. They're assigned on a first-come, first-served basis, so if you're interested, stop by the front office soon. And finally, I'm happy to report that the city has approved funding for a new playground behind the center. Construction is expected to begin in June.
+Q: 細節 | 3 | What will volunteers receive at the cleanup? | Supplies~用品 ; A free lunch~免費午餐 ; A T-shirt~T 恤 ; A certificate~證書 | S | 問：志工在清潔活動中會拿到什麼？答：用品。 | gloves and trash bags will be provided，手套和垃圾袋就是 supplies。 | gloves and trash bags → supplies（上位詞）
+Q: 言外之意 | 5 | Why does the speaker say, "Last year, more than sixty residents took part"? | To encourage more people to join~鼓勵更多人參加 ; To explain a schedule change~說明時程變動 ; To complain about a problem~抱怨問題 ; To thank a sponsor~感謝贊助者 | S | 問：說話者為什麼說「去年有超過六十位居民參加」？答：鼓勵更多人參加。 | 接著說 we're hoping to beat that number，表示想吸引更多人。 | 言外之意看下一句
+Q: 細節 | 4 | According to the speaker, what has the city approved? | Money for a playground~遊樂場的經費 ; A new parking lot~新停車場 ; More garden plots~更多菜園地 ; A larger community center~更大的社區中心 | S | 問：市政府核准了什麼？答：遊樂場的經費。 | the city has approved funding for a new playground。 | funding = money
+
+### business | 工廠參觀導覽
+SPK: Man
+STIM:
+Welcome to the Northfield Beverage plant. I'm Victor, and I'll be your guide this morning. Our tour will last about forty-five minutes. We'll start in the bottling area, where you'll see how we fill and seal up to thirty thousand bottles an hour. Then we'll visit our quality control lab, where every batch is tested before it leaves the building. Please stay with the group at all times, and don't touch any of the equipment. You'll notice that the bottling area is quite loud, so I'll hand out earplugs before we go in. Photography is not allowed inside the plant, but at the end of the tour, you're welcome to take pictures in our visitor center, where we'll also serve free samples of our newest flavors.
+Q: 細節 | 3 | Where most likely are the listeners? | At a factory~在工廠 ; At a restaurant~在餐廳 ; At a museum~在博物館 ; At a laboratory supply store~在實驗用品店 | S | 問：聽者最可能在哪裡？答：在工廠。 | Welcome to the Northfield Beverage plant，plant 是工廠。 | plant = factory
+Q: 細節 | 4 | What will the speaker give the listeners before entering the bottling area? | Ear protection~耳塞 ; Safety glasses~護目鏡 ; Visitor badges~訪客證 ; Product samples~產品試喝 | S | 問：進入裝瓶區前，說話者會給聽者什麼？答：耳塞。 | I'll hand out earplugs before we go in。試喝是在最後的訪客中心。 | earplugs = ear protection
+Q: 細節 | 4 | What are listeners allowed to do in the visitor center? | Take photographs~拍照 ; Operate machines~操作機器 ; Buy tickets~買票 ; Meet the founder~見創辦人 | S | 問：聽者在訪客中心可以做什麼？答：拍照。 | 廠內禁止拍照，但 you're welcome to take pictures in our visitor center。 | take pictures = take photographs
+
+### weather | 廣播氣象與交通
+SPK: Woman
+GRAPHIC:
+Day | Forecast
+Thursday | Sunny
+Friday | Heavy rain
+Saturday | Cloudy
+Sunday | Sunny
+STIM:
+This is Jenna Hart with your WKRP weather and traffic update. It's been a beautiful week so far, but that's about to change. A storm system moving in from the west will bring heavy rain and strong winds, so if you're planning to drive tomorrow, give yourself extra time. Things will clear up a bit by Saturday, and the weekend should end with plenty of sunshine. Speaking of the weekend, the Riverside Food Festival has been rescheduled because of the storm. Organizers have moved it to the sunny day at the end of the weekend. In traffic news, the left lane of Highway 9 near the Elm Street exit remains closed for road repairs, so expect delays there during rush hour.
+Q: 細節 | 3 | What does the speaker advise drivers to do tomorrow? | Allow extra travel time~預留更多交通時間 ; Use public transportation~搭大眾運輸 ; Avoid Highway 9~避開 9 號公路 ; Check their tires~檢查輪胎 | S | 問：說話者建議明天開車的人怎麼做？答：預留更多交通時間。 | give yourself extra time。避開公路沒有被建議，只說會塞車。 | give yourself extra time = allow extra travel time
+Q: 圖表整合 | 5 | Look at the graphic. On which day will the food festival be held? | Sunday~星期日 ; Thursday~星期四 ; Friday~星期五 ; Saturday~星期六 | S | 問：看圖表，美食節將在哪一天舉行？答：星期日。 | 移到週末結束的晴天，週末是週六、日，表格中週日晴天。 | 圖表題：the end of the weekend + sunny → Sunday
+Q: 細節 | 4 | What is mentioned about Highway 9? | One lane is closed.~有一條車道封閉。 ; A new exit has opened.~新出口開通了。 ; It will close this weekend.~週末會封閉。 ; Tolls will increase.~過路費會漲。 | S | 問：關於 9 號公路提到什麼？答：有一條車道封閉。 | the left lane of Highway 9 ... remains closed。 | left lane closed = one lane is closed
+
+### technology | 新系統教學影片開場
+SPK: Man
+STIM:
+Hi, and welcome to the first video in our training series for the new Brightdesk scheduling system. In this video, I'll show you how to log in for the first time and set up your profile. It should take less than ten minutes. Before you begin, make sure you have the temporary password that was e-mailed to you by the IT department on Monday. If you can't find it, check your spam folder. When you log in, you'll be asked to create a new password right away. After that, I recommend uploading a profile photo, since it makes it easier for coworkers to recognize you in shared calendars. In our next video, we'll cover how to book meeting rooms and invite colleagues.
+Q: 主旨 | 3 | What is the purpose of the video? | To explain how to start using a system~說明如何開始使用系統 ; To advertise a new product~廣告新產品 ; To introduce a new employee~介紹新員工 ; To announce a policy change~宣布政策變更 | S | 問：這支影片的目的是什麼？答：說明如何開始使用系統。 | 說明如何第一次登入並設定個人資料。 | 主旨題聽開頭
+Q: 細節 | 4 | What should listeners do if they cannot find their temporary password? | Look in their spam folder~查看垃圾郵件匣 ; Call the IT department~打給資訊部 ; Watch another video~看另一支影片 ; Ask a coworker~問同事 | S | 問：找不到臨時密碼該怎麼辦？答：查看垃圾郵件匣。 | If you can't find it, check your spam folder。 | check = look in
+Q: 細節 | 4 | Why does the speaker recommend uploading a photo? | It helps coworkers identify the user.~讓同事認得使用者。 ; It is required to log in.~登入時必須上傳。 ; It improves security.~提高安全性。 ; It speeds up the system.~讓系統變快。 | S | 問：說話者為什麼建議上傳照片？答：讓同事認得使用者。 | it makes it easier for coworkers to recognize you。 | recognize = identify
+
+### education | 大學講座介紹講者
+SPK: Woman
+STIM:
+Good evening, and welcome to the final lecture in this year's Future of Business series. Our speaker tonight is Dr. Michael Grant, who has spent the last twenty years studying how small businesses adapt to new technology. His most recent book, The Digital Storefront, was published last fall and has already been translated into six languages. Tonight, Dr. Grant will talk about the challenges local retailers face as more customers shop online. After his talk, there'll be a thirty-minute question-and-answer session. Please write your questions on the cards that were handed out at the entrance, and our staff will collect them. Copies of Dr. Grant's book are on sale in the lobby, and he'll be happy to sign them after the event.
+Q: 細節 | 3 | What is Dr. Grant's area of research? | How small businesses use technology~小型企業如何運用科技 ; How to manage large companies~如何管理大企業 ; The history of online shopping~網購的歷史 ; Language translation~語言翻譯 | S | 問：Grant 博士的研究領域是什麼？答：小型企業如何運用科技。 | studying how small businesses adapt to new technology。 | adapt to technology ≈ use technology
+Q: 細節 | 4 | How should listeners submit questions? | By writing them on cards~寫在卡片上 ; By raising their hands~舉手 ; By sending a text message~傳簡訊 ; By using a microphone~用麥克風 | S | 問：聽者要怎麼提問？答：寫在卡片上。 | Please write your questions on the cards。 | 細節題找原句
+Q: 細節 | 4 | What will Dr. Grant do after the event? | Sign books~簽書 ; Give a second lecture~再講一場 ; Visit local stores~參觀在地商店 ; Answer questions online~線上回答問題 | S | 問：活動後 Grant 博士會做什麼？答：簽書。 | he'll be happy to sign them after the event。 | sign = 簽名
+
+### business | 主管語音信箱：專案延誤
+SPK: Man
+STIM:
+Hi, Priya, it's Ben. I'm calling about the Harmon office renovation. I just got off the phone with the flooring supplier, and unfortunately, the materials we ordered won't arrive until the twenty-second, which is a week later than planned. That means the painters can't start until the floors are done, so the whole schedule will shift. I know the client wanted the office ready by the first of the month. Honestly, I don't think that's possible anymore. I'd like to call them this afternoon to explain the situation and propose a new completion date. Before I do, could you check whether the painting crew is available the week of the twenty-fifth? Please call me back as soon as you can.
+Q: 細節 | 3 | What problem does the speaker report? | A delivery has been delayed.~一批交貨延誤了。 ; A client canceled a project.~客戶取消了專案。 ; Some paint was the wrong color.~油漆顏色錯了。 ; A worker was injured.~一名工人受傷。 | S | 問：說話者報告了什麼問題？答：一批交貨延誤了。 | 地板材料要晚一週才到。 | won't arrive until = 延誤
+Q: 言外之意 | 5 | What does the speaker imply when he says, "I don't think that's possible anymore"? | The deadline will probably be missed.~可能趕不上期限。 ; The budget is too small.~預算太少。 ; The supplier made an error.~供應商出錯了。 ; The client changed the design.~客戶改了設計。 | S | 問：說話者說「我認為已經不可能了」暗示什麼？答：可能趕不上期限。 | 前一句是客戶希望月初完工，他認為已不可能，即會錯過期限。 | 言外之意連結前一句
+Q: 細節 | 4 | What does the speaker ask the listener to do? | Confirm a crew's availability~確認工班是否有空 ; Contact the client~聯絡客戶 ; Order new materials~訂新材料 ; Visit the office~去辦公室 | S | 問：說話者請聽者做什麼？答：確認工班是否有空。 | could you check whether the painting crew is available。聯絡客戶是說話者自己要做的事。 | 注意誰做什麼：I'd like to call them（說話者）

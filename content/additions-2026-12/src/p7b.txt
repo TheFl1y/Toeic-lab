@@ -1,0 +1,154 @@
+### business | 商業新聞報導（單篇）
+STIM:
+Local Bakery Chain Plans Expansion
+
+BRIGHTON — Hearth & Grain, the bakery chain known for its sourdough breads and seasonal pastries, announced on Tuesday that it will open four new locations across the region over the next eighteen months.
+
+The company, founded in 2015 by siblings Ana and Luis Ferreira, currently operates six bakeries, all within the Brighton city limits. The new stores will be located in the nearby towns of Westford, Millbrook, and Carlton, with two planned for Westford alone because of strong demand there.
+
+"Many of our customers drive from Westford every weekend," said Ana Ferreira, the company's chief executive. "It made sense to bring our bread closer to them."
+
+To support the expansion, Hearth & Grain will build a central production facility in an industrial park just outside Brighton. Currently, each bakery produces its own bread on-site. The new facility will handle much of the baking, while each store will continue to make pastries daily. The company expects to hire about 60 new employees, including bakers, drivers, and retail staff.
+
+Construction on the production facility is scheduled to begin in May. The first of the new stores is expected to open in Millbrook in the fall.
+Q: 主旨 | 3 | What is the article mainly about? | A company's growth plans~一家公司的擴張計畫 ; A new type of bread~一種新麵包 ; The retirement of a founder~創辦人退休 ; A change in prices~價格調整 | S | 問：這篇報導主要在講什麼？答：一家公司的擴張計畫。 | 標題與第一段說要開四家新店。 | expansion = growth
+Q: 細節 | 4 | Why will two stores open in Westford? | Many customers come from there.~很多顧客來自那裡。 ; Rent is cheaper there.~那裡房租較便宜。 ; The founders live there.~創辦人住在那裡。 ; A competitor closed there.~那裡有競爭者關門了。 | S | 問：為什麼 Westford 會開兩家？答：很多顧客來自那裡。 | because of strong demand there，以及執行長說很多客人每週末從 Westford 開車來。 | strong demand = 需求強
+Q: 細節 | 4 | What will change about the way bread is produced? | Most of it will be made in one location.~大部分將在一個地方生產。 ; It will be made by a partner company.~將由合作公司生產。 ; It will be produced only on weekends.~只在週末生產。 ; Each store will make more varieties.~每家店會做更多種類。 | S | 問：麵包的生產方式會有什麼改變？答：大部分將在一個地方生產。 | 目前各店自己烤，之後由中央工廠處理大部分的烘焙。 | central production facility = one location
+Q: 細節 | 3 | Where will the first new store open? | In Millbrook~在 Millbrook ; In Westford~在 Westford ; In Carlton~在 Carlton ; In Brighton~在 Brighton | S | 問：第一家新店在哪裡開？答：Millbrook。 | The first of the new stores is expected to open in Millbrook。 | 細節題找 first
+
+### education | 線上課程介紹（單篇）
+STIM:
+Professional Writing for the Workplace
+Online Course — Riverside Community College, Continuing Education
+
+Clear writing is one of the most valued skills in today's workplace. This six-week online course will help you write e-mails, reports, and proposals that are concise, well-organized, and persuasive.
+
+Course topics include:
+Week 1: Understanding your audience
+Week 2: Writing effective e-mails
+Week 3: Structuring reports
+Week 4: Writing persuasive proposals
+Week 5: Editing and proofreading
+Week 6: Final project
+
+The course is taught by Dr. Ellen Moss, who spent fifteen years as a corporate communications manager before joining the college. Each week includes a recorded lecture, readings, and a short writing assignment. Dr. Moss provides individual written feedback on every assignment.
+
+Live discussion sessions are held on Tuesday evenings, but attendance is optional; recordings are posted for students who cannot attend. Students who complete all assignments will receive a certificate of completion.
+
+Tuition: $295. Employees of businesses that are members of the Riverside Chamber of Commerce receive a 15% discount. Registration closes on September 5.
+Q: 細節 | 3 | In which week will students learn about proposals? | Week 4~第四週 ; Week 2~第二週 ; Week 3~第三週 ; Week 5~第五週 | S | 問：學生哪一週學提案？答：第四週。 | Week 4: Writing persuasive proposals。 | 細節題查表
+Q: 推論 | 4 | What is suggested about Dr. Moss? | She has business experience.~她有企業經驗。 ; She founded the college.~她創立了這所學院。 ; She teaches only on Tuesdays.~她只在週二教課。 ; She is a published novelist.~她是出版過的小說家。 | S | 問：關於 Moss 博士可推知什麼？答：她有企業經驗。 | 她當過十五年企業溝通經理。 | corporate communications manager → business experience
+Q: 細節 | 4 | How can students earn a certificate? | By completing every assignment~完成所有作業 ; By attending all live sessions~參加所有直播 ; By passing a final exam~通過期末考 ; By paying an extra fee~付額外費用 | S | 問：學生怎樣才能拿到證書？答：完成所有作業。 | Students who complete all assignments will receive a certificate。直播是選擇性的。 | optional = 不影響證書
+Q: 細節 | 4 | Who is eligible for a discount? | Staff of certain local businesses~特定在地企業的員工 ; Students who register early~提早報名的學生 ; Former students~以前的學生 ; College employees~學院員工 | S | 問：誰可以享有折扣？答：特定在地企業的員工。 | 商會會員企業的員工打 85 折。 | members of the Chamber of Commerce = certain local businesses
+
+### daily | 公寓管理通知（單篇）
+STIM:
+Willow Creek Apartments — Notice to All Residents
+
+Water Shut-Off: Thursday, November 13
+
+Please be advised that water service to Buildings B and C will be shut off on Thursday, November 13, from 9:00 a.m. to approximately 3:00 p.m. so that plumbers can replace a main supply valve. Building A will not be affected.
+
+We recommend that residents store enough water for drinking and cooking before the shut-off begins. Bottled water will be available free of charge at the leasing office for residents of the affected buildings.
+
+When service is restored, the water may appear cloudy for a short time. This is normal and is caused by air in the pipes. Simply run your cold-water tap for a few minutes until the water is clear.
+
+We apologize for the inconvenience. This repair is necessary to prevent more serious problems this winter. If you have any questions, please contact the leasing office at 555-0128, Monday through Saturday, 8:00 a.m. to 6:00 p.m.
+
+— Willow Creek Management
+Q: 細節 | 3 | Who will be affected by the shut-off? | Residents of two buildings~兩棟大樓的住戶 ; All residents~所有住戶 ; Only Building A residents~只有 A 棟住戶 ; Office staff~辦公室員工 | S | 問：誰會受到停水影響？答：兩棟大樓的住戶。 | Buildings B and C 停水，A 棟不受影響。 | B and C = two buildings
+Q: 細節 | 4 | What does the notice say residents can get at the leasing office? | Free bottled water~免費瓶裝水 ; A rent discount~房租折扣 ; A list of plumbers~水電工名單 ; Water filters~濾水器 | S | 問：住戶可以在租賃辦公室拿到什麼？答：免費瓶裝水。 | Bottled water will be available free of charge at the leasing office。 | free of charge = free
+Q: 推論 | 4 | Why might the water look cloudy? | Air entered the pipes.~管線進了空氣。 ; The water is contaminated.~水被污染了。 ; The valve is still broken.~閥門還沒修好。 ; The water is too hot.~水太熱了。 | S | 問：水為什麼可能看起來混濁？答：管線進了空氣。 | This is normal and is caused by air in the pipes。 | caused by = 原因
+
+### business | 求職信（單篇）
+STIM:
+Dear Mr. Lindqvist,
+
+I am writing to apply for the position of Event Coordinator at Northstar Conference Center, which was advertised on your website last week. With five years of experience planning corporate events and a strong record of managing budgets, I believe I would be a valuable addition to your team.
+
+In my current role at Bayview Hotel Group, I coordinate an average of eight events per month, ranging from small board meetings to conferences of more than 500 attendees. — [1] — Last year, I led the planning of the Pacific Tech Summit, a three-day event that received the highest attendee satisfaction scores in its ten-year history.
+
+I am particularly interested in Northstar because of its reputation for hosting international events. — [2] — I am fluent in Spanish and Portuguese, which has been especially useful when working with clients from Latin America.
+
+I have attached my résumé and a list of references. — [3] — I would welcome the opportunity to discuss how my experience could benefit Northstar. I am available for an interview at your convenience and can be reached at 555-0164. — [4] —
+
+Thank you for your consideration.
+
+Sincerely,
+Carmen Alvarez
+Q: 主旨 | 3 | Why did Ms. Alvarez write the letter? | To apply for a job~應徵工作 ; To book a conference room~預訂會議室 ; To recommend a colleague~推薦同事 ; To complain about an event~抱怨一場活動 | S | 問：Alvarez 小姐為什麼寫這封信？答：應徵工作。 | 第一句 I am writing to apply for the position。 | 目的看第一句
+Q: 細節 | 4 | What is mentioned about the Pacific Tech Summit? | It was highly rated by attendees.~參加者評價很高。 ; It was held for the first time.~是第一次舉辦。 ; It took place at Northstar.~在 Northstar 舉行。 ; It was canceled.~被取消了。 | S | 問：關於 Pacific Tech Summit 提到什麼？答：參加者評價很高。 | received the highest attendee satisfaction scores。它已辦了十年，不是第一次。 | highest satisfaction scores = highly rated
+Q: 推論 | 4 | Why does Ms. Alvarez mention her language skills? | They would help with international clients.~有助於服務國際客戶。 ; They are required for the job.~是職位要求。 ; She wants to teach languages.~她想教語言。 ; She plans to move abroad.~她打算移居國外。 | S | 問：她為什麼提到語言能力？答：有助於服務國際客戶。 | 前一句說對 Northstar 舉辦國際活動有興趣，接著說會西葡語，暗示能服務國際客戶。 | 推論題連結前後句
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "In each case, I am responsible for everything from vendor contracts to on-site logistics." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 1 | 問：「每場活動，從廠商合約到現場安排都由我負責」最適合放在哪？答：[1]。 | [1] 前一句說她每月辦約八場活動，In each case 指的就是這些活動。 | In each case 要接在列舉多個情況之後
+
+### travel | 機場停車資訊（單篇）
+STIM:
+Grand Valley Airport — Parking Information
+
+Short-Term Parking (Lot A)
+Located directly across from the terminal. Ideal for picking up or dropping off passengers.
+$4 per hour; maximum $36 per day.
+
+Long-Term Parking (Lot C)
+A free shuttle runs to the terminal every 10 minutes, 24 hours a day.
+$14 per day; $80 per week.
+
+Economy Parking (Lot E)
+Shuttle service every 20 minutes from 4:00 a.m. to midnight.
+$9 per day; no weekly rate.
+
+Reserve online at least 24 hours in advance and save 15% on long-term and economy parking. Reservations are not available for Lot A.
+
+Electric vehicle charging stations are available in Lots A and C. Drivers using these spaces must move their vehicles once charging is complete.
+
+Lost ticket? A fee equal to the maximum daily rate will be charged for each day your vehicle has been in the lot, as shown by our license plate recognition system.
+Q: 細節 | 3 | Which lot is closest to the terminal? | Lot A~A 區 ; Lot C~C 區 ; Lot E~E 區 ; All are the same distance~距離都一樣 | S | 問：哪一區離航廈最近？答：A 區。 | Lot A 是 directly across from the terminal。 | directly across from = 正對面
+Q: 推論 | 4 | Who would most likely choose Lot E? | A traveler who wants the lowest daily rate~想要最低日費的旅客 ; A driver picking up a friend~來接朋友的駕駛 ; Someone needing a shuttle at 2:00 a.m.~凌晨兩點需要接駁車的人 ; Someone with an electric car~開電動車的人 | S | 問：誰最可能選 E 區？答：想要最低日費的旅客。 | E 區一天 9 美元最便宜。但接駁車只到午夜，凌晨兩點沒有車；E 區也沒有充電站。 | 推論題：比較各選項條件
+Q: 細節 | 4 | How can drivers receive a discount? | By booking online in advance~提前上網預訂 ; By parking for more than a week~停超過一週 ; By using a charging station~使用充電站 ; By parking in Lot A~停 A 區 | S | 問：駕駛怎樣能拿到折扣？答：提前上網預訂。 | Reserve online at least 24 hours in advance and save 15%。 | save 15% = discount
+Q: 字彙 | 4 | The word "complete" in paragraph 6 is closest in meaning to | finished~完成的 ; whole~整個的 ; perfect~完美的 ; correct~正確的 | S | 問：complete 意思最接近？答：finished。 | once charging is complete 指「充電完成」，最接近 finished。 | complete = finished（依上下文）
+
+### entertainment | 劇院會員方案（單篇）
+STIM:
+Join the Harmon Theater Members' Circle
+
+For more than 40 years, the Harmon Theater has brought outstanding drama, music, and dance to our community. Members play an important role in keeping our programs affordable and accessible to all.
+
+Membership Levels:
+Friend ($75/year) — 10% off all tickets; advance notice of new productions
+Supporter ($150/year) — All Friend benefits, plus free ticket exchanges and two complimentary drink vouchers per show
+Patron ($300/year) — All Supporter benefits, plus priority seating and an invitation to our annual opening-night reception
+
+New this season: Members at the Supporter level and above may bring a guest to one rehearsal per season, giving you a behind-the-scenes look at how a show comes together.
+
+Memberships can be purchased at the box office or online at harmontheater.org. Membership fees are partially tax-deductible. Please consult our website for details.
+Q: 細節 | 3 | What do all members receive? | A discount on tickets~門票折扣 ; Priority seating~優先座位 ; Free drinks~免費飲料 ; A reception invitation~酒會邀請 | S | 問：所有會員都能得到什麼？答：門票折扣。 | 最基本的 Friend 就有 10% off，其他等級包含 Friend 的所有福利。 | 「所有會員」看最低等級
+Q: 細節 | 4 | What is the minimum level needed to attend a rehearsal? | Supporter~Supporter ; Friend~Friend ; Patron~Patron ; Any level~任何等級 | S | 問：參加彩排最低需要哪個等級？答：Supporter。 | Supporter level and above may bring a guest to one rehearsal。 | and above = 以上
+Q: 字彙 | 4 | The word "consult" in the last paragraph is closest in meaning to | refer to~查閱 ; advise~勸告 ; discuss~討論 ; employ~雇用 | S | 問：consult 意思最接近？答：refer to。 | consult our website 是「查閱網站」，不是「向人諮詢」。 | consult a website/manual = refer to
+Q: NOT 題 | 4 | What is NOT a benefit for Patron members? | Free parking~免費停車 ; Priority seating~優先座位 ; Ticket exchanges~換票 ; Drink vouchers~飲料券 | S | 問：哪一項不是 Patron 會員的福利？答：免費停車。 | Patron 有所有 Supporter 福利（換票、飲料券）加上優先座位，沒有提到停車。 | NOT 題：注意「包含下一級全部福利」
+
+### technology | 軟體方案比較（單篇）
+STIM:
+CloudNote Plans — Compare and Choose
+
+Basic — Free
+• Up to 3 notebooks
+• 1 GB storage
+• Sync across 2 devices
+
+Plus — $4.99/month
+• Unlimited notebooks
+• 20 GB storage
+• Sync across unlimited devices
+• Offline access
+
+Team — $9.99/user/month (minimum 3 users)
+• Everything in Plus
+• Shared team notebooks
+• Admin controls and usage reports
+• Priority customer support
+
+Annual billing saves 20% on Plus and Team plans. All paid plans include a 14-day free trial; no credit card is required to start. You can upgrade, downgrade, or cancel at any time. If you downgrade to Basic, notebooks beyond the limit will become read-only but will not be deleted.
+Q: 細節 | 4 | What is the smallest number of users for a Team plan? | Three~三人 ; One~一人 ; Two~兩人 ; Five~五人 | S | 問：Team 方案最少要幾個使用者？答：三人。 | minimum 3 users。 | minimum = 最少
+Q: 推論 | 4 | Which plan would best suit someone who wants to use notes without an Internet connection at the lowest cost? | Plus~Plus ; Basic~Basic ; Team~Team ; None of the plans~沒有任何方案 | S | 問：想離線使用且花費最低的人適合哪個方案？答：Plus。 | 離線功能從 Plus 開始，比 Team 便宜。 | 推論：先找功能，再比價格
+Q: 細節 | 3 | What is stated about all paid plans? | They can be tried for free.~可以免費試用。 ; They require a credit card.~需要信用卡。 ; They cannot be canceled.~不能取消。 ; They include priority support.~包含優先客服。 | S | 問：關於所有付費方案，文中說了什麼？答：可以免費試用。 | All paid plans include a 14-day free trial。不需信用卡、可隨時取消；優先客服只有 Team 方案有。 | free trial = 免費試用
+Q: 細節 | 5 | What happens to extra notebooks if a user switches to Basic? | They can be viewed but not edited.~可以看但不能編輯。 ; They are permanently deleted.~被永久刪除。 ; They are moved to a team account.~被移到團隊帳號。 ; They are e-mailed to the user.~寄給使用者。 | S | 問：使用者降級到 Basic 時，超出的筆記本會怎樣？答：可以看但不能編輯。 | notebooks beyond the limit will become read-only but will not be deleted。 | read-only = 唯讀

@@ -1,0 +1,213 @@
+### business | 研討會議程、報名確認與電子郵件（三篇）
+STIM:
+[Conference Program]
+Midwest Small Business Forum — Saturday, April 26
+Hartley Convention Center, Columbus
+
+9:00 a.m. | Keynote: "Growing Without Borrowing" — Paula Jensen, Founder, Jensen Home Goods | Main Hall
+10:30 a.m. | Workshop A: Social Media on a Budget | Room 101
+10:30 a.m. | Workshop B: Hiring Your First Employee | Room 102
+12:00 p.m. | Networking Lunch | Atrium
+1:30 p.m. | Workshop C: Managing Cash Flow | Room 101
+1:30 p.m. | Workshop D: Selling to Large Retailers | Room 102
+3:00 p.m. | Panel Discussion: Lessons from Local Entrepreneurs | Main Hall
+
+Registration includes lunch and all sessions. Workshop seating is limited to 40 people per room; please select your workshops when registering.
+
+[Registration Confirmation]
+Midwest Small Business Forum — Registration Confirmed
+Name: Derek Simmons
+Business: Simmons Bicycle Repair
+Workshops selected: Workshop B (10:30 a.m.), Workshop D (1:30 p.m.)
+Payment received: $85 (early registration rate)
+Please bring this confirmation and a photo ID to the registration desk.
+
+[E-mail]
+To: Derek Simmons
+From: Forum Organizing Committee
+Date: April 22
+Subject: Schedule change
+
+Dear Mr. Simmons,
+
+We regret to inform you that the speaker for Workshop D, Martin Ellis, will be unable to attend because of a family emergency. Workshop D has therefore been canceled. Participants who registered for it may instead attend Workshop C, which has been moved to the Main Hall to accommodate the additional attendees.
+
+In addition, Mr. Ellis's colleague, Rita Sandoval, has kindly agreed to join the afternoon panel discussion and will share some of the material Mr. Ellis had planned to present.
+
+We apologize for the inconvenience and look forward to seeing you on Saturday.
+Q: 細節 | 3 | What is included in the registration fee? | A midday meal~午餐 ; A hotel room~飯店房間 ; Parking~停車 ; A book by the keynote speaker~主講人的書 | S | 問：報名費包含什麼？答：午餐。 | Registration includes lunch and all sessions。 | lunch = a midday meal
+Q: 三篇推論 | 5 | What topic is Mr. Simmons most likely interested in? | Taking on staff~聘用員工 ; Borrowing money~借錢 ; Opening a second store~開第二家店 ; Online advertising~網路廣告 | S | 問：Simmons 先生最可能對什麼主題有興趣？答：聘用員工。 | 他選了 Workshop B：Hiring Your First Employee。 | 三篇對照：確認單 → 議程
+Q: 三篇整合 | 5 | Where will Mr. Simmons most likely be at 1:30 p.m.? | In the Main Hall~在主廳 ; In Room 101~在 101 室 ; In Room 102~在 102 室 ; In the Atrium~在中庭 | S | 問：Simmons 先生 1:30 最可能在哪裡？答：在主廳。 | 他原選的 Workshop D 取消，可改上 Workshop C，而 C 已移到 Main Hall。 | 三篇整合：確認單 + 異動信 + 議程
+Q: 細節 | 4 | Why was a session canceled? | A speaker had a personal emergency.~講者家裡有急事。 ; Too few people registered.~報名人數太少。 ; A room was unavailable.~會議室不能用。 ; The forum was postponed.~論壇延期。 | S | 問：為什麼取消一場研習？答：講者家裡有急事。 | because of a family emergency。 | family emergency = personal emergency
+Q: 三篇推論 | 5 | What is suggested about Ms. Sandoval? | She will speak in the Main Hall.~她會在主廳發言。 ; She will lead Workshop C.~她會帶 Workshop C。 ; She founded Jensen Home Goods.~她創辦了 Jensen Home Goods。 ; She organized the forum.~她籌辦了論壇。 | S | 問：關於 Sandoval 小姐可推知什麼？答：她會在主廳發言。 | 她會參加下午的座談，議程顯示 Panel Discussion 在 Main Hall。 | 三篇推論：異動信 + 議程地點
+
+### travel | 飯店方案、訂房確認與客訴信（三篇）
+STIM:
+[Web Page]
+Seacliff Resort — Special Packages
+
+Romantic Getaway: Two nights in an ocean-view room, dinner for two at our Bayside Grill, and a bottle of sparkling wine. $640
+Family Fun: Three nights in a two-bedroom suite, daily breakfast for up to four people, and passes to the Seacliff Aquarium. $1,150
+Wellness Retreat: Two nights in a garden-view room, two 60-minute spa treatments per guest, and daily yoga classes. $720
+
+All packages are subject to availability and must be booked at least seven days in advance. Packages cannot be combined with other discounts.
+
+[Booking Confirmation]
+Guest: Hannah and Leo Martins
+Package: Family Fun
+Check-in: July 18 | Check-out: July 21
+Guests: 2 adults, 2 children
+Total charged: $1,150
+
+[E-mail]
+To: guestservices@seacliffresort.com
+From: Hannah Martins
+Date: July 23
+Subject: Recent stay
+
+Dear Guest Services,
+
+My family and I have just returned from a stay at Seacliff Resort. Overall, we had a wonderful time. The suite was spacious, and the staff were very friendly.
+
+However, I wanted to mention one problem. On our second morning, we were told at the restaurant that breakfast was included for only two guests, and we were charged $38 for our children's meals. When I showed the server our confirmation, she said she would check with the manager, but no one followed up with us.
+
+I would appreciate it if you could look into this and refund the charge to my credit card.
+
+Sincerely,
+Hannah Martins
+Q: 細節 | 3 | What do all packages have in common? | They must be reserved a week ahead.~必須提前一週預訂。 ; They include spa treatments.~都包含 SPA。 ; They include dinner.~都包含晚餐。 ; They are for three nights.~都是三晚。 | S | 問：所有方案的共同點是什麼？答：必須提前一週預訂。 | must be booked at least seven days in advance。 | seven days = a week
+Q: 三篇對照 | 4 | How many nights did the Martins family stay? | Three~三晚 ; Two~兩晚 ; Four~四晚 ; Five~五晚 | S | 問：Martins 一家住了幾晚？答：三晚。 | 7 月 18 日入住、21 日退房，共三晚，也符合 Family Fun 的三晚方案。 | 日期計算
+Q: 細節 | 4 | What did Ms. Martins like about her stay? | The size of the room~房間大小 ; The aquarium~水族館 ; The spa~SPA ; The dinner~晚餐 | S | 問：Martins 小姐喜歡這次住宿的什麼？答：房間大小。 | The suite was spacious，spacious 是寬敞。 | spacious = large
+Q: 三篇推論 | 5 | Why does Ms. Martins believe she should receive a refund? | Breakfast for four was part of her package.~四人早餐包含在方案中。 ; She canceled a meal.~她取消了一餐。 ; The suite was not clean.~套房不乾淨。 ; She was charged twice for the room.~房費被收了兩次。 | S | 問：Martins 小姐為什麼認為應該退費？答：四人早餐包含在方案中。 | Family Fun 包含最多四人的每日早餐，她們是兩大兩小，卻被收了小孩的早餐錢。 | 三篇推論：方案內容 + 人數 + 客訴
+Q: 細節 | 4 | What does Ms. Martins say happened after she showed her confirmation? | Nobody contacted her about the issue.~沒人回覆這件事。 ; She was given a refund immediately.~立刻退費。 ; The manager apologized.~經理道歉了。 ; She was moved to another room.~她被換到別的房間。 | S | 問：她出示確認單後發生什麼事？答：沒人回覆這件事。 | no one followed up with us。 | follow up = 後續處理
+
+### business | 公司出差政策、申請表與主管回信（三篇）
+STIM:
+[Policy Excerpt]
+Corvel Technologies — Business Travel Policy (Section 4)
+
+4.1 All business travel must be approved by the employee's department head at least 14 days before departure.
+4.2 Employees traveling for five days or fewer are entitled to a daily meal allowance of $60. For trips longer than five days, the allowance is $50 per day.
+4.3 Economy-class airfare must be booked through the company travel portal. Business-class travel is permitted only for international flights longer than eight hours.
+4.4 Hotel costs may not exceed $200 per night unless approved in advance by the Finance Department.
+
+[Travel Request Form]
+Employee: Nora Lindgren | Department: Product Design
+Destination: Singapore
+Purpose: Meetings with manufacturing partner
+Travel dates: October 6 – October 12
+Flight: Business class (San Francisco – Singapore, approx. 16 hours)
+Hotel: Marina Park Hotel, $245 per night
+Date submitted: September 15
+
+[E-mail]
+To: Nora Lindgren
+From: Victor Osei, Head of Product Design
+Date: September 17
+Subject: Re: Singapore travel request
+
+Hi Nora,
+
+I've approved your travel request. The flight is fine. As for the hotel, I understand you chose the Marina Park because it's next to the factory, which will save time and taxi fares. I agree that makes sense, but you'll still need to get the Finance Department's approval before you book it. Please send them a short note explaining the reason.
+
+Also, I'd like you to visit our new supplier in Kuala Lumpur while you're in the region. Could you look into adding a day to your trip?
+
+Victor
+Q: 細節 | 3 | According to the policy, how far in advance must travel be approved? | Two weeks~兩週 ; One week~一週 ; Five days~五天 ; One month~一個月 | S | 問：出差必須提前多久核准？答：兩週。 | at least 14 days before departure。 | 14 days = two weeks
+Q: 三篇推論 | 5 | Why was Ms. Lindgren allowed to fly business class? | Her flight is longer than eight hours.~航程超過八小時。 ; She is a department head.~她是部門主管。 ; Economy class was full.~經濟艙客滿。 ; She paid the difference herself.~她自付差額。 | S | 問：為什麼 Lindgren 小姐可以坐商務艙？答：航程超過八小時。 | 政策規定國際航班超過八小時可坐商務艙，她的航程約 16 小時。 | 三篇推論：政策條件 + 申請表數據
+Q: 三篇計算 | 5 | What meal allowance will Ms. Lindgren most likely receive per day for the original trip? | $50~50 美元 ; $60~60 美元 ; $200~200 美元 ; $245~245 美元 | S | 問：原本的行程中，Lindgren 小姐每天的餐費津貼最可能是多少？答：50 美元。 | 10 月 6 日到 12 日共七天，超過五天，每日津貼是 50 美元。 | 三篇計算：日期 → 天數 → 適用級距
+Q: 細節 | 4 | Why does Ms. Lindgren need to contact the Finance Department? | Her hotel costs more than the limit.~飯店超過上限。 ; Her flight was too expensive.~機票太貴。 ; She submitted her form late.~她太晚交表。 ; She is visiting a new supplier.~她要拜訪新供應商。 | S | 問：Lindgren 小姐為什麼要聯絡財務部？答：飯店超過上限。 | 一晚 245 美元超過 200 美元上限，需要財務部事先核准。 | 政策 4.4 + 申請表房價
+Q: 細節 | 4 | What does Mr. Osei ask Ms. Lindgren to do? | Consider extending her trip~考慮延長行程 ; Choose a cheaper hotel~選便宜的飯店 ; Change her flight~改機票 ; Cancel a meeting~取消會議 | S | 問：Osei 先生請 Lindgren 小姐做什麼？答：考慮延長行程。 | Could you look into adding a day to your trip? | look into = 考慮、研究
+
+### technology | 產品發表新聞、規格表與顧客評論（三篇）
+STIM:
+[Press Release]
+NOVA ELECTRONICS UNVEILS AIRDESK LAPTOP LINE
+
+SAN JOSE, March 4 — Nova Electronics today announced the AirDesk series, a new line of lightweight laptops designed for professionals who travel frequently. "Our customers told us they wanted a laptop that could last a full workday without being plugged in," said product manager Kenji Mori. The AirDesk 13 and AirDesk 15 will be available in stores and online beginning March 20. Customers who preorder before March 20 will receive a free laptop sleeve.
+
+[Specifications]
+Model | Screen | Weight | Battery Life | Price
+AirDesk 13 | 13.3 inches | 1.1 kg | up to 14 hours | $999
+AirDesk 15 | 15.6 inches | 1.6 kg | up to 12 hours | $1,299
+Both models include a backlit keyboard, fingerprint reader, and one-year warranty.
+
+[Customer Review]
+★★★★★ Perfect travel companion
+Reviewed by Iris Navarro, April 2
+
+I travel almost every week for work, so weight is my top priority. I chose the lighter of the two AirDesk models, and I'm glad I did; I barely notice it in my bag. On a recent flight from Boston to Seattle, I worked the whole trip and still had more than half the battery left when I landed. My only wish is that the screen were a little bigger, but that's the trade-off for portability. Bonus: because I ordered it early, I got a free sleeve to protect it!
+Q: 主旨 | 3 | What is the purpose of the press release? | To introduce new products~介紹新產品 ; To announce a price reduction~宣布降價 ; To recall a laptop~召回筆電 ; To hire a product manager~招聘產品經理 | S | 問：新聞稿的目的是什麼？答：介紹新產品。 | announced the AirDesk series, a new line of lightweight laptops。 | unveil = 發表
+Q: 細節 | 4 | What feature did customers most want, according to Mr. Mori? | Long battery life~續航力長 ; A larger screen~更大螢幕 ; A lower price~更低價格 ; Better security~更好的安全性 | S | 問：根據 Mori 先生，客戶最想要什麼？答：續航力長。 | a laptop that could last a full workday without being plugged in。 | last without being plugged in = battery life
+Q: 三篇推論 | 5 | Which model did Ms. Navarro buy? | AirDesk 13~AirDesk 13 ; AirDesk 15~AirDesk 15 ; Both models~兩款都買 ; It is not possible to tell.~無法判斷 | S | 問：Navarro 小姐買了哪一款？答：AirDesk 13。 | 她選了較輕的那款，規格表顯示 13 吋重 1.1 公斤較輕；她也希望螢幕更大，符合 13 吋。 | 三篇推論：評論描述 + 規格表
+Q: 三篇推論 | 5 | What can be concluded about Ms. Navarro's purchase? | She ordered it before March 20.~她在 3 月 20 日前訂購。 ; She paid $1,299.~她付了 1,299 美元。 ; She bought it in Seattle.~她在西雅圖買的。 ; She received a two-year warranty.~她拿到兩年保固。 | S | 問：關於她的購買可以得出什麼結論？答：她在 3 月 20 日前訂購。 | 她因為提早訂購拿到免費保護套，新聞稿說 3 月 20 日前預購才送保護套。 | 三篇推論：評論 + 新聞稿條件
+Q: 字彙 | 4 | In the review, the word "trade-off" is closest in meaning to | compromise~折衷 ; bargain~便宜貨 ; exchange rate~匯率 ; delivery~交貨 | S | 問：trade-off 意思最接近？答：compromise。 | 為了輕便而接受較小螢幕，是一種取捨、折衷。 | trade-off = 取捨
+
+### community | 志工招募、報名表與感謝信（三篇）
+STIM:
+[Flyer]
+Volunteers Needed — Riverside Food Bank Holiday Drive
+November 20 – December 20
+
+Help us provide holiday meals to more than 2,000 local families!
+Volunteer roles:
+• Sorting donations (weekdays, 9 a.m. – noon)
+• Packing meal boxes (weekends, 10 a.m. – 2 p.m.)
+• Delivery drivers (Saturdays, 8 a.m. – 1 p.m.; valid driver's license and own vehicle required)
+Volunteers must be at least 16 years old. Those under 18 need a signed parental consent form.
+Sign up at riversidefoodbank.org/volunteer.
+
+[Online Form]
+Name: Owen Bradley
+Age: 17
+Availability: Saturdays and Sundays only
+Preferred role: Delivery driver
+Second choice: Packing meal boxes
+Comments: I'll be volunteering with two friends from my school's community service club.
+
+[E-mail]
+To: Owen Bradley
+From: Carla Medina, Volunteer Coordinator
+Date: November 12
+Subject: Your volunteer registration
+
+Dear Owen,
+
+Thank you for signing up for our Holiday Drive! Unfortunately, our delivery drivers must be at least 21 years old for insurance reasons, so we are unable to assign you to that role. I've placed you in your second choice instead. Your first shift will be on Saturday, November 22.
+
+Before your first shift, please remember to send us the form mentioned on our flyer. I've attached a copy. Your friends are welcome to join the same shift; just ask them to register online and mention your name in the comments.
+
+Warm regards,
+Carla Medina
+Q: 細節 | 3 | What is the purpose of the holiday drive? | To provide food to families~為家庭提供食物 ; To raise money for a school~為學校募款 ; To recruit paid staff~招募正職員工 ; To collect clothing~募集衣物 | S | 問：這次假期募集活動的目的是什麼？答：為家庭提供食物。 | provide holiday meals to more than 2,000 local families。 | meals = food
+Q: 三篇推論 | 5 | Why was Owen not assigned to his first choice? | He does not meet an age requirement.~他不符合年齡規定。 ; He does not have a vehicle.~他沒有車。 ; He is only available on weekends.~他只有週末有空。 ; The role was already filled.~職位已滿。 | S | 問：Owen 為什麼沒有被分到第一志願？答：他不符合年齡規定。 | 司機必須年滿 21 歲，Owen 17 歲。 | 三篇推論：表單年齡 + 信件規定
+Q: 三篇整合 | 5 | What time will Owen's first shift most likely begin? | 10 a.m.~上午 10 點 ; 8 a.m.~上午 8 點 ; 9 a.m.~上午 9 點 ; 2 p.m.~下午 2 點 | S | 問：Owen 第一次值班最可能幾點開始？答：上午 10 點。 | 他被分到第二志願包裝餐盒，傳單上週末班是 10 a.m. – 2 p.m.。 | 三篇整合：表單第二志願 → 傳單時間
+Q: 三篇推論 | 5 | What document does Ms. Medina ask Owen to send? | A parental consent form~家長同意書 ; A copy of his driver's license~駕照影本 ; A school transcript~成績單 ; An insurance certificate~保險證明 | S | 問：Medina 小姐請 Owen 寄什麼文件？答：家長同意書。 | 傳單說未滿 18 歲需要家長簽同意書，Owen 17 歲。 | 三篇推論：信件「傳單上提到的表格」→ 傳單
+Q: 細節 | 4 | What does Ms. Medina say about Owen's friends? | They can volunteer at the same time.~他們可以一起值班。 ; They must be over 21.~他們必須超過 21 歲。 ; They have already registered.~他們已經報名了。 ; They will drive Owen.~他們會載 Owen。 | S | 問：Medina 小姐對 Owen 的朋友說了什麼？答：他們可以一起值班。 | Your friends are welcome to join the same shift。 | same shift = same time
+
+### transport | 公車服務變更公告、時刻表與通勤者訊息（三篇）
+STIM:
+[Notice]
+Metro Valley Transit — Service Changes Effective June 2
+
+Route 8 will be extended to serve the new Lakeside Business Park. To keep travel times reasonable, Route 8 buses will no longer stop at Elm Street and 4th Avenue. Riders who used these stops may use the Route 3 bus, which serves both locations. Monthly pass prices will remain unchanged at $65.
+
+[Timetable]
+Route 8 — Weekday Morning Departures (from Central Station)
+Central Station | Park Road | Hillside Mall | Lakeside Business Park
+6:45 | 6:58 | 7:10 | 7:25
+7:15 | 7:28 | 7:40 | 7:55
+7:45 | 7:58 | 8:10 | 8:25
+8:15 | 8:28 | 8:40 | 8:55
+
+[Text Messages]
+Priya (May 30, 6:12 p.m.): Did you see that Route 8 is going all the way to Lakeside Business Park starting Monday? I won't have to change buses anymore!
+James (May 30, 6:15 p.m.): Great news for you. Not so great for me. I always get on at Elm Street.
+Priya (May 30, 6:16 p.m.): You can take Route 3 instead, right?
+James (May 30, 6:18 p.m.): Yes, but it only runs every 30 minutes. I'll have to leave home earlier.
+Priya (May 30, 6:20 p.m.): My office opens at 8:30. If I take the 7:45 from Central Station, I'll be right on time.
+Q: 細節 | 3 | What change is being made to Route 8? | It will serve a new area.~將服務新區域。 ; Its fare will increase.~票價將上漲。 ; It will run on weekends.~將在週末行駛。 ; It will be replaced by Route 3.~將由 3 號公車取代。 | S | 問：8 號公車有什麼改變？答：將服務新區域。 | Route 8 will be extended to serve the new Lakeside Business Park。月票價格不變。 | extended to serve = 延伸服務
+Q: 三篇推論 | 4 | What is suggested about Priya? | She works at Lakeside Business Park.~她在 Lakeside 商業園區上班。 ; She lives near Elm Street.~她住在 Elm 街附近。 ; She drives to work.~她開車上班。 ; She works at Hillside Mall.~她在 Hillside 購物中心上班。 | S | 問：關於 Priya 可推知什麼？答：她在 Lakeside 商業園區上班。 | 她說 8 號公車延伸到園區後她就不用轉車，表示她要去那裡。 | 三篇推論：簡訊 + 公告
+Q: 三篇整合 | 5 | What time will Priya most likely arrive at her destination if she takes the bus she mentions? | 8:25~8:25 ; 7:45~7:45 ; 8:10~8:10 ; 8:55~8:55 | S | 問：如果 Priya 搭她提到的那班車，最可能幾點到？答：8:25。 | 7:45 從 Central Station 出發的車，8:25 到 Lakeside Business Park，剛好在 8:30 上班前。 | 三篇整合：時刻表查詢
+Q: 意圖 | 5 | At 6:15 p.m., what does James mean when he writes, "Not so great for me"? | The change will make his commute harder.~改變會讓他通勤更麻煩。 ; He does not like his job.~他不喜歡工作。 ; He missed the bus.~他錯過了公車。 ; He has to pay more.~他要多付錢。 | S | 問：James 寫「對我不太好」是什麼意思？答：改變會讓他通勤更麻煩。 | 他平常在 Elm 街上車，8 號公車不再停 Elm 街。 | 意圖題：連結公告與下一則簡訊
+Q: 細節 | 4 | Why does James expect to leave home earlier? | A bus runs less frequently.~公車班次較少。 ; His office is moving.~他辦公室要搬。 ; Traffic will be heavier.~交通會更塞。 ; He must buy a new pass.~他得買新月票。 | S | 問：James 為什麼預期要提早出門？答：公車班次較少。 | it only runs every 30 minutes，指 3 號公車。 | every 30 minutes = less frequently

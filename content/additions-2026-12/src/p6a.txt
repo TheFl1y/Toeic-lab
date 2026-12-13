@@ -1,0 +1,102 @@
+### business | 員工停車場公告
+STIM:
+To: All Employees
+From: Facilities Management
+Subject: Parking Lot Resurfacing
+
+Please be advised that the north parking lot will be closed from Monday, May 5, through Friday, May 9, while the surface is repaved. During this period, employees who normally park in the north lot (1) ______ to use the overflow lot on Carver Street.
+
+A free shuttle will run between the Carver Street lot and the main entrance every fifteen minutes from 7:00 a.m. to 7:00 p.m. (2) ______. Employees who expect to arrive before 7:00 a.m. should contact Facilities in advance so that alternative arrangements can be made.
+
+We understand that this may cause some inconvenience, and we appreciate your (3) ______. The work has been scheduled for early May because the weather is usually dry, which allows the new surface to set properly. (4) ______ the project is completed, the north lot will have brighter lighting and thirty additional parking spaces.
+Q: 文法 | 3 | 空格 (1)：employees who normally park in the north lot ______ to use the overflow lot | are asked~被要求 ; asking~要求 ; have asked~已要求 ; to ask~去要求 | S | 在此期間，平常停在北側停車場的員工請改用卡佛街的臨時停車場。 | 主詞 employees 是「被要求」的一方，用被動 are asked；句子缺主要動詞，to ask 與 asking 都不是限定動詞。 | be asked to V = 被要求做
+Q: 句子插入 | 4 | 空格 (2)：哪一句最適合放在此處？ | The ride takes approximately five minutes.~車程大約五分鐘。 ; The north lot was built in 1998.~北側停車場建於 1998 年。 ; Visitors may park in the north lot.~訪客可以停在北側停車場。 ; Please submit your timesheets on Friday.~請在週五繳交工時表。 | S | 接駁車車程約五分鐘。 | 前一句介紹接駁車，補充車程最自然。訪客停北側和公告「北側關閉」矛盾，其他兩句與段落無關。 | 句子插入：與前後句同一主題且不矛盾
+Q: 單字 | 3 | 空格 (3)：we appreciate your ______. | cooperation~配合 ; competition~競爭 ; construction~建設 ; consumption~消費 | S | 我們理解這可能造成不便，感謝您的配合。 | appreciate your cooperation 是公告結尾的固定說法。 | appreciate your cooperation
+Q: 連接詞 | 4 | 空格 (4)：______ the project is completed, the north lot will have brighter lighting... | Once~一旦 ; Despite~儘管 ; During~在……期間 ; Instead~相反地 | S | 工程完成後，北側停車場將有更亮的照明和多三十個車位。 | 空格後是完整子句，需要連接詞，Once 表示「一旦完成」。Despite 和 During 是介系詞，Instead 是副詞。 | once + 子句
+
+### shopping | 線上商店顧客信
+STIM:
+Dear Mr. Hoffman,
+
+Thank you for your recent order from Linden Home Goods. We are writing to let you know that one of the items you purchased, the Ashford ceramic table lamp, is (1) ______ out of stock. Our supplier has informed us that new stock will arrive in approximately three weeks.
+
+The other items in your order, a set of cotton towels and a bath mat, were shipped this morning. (2) ______.
+
+For the lamp, you have two options. You may wait for the new stock to arrive, in which case we will ship the lamp at no additional (3) ______ to you. Alternatively, you may cancel this part of your order and receive a full refund to your original payment method. (4) ______, simply reply to this e-mail and let us know which option you prefer.
+
+We apologize for the delay.
+
+Sincerely,
+Customer Care Team
+Linden Home Goods
+Q: 單字 | 3 | 空格 (1)：the Ashford ceramic table lamp, is ______ out of stock. | temporarily~暫時地 ; permanently~永久地 ; previously~先前地 ; frequently~經常地 | S | 您購買的其中一項商品艾許佛陶瓷檯燈目前暫時缺貨。 | 後文說三週後會到貨，所以是「暫時」缺貨，不是永久。 | temporarily out of stock = 暫時缺貨
+Q: 句子插入 | 4 | 空格 (2)：哪一句最適合放在此處？ | You should receive them within three to five business days.~您應會在三到五個工作天內收到。 ; We hope you enjoyed your stay with us.~希望您住得愉快。 ; Our store hours have recently changed.~我們最近更改了營業時間。 ; The lamp is available in three colors.~檯燈有三種顏色。 | S | 您應該會在三到五個工作天內收到。 | 前一句說其他商品今早已寄出，接著說明預計到貨時間最連貫。 | 寄出 → 預計到貨
+Q: 單字 | 4 | 空格 (3)：we will ship the lamp at no additional ______ to you. | cost~費用 ; value~價值 ; price~價格 ; amount~數量 | S | 我們會免費為您寄送檯燈，不另收費。 | at no additional cost 是固定片語「不另外收費」。 | at no additional cost
+Q: 連接詞 | 4 | 空格 (4)：______, simply reply to this e-mail and let us know which option you prefer. | In either case~無論哪一種情況 ; As a result~因此 ; For instance~例如 ; In contrast~相對地 | S | 無論哪一種選擇，只要回覆這封信告訴我們您的偏好即可。 | 前面列了兩個選項，接著說「不管選哪個都請回信」，用 In either case。 | in either case = 兩種情況都
+
+### business | 新任主管介紹備忘錄
+STIM:
+MEMO
+To: Marketing Department Staff
+From: Helen Brooks, Vice President
+Date: March 3
+
+I am pleased to announce that Carlos Mendez will join us as Director of Marketing on March 17. Mr. Mendez comes to us from Altavista Media, where he (1) ______ the company's digital advertising division for the past six years. Under his leadership, the division's revenue more than doubled.
+
+Mr. Mendez will be responsible for (2) ______ all of our marketing campaigns and managing our relationships with outside agencies. (3) ______. He has also expressed strong interest in expanding our presence on social media platforms.
+
+Please join me in welcoming Mr. Mendez to the team. A brief reception will be held in the fifth-floor lounge on his first day at 3:00 p.m. I hope you will all be able to (4) ______.
+Q: 時態 | 4 | 空格 (1)：where he ______ the company's digital advertising division for the past six years. | has led~一直領導 ; leads~領導 ; will lead~將領導 ; is leading~正在領導 | S | 門德斯先生來自 Altavista Media，過去六年他在那裡領導數位廣告部門。 | for the past six years 表示到現在為止持續的期間，用現在完成式。 | for the past + 期間 → 現在完成式
+Q: 文法 | 3 | 空格 (2)：Mr. Mendez will be responsible for ______ all of our marketing campaigns | overseeing~監督 ; oversee~監督（原形） ; oversaw~監督了 ; overseen~被監督的 | S | 門德斯先生將負責監督我們所有的行銷活動。 | 介系詞 for 後接動名詞，且與後面的 managing 對稱。 | be responsible for + V-ing
+Q: 句子插入 | 5 | 空格 (3)：哪一句最適合放在此處？ | He will report directly to me.~他將直接向我報告。 ; The reception was a great success.~接待會非常成功。 ; Altavista Media was founded in Spain.~Altavista Media 創立於西班牙。 ; Our office will be closed on March 17.~我們辦公室 3 月 17 日休息。 | S | 他將直接向我報告。 | 本段在描述他的職責與工作方式，說明他的匯報對象最自然。接待會還沒舉行，不能說已經成功；3 月 17 日是他到職日，不會休息。 | 句子插入：時態與事實要一致
+Q: 單字 | 3 | 空格 (4)：I hope you will all be able to ______. | attend~出席 ; afford~負擔 ; attract~吸引 ; arrange~安排 | S | 希望大家都能出席。 | 邀請大家參加接待會，用 attend。 | attend = 出席
+
+### community | 圖書館活動公告
+STIM:
+Westbrook Public Library — Summer Reading Challenge
+
+This summer, the Westbrook Public Library invites readers of all ages to take part in our annual Summer Reading Challenge. The program runs from June 15 to August 15, and (1) ______ is free.
+
+Participants set their own reading goal and record the books they finish in a reading log, which can be picked up at the front desk or downloaded from our website. (2) ______ who reach their goal will receive a certificate and a coupon for a free drink at the Corner Café.
+
+(3) ______. On August 22, we will hold a celebration in the library garden for all participants, with live music, games, and a prize drawing. Last year, more than 800 people joined the challenge, and we hope to (4) ______ that number this year.
+
+For more information, please speak with any member of our staff.
+Q: 單字 | 3 | 空格 (1)：The program runs from June 15 to August 15, and ______ is free. | registration~報名 ; regulation~規定 ; reservation~預約 ; recognition~認可 | S | 活動從 6 月 15 日到 8 月 15 日，報名免費。 | 參加活動「報名免費」用 registration。 | registration is free = 免費報名
+Q: 代名詞指涉 | 4 | 空格 (2)：______ who reach their goal will receive a certificate | Those~那些人 ; Them~他們（受格） ; Theirs~他們的 ; These~這些 | S | 達成目標的人將獲得一張證書和角落咖啡館的免費飲料券。 | Those who 表示「……的人」，當主詞。 | those who = ……的人
+Q: 句子插入 | 4 | 空格 (3)：哪一句最適合放在此處？ | The fun does not end there.~樂趣還不只這樣。 ; The library will be closed in August.~圖書館八月休館。 ; Books must be returned within two weeks.~書必須在兩週內歸還。 ; The café opens at seven a.m.~咖啡館早上七點開門。 | S | 樂趣還不只這樣。 | 前段講完成目標的獎勵，後面再介紹慶祝活動，用「還不只這樣」承上啟下。圖書館八月休館與 8 月 22 日的活動矛盾。 | 承上啟下的過渡句
+Q: 單字 | 4 | 空格 (4)：we hope to ______ that number this year. | exceed~超過 ; reduce~減少 ; divide~分割 ; repeat~重複 | S | 去年有超過 800 人參加，我們希望今年人數更多。 | 希望參加人數超越去年，用 exceed。 | exceed a number = 超過某數字
+
+### technology | 軟體更新通知
+STIM:
+Dear Valued Customer,
+
+We are writing to inform you that version 5.0 of our TaskFlow project management software will be released on October 1. This update includes several features that our customers have (1) ______ requested, including a calendar view and the ability to attach files directly to tasks.
+
+The update will be installed automatically. (2) ______, you will not need to take any action. However, please note that TaskFlow will be unavailable for about two hours on the morning of October 1 while the update is being installed. (3) ______.
+
+We have also prepared a series of short video tutorials to help you get started with the new features. (4) ______ can be found in the Help section of our website.
+
+Thank you for choosing TaskFlow.
+Q: 單字 | 4 | 空格 (1)：several features that our customers have ______ requested | frequently~經常 ; barely~幾乎沒有 ; reluctantly~勉強地 ; formerly~以前 | S | 此次更新包含客戶經常要求的幾項功能。 | 「客戶經常要求的功能」最合理，barely 和 reluctantly 語意不合。 | frequently requested = 經常被要求
+Q: 連接詞 | 4 | 空格 (2)：______, you will not need to take any action. | Therefore~因此 ; Nevertheless~儘管如此 ; Otherwise~否則 ; Similarly~同樣地 | S | 更新會自動安裝，因此您不需要做任何動作。 | 前句「自動安裝」是原因，後句「不需動作」是結果，用 Therefore。 | 因果 → Therefore
+Q: 句子插入 | 5 | 空格 (3)：哪一句最適合放在此處？ | We recommend saving your work before then.~建議您在那之前儲存工作。 ; The software was first released ten years ago.~軟體在十年前首次推出。 ; Our office is located downtown.~我們辦公室在市中心。 ; Please renew your subscription today.~請今天就續訂。 | S | 建議您在那之前儲存您的工作。 | 前一句說系統將停止使用兩小時，提醒先存檔最合理。 | 句子插入：針對前一句的提醒
+Q: 代名詞指涉 | 4 | 空格 (4)：______ can be found in the Help section of our website. | They~它們 ; It~它 ; Them~它們（受格） ; Theirs~它們的 | S | 這些影片可在我們網站的說明區找到。 | 指前一句的 a series of short video tutorials，複數主詞用 They。 | 代名詞要與前面名詞的單複數一致
+
+### travel | 飯店住宿確認信
+STIM:
+Dear Ms. Chang,
+
+Thank you for choosing the Harborview Hotel. This e-mail confirms your reservation for a deluxe room with an ocean view from November 12 to November 15.
+
+Check-in begins at 3:00 p.m., and check-out is at 11:00 a.m. If you expect to arrive (1) ______ than 10:00 p.m., please let us know so that we can hold your room. (2) ______.
+
+As a guest of the hotel, you will have free access to our fitness center and outdoor pool. Breakfast is served daily in the Seaside Café from 6:30 to 10:30 a.m. and is (3) ______ in your room rate.
+
+Should you need to cancel or change your reservation, please do so at least 48 hours before your arrival date. (4) ______ made after that time will be charged for one night.
+
+We look forward to welcoming you.
+Q: 比較級 | 3 | 空格 (1)：If you expect to arrive ______ than 10:00 p.m. | later~較晚 ; late~晚 ; lately~最近 ; latest~最晚 | S | 若您預計在晚上十點後抵達，請告知我們以便保留房間。 | 後面有 than，用比較級 later。lately 是「最近」，不是 late 的副詞比較。 | later than = 晚於
+Q: 句子插入 | 4 | 空格 (2)：哪一句最適合放在此處？ | Parking is available in our underground garage for a daily fee.~地下停車場每日收費提供停車。 ; We hope you enjoyed your stay.~希望您住得愉快。 ; Your flight has been canceled.~您的航班已取消。 ; The pool is closed for the winter.~游泳池冬季關閉。 | S | 地下停車場每日收費提供停車。 | 這段在說明抵達相關事項，補充停車資訊合理。泳池冬季關閉與下一段說可使用泳池矛盾；住宿還沒開始，不能說希望住得愉快。 | 句子插入：與後文不矛盾
+Q: 單字 | 3 | 空格 (3)：Breakfast ... is ______ in your room rate. | included~包含 ; involved~涉及 ; invited~邀請 ; informed~通知 | S | 早餐每天在海景咖啡館供應，並已包含在房價中。 | be included in 表示「包含在……裡」。 | be included in the rate = 含在價格內
+Q: 單字 | 4 | 空格 (4)：______ made after that time will be charged for one night. | Cancellations~取消 ; Reservations~預訂 ; Arrivals~抵達 ; Payments~付款 | S | 在那之後才取消的，將收取一晚房費。 | 前一句說取消要在 48 小時前，所以之後的取消會被收費。 | 上下文判斷：cancel → cancellations

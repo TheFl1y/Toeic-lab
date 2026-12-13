@@ -1,0 +1,186 @@
+### business | 印刷訂單延誤
+SPK: Woman, Man
+STIM:
+Woman: Hi, this is Laura Kim from Westfield Consulting. I'm calling about the brochures we ordered last week. They were supposed to be delivered this morning, but they haven't arrived.
+Man: I'm sorry about that, Ms. Kim. Let me check your order. It looks like one of our printing machines broke down on Monday, so we're running about two days behind schedule.
+Woman: That's a problem. We need them for a trade show that starts on Thursday morning.
+Man: I understand. I can have our other location print your order today. It's a bit farther away, but we'll send it by courier, and it should reach your office by tomorrow afternoon. There won't be any extra charge.
+Woman: All right, that should work. Please send me a confirmation when it ships.
+Q: 細節 | 3 | Why is the woman calling? | To ask about a delayed order~詢問延遲的訂單 ; To change a delivery address~更改送貨地址 ; To request a price estimate~要求報價 ; To register for a trade show~報名貿易展 | S | 問：女士為什麼打電話？答：詢問延遲的訂單。 | 女士一開頭說訂的手冊早上應該送到但沒到，是在追問延遲的訂單。 | 打電話目的聽開頭
+Q: 細節 | 4 | What caused the problem? | A machine stopped working.~一台機器故障。 ; A shipment was lost.~一批貨遺失了。 ; An order form was incomplete.~訂單填寫不完整。 ; A staff member was absent.~一名員工缺席。 | S | 問：問題的原因是什麼？答：一台機器故障了。 | 男士說 one of our printing machines broke down，broke down 換說成 stopped working。 | broke down = stopped working（換句話說）
+Q: 細節 | 4 | What does the man offer to do? | Have another branch handle the order~讓另一間分店處理訂單 ; Give the woman a discount~給女士折扣 ; Deliver the brochures in person~親自送手冊 ; Print fewer copies~少印一些 | S | 問：男士提議做什麼？答：讓另一間分店處理訂單。 | 男士說 I can have our other location print your order today，other location 換說成 another branch。不會額外收費不等於打折。 | other location = another branch
+
+### business | 新進員工訓練
+SPK: Man, Woman
+STIM:
+Man: Jessica, do you have a minute? Our two new sales associates start on Monday, and I'd like you to lead their training.
+Woman: I'd be glad to. Should I use the same materials we used last spring?
+Man: Mostly, yes. But the product catalog has changed a lot since then, so please update the section on our new kitchen appliances.
+Woman: OK. I'll also need access to the training room for the whole week.
+Man: I already reserved it from Monday to Wednesday. On Thursday and Friday they'll be shadowing experienced staff on the sales floor.
+Woman: That sounds good. I'll send you a draft of the schedule by Friday so you can look it over.
+Q: 主旨 | 3 | What are the speakers mainly discussing? | Training for new employees~新員工的訓練 ; A product launch event~產品上市活動 ; A customer complaint~顧客投訴 ; Renovating a training room~整修訓練室 | S | 問：兩人主要在討論什麼？答：新員工的訓練。 | 男士請女士帶兩位新業務員的訓練，整段都在安排訓練內容與時間。 | 主旨題聽第一段
+Q: 細節 | 4 | What does the man ask the woman to change? | A section about new products~關於新產品的章節 ; The location of the training~訓練地點 ; The length of the program~課程長度 ; A list of trainers~講師名單 | S | 問：男士請女士修改什麼？答：關於新產品的章節。 | 男士說要更新 the section on our new kitchen appliances，即新產品的部分。 | update the section on = 修改……的部分
+Q: 下一步 | 3 | What will the woman send by Friday? | A draft schedule~時間表草稿 ; A product catalog~產品型錄 ; A room reservation~會議室預約 ; An employee evaluation~員工考核 | S | 問：女士週五前會寄什麼？答：時間表草稿。 | 女士最後說 I'll send you a draft of the schedule by Friday。 | 下一步題聽結尾 I'll...
+
+### travel | 飯店訂房問題
+SPK: Woman, Man
+STIM:
+Woman: Good evening. I have a reservation under the name Sandra Ortiz for three nights.
+Man: Welcome, Ms. Ortiz. Hmm, I'm sorry, but I see your reservation is for a standard room with one bed. Your confirmation says two beds?
+Woman: Yes, my colleague is joining me tomorrow. We specifically asked for two beds.
+Man: I apologize. All of our two-bed rooms are booked tonight, but one will be available tomorrow. For tonight, I can put you in a suite at no extra cost, and we'll move you tomorrow afternoon.
+Woman: A suite sounds great, actually. But I have a meeting until four tomorrow, so I won't be able to move my things until then.
+Man: No problem. Our staff can move your luggage for you while you're out.
+Q: 細節 | 3 | What problem does the woman have? | Her reservation has the wrong room type.~訂房的房型錯了。 ; Her credit card was declined.~她的信用卡被拒。 ; She arrived on the wrong date.~她日期弄錯了。 ; Her luggage was lost.~她的行李遺失了。 | S | 問：女士遇到什麼問題？答：訂房的房型錯了。 | 預訂紀錄是一張床，但她要的是兩張床，所以是房型錯誤。 | 問題題聽對話前半
+Q: 言外之意 | 5 | Why does the woman say, "I have a meeting until four tomorrow"? | To explain why she cannot change rooms earlier~說明為何不能早點換房 ; To ask for a late checkout~要求延遲退房 ; To request a wake-up call~要求晨喚服務 ; To book a meeting room~預訂會議室 | S | 問：女士為什麼說「我明天開會到四點」？答：說明她不能早點換房。 | 前一句飯店說隔天下午換房，她接著說開會到四點，所以四點前沒辦法搬行李。 | 言外之意題要看前後句
+Q: 下一步 | 4 | What does the man say the staff will do? | Move the woman's bags~幫女士搬行李 ; Upgrade her colleague's room~幫同事升等房間 ; Call a taxi~叫計程車 ; Refund one night~退還一晚房費 | S | 問：男士說員工會做什麼？答：幫女士搬行李。 | Our staff can move your luggage for you，luggage 換說成 bags。 | luggage = bags
+
+### business | 會議投影設備
+SPK: Mr. Novak, Ms. Shah, Mr. Torres
+STIM:
+Mr. Novak: The client presentation starts in twenty minutes, and the projector in Room 3 isn't turning on.
+Ms. Shah: I had the same problem last week. I think the power cable is loose. Did you check it?
+Mr. Novak: Yes, it's plugged in. Mr. Torres, you're in charge of the equipment. Any ideas?
+Mr. Torres: That projector has been unreliable for months. Let's not take a chance. Room 5 has a brand-new one, and it's free until noon.
+Ms. Shah: Room 5 is smaller, though. There are eight people from the client's side coming.
+Mr. Torres: It seats ten, so it'll be fine. I'll go set it up now.
+Mr. Novak: Thanks. I'll put a sign on the door of Room 3 so the visitors know where to go.
+Q: 細節 | 3 | What is the problem? | A projector does not work.~投影機不能用。 ; A client is late.~客戶遲到。 ; A room is double-booked.~會議室重複預訂。 ; A presentation file is missing.~簡報檔不見了。 | S | 問：問題是什麼？答：投影機不能用。 | 第一句就說 the projector in Room 3 isn't turning on。 | isn't turning on = does not work
+Q: 言外之意 | 5 | What does Ms. Shah imply when she says, "Room 5 is smaller, though"? | She is worried there may not be enough space.~她擔心空間不夠。 ; She prefers to stay in Room 3.~她比較想留在 3 號室。 ; She wants to cancel the presentation.~她想取消簡報。 ; She has already booked Room 5.~她已經訂了 5 號室。 | S | 問：Shah 小姐說「不過 5 號室比較小」暗示什麼？答：她擔心空間不夠。 | 她接著說客戶有八人要來，表示擔心坐不下。 | though 表示保留、擔憂
+Q: 下一步 | 4 | What will Mr. Novak do next? | Post a sign~張貼告示 ; Call the client~打給客戶 ; Fix a cable~修電線 ; Order new equipment~訂購新設備 | S | 問：Novak 先生接下來會做什麼？答：張貼告示。 | 他最後說 I'll put a sign on the door of Room 3。 | put a sign = post a sign
+
+### shopping | 退換商品
+SPK: Man, Woman
+GRAPHIC:
+Store Policy | Time Limit
+Exchange (any reason) | 30 days
+Refund with receipt | 14 days
+Store credit without receipt | 60 days
+STIM:
+Man: Hello, I bought this coffee maker here, but it's too big for my kitchen counter. Can I get my money back?
+Woman: Certainly. Do you have the receipt?
+Man: I do. Here it is. I bought it on the third of this month.
+Woman: Let's see, today's the twenty-fifth, so that's twenty-two days ago. I'm afraid it's too late for a refund. But you could choose a different model instead.
+Man: All right. Do you have anything smaller?
+Woman: Yes, the CafePro Mini is very popular. It makes up to four cups and fits under most cabinets. It's on aisle seven.
+Q: 細節 | 3 | Why does the man want to return the coffee maker? | It is too large.~太大了。 ; It does not work.~不能用。 ; It was a gift.~是別人送的。 ; It is the wrong color.~顏色不對。 | S | 問：男士為什麼要退咖啡機？答：太大了。 | 他說 it's too big for my kitchen counter。 | too big = too large
+Q: 圖表整合 | 5 | Look at the graphic. What option does the man have? | Exchange~換貨 ; Refund with receipt~憑收據退款 ; Store credit without receipt~無收據換購物金 ; Free repair~免費維修 | S | 問：看圖表，男士有什麼選擇？答：換貨。 | 購買已 22 天，超過退款的 14 天，但在換貨的 30 天內，店員也說可以換別的型號。 | 圖表題：算天數再對照表格
+Q: 細節 | 4 | What does the woman say about the CafePro Mini? | It is a popular item.~是熱門商品。 ; It is on sale.~正在特價。 ; It is out of stock.~缺貨。 ; It comes in several colors.~有多種顏色。 | S | 問：女士說 CafePro Mini 怎樣？答：是熱門商品。 | 她說 the CafePro Mini is very popular。 | very popular = a popular item
+
+### business | 預算與供應商
+SPK: Woman, Man
+STIM:
+Woman: Tom, I've been looking at the quotes for the new office chairs. Comfort Seating's price is the lowest, but their delivery takes six weeks.
+Man: Six weeks? The new employees start in less than a month.
+Woman: Exactly. Pro Office can deliver in ten days, but they're about fifteen percent more expensive.
+Man: Hmm. We have some extra money in the equipment budget because the laptops cost less than expected. I think we can afford it.
+Woman: Good point. I'll need approval from finance before I place the order, though.
+Man: I'll be meeting with the finance director this afternoon. I'll bring it up then.
+Q: 主旨 | 3 | What are the speakers discussing? | Purchasing office furniture~購買辦公家具 ; Hiring new employees~招募新員工 ; Repairing laptops~修理筆電 ; Preparing a budget report~準備預算報告 | S | 問：兩人在討論什麼？答：購買辦公家具。 | 對話一開始就談新辦公椅的報價。 | chairs → office furniture（上位詞換說法）
+Q: 言外之意 | 5 | What does the man mean when he says, "The new employees start in less than a month"? | The delivery time is too long.~交貨時間太長了。 ; More chairs are needed.~需要更多椅子。 ; The hiring was delayed.~招募延後了。 ; The employees will bring their own chairs.~員工會自備椅子。 | S | 問：男士說「新員工不到一個月就到職」是什麼意思？答：交貨時間太長了。 | 前一句女士說要六週才能送到，男士指出新人不到一個月就來，表示來不及。 | 言外之意：連結前一句的 six weeks
+Q: 下一步 | 4 | What will the man do this afternoon? | Talk to a finance director~和財務長談 ; Place an order~下訂單 ; Visit a supplier~拜訪供應商 ; Set up laptops~設定筆電 | S | 問：男士今天下午會做什麼？答：和財務長談。 | 他說下午會和財務長開會並提出這件事。 | bring it up = 提出（話題）
+
+### transport | 通勤與公車改線
+SPK: Man, Woman
+GRAPHIC:
+Bus Route 12 | Departs Main St.
+Weekday morning | every 10 min
+Weekday afternoon | every 20 min
+Saturday | every 30 min
+Sunday | no service
+STIM:
+Man: Did you see the notice? Starting next month, Route 12 won't stop at Oak Avenue anymore.
+Woman: Really? That's the stop right in front of our office. How am I supposed to get here?
+Man: The closest stop will be on Main Street, about a ten-minute walk away.
+Woman: That's not too bad, I guess. I usually work Saturdays, though, and the buses don't run very often then.
+Man: You could try the bike-sharing program. There's a station right next to the Main Street stop.
+Woman: Good idea. I'll sign up online tonight.
+Q: 細節 | 3 | What change is announced? | A bus stop will be removed.~一個公車站將取消。 ; A bus fare will increase.~公車票價將上漲。 ; A new bus route will open.~將開新路線。 ; The office will move.~辦公室將搬遷。 | S | 問：公告了什麼變動？答：一個公車站將被取消。 | Route 12 won't stop at Oak Avenue anymore，即取消 Oak Avenue 站。 | won't stop at = 不再停靠
+Q: 圖表整合 | 5 | Look at the graphic. How often does the bus run on the day the woman usually works? | Every 30 minutes~每 30 分鐘 ; Every 10 minutes~每 10 分鐘 ; Every 20 minutes~每 20 分鐘 ; It does not run.~不行駛 | S | 問：看圖表，女士通常上班的那天公車多久一班？答：每 30 分鐘。 | 她說 I usually work Saturdays，表格中週六是每 30 分鐘。 | 圖表題：先找關鍵資訊（Saturday）再查表
+Q: 下一步 | 4 | What will the woman do tonight? | Register for a bike-sharing program~報名共享單車 ; Buy a monthly bus pass~買公車月票 ; Ask to work from home~申請在家工作 ; Change her work schedule~換班 | S | 問：女士今晚會做什麼？答：報名共享單車。 | 她說 I'll sign up online tonight，指男士建議的 bike-sharing program。 | sign up = register
+
+### health | 牙醫診所預約
+SPK: Woman, Man
+STIM:
+Woman: Riverside Dental Clinic, how can I help you?
+Man: Hi, I'd like to schedule a cleaning. I'm a new patient, and a coworker recommended your clinic.
+Woman: Great. Our earliest opening is next Tuesday at nine a.m. Would that work?
+Man: I'm afraid I work mornings. Do you have anything after five?
+Woman: We're open until seven on Thursdays. I have a slot at five thirty next Thursday.
+Man: Perfect, I'll take it.
+Woman: Since you're a new patient, please arrive fifteen minutes early to fill out some forms. You can also download them from our website and bring them with you.
+Q: 細節 | 3 | Why is the man calling? | To make an appointment~預約 ; To cancel a visit~取消看診 ; To ask about a bill~詢問帳單 ; To recommend a clinic~推薦診所 | S | 問：男士為什麼打電話？答：預約。 | 他說 I'd like to schedule a cleaning。 | schedule = make an appointment
+Q: 細節 | 3 | How did the man learn about the clinic? | From a coworker~從同事那裡 ; From an advertisement~從廣告 ; From a website~從網站 ; From his doctor~從醫生 | S | 問：男士怎麼知道這家診所？答：從同事那裡。 | a coworker recommended your clinic。網站是後面提到下載表格用的，不是得知診所的管道。 | 注意干擾：website 在對話中出現但用途不同
+Q: 細節 | 4 | What does the woman suggest the man do? | Complete some forms in advance~事先填好表格 ; Bring his insurance card~帶保險卡 ; Call back next week~下週再打來 ; Arrive at nine a.m.~九點到 | S | 問：女士建議男士做什麼？答：事先填好表格。 | 她說可以從網站下載表格並帶來，也就是事先完成。 | 建議題聽 You can... / Please...
+
+### education | 線上課程註冊
+SPK: Ms. Reed, Mr. Ito, Ms. Brooks
+STIM:
+Ms. Reed: Hi, Mr. Ito. Ms. Brooks and I are interested in the data analysis course the company is offering.
+Mr. Ito: Great. The next session starts on May first. It's twelve weeks, with one online class every Wednesday evening.
+Ms. Brooks: Will the company cover the course fee?
+Mr. Ito: It covers eighty percent. You'll pay the rest, but only if you complete the course with a passing grade.
+Ms. Reed: That's reasonable. How do we sign up?
+Mr. Ito: You'll need your manager's approval first. Then fill out the request form on the HR portal before April fifteenth.
+Ms. Brooks: I'll talk to our manager today.
+Q: 主旨 | 3 | What are the speakers mainly discussing? | A training course~一門培訓課程 ; A job opening~職缺 ; A company merger~公司合併 ; A software purchase~購買軟體 | S | 問：三人主要在討論什麼？答：一門培訓課程。 | 一開頭就說對公司提供的資料分析課程有興趣。 | 主旨聽第一句
+Q: 細節 | 5 | What is mentioned about the course fee? | Most of it is paid by the company.~大部分由公司支付。 ; It must be paid in advance.~必須預付。 ; It is refunded after one week.~一週後退費。 ; It is free for managers.~主管免費。 | S | 問：關於課程費用提到什麼？答：大部分由公司支付。 | 公司負擔 80%，換說成 most of it。 | 80 percent → most（數字換說法）
+Q: 下一步 | 4 | What will Ms. Brooks do today? | Speak with a manager~和主管談 ; Fill out a form~填表 ; Attend a class~上課 ; Pay a fee~付費 | S | 問：Brooks 小姐今天會做什麼？答：和主管談。 | 她說 I'll talk to our manager today，因為要先取得主管核准。填表是之後的步驟。 | 注意順序：先核准再填表
+
+### dining | 餐廳活動訂位
+SPK: Man, Woman
+STIM:
+Man: Hello, I'm calling from Brightline Software. We'd like to reserve your private dining room for our team dinner on the twentieth.
+Woman: Let me check. Yes, it's available that evening. How many people will be in your group?
+Man: Around twenty-five, but some people still haven't confirmed.
+Woman: The room holds up to thirty, so that's fine. We do require a final headcount three days in advance, along with a deposit of two hundred dollars.
+Man: Understood. And do you offer vegetarian options? Several of our team members don't eat meat.
+Woman: Of course. Our set menu includes two vegetarian main courses. I'll e-mail you the menu right now.
+Q: 細節 | 3 | What does the man want to do? | Book a room for an event~預訂活動包廂 ; Order food for delivery~訂外送 ; Apply for a job~應徵工作 ; Complain about a meal~抱怨餐點 | S | 問：男士想做什麼？答：預訂活動包廂。 | 他說想預訂 private dining room 辦團隊晚餐。 | reserve = book
+Q: 細節 | 4 | What must the man provide three days in advance? | The final number of guests~最終人數 ; A list of menu choices~菜單選擇 ; A copy of an invoice~發票影本 ; A seating chart~座位表 | S | 問：男士必須提前三天提供什麼？答：最終人數。 | 女士說 we require a final headcount three days in advance，headcount 是人數。 | headcount = number of people
+Q: 下一步 | 3 | What will the woman send? | A menu~菜單 ; A contract~合約 ; A receipt~收據 ; A map~地圖 | S | 問：女士會寄什麼？答：菜單。 | 她最後說 I'll e-mail you the menu right now。 | 下一步題聽結尾
+
+### business | 辦公室溫度問題
+SPK: Woman, Man
+STIM:
+Woman: Excuse me, Daniel. Is it just me, or is it really cold in this part of the office?
+Man: It's not just you. Several people have complained. The building manager said the heating system is being upgraded this week.
+Woman: How long will that take? I can barely type, my hands are so cold.
+Man: They said it should be finished by Friday. In the meantime, there are some portable heaters in the storage room.
+Woman: Oh, that would help. Do I need permission to use one?
+Man: Just write your name on the sign-out sheet on the door. I can show you where it is if you like.
+Q: 細節 | 3 | What is the woman's problem? | Her work area is too cold.~她的工作區太冷了。 ; Her computer is broken.~她的電腦壞了。 ; Her desk was moved.~她的桌子被搬了。 ; She lost a key.~她弄丟了鑰匙。 | S | 問：女士的問題是什麼？答：工作區太冷了。 | 她一開頭就說辦公室這一區很冷。 | 問題題聽開頭
+Q: 細節 | 4 | According to the man, what is happening this week? | A system is being upgraded.~一套系統正在升級。 ; The office is being painted.~辦公室正在粉刷。 ; New staff are arriving.~新員工要來。 ; Heaters are being sold.~暖氣機在特賣。 | S | 問：男士說這週在做什麼？答：一套系統正在升級。 | the heating system is being upgraded this week。 | 細節題找原句關鍵字
+Q: 細節 | 4 | What should the woman do to use a heater? | Sign a sheet~在登記表簽名 ; E-mail the building manager~寄信給大樓管理員 ; Fill out an online form~填線上表單 ; Ask her supervisor~問主管 | S | 問：女士要用暖氣機該怎麼做？答：在登記表簽名。 | 男士說 write your name on the sign-out sheet，即在登記表上簽名。 | write your name = sign
+
+### business | 會議簡報時間表
+SPK: Man, Woman
+GRAPHIC:
+Time | Speaker | Topic
+9:00 | Ana Silva | Opening remarks
+9:30 | David Wu | Sales results
+10:15 | Maria Lopez | New product line
+11:00 | Kevin Park | Customer feedback
+STIM:
+Man: Maria, I just got a message from Kevin. His train is delayed, and he won't get here until eleven thirty.
+Woman: Oh no. He's supposed to speak at eleven. Could we switch him with someone?
+Man: That's what I was thinking. Could you go at eleven instead, and Kevin takes your earlier slot?
+Woman: That won't help. He'll still be on the train then. Why don't we just move him to the end, right after lunch?
+Man: Good idea. Lunch ends at one, so he'll have plenty of time. I'll update the agenda and send it to everyone.
+Q: 細節 | 3 | What problem does the man mention? | A speaker will arrive late.~一位講者會遲到。 ; A room is unavailable.~會議室不能用。 ; A presentation was canceled.~一場簡報取消。 ; The agenda was lost.~議程不見了。 | S | 問：男士提到什麼問題？答：一位講者會遲到。 | Kevin 的火車誤點，十一點半才會到。 | delayed / won't get here until = 遲到
+Q: 圖表整合 | 5 | Look at the graphic. What time was the woman originally scheduled to speak? | 10:15~10:15 ; 9:30~9:30 ; 11:00~11:00 ; 9:00~9:00 | S | 問：看圖表，女士原本排在幾點演講？答：10:15。 | 男士叫她 Maria，表格中 Maria Lopez 是 10:15。 | 圖表題：用名字對照表格
+Q: 下一步 | 4 | What will the man do next? | Revise the agenda~修改議程 ; Call Kevin~打給 Kevin ; Order lunch~訂午餐 ; Book a later train~訂晚一點的火車 | S | 問：男士接下來會做什麼？答：修改議程。 | I'll update the agenda，update 換說成 revise。 | update = revise
+
+### entertainment | 音樂節志工
+SPK: Woman, Man
+STIM:
+Woman: Hi, I saw your sign about volunteering at the summer music festival. Are you still looking for people?
+Man: We are! We especially need help at the information booth and with cleanup after the shows.
+Woman: I'd prefer the information booth. I worked at a visitor center for two years, so I'm used to answering questions.
+Man: Perfect. Shifts are four hours long. Volunteers get a free festival T-shirt and a ticket to the final concert.
+Woman: That's a nice bonus. What do I need to do to sign up?
+Man: There's an orientation session next Saturday at ten. You'll get your schedule and badge there.
+Q: 細節 | 3 | Where does the woman want to work? | At an information booth~在服務台 ; At a ticket office~在售票處 ; On a cleanup crew~在清潔組 ; At a food stand~在餐飲攤位 | S | 問：女士想在哪裡工作？答：在服務台。 | 她說 I'd prefer the information booth。 | prefer = 想要
+Q: 細節 | 4 | Why does the woman think she is qualified? | She has related work experience.~她有相關工作經驗。 ; She plays an instrument.~她會演奏樂器。 ; She lives near the venue.~她住在場地附近。 ; She volunteered last year.~她去年當過志工。 | S | 問：女士為什麼覺得自己能勝任？答：她有相關工作經驗。 | 她在遊客中心工作兩年，習慣回答問題，是相關經驗。 | 細節換說法：worked at a visitor center → work experience
+Q: 細節 | 4 | What will happen next Saturday? | An orientation session~說明會 ; The final concert~閉幕音樂會 ; A ticket sale~售票 ; A staff party~員工派對 | S | 問：下週六會有什麼？答：說明會。 | There's an orientation session next Saturday at ten。 | orientation = 說明會、新人訓

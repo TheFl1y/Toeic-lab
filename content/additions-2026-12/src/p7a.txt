@@ -1,0 +1,168 @@
+### business | 公司電子報：員工志工計畫（單篇）
+STIM:
+Greenleaf Insurance Monthly Update — October
+
+Community Volunteer Program Expands
+
+Since its launch two years ago, Greenleaf's Community Volunteer Program has given employees the chance to spend one paid workday per year helping a local charity of their choice. — [1] — Last year, 214 employees took part, contributing a total of more than 1,700 hours to organizations ranging from food banks to animal shelters.
+
+Beginning in January, the program will be expanded. Employees will now receive two paid volunteer days per year instead of one. — [2] — In addition, the company will match employee donations to registered charities, up to $500 per employee annually.
+
+"Our staff told us they wanted to do more," said Marcus Webb, Director of Human Resources. "The response to the first two years has been overwhelming, and we want to build on that momentum." — [3] —
+
+To request a volunteer day, employees should submit the online form at least two weeks in advance and obtain approval from their supervisor. — [4] — A list of partner organizations that regularly welcome Greenleaf volunteers is available on the HR page of the intranet.
+Q: 主旨 | 3 | What is the article mainly about? | Changes to an employee program~員工計畫的變動 ; A new insurance product~新保險產品 ; The opening of an animal shelter~動物收容所開幕 ; A change in company leadership~公司領導階層異動 | S | 問：這篇文章主要在講什麼？答：員工計畫的變動。 | 標題是志工計畫擴大，內文說明從明年起的新做法。 | 主旨看標題與第一、二段
+Q: 細節 | 4 | According to the article, what will change in January? | Employees will get more paid volunteer time.~員工有更多有薪志工時間。 ; Employees must volunteer on weekends.~員工必須週末當志工。 ; Supervisors will choose the charities.~主管會選擇慈善機構。 ; The program will be limited to managers.~計畫只限主管。 | S | 問：一月起會有什麼改變？答：員工有更多有薪志工時間。 | 有薪志工日從一天增加到兩天。 | two paid volunteer days instead of one
+Q: 字彙 | 4 | The word "momentum" in paragraph 3 is closest in meaning to | progress~進展 ; weight~重量 ; schedule~時程 ; payment~付款 | S | 問：第三段的 momentum 意思最接近？答：progress（進展）。 | build on that momentum 指在已有的好勢頭上繼續推進，最接近 progress。 | momentum = 勢頭、進展
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Approval is usually granted within three business days." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 4 | 問：「核准通常在三個工作天內完成」最適合放在哪？答：[4]。 | [4] 前一句說要取得主管核准，接著說明核准所需時間最連貫。 | 句子插入：找 approval 的前文
+
+### shopping | 產品保固說明（單篇）
+STIM:
+VELOCITY E-BIKES — LIMITED WARRANTY
+
+Thank you for purchasing a Velocity electric bicycle. Your bike is covered by the following warranty, which begins on the date of purchase.
+
+Frame: Lifetime warranty against defects in materials and workmanship for the original owner.
+Battery and motor: Two years, or 10,000 kilometers, whichever comes first.
+All other components (brakes, gears, lights, etc.): One year.
+
+This warranty does not cover normal wear and tear, such as worn tires or brake pads, or damage resulting from accidents, improper maintenance, or unauthorized modifications. Using a battery or charger not made by Velocity will void the warranty on the motor and battery.
+
+To make a claim, bring your bike and proof of purchase to any authorized Velocity dealer. Do not attempt to open the battery or motor housing yourself. Repairs or replacements under warranty are provided free of charge. If a replacement part is not immediately available, the dealer will provide a loaner bike at no cost while you wait.
+
+Register your bike at velocitybikes.com/register within 30 days of purchase to receive maintenance reminders and news about software updates.
+Q: 細節 | 3 | How long is the battery covered? | Up to two years~最多兩年 ; One year~一年 ; For the original owner's lifetime~原購買者終身 ; Thirty days~三十天 | S | 問：電池保固多久？答：最多兩年。 | Battery and motor: Two years, or 10,000 kilometers, whichever comes first，所以最多兩年。 | whichever comes first = 以先到者為準
+Q: NOT 題 | 4 | What is NOT covered by the warranty? | Worn brake pads~磨損的煞車皮 ; A cracked frame caused by a manufacturing defect~製造瑕疵造成的車架裂痕 ; A faulty motor within the first year~第一年內故障的馬達 ; A defective light~有瑕疵的車燈 | S | 問：哪一項不在保固範圍？答：磨損的煞車皮。 | 文中說保固不包含正常磨損，例如 worn tires or brake pads。 | NOT 題：逐一刪去文中有提到保固的項目
+Q: 推論 | 4 | What would most likely cancel the battery warranty? | Using a different brand of charger~使用其他品牌充電器 ; Riding more than 5,000 km~騎超過 5,000 公里 ; Registering the bike late~太晚註冊 ; Replacing the tires~更換輪胎 | S | 問：哪種情況最可能讓電池保固失效？答：使用其他品牌充電器。 | Using a battery or charger not made by Velocity will void the warranty。void 是「使無效」。 | void = cancel / make invalid
+Q: 細節 | 4 | What will a dealer provide if a part is not available? | A temporary bicycle~暫用的腳踏車 ; A full refund~全額退款 ; A discount coupon~折價券 ; Free delivery~免費運送 | S | 問：零件缺貨時經銷商會提供什麼？答：暫用的腳踏車。 | the dealer will provide a loaner bike，loaner 是借用品。 | loaner = 暫借用的物品
+
+### business | 簡訊串：客戶簡報準備（單篇）
+STIM:
+Nadia Petrova (9:12 a.m.)
+Hi Sam. The Fairmont presentation got moved up to 2:00 today instead of tomorrow. Can you finish the cost slides by noon?
+
+Sam Okoro (9:14 a.m.)
+That's tight. I'm still waiting on the updated shipping rates from logistics.
+
+Nadia Petrova (9:15 a.m.)
+I just forwarded you Ken's e-mail from yesterday. The rates are at the bottom.
+
+Sam Okoro (9:21 a.m.)
+Got it, thanks. That should save me an hour. I'll send you a draft by 11:30.
+
+Nadia Petrova (9:22 a.m.)
+Great. Also, Fairmont is bringing their new CFO, so expect detailed questions on pricing.
+
+Sam Okoro (9:24 a.m.)
+Understood. I'll add a backup slide with the full cost breakdown.
+Q: 細節 | 3 | Why did Ms. Petrova send the first message? | A meeting time has changed.~會議時間改了。 ; A client canceled an order.~客戶取消訂單。 ; Some slides were lost.~一些投影片不見了。 ; A colleague is sick.~同事生病了。 | S | 問：Petrova 小姐為什麼傳第一則訊息？答：會議時間改了。 | 簡報從明天提前到今天下午兩點。 | moved up = 提前
+Q: 意圖 | 5 | At 9:21 a.m., what does Mr. Okoro mean when he writes, "That should save me an hour"? | He no longer has to wait for some information.~他不用再等某些資料。 ; He will leave work early.~他會提早下班。 ; The presentation will be shorter.~簡報會變短。 ; He has already finished the slides.~他已完成投影片。 | S | 問：Okoro 先生寫「這可以幫我省一小時」是什麼意思？答：他不用再等某些資料了。 | 他原本在等運費資料，Petrova 轉寄的信裡就有，所以省了等待的時間。 | 意圖題：看前一則訊息的內容
+Q: 推論 | 4 | What is suggested about the Fairmont meeting? | A new executive will attend.~一位新任主管會出席。 ; It will be held online.~會在線上舉行。 ; It has been postponed.~已延期。 ; Ken will lead it.~Ken 會主持。 | S | 問：關於 Fairmont 會議可推知什麼？答：一位新任主管會出席。 | Fairmont is bringing their new CFO，CFO 是財務長，屬於高階主管。 | CFO = executive
+Q: 下一步 | 4 | What will Mr. Okoro most likely do next? | Prepare an extra slide~準備一張額外的投影片 ; Call Ken~打給 Ken ; Reschedule the meeting~重新安排會議 ; Contact the CFO~聯絡財務長 | S | 問：Okoro 先生接下來最可能做什麼？答：準備一張額外的投影片。 | I'll add a backup slide with the full cost breakdown。 | backup slide = extra slide
+
+### community | 社區公告：公園整修（單篇）
+STIM:
+NOTICE TO RESIDENTS
+
+Maple Grove Park Improvement Project
+
+The City of Fairview Parks Department will begin renovations at Maple Grove Park on Monday, March 3. The project is expected to take approximately ten weeks, weather permitting.
+
+Planned improvements include:
+• Replacement of the playground equipment with new, accessible structures
+• Resurfacing of the walking path around the pond
+• Installation of six new benches and additional lighting along the path
+• Expansion of the parking area by 25 spaces
+
+During construction, the playground and parking area will be closed. The walking path will remain open on weekends only. Residents are asked to use the parking lot at the Fairview Library, two blocks north, when visiting the park.
+
+The project is funded by a state grant awarded to the city last year. Questions or comments may be directed to the Parks Department at 555-0193 or parks@fairview.gov. A public meeting to present the final design will be held at City Hall on February 20 at 7:00 p.m.
+Q: 主旨 | 3 | What is the purpose of the notice? | To inform residents about construction work~告知居民施工事項 ; To invite residents to a festival~邀請居民參加節慶 ; To announce a new library~宣布新圖書館 ; To request donations~募款 | S | 問：這份公告的目的是什麼？答：告知居民施工事項。 | 公告說明公園整修的內容、期間與期間的限制。 | 主旨看標題 Improvement Project
+Q: NOT 題 | 4 | What is NOT mentioned as part of the project? | A new swimming pool~新游泳池 ; New seating~新座椅 ; Improved lighting~改善照明 ; More parking spaces~更多停車位 | S | 問：哪一項沒有被提到？答：新游泳池。 | 文中只有 pond（池塘）的步道，沒有游泳池。benches = seating。 | NOT 題：注意 pond ≠ pool
+Q: 細節 | 4 | When can residents use the walking path during the project? | On Saturdays and Sundays~週六和週日 ; On weekday mornings~平日早上 ; Only after 7:00 p.m.~只限晚上七點後 ; At no time~完全不能 | S | 問：施工期間居民何時可以使用步道？答：週六和週日。 | The walking path will remain open on weekends only。 | weekends = Saturdays and Sundays
+Q: 細節 | 4 | How is the project being paid for? | With a grant from the state~州政府補助 ; With parking fees~停車費 ; With donations from residents~居民捐款 ; With a city tax increase~市府加稅 | S | 問：這個工程經費來源是什麼？答：州政府補助。 | The project is funded by a state grant。 | funded by = paid for with
+
+### business | 會議邀請電子郵件（單篇）
+STIM:
+To: Regional Sales Managers
+From: Olivia Hart
+Subject: Annual Sales Conference
+Date: August 4
+
+Dear Colleagues,
+
+I am pleased to confirm that this year's Annual Sales Conference will take place from October 14 to 16 at the Lakeshore Resort in Traverse City. As in past years, the conference will bring together our sales teams from all twelve regions to review results, share best practices, and plan for the coming year.
+
+This year, we are introducing a new format. Instead of a full day of presentations on the first day, we will hold small-group workshops in the mornings, leaving the afternoons free for one-on-one meetings with product specialists. We believe this will make the sessions more practical and interactive.
+
+Please confirm your attendance by August 31 using the registration link below. The company will cover the cost of accommodations and meals; however, travel arrangements should be booked through our corporate travel agency, Summit Travel, to qualify for reimbursement.
+
+Finally, each region will be asked to give a ten-minute presentation highlighting one successful client project from this year. Please send your topic to me by September 15.
+
+Best regards,
+Olivia Hart
+Director of Sales Operations
+Q: 細節 | 3 | What is the purpose of the e-mail? | To provide details about an upcoming event~提供即將舉行活動的細節 ; To announce a new sales director~宣布新任業務主管 ; To report this year's sales results~報告今年業績 ; To recommend a hotel~推薦一家飯店 | S | 問：這封信的目的是什麼？答：提供即將舉行活動的細節。 | 信中說明年度業務會議的日期、地點、形式與報名方式。 | 主旨看第一段
+Q: 細節 | 4 | What is new about this year's conference? | The way sessions are organized~議程的安排方式 ; The location~地點 ; The number of regions attending~參加的區域數 ; The length of the event~活動天數 | S | 問：今年的會議有什麼新的地方？答：議程的安排方式。 | we are introducing a new format，早上小組研習、下午一對一會談。 | new format = 新的安排方式
+Q: 細節 | 4 | What must managers do to be reimbursed for travel? | Use a particular travel agency~使用指定旅行社 ; Submit receipts by August 31~在 8 月 31 日前交收據 ; Stay at the Lakeshore Resort~住 Lakeshore 度假村 ; Travel with their team~與團隊同行 | S | 問：經理要怎麼做才能報銷交通費？答：使用指定旅行社。 | travel arrangements should be booked through ... Summit Travel to qualify for reimbursement。 | to qualify for = 才符合資格
+Q: 細節 | 4 | What should managers send by September 15? | A presentation topic~簡報主題 ; A registration form~報名表 ; A travel itinerary~行程表 ; A list of clients~客戶名單 | S | 問：經理在 9 月 15 日前要寄出什麼？答：簡報主題。 | Please send your topic to me by September 15。 | 細節題找日期
+
+### technology | 線上商店評論（單篇）
+STIM:
+Customer Reviews — SoundWave Pro Wireless Headphones
+
+★★★★☆ "Great sound, but check the fit"
+Posted by Daniel K. on June 3
+
+I've been using these headphones for about a month, mostly during my daily train commute. The noise cancellation is excellent; I can barely hear the announcements, which is actually a problem sometimes. Sound quality is rich and clear, and the battery easily lasts the advertised thirty hours.
+
+My only complaint is the fit. I wear glasses, and after about an hour, the ear cushions start to press uncomfortably against the frames. — [1] — I contacted customer service, and they quickly sent me a pair of larger, softer replacement cushions at no charge. — [2] — They're better, though still not perfect.
+
+The companion app is easy to use and lets you adjust the sound settings. — [3] — However, I wish it allowed you to save more than two custom profiles.
+
+Overall, I'd recommend these to anyone looking for strong noise cancellation at a reasonable price. — [4] — If you wear glasses, though, I'd suggest trying them on in a store first.
+Q: 細節 | 3 | Where does Daniel mainly use the headphones? | While commuting~通勤時 ; While exercising~運動時 ; At the office~在辦公室 ; On airplanes~在飛機上 | S | 問：Daniel 主要在哪裡使用耳機？答：通勤時。 | mostly during my daily train commute。 | commute = 通勤
+Q: 細節 | 4 | What problem did Daniel have? | The headphones were uncomfortable with his glasses.~戴眼鏡時耳機不舒服。 ; The battery died quickly.~電池很快沒電。 ; The app did not work.~應用程式不能用。 ; The sound was unclear.~聲音不清楚。 | S | 問：Daniel 遇到什麼問題？答：戴眼鏡時耳機不舒服。 | 耳墊會壓到眼鏡框，戴一小時後不舒服。 | 抱怨內容找 My only complaint
+Q: 推論 | 4 | What is suggested about the company's customer service? | It responded helpfully.~回應很有幫助。 ; It charged a fee for parts.~零件要收費。 ; It was difficult to reach.~很難聯絡上。 ; It offered a refund.~提供退款。 | S | 問：關於客服可推知什麼？答：回應很有幫助。 | 客服很快且免費寄來替換耳墊。 | quickly... at no charge → helpful
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "For example, you can boost the bass or reduce background hiss." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 3 | 問：「例如，你可以加強低音或降低背景雜音」最適合放在哪？答：[3]。 | [3] 前一句說 app 可以調整音效設定，接著舉例最連貫。 | For example 要接在被舉例的句子後
+
+### travel | 旅遊行程說明（單篇）
+STIM:
+Coastal Highlights Tour — Day 3 Itinerary
+
+7:30 a.m. Breakfast at the hotel restaurant. Please check out and leave your luggage in the lobby by 8:15. Our driver will load it onto the bus.
+
+8:30 a.m. Depart for Cape Morrow Lighthouse (approximately 90 minutes). The lighthouse, built in 1872, is one of the oldest still operating on the coast. Guests may climb the 120 steps to the top for panoramic views. Those who prefer not to climb can visit the small maritime museum at the base.
+
+11:30 a.m. Lunch at Harbor Fish House. A choice of three main dishes, including a vegetarian option, is included in the tour price. Drinks are not included.
+
+1:00 p.m. Free time in the village of Port Ellis. Browse the galleries and craft shops, or join an optional one-hour kayak trip ($35 per person, payable directly to the operator).
+
+4:00 p.m. Depart for Seabrook Inn, our final hotel. Dinner will be served at 7:00 p.m.
+
+Note: The lighthouse climb is not recommended for guests with heart or knee problems. Comfortable shoes are strongly advised.
+Q: 細節 | 3 | What should guests do by 8:15 a.m.? | Leave their bags in the lobby~把行李放在大廳 ; Eat breakfast~吃早餐 ; Board the bus~上巴士 ; Pay for kayaking~付獨木舟費用 | S | 問：旅客 8:15 前要做什麼？答：把行李放在大廳。 | check out and leave your luggage in the lobby by 8:15。 | luggage = bags
+Q: 細節 | 4 | What is mentioned about the lighthouse? | It is still in use.~仍在使用中。 ; It was recently rebuilt.~最近重建過。 ; It has an elevator.~有電梯。 ; It is closed to visitors.~不開放參觀。 | S | 問：關於燈塔提到什麼？答：仍在使用中。 | one of the oldest still operating，表示仍在運作。 | still operating = still in use
+Q: 推論 | 4 | What is implied about lunch? | Guests must pay for beverages.~旅客需自付飲料。 ; Only fish is served.~只供應魚。 ; It is optional.~可自由選擇是否參加。 ; It will be eaten on the bus.~在巴士上吃。 | S | 問：關於午餐可以推知什麼？答：旅客需自付飲料。 | Drinks are not included，所以飲料要自費。有素食選項，所以不是只有魚。 | not included → 需自費
+Q: 字彙 | 4 | The word "optional" in paragraph 4 is closest in meaning to | voluntary~自願的 ; necessary~必要的 ; expensive~昂貴的 ; popular~受歡迎的 | S | 問：optional 意思最接近？答：voluntary（自願的）。 | optional 是「可選擇參加的」，與 voluntary 最接近。 | optional = not required
+
+### business | 公司內部備忘錄：辦公室改裝（單篇）
+STIM:
+MEMORANDUM
+
+To: All Staff, Third Floor
+From: Building Services
+Date: April 2
+Re: Office Reconfiguration
+
+As part of our effort to create a more collaborative work environment, the third floor will be reconfigured during the weekend of April 19–20. — [1] — The current individual cubicles will be replaced with an open layout consisting of shared desks, four small meeting rooms, and a quiet zone for focused work.
+
+Before you leave on Friday, April 18, please pack all personal items from your desk into the boxes that will be delivered to each workstation on April 16. — [2] — Label each box clearly with your name and employee number. Items left on desks will be removed by the moving crew and stored in the basement.
+
+Because there will be fewer desks than employees, a desk reservation system will be introduced. — [3] — Employees can book a desk up to one week in advance using the new WorkSpace app. Lockers will also be provided for storing personal belongings overnight.
+
+Please note that the third floor will be closed on April 21 so that the IT team can set up computers and phones. — [4] — Third-floor staff should work from home that day. Normal operations will resume on April 22.
+Q: 主旨 | 3 | What is the purpose of the memo? | To explain changes to an office layout~說明辦公室格局的改變 ; To announce a company relocation~宣布公司搬遷 ; To introduce new IT staff~介紹新的資訊人員 ; To describe a new hiring policy~說明新的招募政策 | S | 問：這份備忘錄的目的是什麼？答：說明辦公室格局的改變。 | 第一段說三樓會重新配置成開放式辦公。 | reconfigure = 改變配置
+Q: 細節 | 4 | When should employees pack their belongings? | Before the end of the workday on April 18~4 月 18 日下班前 ; On April 16~4 月 16 日 ; On April 21~4 月 21 日 ; By April 22~4 月 22 日前 | S | 問：員工應在何時打包私人物品？答：4 月 18 日下班前。 | Before you leave on Friday, April 18, please pack all personal items。4 月 16 日是箱子送到的日子。 | 注意干擾：箱子送達日 vs 打包期限
+Q: 推論 | 4 | What is suggested about the new desk system? | Not every employee will have a permanent desk.~不是每位員工都有固定座位。 ; It will be used on all floors.~所有樓層都會用。 ; It requires manager approval.~需要主管核准。 ; It will start in May.~五月開始。 | S | 問：關於新座位系統可推知什麼？答：不是每位員工都有固定座位。 | 桌子比員工少，所以要預約，表示沒有固定座位。 | fewer desks than employees → 不固定
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Additional boxes can be requested from the front desk if needed." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 2 | 問：「如有需要，可向櫃檯索取更多箱子」最適合放在哪？答：[2]。 | [2] 前一句說箱子會送到每個座位，接著說可再索取最連貫。 | 句子插入：找提到 boxes 的位置

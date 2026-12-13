@@ -1,0 +1,102 @@
+### business | 求才廣告
+STIM:
+Kestrel Logistics — Now Hiring: Warehouse Supervisor
+
+Kestrel Logistics, a leading provider of shipping and storage services in the Pacific Northwest, is seeking an experienced warehouse supervisor for its new distribution center in Tacoma. The successful candidate will (1) ______ a team of approximately twenty workers on the evening shift.
+
+Responsibilities include assigning daily tasks, monitoring inventory levels, and ensuring that all safety procedures are followed. (2) ______.
+
+Applicants should have at least three years of warehouse experience, including one year in a supervisory role. Familiarity with inventory management software is (3) ______ but not required.
+
+We offer competitive pay, full health benefits, and paid training. (4) ______ interested candidates should submit a résumé and cover letter through our careers page by June 30.
+Q: 單字 | 3 | 空格 (1)：The successful candidate will ______ a team of approximately twenty workers | supervise~督導 ; apply~申請 ; retire~退休 ; resign~辭職 | S | 錄取者將督導晚班約二十名員工。 | 職位是 supervisor，管理團隊用 supervise。 | supervise a team = 督導團隊
+Q: 句子插入 | 5 | 空格 (2)：哪一句最適合放在此處？ | The supervisor will also train new employees.~主管也負責訓練新員工。 ; The warehouse was sold last year.~倉庫去年賣掉了。 ; Customers can track packages online.~顧客可以線上追蹤包裹。 ; The position has been filled.~職位已經補滿。 | S | 主管也將負責訓練新員工。 | 本段列出職責，補充另一項職責最自然。職位已補滿與徵才廣告矛盾。 | 句子插入：延續列舉
+Q: 形容詞 | 4 | 空格 (3)：Familiarity with inventory management software is ______ but not required. | preferred~優先考慮的 ; prepared~準備好的 ; prevented~被阻止的 ; presented~被呈現的 | S | 熟悉庫存管理軟體者優先，但非必要。 | preferred but not required 是徵才廣告的固定說法「加分但非必要」。 | preferred but not required
+Q: 連接詞 | 4 | 空格 (4)：______ interested candidates should submit a résumé | All~所有 ; Every~每個 ; Each~每個 ; Much~很多 | S | 所有有興趣的應徵者應在 6 月 30 日前透過徵才頁面提交履歷和求職信。 | candidates 是複數，用 All；every 和 each 後面接單數名詞，much 修飾不可數。 | all + 複數名詞
+### dining | 餐廳開幕新聞稿
+STIM:
+FOR IMMEDIATE RELEASE
+
+Chef Amira Haddad to Open Second Restaurant
+
+PORTLAND — Chef Amira Haddad, whose restaurant Olive & Thyme has been one of the city's most popular dining spots since 2019, will open a second location in the Pearl District next month. The new restaurant, called Saffron House, will (1) ______ in dishes from North Africa and the Middle East.
+
+"I've always wanted to cook the food I grew up with," said Ms. Haddad. "Saffron House is a dream come true." (2) ______.
+
+The 80-seat restaurant will be open for dinner Tuesday through Sunday. Lunch service will be added in the spring. Reservations can be made online beginning May 1, (3) ______ walk-in guests are also welcome.
+
+Olive & Thyme will continue to operate at its current location on Burnside Street, with its (4) ______ menu and staff.
+Q: 片語 | 4 | 空格 (1)：The new restaurant, called Saffron House, will ______ in dishes from North Africa | specialize~專精 ; specify~具體說明 ; speculate~推測 ; spend~花費 | S | 新餐廳名為 Saffron House，將專門提供北非與中東料理。 | specialize in 表示「專門做……」。 | specialize in = 專精於
+Q: 句子插入 | 5 | 空格 (2)：哪一句最適合放在此處？ | Many of the recipes come from her grandmother.~許多食譜來自她的祖母。 ; The restaurant closed in 2019.~餐廳在 2019 年關閉。 ; Tickets are available at the door.~門票可在入口購買。 ; The weather in Portland is mild.~波特蘭氣候溫和。 | S | 許多食譜來自她的祖母。 | 前面引述她想做從小吃的料理，補充食譜來自祖母最連貫。 | 句子插入：延續前一句的主題
+Q: 連接詞 | 4 | 空格 (3)：Reservations can be made online beginning May 1, ______ walk-in guests are also welcome. | although~雖然 ; because~因為 ; unless~除非 ; so~所以 | S | 5 月 1 日起可上網訂位，不過也歡迎現場候位的客人。 | 前句說可訂位，後句說不訂位也歡迎，是讓步語氣，用 although。 | 對比/讓步 → although
+Q: 形容詞 | 3 | 空格 (4)：with its ______ menu and staff. | existing~現有的 ; exited~離開的 ; exciting~令人興奮的 ; exhausted~疲憊的 | S | Olive & Thyme 將繼續在 Burnside 街現址營業，菜單與員工不變。 | continue to operate 表示維持原樣，existing 是「現有的」。 | existing = 現有的
+
+### business | 會計部門通知
+STIM:
+To: All Department Managers
+From: Finance Department
+Re: New Expense Reporting Procedure
+
+Starting July 1, all expense reports must be submitted through the new online system, ExpensePro. Paper forms will no longer be accepted. (1) ______.
+
+To use ExpensePro, employees will need to scan or photograph their receipts and upload them along with each claim. Managers will then receive an e-mail notification and can approve claims directly from their phones. We expect this change to reduce processing time (2) ______ nearly half.
+
+Training sessions will be offered on June 20 and June 24 in Conference Room 2. Managers are strongly encouraged to attend one of these sessions and to share the information with their teams. A detailed user guide has also been posted on the company intranet for your (3) ______.
+
+Questions about the new system should be (4) ______ to Paula Reyes in the Finance Department.
+Q: 句子插入 | 5 | 空格 (1)：哪一句最適合放在此處？ | Any paper forms received after that date will be returned.~該日後收到的紙本表格將被退回。 ; Employees will receive a raise in July.~員工七月將加薪。 ; The finance office is moving to the third floor.~財務部將搬到三樓。 ; Please submit your vacation requests early.~請提早申請休假。 | S | 該日期之後收到的紙本表格將被退回。 | 前一句說不再接受紙本，接著說明收到紙本的處理方式最連貫。 | 句子插入：補充前一句的規定
+Q: 介系詞 | 4 | 空格 (2)：We expect this change to reduce processing time ______ nearly half. | by~減少了（幅度） ; at~在 ; of~的 ; with~和 | S | 我們預計這項改變能讓處理時間減少近一半。 | 表示增減的幅度用 by，reduce by half 是「減半」。 | increase / reduce by + 幅度
+Q: 名詞 | 3 | 空格 (3)：A detailed user guide has also been posted on the company intranet for your ______. | reference~參考 ; referral~轉介 ; refusal~拒絕 ; reflection~反射 | S | 詳細的使用手冊也已放在公司內網供您參考。 | for your reference 是固定說法「供您參考」。 | for your reference
+Q: 文法 | 4 | 空格 (4)：Questions about the new system should be ______ to Paula Reyes | directed~提交；轉給 ; directing~引導中 ; direction~方向 ; directly~直接地 | S | 關於新系統的問題請洽財務部的 Paula Reyes。 | should be + p.p. 被動語態，direct questions to 表示「把問題提給某人」。 | questions should be directed to = 問題請洽
+### health | 診所搬遷通知信
+STIM:
+Dear Patients,
+
+We are excited to announce that Brightwater Family Clinic will be moving to a larger facility at 410 Elm Avenue, effective September 8. The new building, which is located just two blocks from our current office, will allow us to see more patients and (1) ______ waiting times.
+
+Our phone number, e-mail address, and office hours will remain the same. (2) ______. Appointments that have already been scheduled for September 8 or later will take place at the new location.
+
+The new clinic offers free parking for patients, as well as easy access to public transportation. In addition, we have added a pharmacy on the ground floor, so you can pick up prescriptions (3) ______ after your appointment.
+
+If you have any questions about the move, please do not hesitate to contact our front desk. We look forward to (4) ______ you at our new home.
+
+Sincerely,
+Dr. Laura Chen
+Q: 單字 | 3 | 空格 (1)：allow us to see more patients and ______ waiting times. | shorten~縮短 ; lengthen~延長 ; widen~加寬 ; deepen~加深 | S | 新大樓讓我們能看更多病人並縮短候診時間。 | 搬到更大的地方應是縮短等候時間。 | shorten waiting times
+Q: 句子插入 | 4 | 空格 (2)：哪一句最適合放在此處？ | You do not need to update your contact information for us.~您不需要更新我們的聯絡資訊。 ; Our clinic will close permanently.~本診所將永久關閉。 ; We are hiring new nurses.~我們正在招募護理師。 ; Please pay your bill online.~請線上繳費。 | S | 您不需要更新我們的聯絡資訊。 | 前一句說電話、信箱不變，接著說不用更新聯絡資料最自然。永久關閉與搬遷矛盾。 | 句子插入：延續前句的結論
+Q: 副詞 | 4 | 空格 (3)：you can pick up prescriptions ______ after your appointment. | right~立刻 ; very~非常 ; such~如此 ; too~太 | S | 一樓新增了藥局，您看診後可以立刻領藥。 | right after 是「緊接在……之後」。 | right after = 緊接著
+Q: 動名詞 | 3 | 空格 (4)：We look forward to ______ you at our new home. | welcoming~歡迎 ; welcome~歡迎（原形） ; welcomed~歡迎了 ; be welcomed~被歡迎 | S | 期待在新家迎接您。 | look forward to 的 to 是介系詞，後接動名詞。 | look forward to + V-ing
+### business | 客戶意見回覆
+STIM:
+Dear Mr. Patel,
+
+Thank you for taking the time to share your feedback about your recent stay at the Meridian Inn. We were sorry to hear that the air conditioning in your room was not working (1) ______ during your visit.
+
+I have spoken with our maintenance team, and the unit in Room 412 has since been (2) ______. We have also scheduled inspections of all units on that floor to prevent similar problems in the future.
+
+(3) ______. As a token of our appreciation for your patience, we would like to offer you a complimentary one-night stay on your next visit. To redeem this offer, simply mention the code MI-2047 when making your reservation.
+
+We value your business and hope to have the opportunity to welcome you back (4) ______.
+
+Sincerely,
+Ellen Walsh
+Guest Relations Manager
+Q: 副詞 | 4 | 空格 (1)：the air conditioning in your room was not working ______ during your visit. | properly~正常地 ; proper~適當的 ; property~財產 ; propriety~得體 | S | 很遺憾得知您住宿期間房間冷氣運作不正常。 | 修飾動詞 working 用副詞 properly。 | work properly = 正常運作
+Q: 文法 | 4 | 空格 (2)：the unit in Room 412 has since been ______. | repaired~被修好 ; repairing~修理中 ; repair~修理（原形） ; repairs~修理（第三人稱） | S | 412 號房的冷氣之後已修好。 | has been + p.p. 現在完成被動。 | have been + p.p.
+Q: 句子插入 | 5 | 空格 (3)：哪一句最適合放在此處？ | We understand how uncomfortable this must have been.~我們能理解這一定讓您很不舒服。 ; Our hotel has 200 rooms.~本飯店有 200 間客房。 ; The pool is open year-round.~游泳池全年開放。 ; Please check out by noon.~請在中午前退房。 | S | 我們能理解這一定讓您很不舒服。 | 下一句說為了感謝您的耐心而提供補償，前面先表達同理最自然。 | 致歉信：同理 → 補償
+Q: 副詞 | 3 | 空格 (4)：hope to have the opportunity to welcome you back ______. | soon~很快 ; ago~以前 ; already~已經 ; yet~還沒 | S | 我們重視您的光臨，希望很快有機會再迎接您。 | 期待未來再光臨，用 soon。ago 用於過去，already、yet 不合句意。 | welcome you back soon
+### education | 大學講座系列公告
+STIM:
+Hamilton University School of Business — Spring Lecture Series
+
+The School of Business is pleased to announce its spring lecture series, which will feature leaders from a variety of industries. All lectures are free and open to the public, but seating is (1) ______, so advance registration is recommended.
+
+The series will open on February 12 with a talk by Diane Foster, founder of the online clothing retailer StyleLoop. Ms. Foster will discuss how she grew her business from a small home office into a company with more than 300 employees. (2) ______.
+
+Other speakers this spring include the CEO of a regional airline and the director of a nonprofit that supports young entrepreneurs. A complete schedule is available on our website.
+
+Lectures begin at 6:00 p.m. in Wilson Hall. (3) ______ who are unable to attend in person can watch a live stream online. Recordings will also be posted on the website (4) ______ a week after each event.
+Q: 形容詞 | 3 | 空格 (1)：but seating is ______, so advance registration is recommended. | limited~有限的 ; unlimited~無限的 ; comfortable~舒適的 ; temporary~暫時的 | S | 所有講座都免費並對外開放，但座位有限，建議事先報名。 | 因為座位有限才建議事先報名，so 表示因果。 | seating is limited
+Q: 句子插入 | 5 | 空格 (2)：哪一句最適合放在此處？ | She will also share advice for first-time business owners.~她也會分享給首次創業者的建議。 ; StyleLoop sells furniture.~StyleLoop 賣家具。 ; The lecture was canceled last year.~講座去年取消了。 ; Wilson Hall is being renovated.~Wilson 大樓正在整修。 | S | 她也會分享給第一次創業者的建議。 | 本段介紹 Foster 的演講內容，補充另一個主題最自然。StyleLoop 是服飾零售商，不是賣家具；Wilson 大樓整修與後文講座在該處舉行矛盾。 | 句子插入：與已知事實不矛盾
+Q: 代名詞 | 4 | 空格 (3)：______ who are unable to attend in person can watch a live stream online. | Those~那些人 ; They~他們 ; These~這些 ; Them~他們（受格） | S | 無法親自出席的人可以線上觀看直播。 | Those who 表示「……的人」。 | those who
+Q: 介系詞 | 4 | 空格 (4)：Recordings will also be posted on the website ______ a week after each event. | within~在……之內 ; among~在……之中 ; beside~在旁邊 ; along~沿著 | S | 錄影也會在每場活動後一週內放上網站。 | within a week 表示「一週之內」。 | within + 時間 = 在……之內
