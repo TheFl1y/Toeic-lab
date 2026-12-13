@@ -27,6 +27,8 @@ const ADD_COLUMNS: { table: string; column: string; type: string }[] = [
 const CREATE_TABLES: Stmt[] = [
   { sql: "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, updated_at INTEGER NOT NULL)" },
   { sql: "CREATE TABLE IF NOT EXISTS word_lookups (id INTEGER PRIMARY KEY AUTOINCREMENT, word TEXT NOT NULL, question_id TEXT, created_at INTEGER NOT NULL)" },
+  { sql: "CREATE TABLE IF NOT EXISTS vocab_progress (word TEXT PRIMARY KEY NOT NULL, box INTEGER NOT NULL, due_at INTEGER NOT NULL, reps INTEGER NOT NULL DEFAULT 0, lapses INTEGER NOT NULL DEFAULT 0, learned_at INTEGER, updated_at INTEGER NOT NULL)" },
+  { sql: "CREATE TABLE IF NOT EXISTS vocab_lessons (id TEXT PRIMARY KEY NOT NULL, completed_at INTEGER NOT NULL, best_score INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 1)" },
   { sql: "CREATE TABLE IF NOT EXISTS media_blobs (key TEXT PRIMARY KEY NOT NULL, content_type TEXT NOT NULL, data BLOB NOT NULL, created_at INTEGER NOT NULL)" },
 ];
 

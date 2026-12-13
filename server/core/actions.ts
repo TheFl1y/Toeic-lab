@@ -473,6 +473,64 @@ export const actions = {
     return { ok: true };
   }),
 
+  /* ---------------- 學習區（單字） ---------------- */
+
+  getVocab: action(z.object({}), async (ctx) => {
+    const [words, lessons] = await ctx.db.batch([
+      { sql: "SELECT word, box, due_at, reps, lapses, learned_at FROM vocab_progress" },
+      { sql: "SELECT id, completed_at, best_score, attempts FROM vocab_lessons" },
+    ]);
+    return {
+      words: (words?.rows ?? []).map((r) => ({
+        word: str(r.word),
+        box: num(r.box),
+        dueAt: num(r.due_at),
+        reps: num(r.reps),
+        lapses: num(r.lapses),
+        learnedAt: numOrNull(r.learned_at),
+      })),
+      lessons: (lessons?.rows ?? []).map((r) => ({
+        id: str(r.id),
+        completedAt: num(r.completed_at),
+        bestScore: num(r.best_score),
+        attempts: num(r.attempts),
+      })),
+    };
+  }),
+
+  saveVocab: action(
+    z.object({
+      words: z
+        .array(
+          z.object({
+            word: z.string().min(1).max(60),
+            box: z.number().int().min(0).max(10),
+            dueAt: z.number().int().nonnegative(),
+            reps: z.number().int().nonnegative(),
+            lapses: z.number().int().nonnegative(),
+            learnedAt: z.number().int().nonnegative().nullable(),
+          }),
+        )
+        .max(80),
+      lesson: z.object({ id: z.string().min(1).max(40), score: z.number().int().min(0).max(100) }).optional(),
+    }),
+    async (ctx, args) => {
+      const now = Date.now();
+      const stmts: Stmt[] = args.words.map((w) => ({
+        sql: "INSERT INTO vocab_progress (word, box, due_at, reps, lapses, learned_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(word) DO UPDATE SET box = excluded.box, due_at = excluded.due_at, reps = excluded.reps, lapses = excluded.lapses, learned_at = COALESCE(vocab_progress.learned_at, excluded.learned_at), updated_at = excluded.updated_at",
+        args: [w.word, w.box, w.dueAt, w.reps, w.lapses, w.learnedAt, now],
+      }));
+      if (args.lesson) {
+        stmts.push({
+          sql: "INSERT INTO vocab_lessons (id, completed_at, best_score, attempts) VALUES (?, ?, ?, 1) ON CONFLICT(id) DO UPDATE SET completed_at = excluded.completed_at, best_score = MAX(vocab_lessons.best_score, excluded.best_score), attempts = vocab_lessons.attempts + 1",
+          args: [args.lesson.id, now, args.lesson.score],
+        });
+      }
+      if (stmts.length > 0) await ctx.db.batch(stmts);
+      return { ok: true };
+    },
+  ),
+
   resetProgress: action(z.object({}), async (ctx) => {
     await ctx.db.batch([
       { sql: "DELETE FROM question_stats" },

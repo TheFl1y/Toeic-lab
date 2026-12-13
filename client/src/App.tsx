@@ -42,6 +42,7 @@ import {
   YAxis,
 } from "recharts";
 import { ApiError, api, savePassword, type ApiResponse } from "./api";
+import { LearnApp, ModeTabs } from "./Learn";
 import {
   CATEGORY_LABELS,
   LISTENING_QUESTIONS,
@@ -200,7 +201,8 @@ type Screen =
   | { name: "result"; result: GradedResult }
   | { name: "browse" }
   | { name: "review"; tab: "wrong" | "fav" | "flag" }
-  | { name: "cards" };
+  | { name: "cards" }
+  | { name: "learn" };
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -1327,7 +1329,9 @@ function HomeScreen({
   onHelp,
   onReset,
   onNudge,
+  onLearn,
 }: {
+  onLearn: () => void;
   progress: Progress | undefined;
   estimate: Estimate;
   engine: Engine;
@@ -1416,6 +1420,8 @@ function HomeScreen({
           )}
         </div>
       </div>
+
+      <ModeTabs mode="practice" onChange={(m) => m === "learn" && onLearn()} />
 
       {confirmReset && (
         <div role="alertdialog" className="mt-3 rounded-2xl bg-[var(--red-bg)] px-4 py-3 text-sm">
@@ -3909,9 +3915,25 @@ function keepGroupsTogether(items: PlannedItem[]): PlannedItem[] {
   return out;
 }
 
+const MODE_KEY = "toeic-lab-mode";
+function loadMode(): "practice" | "learn" {
+  try {
+    return localStorage.getItem(MODE_KEY) === "learn" ? "learn" : "practice";
+  } catch {
+    return "practice";
+  }
+}
+function saveMode(mode: "practice" | "learn"): void {
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function App() {
   const queryClient = useQueryClient();
-  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [screen, setScreen] = useState<Screen>(() => (loadMode() === "learn" ? { name: "learn" } : { name: "home" }));
   const [notice, setNotice] = useState("");
   const [localCardKeys, setLocalCardKeys] = useState<Set<string>>(new Set());
   // Events of sets just submitted, shown to the engine until the server
@@ -4468,6 +4490,10 @@ export function App() {
           onGoal={() => setScreen({ name: "goal", first: false })}
           onHelp={() => setScreen({ name: "help" })}
           onReset={() => reset.mutate()}
+          onLearn={() => {
+            saveMode("learn");
+            setScreen({ name: "learn" });
+          }}
           onNudge={(minutes) =>
             saveSettings.mutate(
               minutes === null
@@ -4475,6 +4501,15 @@ export function App() {
                 : { dailyMinutes: minutes, goalNudgeAt: new Date().toISOString() },
             )
           }
+        />
+      ) : screen.name === "learn" ? (
+        <LearnApp
+          targetScore={settings?.targetScore ?? null}
+          examDate={settings?.examDate ?? null}
+          onPractice={() => {
+            saveMode("practice");
+            goHome();
+          }}
         />
       ) : screen.name === "goal" ? (
         <GoalScreen

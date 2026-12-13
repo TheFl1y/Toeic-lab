@@ -1,0 +1,98 @@
+## 製造與物流
+manufacture | ˏmænjəˋfæktʃɚ | v./n. | 製造 | manufacturer n. 製造商 ; manufacturing n. 製造業 | manufacture goods = 製造商品 | The factory manufactures car parts. | 這間工廠製造汽車零件。
+manufacturer | ˏmænjəˋfæktʃərɚ | n. | 製造商 | manufacture v. 製造 | leading manufacturer = 主要製造商 | Contact the manufacturer for repairs. | 維修請聯絡製造商。
+factory | ˋfæktərɪ | n. | 工廠 | | factory worker = 工廠工人 ; factory floor = 生產線現場 | The new factory will open next spring. | 新工廠明年春天啟用。
+plant | plænt | n. | 工廠；植物 | | power plant = 發電廠 ; manufacturing plant = 製造廠 | The plant employs over 500 workers. | 這間工廠雇用超過 500 名工人。
+production | prəˋdʌkʃən | n. | 生產 | produce v. 生產 ; product n. 產品 ; productive adj. 有生產力的 | production line = 生產線 ; increase production = 提高產量 | Production was stopped for safety checks. | 為了安全檢查暫停生產。
+produce | prəˋdjus | v. | 生產 | production n. 生產 ; producer n. 生產者 | produce goods = 生產商品 | The plant produces 10,000 bottles a day. | 這間工廠每天生產一萬瓶。
+equipment | ɪˋkwɪpmənt | n. | 設備（不可數） | equip v. 裝備 | office equipment = 辦公設備 ; a piece of equipment = 一件設備 | All equipment must be checked before use. | 所有設備使用前都要檢查。
+machinery | məˋʃinərɪ | n. | 機械（總稱） | machine n. 機器 | heavy machinery = 重型機械 | Only trained staff may operate the machinery. | 只有受過訓練的員工能操作機械。
+operate | ˋɑpəˏret | v. | 操作；營運 | operation n. 運作 ; operator n. 操作員 | operate a machine = 操作機器 ; operate a business = 經營事業 | Do you know how to operate this machine? | 你知道怎麼操作這台機器嗎？
+operation | ˏɑpəˋreʃən | n. | 營運；運作 | operate v. 操作 ; operational adj. 運作中的 | in operation = 運作中 ; business operations = 業務營運 | The new system will be in operation next week. | 新系統下週開始運作。
+maintenance | ˋmentənəns | n. | 維修保養 | maintain v. 維持；保養 | routine maintenance = 例行保養 ; maintenance staff = 維修人員 | The elevator is closed for maintenance. | 電梯維修中暫停使用。
+maintain | menˋten | v. | 維持；保養 | maintenance n. 維修 | maintain quality = 維持品質 ; maintain equipment = 保養設備 | We maintain high standards of safety. | 我們維持高安全標準。
+repair | rɪˋpɛr | v./n. | 修理 | | under repair = 修理中 ; repair work = 修繕工程 | The road is closed for repairs. | 道路因修繕而封閉。
+inspect | ɪnˋspɛkt | v. | 檢查 | inspection n. 檢查 ; inspector n. 檢查員 | inspect a building = 檢查建築 | Every product is inspected before shipping. | 每件產品出貨前都會檢查。
+inspection | ɪnˋspɛkʃən | n. | 檢查 | inspect v. 檢查 ; inspector n. 檢查員 | safety inspection = 安全檢查 ; pass an inspection = 通過檢查 | The building passed its safety inspection. | 這棟建築通過了安全檢查。
+quality | ˋkwɑlətɪ | n. | 品質 | | quality control = 品管 ; high-quality = 高品質的 | We never compromise on quality. | 我們絕不在品質上妥協。
+standard | ˋstændɚd | n./adj. | 標準；標準的 | standardize v. 標準化 | safety standards = 安全標準 ; meet standards = 符合標準 | All products meet international standards. | 所有產品都符合國際標準。
+safety | ˋseftɪ | n. | 安全 | safe adj. 安全的 ; safely adv. 安全地 | safety regulations = 安全規定 ; safety gear = 安全裝備 | Safety glasses must be worn at all times. | 必須隨時配戴護目鏡。
+regulation | ˏrɛgjəˋleʃən | n. | 規定；法規 | regulate v. 管制 | comply with regulations = 遵守法規 ; safety regulations = 安全規定 | New regulations take effect in January. | 新法規一月生效。
+comply | kəmˋplaɪ | v. | 遵守 | compliance n. 遵守 | comply with = 遵守 | All staff must comply with safety rules. | 所有員工都必須遵守安全規定。
+supply | səˋplaɪ | n./v. | 供應；用品 | supplier n. 供應商 | office supplies = 辦公用品 ; supply A with B = 供應 B 給 A ; in short supply = 短缺 | We supply restaurants with fresh vegetables. | 我們供應新鮮蔬菜給餐廳。
+supplier | səˋplaɪɚ | n. | 供應商 | supply v. 供應 | main supplier = 主要供應商 ; change suppliers = 更換供應商 | We are looking for a new paper supplier. | 我們在找新的紙張供應商。
+vendor | ˋvɛndɚ | n. | 供應商；攤販 | | approved vendor = 合格供應商 ; street vendor = 街頭攤販 | Choose from our list of approved vendors. | 請從合格供應商名單中選擇。
+warehouse | ˋwɛrˏhaʊs | n. | 倉庫 | | warehouse manager = 倉庫經理 ; store in a warehouse = 存放於倉庫 | The goods are stored in our warehouse. | 貨物存放在我們的倉庫。
+storage | ˋstorɪdʒ | n. | 儲存（空間） | store v. 儲存 | storage room = 儲藏室 ; in storage = 儲存中 | Extra chairs are kept in the storage room. | 多的椅子放在儲藏室。
+ship | ʃɪp | v. | 運送；出貨 | shipment n. 貨物 ; shipping n. 運送 | ship to = 寄到 ; ship overseas = 寄往海外 | We ship orders within 24 hours. | 我們在 24 小時內出貨。
+shipping | ˋʃɪpɪŋ | n. | 運送；運費 | ship v. 運送 | shipping cost = 運費 ; free shipping = 免運 | Shipping is free for orders over $30. | 訂單滿 30 美元免運。
+logistics | loˋdʒɪstɪks | n. | 物流；後勤 | logistical adj. 物流的 | logistics company = 物流公司 | The logistics team handles all deliveries. | 物流團隊處理所有配送。
+freight | fret | n. | 貨運；貨物 | | freight charges = 運費 ; by air freight = 空運 | Freight charges will be added to the invoice. | 運費會加在請款單上。
+package | ˋpækɪdʒ | n./v. | 包裹；套裝；包裝 | packaging n. 包裝材料 | send a package = 寄包裹 ; package deal = 套裝優惠 | A package arrived for you this morning. | 今天早上有你的包裹。
+packaging | ˋpækɪdʒɪŋ | n. | 包裝 | package v. 包裝 | original packaging = 原包裝 ; eco-friendly packaging = 環保包裝 | We switched to recycled packaging. | 我們改用回收材料包裝。
+assemble | əˋsɛmbl | v. | 組裝；集合 | assembly n. 組裝；集會 | assemble furniture = 組裝家具 ; assembly line = 裝配線 | The desk is easy to assemble. | 這張桌子很容易組裝。
+component | kəmˋponənt | n. | 零件；成分 | | electronic components = 電子零件 ; key component = 關鍵要素 | We import most components from Japan. | 我們大部分零件從日本進口。
+material | məˋtɪrɪəl | n. | 材料；資料 | | raw materials = 原料 ; training materials = 訓練資料 | The cost of raw materials has gone up. | 原料成本上漲了。
+capacity | kəˋpæsətɪ | n. | 容量；產能 | | seating capacity = 座位數 ; at full capacity = 滿載 ; in one's capacity as = 以……身分 | The factory is running at full capacity. | 工廠正全力生產。
+efficient | ɪˋfɪʃənt | adj. | 有效率的 | efficiency n. 效率 ; efficiently adv. 有效率地 | energy-efficient = 節能的 ; cost-efficient = 有成本效益的 | The new system is more efficient. | 新系統更有效率。
+efficiency | ɪˋfɪʃənsɪ | n. | 效率 | efficient adj. 有效率的 | improve efficiency = 提升效率 ; energy efficiency = 能源效率 | The software improved our efficiency. | 這套軟體提升了我們的效率。
+procedure | prəˋsidʒɚ | n. | 程序；步驟 | proceed v. 進行 | safety procedures = 安全程序 ; follow a procedure = 照程序 | Please follow the procedures in the manual. | 請依照手冊中的程序。
+process | ˋprɑsɛs | n./v. | 流程；處理 | processing n. 處理 | in the process of = 正在……中 ; process an order = 處理訂單 | Your order is being processed. | 您的訂單正在處理中。
+facility | fəˋsɪlətɪ | n. | 設施；廠房 | facilitate v. 促進 | production facility = 生產廠房 ; sports facilities = 運動設施 | The new facility will open in May. | 新廠房五月啟用。
+install | ɪnˋstɔl | v. | 安裝 | installation n. 安裝 | install software = 安裝軟體 ; install equipment = 安裝設備 | Technicians will install the new printers tomorrow. | 技術人員明天會安裝新印表機。
+defect | ˋdifɛkt | n. | 瑕疵 | defective adj. 有瑕疵的 | manufacturing defect = 製造瑕疵 | The defect was found during inspection. | 瑕疵在檢查時被發現。
+recall | rɪˋkɔl | v./n. | 召回；回想 | | product recall = 產品召回 ; recall a product = 召回產品 | The company recalled 10,000 heaters. | 公司召回了一萬台暖氣機。
+output | ˋaʊtˏpʊt | n. | 產量；輸出 | | increase output = 提高產量 ; daily output = 日產量 | Output rose by 20% after the upgrade. | 升級後產量提升 20%。
+bulk | bʌlk | n./adj. | 大量 | | in bulk = 大量地 ; bulk order = 大宗訂單 | We offer discounts for bulk orders. | 大宗訂單有折扣。
+fragile | ˋfrædʒəl | adj. | 易碎的 | | fragile items = 易碎物品 ; handle with care = 小心輕放 | Please mark the box "fragile." | 請在箱子上標示「易碎」。
+crate | kret | n. | 板條箱 | | wooden crate = 木箱 ; stack crates = 堆箱子 | The crates are stacked in the corner. | 箱子堆在角落。
+forklift | ˋforkˏlɪft | n. | 堆高機 | | operate a forklift = 操作堆高機 | A worker is driving a forklift. | 一名工人正在駕駛堆高機。
+load | lod | v./n. | 裝載；負荷 | | load a truck = 裝貨上車 ; unload = 卸貨 ; workload = 工作量 | Workers are loading boxes onto a truck. | 工人正把箱子裝上卡車。
+on schedule | ɑn ˋskɛdʒʊl | phr. | 按時 | schedule n. 時程 | ahead of schedule = 提前 ; behind schedule = 落後 | The shipment arrived on schedule. | 貨物按時送達。
+## 科技與設備
+device | dɪˋvaɪs | n. | 裝置 | | mobile device = 行動裝置 ; electronic device = 電子裝置 | Please turn off all electronic devices. | 請關閉所有電子裝置。
+software | ˋsɔftˏwɛr | n. | 軟體 | | install software = 安裝軟體 ; software update = 軟體更新 | The software will be updated tonight. | 軟體今晚會更新。
+update | ʌpˋdet | v./n. | 更新 | | software update = 軟體更新 ; keep someone updated = 隨時告知 | Please keep me updated on the project. | 請隨時告訴我專案進度。
+configure | kənˋfɪgjɚ | v. | 設定；配置 | configuration n. 設定 | configure settings = 進行設定 | IT will configure your laptop before Monday. | 資訊部會在週一前設定好你的筆電。
+access | ˋæksɛs | n./v. | 使用權；存取 | accessible adj. 可使用的 | have access to = 可使用 ; access a file = 存取檔案 | Employees have access to the gym. | 員工可以使用健身房。
+password | ˋpæsˏwɝd | n. | 密碼 | | reset a password = 重設密碼 ; enter a password = 輸入密碼 | Please change your password every three months. | 請每三個月更換一次密碼。
+log in | ˏlɔg ˋɪn | v. | 登入 | login n. 登入 | log in to = 登入 ; log out = 登出 | Log in to your account to view your order. | 登入帳號查看訂單。
+online | ˋɑnˏlaɪn | adj./adv. | 線上的；在線上 | | online store = 網路商店 ; register online = 線上報名 | You can register online or by phone. | 你可以線上或電話報名。
+website | ˋwɛbˏsaɪt | n. | 網站 | | visit our website = 造訪網站 ; company website = 公司網站 | More information is available on our website. | 更多資訊請見我們的網站。
+database | ˋdetəˏbes | n. | 資料庫 | | customer database = 客戶資料庫 | Customer details are stored in our database. | 客戶資料存在我們的資料庫中。
+technical | ˋtɛknɪkl | adj. | 技術的 | technician n. 技術人員 ; technology n. 科技 | technical support = 技術支援 ; technical problem = 技術問題 | Call technical support if the problem continues. | 若問題持續請聯絡技術支援。
+technician | tɛkˋnɪʃən | n. | 技術人員 | technical adj. 技術的 | repair technician = 維修技師 | A technician will come to fix the printer. | 技術人員會來修印表機。
+malfunction | mælˋfʌŋkʃən | n./v. | 故障 | | equipment malfunction = 設備故障 | The delay was caused by a computer malfunction. | 延誤是電腦故障造成的。
+troubleshoot | ˋtrʌblˏʃut | v. | 排除故障 | troubleshooting n. 疑難排解 | troubleshooting guide = 疑難排解指南 | See the manual to troubleshoot common problems. | 常見問題請參考手冊排除。
+manual | ˋmænjʊəl | n./adj. | 手冊；手動的 | manually adv. 手動地 | user manual = 使用手冊 ; manual labor = 體力勞動 | Please read the manual before use. | 使用前請閱讀手冊。
+compatible | kəmˋpætəbl | adj. | 相容的 | compatibility n. 相容性 | be compatible with = 與……相容 | This charger is compatible with most phones. | 這個充電器與大部分手機相容。
+function | ˋfʌŋkʃən | n./v. | 功能；運作 | functional adj. 實用的 | function properly = 正常運作 ; key function = 主要功能 | The machine is not functioning properly. | 這台機器運作不正常。
+upload | ʌpˋlod | v. | 上傳 | | upload a file = 上傳檔案 ; upload to = 上傳到 | Please upload your photos to the shared folder. | 請把照片上傳到共用資料夾。
+encrypt | ɛnˋkrɪpt | v. | 加密 | encryption n. 加密 | encrypted data = 加密資料 | All customer data is encrypted. | 所有顧客資料都經過加密。
+backup | ˋbækˏʌp | n./adj. | 備份；備用的 | back up v. 備份 | back up files = 備份檔案 ; backup plan = 備案 | Always keep a backup of important files. | 重要檔案一定要備份。
+secure | sɪˋkjʊr | adj./v. | 安全的；取得 | security n. 安全 ; securely adv. 安全地 | secure a contract = 取得合約 ; secure connection = 安全連線 | The company secured funding for the project. | 公司為專案取得了資金。
+security | sɪˋkjʊrətɪ | n. | 安全；保全 | secure adj. 安全的 | security guard = 保全 ; security system = 保全系統 | Please show your ID to security. | 請向保全出示證件。
+network | ˋnɛtˏwɝk | n./v. | 網路；人脈；交流 | networking n. 建立人脈 | computer network = 電腦網路 ; networking event = 交流活動 | The networking event is a great chance to meet clients. | 交流活動是認識客戶的好機會。
+wireless | ˋwaɪrlɪs | adj. | 無線的 | | wireless Internet = 無線網路 ; wireless headphones = 無線耳機 | Wireless Internet is available in all rooms. | 所有房間都有無線網路。
+download | ˋdaʊnˏlod | v./n. | 下載 | | download a file = 下載檔案 ; upload = 上傳 | You can download the form from our website. | 你可以從網站下載表格。
+attach | əˋtætʃ | v. | 附上 | attachment n. 附件 | attach a file = 附加檔案 ; attached to = 附在 | I've attached the report to this e-mail. | 我已把報告附在這封信中。
+attachment | əˋtætʃmənt | n. | 附件 | attach v. 附上 | open an attachment = 開啟附件 | Please see the attachment for details. | 詳情請見附件。
+forward | ˋfɔrwɚd | v. | 轉寄 | | forward an e-mail = 轉寄郵件 ; look forward to = 期待 | I'll forward you the client's e-mail. | 我會把客戶的信轉寄給你。
+digital | ˋdɪdʒɪtl | adj. | 數位的 | digitally adv. 數位地 | digital camera = 數位相機 ; digital marketing = 數位行銷 | We offer both print and digital versions. | 我們提供紙本和數位版。
+electronic | ɪlɛkˋtrɑnɪk | adj. | 電子的 | electronics n. 電子產品 | electronic devices = 電子裝置 ; electronic payment = 電子付款 | Electronic payments are processed instantly. | 電子付款會立即處理。
+innovation | ˏɪnəˋveʃən | n. | 創新 | innovate v. 創新 ; innovative adj. 創新的 | technological innovation = 技術創新 | The award recognizes innovation in design. | 這個獎項表彰設計上的創新。
+automate | ˋɔtəˏmet | v. | 使自動化 | automatic adj. 自動的 ; automation n. 自動化 | automated system = 自動化系統 | The billing process has been automated. | 帳單流程已經自動化。
+automatically | ˏɔtəˋmætɪklɪ | adv. | 自動地 | automatic adj. 自動的 | renew automatically = 自動續約 | The doors close automatically. | 門會自動關上。
+spreadsheet | ˋsprɛdˏʃit | n. | 試算表 | | update a spreadsheet = 更新試算表 | I entered the figures into a spreadsheet. | 我把數字輸入試算表。
+battery | ˋbætərɪ | n. | 電池 | | battery life = 電池續航力 ; charge a battery = 充電 | The battery lasts up to ten hours. | 電池最多可用十小時。
+charge | tʃɑrdʒ | v./n. | 充電；收費；負責 | | free of charge = 免費 ; in charge of = 負責 ; charge a fee = 收費 | Who is in charge of the project? | 誰負責這個專案？
+screen | skrin | n./v. | 螢幕；篩選 | | touch screen = 觸控螢幕 ; screen applicants = 篩選應徵者 | All applicants are screened by HR. | 所有應徵者都經人資篩選。
+printer | ˋprɪntɚ | n. | 印表機 | print v. 列印 | printer cartridge = 墨水匣 ; out of paper = 沒紙 | The printer is out of paper. | 印表機沒紙了。
+copier | ˋkɑpɪɚ | n. | 影印機 | copy v. 影印 | photocopier = 影印機 ; make copies = 影印 | Could you make ten copies of this? | 可以幫我印十份嗎？
+monitor | ˋmɑnətɚ | n./v. | 螢幕；監控 | | monitor progress = 監控進度 ; computer monitor = 電腦螢幕 | We monitor sales on a daily basis. | 我們每天監控銷售狀況。
+virtual | ˋvɝtʃʊəl | adj. | 虛擬的；線上的 | virtually adv. 幾乎；虛擬地 | virtual meeting = 視訊會議 ; virtual tour = 線上導覽 | The interview will be held as a virtual meeting. | 面試將以視訊方式進行。
+interface | ˋɪntɚˏfes | n. | 介面 | | user interface = 使用者介面 | The new interface is much easier to use. | 新介面好用多了。
+prototype | ˋprotəˏtaɪp | n. | 原型；樣品 | | build a prototype = 製作原型 | Engineers are testing the prototype. | 工程師正在測試原型機。
+specification | ˏspɛsəfəˋkeʃən | n. | 規格 | specify v. 具體說明 ; specific adj. 具體的 | technical specifications = 技術規格 | The product meets all customer specifications. | 產品符合客戶所有規格。
+user-friendly | ˋjuzɚˋfrɛndlɪ | adj. | 好用的 | | user-friendly design = 易用設計 | The new website is more user-friendly. | 新網站更好用了。
+cutting-edge | ˋkʌtɪŋˋɛdʒ | adj. | 最先進的 | | cutting-edge technology = 尖端科技 | The lab uses cutting-edge equipment. | 實驗室使用最先進的設備。

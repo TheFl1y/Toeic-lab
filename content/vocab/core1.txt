@@ -1,0 +1,102 @@
+# word | KK | pos | 中文 | 變形 (word pos 中文 ; ...) | 片語 (片語 = 中文 ; ...) | 例句 | 例句中文
+## 招募與人事
+applicant | ˋæpləkənt | n. | 應徵者 | apply v. 申請 ; application n. 申請（書） | job applicant = 求職者 ; qualified applicant = 合格的應徵者 | Each applicant must submit two letters of reference. | 每位應徵者都必須提交兩封推薦信。
+apply | əˋplaɪ | v. | 申請；應用 | applicant n. 應徵者 ; application n. 申請 ; applicable adj. 適用的 | apply for = 申請（職位等） ; apply to = 適用於 | She applied for the marketing position last week. | 她上週應徵了行銷職位。
+candidate | ˋkændədet | n. | 候選人；應徵者 | candidacy n. 候選資格 | ideal candidate = 理想人選 ; shortlist candidates = 篩選出候選人 | The ideal candidate will have strong communication skills. | 理想人選需具備良好的溝通能力。
+qualified | ˋkwɑləˏfaɪd | adj. | 合格的；有資格的 | qualify v. 使合格 ; qualification n. 資格 | be qualified for = 有資格擔任 ; highly qualified = 非常合格的 | Only qualified applicants will be contacted. | 只有符合資格的應徵者會被聯繫。
+qualification | ˏkwɑləfəˋkeʃən | n. | 資格；條件 | qualify v. 使合格 ; qualified adj. 合格的 | meet the qualifications = 符合資格 ; minimum qualifications = 最低條件 | Please list your qualifications in the cover letter. | 請在求職信中列出你的資格條件。
+résumé | ˋrɛzʊˏme | n. | 履歷 | | submit a résumé = 繳交履歷 ; attach a résumé = 附上履歷 | Please e-mail your résumé to the HR department. | 請將履歷寄到人資部。
+interview | ˋɪntɚˏvju | n./v. | 面試 | interviewer n. 面試官 ; interviewee n. 受面試者 | job interview = 工作面試 ; schedule an interview = 安排面試 | The second round of interviews will be held on Friday. | 第二輪面試將在週五舉行。
+hire | haɪr | v. | 雇用 | hiring n. 招募 ; new hire n. 新進員工 | hire staff = 招聘員工 ; hiring freeze = 凍結招聘 | The company plans to hire twenty new engineers. | 公司計畫聘用二十名新工程師。
+recruit | rɪˋkrut | v./n. | 招募；新成員 | recruitment n. 招募 ; recruiter n. 招募人員 | recruit volunteers = 招募志工 ; recruitment agency = 人力仲介 | We are recruiting staff for our new branch. | 我們正在為新分店招募員工。
+position | pəˋzɪʃən | n. | 職位；位置 | | fill a position = 補職缺 ; apply for a position = 應徵職位 | The position has already been filled. | 這個職位已經補到人了。
+vacancy | ˋvekənsɪ | n. | 職缺；空房 | vacant adj. 空的 | job vacancy = 職缺 ; no vacancy = 客滿 | There is a vacancy in the accounting department. | 會計部有一個職缺。
+employee | ˏɛmplɔɪˋi | n. | 員工 | employ v. 雇用 ; employer n. 雇主 ; employment n. 雇用 | full-time employee = 全職員工 ; employee benefits = 員工福利 | All employees must attend the safety training. | 所有員工都必須參加安全訓練。
+employer | ɪmˋplɔɪɚ | n. | 雇主 | employ v. 雇用 ; employee n. 員工 | previous employer = 前雇主 ; equal opportunity employer = 機會均等雇主 | Please provide contact details for your previous employer. | 請提供前雇主的聯絡資料。
+personnel | ˏpɝsnˋɛl | n. | 人員；人事部 | | personnel department = 人事部 ; key personnel = 重要人員 | Only authorized personnel may enter this area. | 只有經授權的人員可以進入此區。
+colleague | ˋkɑlig | n. | 同事 | | close colleague = 親近的同事 ; former colleague = 前同事 | I'll ask my colleague to send you the report. | 我會請同事把報告寄給你。
+supervisor | ˏsupɚˋvaɪzɚ | n. | 主管 | supervise v. 監督 ; supervision n. 監督 ; supervisory adj. 監督的 | report to a supervisor = 向主管報告 ; immediate supervisor = 直屬主管 | Please get approval from your supervisor first. | 請先取得主管的核准。
+promote | prəˋmot | v. | 升遷；推廣 | promotion n. 升遷；促銷 ; promotional adj. 促銷的 | be promoted to = 被升為 ; promote a product = 推廣產品 | Ms. Lee was promoted to senior manager. | 李小姐被升為資深經理。
+promotion | prəˋmoʃən | n. | 升遷；促銷 | promote v. 升遷；推廣 | get a promotion = 獲得升遷 ; sales promotion = 促銷活動 | He received a promotion after only two years. | 他才兩年就獲得升遷。
+resign | rɪˋzaɪn | v. | 辭職 | resignation n. 辭職 | resign from = 從……辭職 ; letter of resignation = 辭職信 | Mr. Park resigned from his position last month. | 朴先生上個月辭職了。
+retire | rɪˋtaɪr | v. | 退休 | retirement n. 退休 ; retiree n. 退休人員 | retire from = 從……退休 ; retirement party = 退休歡送會 | She plans to retire at the end of the year. | 她打算年底退休。
+transfer | trænsˋfɝ | v./n. | 調職；轉移 | transferable adj. 可轉讓的 | transfer to = 調到 ; transfer funds = 轉帳 | He asked to be transferred to the Tokyo office. | 他申請調到東京辦公室。
+salary | ˋsælərɪ | n. | 薪水 | | annual salary = 年薪 ; salary increase = 加薪 | The salary will depend on experience. | 薪資視經驗而定。
+wage | wedʒ | n. | 工資（時薪、週薪） | | minimum wage = 最低工資 ; hourly wage = 時薪 | The minimum wage will rise next year. | 最低工資明年將調漲。
+benefit | ˋbɛnəfɪt | n./v. | 福利；好處；受益 | beneficial adj. 有益的 ; beneficiary n. 受益人 | benefit from = 從……受益 ; health benefits = 健康福利 | Full-time staff receive health and dental benefits. | 全職員工享有健康和牙科福利。
+compensation | ˏkɑmpənˋseʃən | n. | 報酬；賠償 | compensate v. 補償 | compensation package = 薪酬方案 ; in compensation for = 作為……的補償 | The compensation package includes a yearly bonus. | 薪酬方案包含年終獎金。
+bonus | ˋbonəs | n. | 獎金 | | year-end bonus = 年終獎金 ; performance bonus = 績效獎金 | Employees received a bonus for meeting their targets. | 員工因達成目標而獲得獎金。
+experience | ɪkˋspɪrɪəns | n./v. | 經驗；經歷 | experienced adj. 有經驗的 | work experience = 工作經驗 ; experience in = 在……方面的經驗 | Applicants need at least three years of experience. | 應徵者需要至少三年經驗。
+experienced | ɪkˋspɪrɪənst | adj. | 有經驗的 | experience n. 經驗 | experienced in = 在……有經驗 ; highly experienced = 經驗豐富的 | We are looking for an experienced accountant. | 我們在找一位有經驗的會計。
+skill | skɪl | n. | 技能 | skilled adj. 熟練的 ; skillful adj. 有技巧的 | communication skills = 溝通技巧 ; skilled worker = 技術工人 | Strong computer skills are required. | 需要良好的電腦能力。
+train | tren | v. | 訓練 | training n. 訓練 ; trainee n. 受訓者 ; trainer n. 培訓師 | train staff = 培訓員工 ; on-the-job training = 在職訓練 | New employees are trained for two weeks. | 新進員工會受訓兩週。
+trainee | treˋni | n. | 受訓者；實習生 | train v. 訓練 ; trainer n. 培訓師 | management trainee = 儲備幹部 ; trainee program = 培訓計畫 | The trainees will shadow senior staff. | 受訓者會跟著資深員工學習。
+intern | ˋɪntɝn | n. | 實習生 | internship n. 實習 | summer intern = 暑期實習生 ; paid internship = 有薪實習 | We hire three interns every summer. | 我們每年夏天聘三位實習生。
+orientation | ˏorɪɛnˋteʃən | n. | 新人說明會；方向 | orient v. 使適應 | new employee orientation = 新進員工訓練 ; orientation session = 說明會 | Orientation for new staff starts at 9 a.m. | 新員工訓練早上九點開始。
+evaluate | ɪˋvæljʊˏet | v. | 評估 | evaluation n. 評估 | evaluate performance = 評估表現 ; carefully evaluate = 仔細評估 | Managers evaluate their staff twice a year. | 經理一年評估員工兩次。
+performance | pɚˋfɔrməns | n. | 表現；績效；演出 | perform v. 執行；表演 ; performer n. 表演者 | performance review = 績效考核 ; job performance = 工作表現 | Your bonus is based on your performance. | 你的獎金取決於你的表現。
+assign | əˋsaɪn | v. | 指派；分配 | assignment n. 任務 | assign a task = 分派任務 ; be assigned to = 被指派到 | She was assigned to the new project. | 她被指派到新專案。
+responsibility | rɪˏspɑnsəˋbɪlətɪ | n. | 責任；職責 | responsible adj. 負責的 ; responsibly adv. 負責地 | take responsibility for = 為……負責 ; job responsibilities = 工作職責 | Training new staff is one of her responsibilities. | 訓練新員工是她的職責之一。
+responsible | rɪˋspɑnsəbl | adj. | 負責的 | responsibility n. 責任 ; responsibly adv. 負責地 | be responsible for = 負責 | Who is responsible for ordering supplies? | 誰負責訂購用品？
+department | dɪˋpɑrtmənt | n. | 部門 | departmental adj. 部門的 | human resources department = 人資部 ; department head = 部門主管 | He works in the sales department. | 他在業務部工作。
+staff | stæf | n. | 員工（總稱） | | staff member = 員工 ; staff meeting = 員工會議 ; short-staffed = 人手不足 | The hotel staff were very helpful. | 飯店員工非常樂於幫忙。
+workforce | ˋwɝkˏfors | n. | 勞動力；全體員工 | | skilled workforce = 技術勞動力 ; reduce the workforce = 裁員 | The company plans to expand its workforce. | 公司打算擴大員工規模。
+reference | ˋrɛfərəns | n. | 推薦人；參考 | refer v. 提及；轉介 | letter of reference = 推薦信 ; for your reference = 供您參考 | Please provide two professional references. | 請提供兩位職場推薦人。
+deadline | ˋdɛdˏlaɪn | n. | 截止期限 | | meet a deadline = 趕上期限 ; miss a deadline = 錯過期限 | The deadline for applications is May 31. | 申請截止日是 5 月 31 日。
+eligible | ˋɛlɪdʒəbl | adj. | 有資格的 | eligibility n. 資格 | be eligible for = 有資格獲得 ; be eligible to V = 有資格做 | Employees are eligible for paid leave after six months. | 員工滿六個月後可享有薪假。
+leave | liv | n./v. | 休假；離開 | left 過去式 ; left 過去分詞 | sick leave = 病假 ; on leave = 休假中 ; annual leave = 年假 | Ms. Chen is on maternity leave until June. | 陳小姐產假休到六月。
+shift | ʃɪft | n./v. | 輪班；轉變 | | night shift = 夜班 ; work shifts = 輪班工作 ; shift to = 轉向 | He works the night shift at the factory. | 他在工廠上夜班。
+overtime | ˋovɚˏtaɪm | n./adv. | 加班 | | work overtime = 加班 ; overtime pay = 加班費 | Staff who work overtime will be paid extra. | 加班的員工會有額外報酬。
+mentor | ˋmɛntɚ | n./v. | 導師；指導 | mentorship n. 指導關係 | mentoring program = 導師制度 ; act as a mentor = 擔任導師 | Each new hire is paired with a mentor. | 每位新進員工都會配一位導師。
+dedicated | ˋdɛdəˏketɪd | adj. | 專注的；專用的 | dedicate v. 奉獻 ; dedication n. 奉獻 | dedicated to = 致力於 ; dedicated line = 專線 | She is a dedicated and hard-working employee. | 她是一位專注又努力的員工。
+expertise | ˏɛkspɚˋtiz | n. | 專業知識 | expert n. 專家 | expertise in = 在……的專業 ; technical expertise = 技術專長 | We need someone with expertise in data analysis. | 我們需要一位具資料分析專長的人。
+## 會議與簡報
+meeting | ˋmitɪŋ | n. | 會議 | meet v. 開會；見面 | hold a meeting = 開會 ; attend a meeting = 出席會議 | The meeting has been moved to Thursday. | 會議改到週四了。
+agenda | əˋdʒɛndə | n. | 議程 | | on the agenda = 在議程上 ; set the agenda = 訂議程 | The budget is the first item on the agenda. | 預算是議程上的第一項。
+attend | əˋtɛnd | v. | 出席；參加 | attendance n. 出席 ; attendee n. 出席者 | attend a meeting = 出席會議 ; attend to = 處理 | About fifty people attended the seminar. | 大約五十人參加了研討會。
+attendance | əˋtɛndəns | n. | 出席（人數） | attend v. 出席 ; attendee n. 出席者 | attendance is mandatory = 必須出席 ; take attendance = 點名 | Attendance at the training is required. | 訓練必須出席。
+participant | pɑrˋtɪsəpənt | n. | 參加者 | participate v. 參加 ; participation n. 參與 | workshop participants = 研習參加者 | All participants will receive a certificate. | 所有參加者都會拿到證書。
+participate | pɑrˋtɪsəˏpet | v. | 參加 | participant n. 參加者 ; participation n. 參與 | participate in = 參加 | Everyone is encouraged to participate in the discussion. | 鼓勵大家參與討論。
+present | prɪˋzɛnt | v. | 報告；呈現；提出 | presentation n. 簡報 ; presenter n. 報告者 | present a proposal = 提出提案 ; present to = 向……報告 | She will present the results at the meeting. | 她將在會議上報告結果。
+presentation | ˏprɛznˋteʃən | n. | 簡報；報告 | present v. 報告 | give a presentation = 做簡報 ; presentation slides = 簡報投影片 | His presentation was clear and well organized. | 他的簡報清楚且有條理。
+discuss | dɪˋskʌs | v. | 討論 | discussion n. 討論 | discuss a plan = 討論計畫 ; under discussion = 討論中 | We need to discuss the budget. | 我們需要討論預算。
+propose | prəˋpoz | v. | 提議 | proposal n. 提案 | propose a plan = 提出計畫 ; propose that = 提議…… | She proposed a new marketing strategy. | 她提出了新的行銷策略。
+proposal | prəˋpozl | n. | 提案；建議書 | propose v. 提議 | submit a proposal = 提交提案 ; approve a proposal = 核准提案 | The board approved the proposal. | 董事會核准了提案。
+approve | əˋpruv | v. | 核准；贊成 | approval n. 核准 | approve a budget = 核准預算 ; approve of = 贊成 | The manager approved my vacation request. | 經理核准了我的休假申請。
+approval | əˋpruvl | n. | 核准；批准 | approve v. 核准 | get approval = 取得核准 ; subject to approval = 需經核准 | The plan is subject to board approval. | 這個計畫須經董事會核准。
+postpone | postˋpon | v. | 延期 | postponement n. 延期 | postpone until = 延到 | The meeting was postponed until next week. | 會議延到下週。
+reschedule | riˋskɛdʒʊl | v. | 重新安排時間 | schedule n./v. 時程；安排 | reschedule a meeting = 改會議時間 ; reschedule for = 改到 | Could we reschedule our call for Monday? | 我們的電話會議可以改到週一嗎？
+cancel | ˋkænsl | v. | 取消 | cancellation n. 取消 | cancel a reservation = 取消預約 ; cancellation fee = 取消費 | The flight was canceled because of the storm. | 航班因暴風雨取消了。
+conference | ˋkɑnfərəns | n. | 研討會；會議 | confer v. 商議 | conference room = 會議室 ; conference call = 電話會議 ; annual conference = 年會 | The annual conference will be held in Chicago. | 年會將在芝加哥舉行。
+seminar | ˋsɛməˏnɑr | n. | 研討會 | | hold a seminar = 舉辦研討會 ; seminar on = 關於……的研討會 | She led a seminar on time management. | 她主持了一場時間管理研討會。
+workshop | ˋwɝkˏʃɑp | n. | 研習會；工作坊 | | attend a workshop = 參加研習 ; hands-on workshop = 實作工作坊 | The workshop focuses on writing skills. | 研習會著重寫作技巧。
+summarize | ˋsʌməˏraɪz | v. | 總結 | summary n. 摘要 | summarize the results = 總結結果 ; in summary = 總之 | Let me summarize the main points. | 讓我總結一下重點。
+summary | ˋsʌmərɪ | n. | 摘要 | summarize v. 總結 | executive summary = 執行摘要 ; brief summary = 簡短摘要 | Please send me a summary of the meeting. | 請寄給我會議摘要。
+minutes | ˋmɪnɪts | n. | 會議記錄 | | take the minutes = 做會議記錄 ; meeting minutes = 會議記錄 | Ken will take the minutes today. | 今天由 Ken 做會議記錄。
+brief | brif | adj./v. | 簡短的；向……簡報 | briefly adv. 簡短地 ; briefing n. 簡報 | brief someone on = 向某人簡報 ; in brief = 簡言之 | I'll brief the team on the changes. | 我會向團隊簡報這些變動。
+consensus | kənˋsɛnsəs | n. | 共識 | | reach a consensus = 達成共識 | The committee reached a consensus after a long debate. | 委員會經過長時間辯論後達成共識。
+decision | dɪˋsɪʒən | n. | 決定 | decide v. 決定 ; decisive adj. 果斷的 ; decisively adv. 果斷地 | make a decision = 做決定 ; final decision = 最終決定 | A final decision will be made next week. | 下週將做出最終決定。
+decide | dɪˋsaɪd | v. | 決定 | decision n. 決定 ; decisive adj. 果斷的 | decide on = 決定（選擇） ; decide against = 決定不 | The board will decide on the budget next week. | 董事會下週將決定預算。
+committee | kəˋmɪtɪ | n. | 委員會 | | planning committee = 籌備委員會 ; serve on a committee = 擔任委員 | She serves on the safety committee. | 她是安全委員會的成員。
+board | bord | n./v. | 董事會；登（機、車） | boarding n. 登機 | board of directors = 董事會 ; board a plane = 登機 ; on board = 在車／機上 | The board of directors meets every quarter. | 董事會每季開會。
+chair | tʃɛr | v./n. | 主持；主席 | chairperson n. 主席 | chair a meeting = 主持會議 | Ms. Wong will chair the meeting. | 黃小姐將主持會議。
+objective | əbˋdʒɛktɪv | n./adj. | 目標；客觀的 | objectively adv. 客觀地 | main objective = 主要目標 ; achieve an objective = 達成目標 | Our main objective is to reduce costs. | 我們的主要目標是降低成本。
+priority | praɪˋɔrətɪ | n. | 優先事項 | prioritize v. 排優先順序 ; prior adj. 先前的 | top priority = 最優先 ; give priority to = 優先考慮 | Customer safety is our top priority. | 顧客安全是我們的首要任務。
+issue | ˋɪʃjʊ | n./v. | 問題；議題；發行 | | address an issue = 處理問題 ; issue a statement = 發表聲明 | We need to address this issue right away. | 我們需要馬上處理這個問題。
+address | əˋdrɛs | v. | 處理；向……演說 | | address a problem = 處理問題 ; address the audience = 對觀眾演說 | The CEO will address the staff tomorrow. | 執行長明天將對員工講話。
+feedback | ˋfidˏbæk | n. | 意見回饋 | | give feedback = 給意見 ; customer feedback = 顧客回饋 | Thank you for your helpful feedback. | 謝謝你有幫助的回饋。
+suggestion | səgˋdʒɛstʃən | n. | 建議 | suggest v. 建議 | make a suggestion = 提出建議 ; at the suggestion of = 在……的建議下 | Do you have any suggestions? | 你有什麼建議嗎？
+suggest | səgˋdʒɛst | v. | 建議；暗示 | suggestion n. 建議 | suggest V-ing = 建議做 ; suggest that S (should) V = 建議 | I suggest moving the meeting to Friday. | 我建議把會議移到週五。
+recommend | ˏrɛkəˋmɛnd | v. | 推薦；建議 | recommendation n. 推薦 | highly recommend = 強力推薦 ; recommend that = 建議 | I highly recommend this restaurant. | 我非常推薦這家餐廳。
+outline | ˋaʊtˏlaɪn | v./n. | 概述；大綱 | | outline a plan = 概述計畫 ; in outline = 概略地 | The speaker outlined the company's goals. | 講者概述了公司的目標。
+handout | ˋhændˏaʊt | n. | 講義 | hand out v. 分發 | distribute handouts = 發講義 | Please take a handout before you sit down. | 坐下前請拿一份講義。
+projector | prəˋdʒɛktɚ | n. | 投影機 | project v. 投射；預估 | set up a projector = 架投影機 | The projector in Room 3 isn't working. | 3 號室的投影機壞了。
+conclude | kənˋklud | v. | 結束；下結論 | conclusion n. 結論 ; conclusive adj. 決定性的 | conclude a meeting = 結束會議 ; in conclusion = 總結來說 | The meeting concluded at five o'clock. | 會議在五點結束。
+schedule | ˋskɛdʒʊl | n./v. | 時間表；安排 | scheduled adj. 預定的 | ahead of schedule = 提前 ; behind schedule = 落後 ; on schedule = 準時 | The project is two weeks behind schedule. | 專案進度落後兩週。
+coordinate | koˋɔrdnˏet | v. | 協調 | coordinator n. 協調者 ; coordination n. 協調 | coordinate with = 與……協調 | She coordinates events for the company. | 她負責協調公司的活動。
+collaborate | kəˋlæbəˏret | v. | 合作 | collaboration n. 合作 ; collaborative adj. 合作的 | collaborate with = 與……合作 ; collaborate on = 在……上合作 | Our team collaborated with the design firm. | 我們團隊和設計公司合作。
+opinion | əˋpɪnjən | n. | 意見 | | in my opinion = 我認為 ; share an opinion = 分享意見 | Everyone has a chance to share their opinion. | 每個人都有機會分享意見。
+clarify | ˋklærəˏfaɪ | v. | 釐清；說明 | clarification n. 說明 | clarify a point = 釐清某點 | Could you clarify what you mean? | 可以說明一下你的意思嗎？
+confirm | kənˋfɝm | v. | 確認 | confirmation n. 確認 | confirm a reservation = 確認預約 ; confirm that = 確認…… | Please confirm your attendance by Friday. | 請在週五前確認是否出席。
+remind | rɪˋmaɪnd | v. | 提醒 | reminder n. 提醒 | remind someone to V = 提醒某人做 ; remind someone of = 讓某人想起 | Please remind everyone about the meeting. | 請提醒大家開會的事。
+reminder | rɪˋmaɪndɚ | n. | 提醒（通知） | remind v. 提醒 | send a reminder = 寄提醒 ; friendly reminder = 溫馨提醒 | This is a reminder that the office closes early today. | 提醒您今天辦公室提早關門。
