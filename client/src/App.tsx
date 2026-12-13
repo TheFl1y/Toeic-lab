@@ -251,70 +251,337 @@ function GradeBadge({ grade }: { grade: Grade }) {
 
 
 function filledStem(q: Question): string {
-return q.stem.replace("______", q.options[q.answer]?? "");
+  return q.stem.replace("______", q.options[q.answer] ?? "");
 }
-
 
 /** 單字家族查詢：答案字 → 記憶點首字 → 題幹空格前的動詞（片語題）。 */
 function familyForQuestion(q: Question): WordFamily | null {
-const answerText = q.options[q.answer] ?? "";
-const byAnswer = familyForWord(answerText);
-if (byAnswer) return byAnswer;
-const keyHead = q.keyPoint.split(/[\s=+]/)[0] ?? "";
-const byKey = familyForWord(keyHead);
-if (byKey) return byKey;
-const beforeBlank = q.stem.split("______")[0]?.trim().split(/\s+/).pop() ?? "";
-return familyForWord(beforeBlank);
+  const answerText = q.options[q.answer] ?? "";
+  const byAnswer = familyForWord(answerText);
+  if (byAnswer) return byAnswer;
+  const keyHead = q.keyPoint.split(/[\s=+]/)[0] ?? "";
+  const byKey = familyForWord(keyHead);
+  if (byKey) return byKey;
+  const beforeBlank = q.stem.split("______")[0]?.trim().split(/\s+/).pop() ?? "";
+  return familyForWord(beforeBlank);
 }
 
-function withFamily(q: Question, back: string): string {
-const fam = familyForQuestion(q);
-return fam ? `${back}\n\n${familyText(fam)}` : back;
+/** Part of speech of a word, from its word family when known. */
+function posOf(word: string): string {
+  const fam = familyForWord(word);
+  if (!fam) return "";
+  const w = word.toLowerCase();
+  if (fam.base.toLowerCase() === w) return fam.basePos;
+  return [...fam.forms, ...fam.related].find((f) => f.word.toLowerCase() === w)?.pos ?? "";
 }
 
-function buildMainCard(q: Question): CardPayload {
-const answerText = q.options[q.answer]?? "";
-const gloss = q.glosses[q.answer]?? "";
-if (q.category === "grammar") {
-return {
-cardKey: `q:${q.id}`,
-questionId: q.id,
-kind: "grammar",
-front: `[${q.topic}] ${q.stem}`,
-back: withFamily(q, `答案 (${LETTERS[q.answer]}) ${answerText}${gloss? `（${gloss}）`: ""}\n${q.keyPoint}\n${q.why}`),
-example: `${filledStem(q)}\n${q.translation}`,
-};
-}
-if (q.category === "phrase") {
-return {
-cardKey: `q:${q.id}`,
-questionId: q.id,
-kind: "phrase",
-front: q.keyPoint,
-back: withFamily(q, `${answerText}：${gloss}\n${q.why}`),
-example: `${filledStem(q)}\n${q.translation}`,
-};
-}
-if (q.category === "listening" || q.category === "reading") {
-return {
-cardKey: `q:${q.id}`,
-questionId: q.id,
-kind: "vocab",
-front: q.keyPoint,
-back: withFamily(q, `${q.why}\n正確答案 (${LETTERS[q.answer]}) ${answerText}${gloss ? `（${gloss}）` : ""}`),
-example: q.translation,
-};
-}
-return {
-cardKey: `q:${q.id}`,
-questionId: q.id,
-kind: "vocab",
-front: answerText,
-back: withFamily(q, `${gloss}\n${q.keyPoint}`),
-example: `${filledStem(q)}\n${q.translation}`,
-};
+/** The English phrase inside a listening / reading key point, e.g.
+ *  "主旨題聽開頭第一句：booked a conference room" -> "booked a conference room". */
+function phraseFromKeyPoint(kp: string): string | null {
+  const hits = (kp.match(/[A-Za-z][A-Za-z'’,.\- ]*[A-Za-z.!?]/g) ?? [])
+    .map((x) => x.trim())
+    .filter((x) => x.split(/\s+/).length >= 2);
+  return hits.sort((a, b) => b.length - a.length)[0] ?? null;
 }
 
+/** The question sentence of a Part 2 item (first transcript line). */
+function part2Question(q: Question): string | null {
+  const first = (q.stimulus ?? "").split("\n").map((l) => l.trim()).find(Boolean);
+  if (!first) return null;
+  return first.replace(/^[^:]{1,40}:\s*/, "");
+}
+
+const stripPhrase = (kp: string, phrase: string | null) =>
+  (phrase ? kp.replace(phrase, "") : kp).replace(/[：:，,；;\s]+$/u, "").trim();
+
+/**
+ * The review card for a question, or null when a card would not be worth
+ * reviewing on its own (a Part 1 photo item, or a listening / reading item
+ * without an English phrase to learn). The stored text is a plain summary;
+ * the review screen renders cards richly from the question (CardFaces).
+ */
+function buildMainCard(q: Question): CardPayload | null {
+  const answerText = q.options[q.answer] ?? "";
+  const gloss = q.glosses[q.answer] ?? "";
+  const base = { cardKey: `q:${q.id}`, questionId: q.id };
+  if (q.category === "vocab") {
+    return {
+      ...base,
+      kind: "vocab",
+      front: answerText,
+      back: `${posOf(answerText) ? `${posOf(answerText)} ` : ""}${gloss}\n${q.keyPoint}`,
+      example: `${filledStem(q)}\n${q.translation}`,
+    };
+  }
+  if (q.category === "phrase") {
+    return { ...base, kind: "phrase", front: q.keyPoint, back: `${answerText}：${gloss}`, example: `${filledStem(q)}\n${q.translation}` };
+  }
+  if (q.category === "grammar") {
+    return {
+      ...base,
+      kind: "grammar",
+      front: `${q.topic}｜${q.stem}`,
+      back: `(${LETTERS[q.answer]}) ${answerText}\n${q.keyPoint}`,
+      example: `${filledStem(q)}\n${q.translation}`,
+    };
+  }
+  if (q.part === 2) {
+    const ask = part2Question(q);
+    if (!ask) return null;
+    return { ...base, kind: "phrase", front: ask, back: `${answerText}${gloss ? `（${gloss}）` : ""}`, example: q.translation };
+  }
+  const phrase = phraseFromKeyPoint(q.keyPoint);
+  if (q.part === 1 || !phrase) return null;
+  return { ...base, kind: "phrase", front: phrase, back: `${answerText}${gloss ? `（${gloss}）` : ""}`, example: q.translation };
+}
+
+/* ---------- 複習卡畫面（依題目即時產生，舊卡也會用新格式） ---------- */
+
+function Highlight({ text, word }: { text: string; word: string }) {
+  if (!word) return <>{text}</>;
+  const i = text.toLowerCase().indexOf(word.toLowerCase());
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <b className="rounded bg-[var(--amber-bg)] px-0.5">{text.slice(i, i + word.length)}</b>
+      {text.slice(i + word.length)}
+    </>
+  );
+}
+
+function CardSection({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="mt-4 first:mt-0">
+      <p className="text-xs font-semibold tracking-wide text-[var(--dim)]">{label}</p>
+      <div className="mt-1 text-[15px] leading-relaxed">{children}</div>
+    </div>
+  );
+}
+
+function FamilyDetails({ fam }: { fam: WordFamily | null }) {
+  if (!fam) return null;
+  return (
+    <details className="mt-4 rounded-xl border border-[var(--border)] px-4 py-2.5 text-[15px]">
+      <summary className="cursor-pointer font-semibold">單字家族：{fam.base}</summary>
+      <p className="font-exam mt-2 whitespace-pre-line leading-relaxed">{familyText(fam)}</p>
+    </details>
+  );
+}
+
+function OtherOptions({ q, label }: { q: Question; label: string }) {
+  const rows = q.options.map((o, i) => ({ o, g: q.glosses[i] ?? "", i })).filter((r) => r.i !== q.answer);
+  return (
+    <CardSection label={label}>
+      <ul className="space-y-0.5">
+        {rows.map((r) => (
+          <li key={r.i}>
+            <span className="font-exam">{r.o}</span>
+            {r.g && <span className="text-[var(--dim)]">　{r.g}</span>}
+          </li>
+        ))}
+      </ul>
+    </CardSection>
+  );
+}
+
+type CardGroup = "vocab" | "phrase" | "grammar" | "lr";
+const CARD_GROUP_LABELS: Record<CardGroup, string> = { vocab: "單字", phrase: "片語", grammar: "文法", lr: "聽力・閱讀" };
+
+interface CardView {
+  group: CardGroup;
+  tag: string;
+  title: string;
+  prompt: string;
+  front: ReactNode;
+  back: ReactNode;
+}
+
+function cardView(card: Card): CardView {
+  const q = card.cardKey.startsWith("q:") ? QUESTION_BY_ID.get(card.questionId) : undefined;
+  if (card.cardKey.startsWith("look:") || !q) {
+    // Looked-up words and cards whose question is gone: stored text.
+    const word = card.front;
+    return {
+      group: "vocab",
+      tag: KIND_LABELS[card.kind],
+      title: word,
+      prompt: "想想這個字的意思",
+      front: (
+        <>
+          <p className="font-exam text-4xl font-bold">{word}</p>
+          {card.example && (
+            <p className="font-exam mt-4 text-[17px] leading-relaxed">
+              <Highlight text={card.example} word={word} />
+            </p>
+          )}
+        </>
+      ),
+      back: (
+        <>
+          <CardSection label="意思">{card.back.split("\n\n")[0]}</CardSection>
+          <FamilyDetails fam={familyForWord(word)} />
+        </>
+      ),
+    };
+  }
+  const answer = q.options[q.answer] ?? "";
+  const gloss = q.glosses[q.answer] ?? "";
+  const sentence = filledStem(q);
+  if (q.category === "vocab") {
+    const pos = posOf(answer);
+    return {
+      group: "vocab",
+      tag: "單字",
+      title: answer,
+      prompt: "想想這個字的意思和詞性",
+      front: (
+        <>
+          <p className="font-exam text-4xl font-bold">{answer}</p>
+          <p className="font-exam mt-4 text-[17px] leading-relaxed">
+            <Highlight text={sentence} word={answer} />
+          </p>
+        </>
+      ),
+      back: (
+        <>
+          <CardSection label="意思">
+            <span className="text-lg font-semibold">{pos && <span className="mr-1.5 text-[var(--dim)]">{pos}</span>}{gloss}</span>
+          </CardSection>
+          <CardSection label="例句">
+            <span className="font-exam"><Highlight text={sentence} word={answer} /></span>
+            <span className="block text-[var(--dim)]">{q.translation}</span>
+          </CardSection>
+          {q.keyPoint && <CardSection label="用法">{q.keyPoint}</CardSection>}
+          <OtherOptions q={q} label="其他選項" />
+          <FamilyDetails fam={familyForQuestion(q)} />
+        </>
+      ),
+    };
+  }
+  if (q.category === "phrase") {
+    return {
+      group: "phrase",
+      tag: "片語",
+      title: q.keyPoint || answer,
+      prompt: "空格要填什麼？想出完整片語和意思",
+      front: <p className="font-exam text-2xl font-bold leading-relaxed">{q.stem}</p>,
+      back: (
+        <>
+          <CardSection label="答案">
+            <span className="font-exam text-lg font-semibold">{q.keyPoint || answer}</span>
+            {gloss && !(q.keyPoint ?? "").includes(gloss) && <span className="block">{gloss}</span>}
+          </CardSection>
+          <CardSection label="例句">
+            <span className="font-exam"><Highlight text={sentence} word={answer} /></span>
+            <span className="block text-[var(--dim)]">{q.translation}</span>
+          </CardSection>
+          <OtherOptions q={q} label="其他選項" />
+          <FamilyDetails fam={familyForQuestion(q)} />
+        </>
+      ),
+    };
+  }
+  if (q.category === "grammar") {
+    return {
+      group: "grammar",
+      tag: `文法・${q.topic}`,
+      title: `${q.topic}｜${q.stem}`,
+      prompt: "選出答案，並說出規則",
+      front: (
+        <>
+          <p className="font-exam text-xl font-bold leading-relaxed">{q.stem}</p>
+          <ul className="font-exam mt-4 space-y-1 text-[17px]">
+            {q.options.map((o, i) => (
+              <li key={i}>({LETTERS[i]}) {o}</li>
+            ))}
+          </ul>
+        </>
+      ),
+      back: (
+        <>
+          <CardSection label="答案">
+            <span className="font-exam text-lg font-semibold">({LETTERS[q.answer]}) {answer}</span>
+            {gloss && <span className="ml-1.5 text-[var(--dim)]">{gloss}</span>}
+          </CardSection>
+          <CardSection label="規則">{q.keyPoint}</CardSection>
+          <CardSection label="例句">
+            <span className="font-exam">{sentence}</span>
+            <span className="block text-[var(--dim)]">{q.translation}</span>
+          </CardSection>
+          <details className="mt-4 text-[15px]">
+            <summary className="cursor-pointer text-[var(--dim)]">完整解析</summary>
+            <p className="mt-1 leading-relaxed">{q.why}</p>
+          </details>
+        </>
+      ),
+    };
+  }
+  if (q.part === 2 && part2Question(q)) {
+    const ask = part2Question(q) ?? "";
+    return {
+      group: "lr",
+      tag: "聽力 Part 2 問答",
+      title: ask,
+      prompt: "最自然的回應是什麼？",
+      front: <p className="font-exam text-2xl font-bold leading-relaxed">{ask}</p>,
+      back: (
+        <>
+          <CardSection label="最佳回應">
+            <span className="font-exam text-lg font-semibold">{answer}</span>
+            {gloss && <span className="block">{gloss}</span>}
+          </CardSection>
+          <CardSection label="為什麼">{q.why}</CardSection>
+        </>
+      ),
+    };
+  }
+  const phrase = phraseFromKeyPoint(q.keyPoint);
+  const section = q.category === "listening" ? "聽力" : "閱讀";
+  if (phrase) {
+    return {
+      group: "lr",
+      tag: `${section} Part ${q.part ?? ""} 換句話說`,
+      title: phrase,
+      prompt: "題目選項會怎麼換句話說？",
+      front: (
+        <>
+          <p className="text-sm text-[var(--dim)]">原文說：</p>
+          <p className="font-exam mt-1 text-2xl font-bold leading-relaxed">{phrase}</p>
+        </>
+      ),
+      back: (
+        <>
+          <CardSection label="選項寫成">
+            <span className="font-exam text-lg font-semibold">{answer}</span>
+            {gloss && <span className="block">{gloss}</span>}
+          </CardSection>
+          <CardSection label="題目">
+            <span className="font-exam">{q.stem}</span>
+          </CardSection>
+          {stripPhrase(q.keyPoint, phrase) && <CardSection label="解題提示">{stripPhrase(q.keyPoint, phrase)}</CardSection>}
+        </>
+      ),
+    };
+  }
+  // Older cards from listening / reading items without a phrase.
+  return {
+    group: "lr",
+    tag: `${section} Part ${q.part ?? ""}`,
+    title: q.stem,
+    prompt: "想想答案的關鍵",
+    front: <p className="font-exam text-xl font-bold leading-relaxed">{q.stem}</p>,
+    back: (
+      <>
+        <CardSection label="答案">
+          <span className="font-exam text-lg font-semibold">{answer}</span>
+          {gloss && <span className="block">{gloss}</span>}
+        </CardSection>
+        <CardSection label="為什麼">{q.why}</CardSection>
+      </>
+    ),
+  };
+}
 
 function isDue(card: Card): boolean {
 // Brand-new cards are due immediately, regardless of clock skew
@@ -761,7 +1028,7 @@ function Explanation({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id, q.audio, q.image]);
   const mainCard = buildMainCard(q);
-  const inDeck = cardKeys.has(mainCard.cardKey);
+  const inDeck = mainCard ? cardKeys.has(mainCard.cardKey) : false;
   return (
     <div className="mt-4 space-y-4 border-t border-[var(--border)] pt-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -836,6 +1103,7 @@ function Explanation({
       <WordFamilyBox question={q} />
 
       <div className="flex flex-wrap items-center gap-2">
+        {mainCard && (
         <button
           type="button"
           aria-label={inDeck ? `從複習卡移除這題重點` : `把這題重點加入${KIND_LABELS[cardKindFor(q)]}`}
@@ -852,6 +1120,7 @@ function Explanation({
           {inDeck ? <Check size={15} /> : <Plus size={15} />}
           {inDeck ? (onRemoveCard ? "已在複習卡（點一下移除）" : "已在複習卡") : "加入複習卡"}
         </button>
+        )}
         {onToggleFlag && (
           <button
             type="button"
@@ -2902,7 +3171,7 @@ function CardsScreen({
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [graded, setGraded] = useState({ forgot: 0, fuzzy: 0, remembered: 0 });
-  const [kindFilter, setKindFilter] = useState<"all" | CardKind>("all");
+  const [kindFilter, setKindFilter] = useState<"all" | CardGroup>("all");
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
 
   const currentId = queue[index];
@@ -2940,12 +3209,14 @@ function CardsScreen({
     .filter((c) => new Date(c.dueAt).getTime() > Date.now())
     .sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
   const listed = cards.filter(
-    (c) => kindFilter === "all" || c.kind === kindFilter,
+    (c) => kindFilter === "all" || cardView(c).group === kindFilter,
   );
-  const kindCounts = (Object.keys(KIND_LABELS) as CardKind[]).map((k) => ({
-    kind: k,
-    n: cards.filter((c) => c.kind === k).length,
-  }));
+  const kindCounts = (Object.keys(CARD_GROUP_LABELS) as CardGroup[])
+    .map((k) => ({
+      kind: k,
+      n: cards.filter((c) => cardView(c).group === k).length,
+    }))
+    .filter((k) => k.n > 0);
 
   const goodInterval = current
     ? current.reps === 0
@@ -2976,9 +3247,8 @@ function CardsScreen({
         </span>
       </div>
       <p className="mt-2 text-sm text-[var(--dim)]">
-        間隔複習：記得的卡間隔會拉長（1 天 → 3 天 → 依熟練度倍增），忘記的卡 10
-        分鐘後再出現。多數卡片背面附單字家族（原型／變形／相關單字／搭配），
-        一次複習一整組字。在每題詳解點「加入單字／片語／文法卡」即可收卡。
+        記得的卡間隔會拉長（1 天 → 3 天 → 越熟越久），忘記的卡 10 分鐘後再出現。
+        答錯、猜的和不熟的題目會自動做成卡片。
       </p>
 
       {cards.length === 0 ? (
@@ -2986,8 +3256,7 @@ function CardsScreen({
           <Layers size={32} className="mx-auto text-[var(--dim)]" />
           <p className="mt-3 font-semibold">還沒有複習卡</p>
           <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--dim)]">
-            做練習時，每題詳解都有「加入單字卡／片語卡／文法卡」按鈕；選項旁的
-            + 也能把單一字詞收進來。答錯的題目在結果頁可以一鍵全部加入。
+            答錯、猜的或不熟的題目會自動做成卡片；詳解裡也能手動加入，閱讀文章中點單字也能存成單字卡。
           </p>
           <button
             type="button"
@@ -3023,80 +3292,49 @@ function CardsScreen({
                 </span>
               </div>
 
-              <button
-                type="button"
-                aria-label={
-                  flipped
-                    ? `複習卡背面：${current.back}`
-                    : `複習卡正面：${current.front}，點一下看答案`
-                }
-                aria-expanded={flipped}
-                onClick={() => setFlipped((v) => !v)}
-                className={`mt-4 block w-full rounded-3xl border-2 px-5 py-6 text-left ${
-                  flipped
-                    ? "border-[var(--green)] bg-[var(--surface)]"
-                    : "border-[var(--border)] bg-[var(--surface)]"
-                }`}
-              >
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-[var(--on-accent)]">
-                    {KIND_LABELS[current.kind]}
-                  </span>
-                  <span className="text-xs text-[var(--dim)]">
-                    來源 {current.questionId}
-                    {QUESTION_BY_ID.get(current.questionId) &&
-                      `・${QUESTION_BY_ID.get(current.questionId)?.topic}`}
-                    ・已複習 {current.reps} 次
-                    {current.lapses > 0 && `・忘記 ${current.lapses} 次`}
-                  </span>
-                </span>
-                {!flipped ? (
-                  <>
-                    <span
-                      className={`font-exam mt-5 block whitespace-pre-line font-bold leading-relaxed ${
-                        current.front.length > 60
-                          ? "text-lg"
-                          : current.front.length > 25
-                            ? "text-2xl"
-                            : "text-4xl"
-                      }`}
-                    >
-                      {current.front}
-                    </span>
-                    <span className="mt-6 block text-sm text-[var(--dim)]">
-                      先在心裡想意思與用法，再點卡片看答案
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-exam mt-4 block whitespace-pre-line text-lg font-semibold leading-relaxed">
-                      {current.back}
-                    </span>
-                    {current.example && (
-                      <span className="mt-4 block whitespace-pre-line rounded-xl bg-[var(--surface-alt)] px-4 py-3 text-[15px] leading-relaxed">
-                        {current.example}
+              {(() => {
+                const view = cardView(current);
+                return (
+                  <div
+                    className={`mt-4 rounded-3xl border-2 bg-[var(--surface)] px-5 py-6 ${
+                      flipped ? "border-[var(--green)]" : "border-[var(--border)]"
+                    }`}
+                  >
+                    <p className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-[var(--on-accent)]">
+                        {view.tag}
                       </span>
+                      <span className="text-xs text-[var(--dim)]">
+                        {current.reps > 0 ? `已複習 ${current.reps} 次` : "新卡片"}
+                        {current.lapses > 0 && `・忘記過 ${current.lapses} 次`}
+                      </span>
+                    </p>
+                    {!flipped ? (
+                      <button
+                        type="button"
+                        onClick={() => setFlipped(true)}
+                        aria-label={`複習卡正面：${view.title}。${view.prompt}。點一下看答案`}
+                        className="mt-4 block w-full text-left"
+                      >
+                        {view.front}
+                        <span className="mt-6 block text-sm text-[var(--dim)]">{view.prompt}，再點一下看答案</span>
+                      </button>
+                    ) : (
+                      <div className="mt-4">
+                        <div className="border-b border-[var(--border)] pb-4 opacity-80">{view.front}</div>
+                        <div className="mt-4">{view.back}</div>
+                        <button
+                          type="button"
+                          onClick={() => setFlipped(false)}
+                          className="mt-5 text-sm text-[var(--dim)] underline"
+                        >
+                          翻回正面
+                        </button>
+                      </div>
                     )}
-                    {!current.back.includes("單字家族") &&
-                      (() => {
-                        const fam =
-                          familyForWord(current.front) ??
-                          (() => {
-                            const q = QUESTION_BY_ID.get(current.questionId);
-                            return q ? familyForQuestion(q) : null;
-                          })();
-                        return fam ? (
-                          <span className="mt-4 block whitespace-pre-line rounded-xl border border-[var(--border)] px-4 py-3 text-[15px] leading-relaxed">
-                            {familyText(fam)}
-                          </span>
-                        ) : null;
-                      })()}
-                    <span className="mt-4 block text-sm text-[var(--dim)]">
-                      點卡片可翻回正面；下方選你的記憶程度
-                    </span>
-                  </>
-                )}
-              </button>
+                  </div>
+                );
+              })()}
 
               {flipped && (
                 <div className="mt-3 grid grid-cols-3 gap-2">
@@ -3178,7 +3416,7 @@ function CardsScreen({
           {/* 卡片清單 */}
           <div className="mt-7 flex flex-wrap items-center gap-2">
             <h2 className="font-bold">全部卡片</h2>
-            <div className="ml-auto flex gap-1.5">
+            <div className="ml-auto flex flex-wrap gap-1.5">
               <button
                 type="button"
                 aria-pressed={kindFilter === "all"}
@@ -3203,7 +3441,7 @@ function CardsScreen({
                       : "border border-[var(--border)] bg-[var(--surface)]"
                   }`}
                 >
-                  {KIND_LABELS[kind]} {n}
+                  {CARD_GROUP_LABELS[kind]} {n}
                 </button>
               ))}
             </div>
@@ -3214,15 +3452,12 @@ function CardsScreen({
                 key={card.id}
                 className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
               >
-                <span className="shrink-0 rounded-md bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-bold">
-                  {KIND_LABELS[card.kind]}
-                </span>
                 <span className="min-w-0 flex-1">
                   <span className="font-exam block truncate font-semibold">
-                    {card.front}
+                    {cardView(card).title}
                   </span>
                   <span className="block truncate text-xs text-[var(--dim)]">
-                    {card.back.split("\n")[0]}・{card.questionId}・複習 {card.reps} 次
+                    {cardView(card).tag}・複習 {card.reps} 次
                   </span>
                 </span>
                 <span
@@ -3319,6 +3554,23 @@ function StatsScreen({
   const causeTotal = causes.reduce((n, c) => n + c.n, 0);
   const guessCal = guessCalibration(events);
   const gap = targetGap(estimate, progress?.settings.targetScore ?? null);
+  // Strategy notes from recently missed listening / reading items (these
+  // used to become review cards; they read better as a short list).
+  const tips = (() => {
+    const since = engine.now.getTime() - 30 * 86400000;
+    const seenTips = new Set<string>();
+    const out: { id: string; part: number; tip: string }[] = [];
+    for (let i = events.length - 1; i >= 0 && out.length < 6; i--) {
+      const e = events[i];
+      if (!e || e.correct || new Date(e.createdAt).getTime() < since) continue;
+      const q = QUESTION_BY_ID.get(e.questionId);
+      if (!q || (q.category !== "listening" && q.category !== "reading") || !q.keyPoint) continue;
+      if (seenTips.has(q.keyPoint)) continue;
+      seenTips.add(q.keyPoint);
+      out.push({ id: q.id, part: q.part ?? 0, tip: q.keyPoint });
+    }
+    return out;
+  })();
   const mockTrend = sessions
     .filter((s) => s.category.startsWith("模擬考") || s.category.startsWith("總模擬考") || s.category.startsWith("完整模擬考"))
     .slice()
@@ -3462,6 +3714,19 @@ function StatsScreen({
           </ul>
         )}
       </StatCard>
+
+      {tips.length > 0 && (
+        <StatCard title="最近答錯題目的解題技巧">
+          <ul className="space-y-1.5">
+            {tips.map((t) => (
+              <li key={t.id} className="flex gap-2">
+                <span className="shrink-0 rounded-md bg-[var(--surface-alt)] px-1.5 text-xs font-bold leading-6">P{t.part}</span>
+                <span>{t.tip}</span>
+              </li>
+            ))}
+          </ul>
+        </StatCard>
+      )}
 
       <StatCard title="常掉進的陷阱">
         {engine.traps.length === 0 ? (
@@ -3792,7 +4057,9 @@ export function App() {
     }
     setNotice("");
     nonceRef.current += 1;
-    setScreen({ name: "quiz", setup, items: keepGroupsTogether(items), nonce: nonceRef.current });
+    // TOEIC order (Part 1 -> 7); the sort is stable, so groups stay together.
+    const ordered = keepGroupsTogether(items).sort((a, b) => (a.q.part ?? 5) - (b.q.part ?? 5));
+    setScreen({ name: "quiz", setup, items: ordered, nonce: nonceRef.current });
   };
 
   const startToday = () => {
@@ -4008,6 +4275,7 @@ export function App() {
     const cards = questions
       .filter((_, i) => graded[i]?.grade !== "stable")
       .map(buildMainCard)
+      .filter((c): c is CardPayload => c !== null)
       .filter((c, i, arr) => !cardKeys.has(c.cardKey) && arr.findIndex((x) => x.cardKey === c.cardKey) === i)
       .slice(0, 60);
     if (cards.length > 0) addCards.mutate(cards);

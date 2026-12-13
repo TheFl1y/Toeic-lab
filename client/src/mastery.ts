@@ -939,7 +939,14 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     }
 
     const targetLevel = levelForB(engine.estimate.targetB);
-    const fillGroups = (pool: Question[], target: number) => {
+    // When each part was last practised: groups are taken round-robin
+    // across parts, stalest first, so every Part keeps coming up.
+    const partLast = new Map<number, number>();
+    for (const e of opts.events) {
+      const p = QUESTION_BY_ID.get(e.questionId)?.part;
+      if (p) partLast.set(p, Math.max(partLast.get(p) ?? 0, new Date(e.createdAt).getTime()));
+    }
+    const fillGroups = (pool: Question[], target: number, requiredParts: number[]) => {
       if (target <= 0) return;
       const groups = questionGroups(pool.filter((q) => inScope(q) && !isFlagged(engine, q.id)))
         .filter((g) => g.every((q) => !used.has(q.id)))
@@ -952,19 +959,50 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
       const fresh = (g: Question[]) => g.every((q) => (engine.states.get(q.id)?.seen ?? 0) === 0);
       const levelGap = (g: Question[]) =>
         Math.abs(g.reduce((n, q) => n + difficultyOf(q).level, 0) / g.length - targetLevel);
-      const ranked = shuffled(groups).sort(
-        (a, b) => Number(fresh(b)) - Number(fresh(a)) || levelGap(a) - levelGap(b),
-      );
-      let added = 0;
-      for (const g of orderGroupsByScene(ranked)) {
-        if (added >= target) break;
+      const byPart = new Map<number, Question[][]>();
+      for (const g of shuffled(groups)) {
+        const p = g[0]?.part ?? 0;
+        byPart.set(p, [...(byPart.get(p) ?? []), g]);
+      }
+      const inSet = new Map<number, number>();
+      for (const it of items) {
+        const p = it.q.part ?? 0;
+        inSet.set(p, (inSet.get(p) ?? 0) + 1);
+      }
+      const scenes = new Map<string, number>();
+      const takeFrom = (part: number): boolean => {
+        const list = byPart.get(part) ?? [];
+        if (list.length === 0) return false;
+        list.sort((a, b) => {
+          const sa = scenes.get(a[0] ? sceneOf(a[0]) : "") ?? 0;
+          const sb = scenes.get(b[0] ? sceneOf(b[0]) : "") ?? 0;
+          return Number(fresh(b)) - Number(fresh(a)) || sa - sb || levelGap(a) - levelGap(b);
+        });
+        const g = list.shift();
+        if (!g) return false;
         const unit = g.length > 1 ? "題組" : "題";
         addGroup(g, fresh(g) ? `新${unit}` : `上次沒做穩的${unit}`);
+        inSet.set(part, (inSet.get(part) ?? 0) + 1);
+        const sc = g[0] ? sceneOf(g[0]) : "";
+        scenes.set(sc, (scenes.get(sc) ?? 0) + 1);
         added += g.length;
+        return true;
+      };
+      let added = 0;
+      // Practising one section: every Part of it at least once.
+      for (const p of requiredParts) if ((inSet.get(p) ?? 0) === 0) takeFrom(p);
+      // Then round-robin: fewest in this set first, then least recently
+      // practised.
+      // (stop one short of the target: a group would overshoot it)
+      while (added < target - 1) {
+        const parts = [...byPart.keys()].filter((p) => (byPart.get(p)?.length ?? 0) > 0);
+        if (parts.length === 0) break;
+        parts.sort((a, b) => (inSet.get(a) ?? 0) - (inSet.get(b) ?? 0) || (partLast.get(a) ?? 0) - (partLast.get(b) ?? 0));
+        if (!takeFrom(parts[0] as number)) break;
       }
     };
-    fillGroups(LISTENING_QUESTIONS, lTarget);
-    fillGroups(READING_QUESTIONS, rTarget);
+    fillGroups(LISTENING_QUESTIONS, lTarget, opts.scope === "listening" ? [1, 2, 3, 4] : []);
+    fillGroups(READING_QUESTIONS, rTarget, opts.scope === "reading" ? [6, 7] : []);
 
     if (allowPart5) {
       const ctx = selectionContext(engine);
@@ -1004,11 +1042,12 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     }
   }
 
-  // Order: Part 5 first (shuffled so reviews are not clustered), then
-  // listening groups, then reading groups — like the real test.
+  // TOEIC order: Part 1 -> 7. Sorting is stable, so each group stays
+  // together; Part 5 is shuffled so reviews are not clustered.
+  const byPartOrder = (a: PlannedItem, b: PlannedItem) => (a.q.part ?? 5) - (b.q.part ?? 5);
   const part5 = shuffled(items.filter((i) => (i.q.part ?? 5) === 5));
-  const listening = items.filter((i) => i.q.category === "listening");
-  const reading = items.filter((i) => i.q.category === "reading");
+  const listening = items.filter((i) => (i.q.part ?? 5) < 5).sort(byPartOrder);
+  const reading = items.filter((i) => (i.q.part ?? 5) > 5).sort(byPartOrder);
   return [...listening, ...part5, ...reading];
 }
 
