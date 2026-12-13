@@ -899,7 +899,7 @@ export function computePaceBaseline(
     if (!e || !e.correct || e.guessed) continue;
     if (e.responseMs === null || e.responseMs < 800 || e.responseMs > 600000) continue;
     const q = QUESTION_BY_ID.get(e.questionId);
-    if (!q) continue;
+    if (!q || isGroupStart(q, e)) continue; // passage / audio time inside
     const part = q.part ?? 5;
     const arr = ratiosByPart.get(part) ?? [];
     if (arr.length >= 80) continue; // most recent 80 per part
@@ -916,6 +916,7 @@ export function computePaceBaseline(
 }
 
 export function setPaceBaseline(events: EventLike[]): void {
+  markGroupStarts(events);
   paceBaselineInfo = computePaceBaseline(events);
   paceFactor = Object.fromEntries(
     Object.entries(paceBaselineInfo).map(([k, v]) => [k, v.factor]),
@@ -938,6 +939,47 @@ export interface AnswerSignals {
   mode?: string;
   /** A word in this question's passage was looked up before answering. */
   lookedUp?: boolean;
+  /** First question of a passage / conversation: its time includes
+   *  reading the passage or listening to the audio. */
+  firstInGroup?: boolean;
+}
+
+/* ---------- passage / audio intake time ---------- */
+
+const GROUPED_PARTS = new Set([3, 4, 6, 7]);
+
+/** Seconds needed just to take in a group's audio or passage before the
+ *  first question can be answered: listening at ~2.6 words/s plus pauses
+ *  between turns; reading at ~3 words/s (about 180 words a minute). */
+export function intakeSec(q: Question): number {
+  const part = q.part ?? 5;
+  if (!GROUPED_PARTS.has(part) || !q.stimulus) return 0;
+  const words = q.stimulus.split(/\s+/).filter(Boolean).length;
+  if (part === 3 || part === 4) return words / 2.6 + q.stimulus.split("\n").length * 0.6;
+  return words / 3;
+}
+
+// Events that were the first question answered in their group within a
+// set (their time includes the intake above). Recomputed from the event
+// order whenever a history is loaded.
+let groupStarts = new WeakSet<EventLike>();
+
+export function markGroupStarts(events: EventLike[]): void {
+  groupStarts = new WeakSet();
+  let prev: EventLike | undefined;
+  for (const e of events) {
+    const g = QUESTION_BY_ID.get(e.questionId)?.groupId ?? null;
+    const pg = prev ? (QUESTION_BY_ID.get(prev.questionId)?.groupId ?? null) : null;
+    if (!(prev && prev.createdAt === e.createdAt && g !== null && g === pg)) groupStarts.add(e);
+    prev = e;
+  }
+}
+
+const isGroupStart = (q: Question, e: EventLike) => GROUPED_PARTS.has(q.part ?? 5) && groupStarts.has(e);
+
+/** Time allowance for one recorded answer. */
+export function eventBudgetSec(q: Question, e: EventLike): number {
+  return paceBudgetSec(q) + (isGroupStart(q, e) ? intakeSec(q) : 0);
 }
 
 export function gradeAnswer(
@@ -947,7 +989,7 @@ export function gradeAnswer(
   if (!a.correct) return { grade: "wrong", reason: null };
   if (a.guessed) return { grade: "guess", reason: "你標記為猜的" };
   if (a.lookedUp) return { grade: "shaky", reason: "查了單字才答對" };
-  const budget = paceBudgetSec(q);
+  const budget = paceBudgetSec(q) + (a.firstInGroup ? intakeSec(q) : 0);
   const sec =
     a.responseMs !== null && a.responseMs >= 800 && a.responseMs <= 900000
       ? a.responseMs / 1000
@@ -976,9 +1018,27 @@ export function gradeAnswer(
 
 /** Stored grade when present (graded at answer time), else derived. */
 export function gradeOfEvent(q: Question, e: EventLike): Grade {
-  if (e.grade) return e.grade;
+  if (e.grade) {
+    // Answers saved before passage / audio time was allowed for: a first
+    // question of a group marked "shaky" may only have been slow because
+    // the passage was being read. Re-judge it with the allowance.
+    if (e.grade === "shaky" && e.correct && isGroupStart(q, e)) {
+      return gradeAnswer(q, {
+        correct: true,
+        responseMs: e.responseMs,
+        answerChanges: e.answerChanges ?? null,
+        firstChoiceCorrect: e.firstChoiceCorrect ?? null,
+        guessed: e.guessed ?? null,
+        audioPlays: e.audioPlays ?? null,
+        mode: e.mode,
+        firstInGroup: true,
+      }).grade;
+    }
+    return e.grade;
+  }
   if (e.guessed && e.correct) return "guess";
   return gradeAnswer(q, {
+    firstInGroup: isGroupStart(q, e),
     correct: e.correct,
     responseMs: e.responseMs,
     answerChanges: e.answerChanges ?? null,

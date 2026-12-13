@@ -2221,6 +2221,7 @@ function QuizScreen({
                   audioPlays: audioPlays[q.groupId ?? q.id] ?? 0,
                   mode: setup.mode,
                   lookedUp: lookups.some((l) => l.block === block.key && l.before),
+                  firstInGroup: !!q.groupId && posInBlock === 0,
                 })
               : null;
           return (
@@ -3551,6 +3552,14 @@ function StatsScreen({
   const tod = timeOfDay(events).filter((r) => r.accuracy !== null);
   const baseline = paceBaseline();
   const causes = causeStats(events, engine.now);
+  const freshByPart = [1, 2, 3, 4, 5, 6, 7].map((part) => {
+    const qs = QUESTIONS.filter((q) => (q.part ?? 5) === part);
+    return {
+      part,
+      total: qs.length,
+      fresh: qs.filter((q) => (engine.states.get(q.id)?.seen ?? 0) === 0).length,
+    };
+  });
   const causeTotal = causes.reduce((n, c) => n + c.n, 0);
   const guessCal = guessCalibration(events);
   const gap = targetGap(estimate, progress?.settings.targetScore ?? null);
@@ -3633,6 +3642,30 @@ function StatsScreen({
           ))}
         </div>
         {counts.due > 0 && <p className="mt-2 text-[var(--dim)]">有 {counts.due} 題到了複習時間，會排進接下來的題組。</p>}
+      </StatCard>
+
+      <StatCard title="各 Part 還沒做過的題目">
+        <ul className="space-y-1.5">
+          {freshByPart.map((r) => (
+            <li key={r.part} className="flex items-center gap-2">
+              <span className="w-14 shrink-0">Part {r.part}</span>
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-alt)]">
+                <span
+                  className={`block h-full rounded-full ${r.fresh / r.total < 0.15 ? "bg-[var(--red)]" : "bg-[var(--green)]"}`}
+                  style={{ width: `${(r.fresh / r.total) * 100}%` }}
+                />
+              </span>
+              <span className={`w-20 text-right ${r.fresh / r.total < 0.15 ? "font-semibold text-[var(--red)]" : "text-[var(--dim)]"}`}>
+                {r.fresh} / {r.total}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {freshByPart.some((r) => r.fresh === 0) && (
+          <p className="mt-2 text-[var(--dim)]">
+            新題用完的 Part，之後只會出到期的複習題；想多練這些 Part，需要再補充題目。
+          </p>
+        )}
       </StatCard>
 
       {mockTrend.length >= 2 && (
@@ -4206,6 +4239,7 @@ export function App() {
         audioPlays: r.audioPlays[i] ?? 0,
         mode: r.setup.mode,
         lookedUp: (r.lookedUp[i]?.length ?? 0) > 0,
+        firstInGroup: !!q.groupId && (i === 0 || questions[i - 1]?.groupId !== q.groupId),
       });
       return { ...g, reason: answer === null ? "沒有作答" : g.reason };
     });

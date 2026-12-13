@@ -34,7 +34,9 @@ import {
 import {
   CATEGORY_WEIGHTS,
   difficultyOf,
+  eventBudgetSec,
   gradeOfEvent,
+  markGroupStarts,
   levelForB,
   paceBudgetSec,
   pickNext,
@@ -146,6 +148,7 @@ export function replayStates(
   stats: StatLike[],
   cards: CardLike[] = [],
 ): Map<string, QState> {
+  markGroupStarts(events);
   const states = new Map<string, QState>();
   const get = (id: string) => {
     let st = states.get(id);
@@ -438,7 +441,7 @@ export function recommendedSetLength(events: EventLike[]): SetLengthAdvice {
     if (rows.length < 12) continue;
     analysed++;
     const ratio = (r: { e: EventLike; q: Question }) =>
-      Math.min(3, (r.e.responseMs ?? 0) / 1000 / paceBudgetSec(r.q));
+      Math.min(3, (r.e.responseMs ?? 0) / 1000 / eventBudgetSec(r.q, r.e));
     const half = Math.floor(rows.length / 2);
     const lastThird = rows.slice(Math.floor((rows.length * 2) / 3));
     const first = rows.slice(0, half);
@@ -807,8 +810,10 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
   for (const { st, q } of due) {
     if (count() >= dueCap || used.has(q.id)) continue;
     if ((q.part ?? 5) === 5) {
-      // Seen twice already: swap in an unseen same-topic sibling.
-      const sib = st.seen >= 2 ? siblingFor(engine, q, used) : null;
+      // Swap in an unseen same-topic sibling: re-answering the very same
+      // item mostly tests memory of its options. The sibling's result also
+      // counts for the original.
+      const sib = siblingFor(engine, q, used);
       if (sib) {
         used.add(sib.id);
         used.add(q.id);
@@ -822,10 +827,14 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
         items.push({ q, reason: reasonForDue(st, now) });
       }
     } else if (q.groupId) {
-      const group = (q.category === "listening" ? LISTENING_QUESTIONS : READING_QUESTIONS).filter(
-        (x) => x.groupId === q.groupId,
-      );
-      if (count() + group.length > dueCap + 2) continue;
+      // Only the questions of the group that are actually due come back
+      // (with their passage / audio); ones answered solidly stay out.
+      const group = (q.category === "listening" ? LISTENING_QUESTIONS : READING_QUESTIONS).filter((x) => {
+        if (x.groupId !== q.groupId) return false;
+        const xs = engine.states.get(x.id);
+        return !!xs && !xs.mastered && xs.seen > 0 && xs.dueAt <= now && !isFlagged(engine, x.id);
+      });
+      if (group.length === 0 || count() + group.length > dueCap + 2) continue;
       addGroup(group, reasonForDue(st, now));
     }
   }
