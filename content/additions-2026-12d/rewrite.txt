@@ -1,0 +1,83 @@
+# id | 新正解~中文 | 要換掉的錯誤選項 idx | 新錯誤選項（借用文章字詞）~中文 | 解析
+R701 | To inform a customer about a late order~通知客戶訂單會延遲 | 3 | To offer express delivery for an extra fee~提供需加價的快遞 | 信中說明訂單因紙張短缺而延遲。文中雖然提到 express delivery，但是免費升級，不是要另外收費，也不是寫信的主要目的。
+R702 | A material was not available.~有一種材料缺貨。 | 0 | The customer selected the wrong paper.~顧客選錯紙。 | 原文 a shortage of the glossy paper 換成 A material was not available。selected 和 paper 都出現在文中，但顧客並沒有選錯，是紙缺貨。
+R705 | Reserve directly online~直接上網預訂 | 1 | Book two nights~訂兩晚 | 原文 book directly through our website 換成 Reserve directly online。Book two nights 是「第三晚免費」的條件，不是送迎賓飲料的條件。
+R706 | It can be used during national holidays.~國定假日也能使用。 | 2 | It is valid for stays in the fall.~適用秋季住宿。 | 文中說優惠 excluding national holidays（不含國定假日），所以「國定假日也能用」不正確。10 到 11 月的住宿就是秋季，是正確敘述。
+R714 | Reserve a space and make copies~預訂場地並影印 | 0 | Print the meeting schedule~列印會議時程 | 原文 book the meeting room… print six copies of the proposal 換成 Reserve a space and make copies。要印的是提案，不是會議時程。
+R716 | Examples of previous work along with a CV~過去作品範例和履歷 | 2 | A portfolio by March 1~3 月 1 日前交作品集 | portfolio of past work 換成 examples of previous work，resume 換成 CV。截止日是 3 月 10 日，不是 3 月 1 日。
+R717 | She has more experience than the minimum required.~她的經驗超過最低要求。 | 3 | She has two years of retail experience.~她有兩年零售業經驗。 | 職缺要求至少兩年，她有三年，所以超過最低要求。文中有 retail 和 two years，但她是三年、而且是社群媒體經驗。
+R725 | He received some incorrect products.~他收到一些錯誤的商品。 | 1 | The printer toner did not match the invoice.~碳粉和請款單不符。 | two items were incorrect 換成 received some incorrect products。文中說碳粉等其他品項和請款單相符，是陷阱。
+R750 | It will be held indoors.~改在室內舉行。 | 1 | The festival website will close on Friday.~活動網站週五關閉。 | 下雨時改到 community hall（社區活動中心），也就是室內。文中說週五下午要看網站，不是網站關閉。
+R751 | A customer requested a different day.~客戶要求改日期。 | 3 | The pricing slides were not ready.~價格投影片還沒好。 | The client moved our presentation 換成 A customer requested a different day。pricing、slide 出現在下一則訊息，是另一件事。
+R753 | Information about cost options~價格方案的資訊 | 1 | A slide about the client's packages~關於客戶包裹的投影片 | three packages 指三種價格方案，換成 information about cost options。package 在這裡是「方案」，不是包裹，是陷阱。
+R758 | Before the pool opens to the general public~泳池對一般民眾開放之前 | 3 | During general admission~一般開放時段 | 原文 before general admission begins，所以是對一般民眾開放之前。During general admission 用了原文的字，但時間相反。
+R761 | Online file space that can be shared~可共用的線上檔案空間 | 0 | Priority access to new shared links~優先使用新的分享連結 | storage and shared folders 換成 online file space that can be shared。shared links 是下個月才推出的功能，不在方案內容裡。
+R763 | They can still be retrieved for a month.~一個月內仍能取回。 | 3 | They are deleted on the renewal date.~在續約日被刪除。 | remain accessible for thirty days 換成 can still be retrieved for a month。文中明說不會立刻刪除。
+R766 | Spending less time traveling to work~花較少時間通勤 | 0 | Better concentration at the office~在辦公室比較專心 | saving commuting time 換成 spending less time traveling to work。文中的 better concentration 是在家，而且排第二，不是最大好處。
+R768 | Scheduling days when all team members are in the office~安排全員到辦公室的日子 | 2 | Letting workers choose their own office days~讓員工自選進辦公室的日子 | core days when whole teams come in together 換成 scheduling days when all team members are in the office。讓員工自己選日子正好會造成協調問題。
+R771 | When the new unit arrives~新機器送達時 | 3 | Two years after the original delivery~原本到貨兩年後 | restarts from the delivery date of the replacement 換成 when the new unit arrives。two years 是保固長度，不是起算時間。
+R775 | A printed copy is not required.~不需要紙本。 | 3 | They are sold only at the station.~只在車站販售。 | can be shown on your phone 換成 a printed copy is not required。
+R778 | To give the spot to someone else~把名額讓給別人 | 1 | To reserve the space two hours early~提前兩小時預約 | so another member can take your place 換成 to give the spot to someone else。提前兩小時是預約規定，不是要求取消的原因。
+R779 | Attend a session without paying~免費上一堂課 | 0 | Reserve classes through the app~用 app 預約課程 | try one class free of charge 換成 attend a session without paying。用 app 預約是所有會員的規定，不是新會員的免費福利。
+R787 | Get in touch with the property owner~聯絡房東 | 3 | Visit the apartment this weekend without calling~這週末直接去看房 | contact the landlord 換成 get in touch with the property owner。文中要先聯絡房東安排看房，不是直接去。
+R788 | To save money~為了省錢 | 1 | Because the gate sold out~因為現場賣完 | They were cheaper than at the gate 換成 to save money。現場（gate）票並沒有賣完。
+R798 | Arriving late and leaving his car~晚到和停車 | 0 | A free late checkout~免費延遲退房 | late check-in and parking 換成 arriving late and leaving his car。late checkout 是飯店的優惠，不是他另外問的事。
+R799 | Make his reservation on the hotel's own site~在飯店官網訂房 | 2 | Check out at two p.m.~下午兩點退房 | book directly on our website 換成 make his reservation on the hotel's own site。兩點退房是優惠內容，不是取得優惠的條件。
+R7102 | A mix of office and remote work once training ends~訓練結束後辦公室和遠端混合 | 3 | Remote work during training~訓練期間遠端工作 | hybrid schedule after training 換成 a mix of office and remote work once training ends。混合制是訓練「之後」，不是訓練期間。
+R7107 | Something was broken when it arrived.~東西送到時已破損。 | 2 | He was sent the wrong glasses.~寄錯杯子。 | one of the glasses arrived cracked 換成 something was broken when it arrived。
+R7108 | By using a shipping label he already has~用他手上已有的寄件標籤 | 3 | Within thirty days at the store~三十天內到門市 | the prepaid label included in your package 換成 a shipping label he already has。三十天是退貨期限，但沒有說要到門市。
+R7115 | She meets the age requirement.~她符合年齡條件。 | 2 | She takes blood pressure medication.~她在吃降血壓藥。 | 四十歲以上可免費檢查，她四十五歲，所以符合年齡條件。她確實吃降血壓藥，但那不是符合資格的原因。
+R7116 | Lab work and a talk with a physician~抽血檢驗和與醫師面談 | 2 | A medication review~用藥檢查 | blood tests… a consultation with a doctor 換成 lab work and a talk with a physician。
+R7117 | Not eat for a period of time~一段時間不進食 | 1 | Take their blood pressure~量血壓 | fast for eight hours 換成 not eat for a period of time。量血壓是檢查的一部分，不是事前要做的事。
+R7118 | Whether the fasting rule affects it~空腹規定會不會影響吃藥 | 3 | Whether to measure her blood pressure~要不要量血壓 | 她問：要空腹的話，早上的藥還要吃嗎？換成 whether the fasting rule affects it。
+R7119 | Monday to Friday mornings in October~十月的平日早上 | 3 | Friday mornings only~只有週五早上 | weekday mornings in October 換成 Monday to Friday mornings。只有週五早上是 Ms. Miller 自己想約的時間。
+R7121 | Parking will be harder to find.~停車位會變少。 | 2 | Tom is worried about the station.~Tom 擔心車站。 | The new office has fewer parking spaces 換成 parking will be harder to find。Tom 擔心的是停車，不是車站。
+R7123 | It is very close by.~非常近。 | 2 | Five stops by train~搭火車五站 | only five minutes from the new office 換成 very close by。five 出現在原文，但說的是分鐘，不是站數。
+R7131 | Furniture for a new office~新辦公室的家具 | 2 | Forty computers for the branch~分公司用的四十台電腦 | forty desks and forty chairs 換成 furniture。forty 和 branch 出現在原文，但買的不是電腦。
+R7132 | Employees will need the furniture soon.~員工很快就需要家具。 | 3 | The price includes delivery.~價格含運費。 | our staff move into the new office in two weeks 換成 employees will need the furniture soon。含運費是報價內容，不是要求加快的原因。
+R7133 | Pay more for shipping~多付運費 | 2 | Accept a smaller discount~接受較少的折扣 | pay an additional delivery fee 換成 pay more for shipping。
+R7136 | Organize donated food~整理捐贈的食物 | 3 | Donate food on Saturdays~週六捐食物 | sort and pack food donations 換成 organize donated food。志工是整理捐贈品，不是自己捐。
+R7138 | Similar volunteer work for a school event~學校活動的類似志工經驗 | 3 | Packing food donations on Saturdays~週六包裝捐贈食物 | sorting donations at my school's charity drive 換成 similar volunteer work for a school event。週六包裝是這次招募的工作內容，不是她過去的經驗。
+R7139 | No later than three days before~至少提前三天 | 3 | Three days after signing up online~線上報名三天後 | at least three days in advance 換成 no later than three days before。
+R7140 | Change a privacy option on their phone~修改手機上的隱私選項 | 1 | Wait a while after opening the app~打開 app 後等一下 | grant the app permission… in Settings 換成 change a privacy option on their phone。原文 it took me a while 指使用者花了一點時間找設定，不是要等。
+R7149 | A celebration for a colleague~為同事慶祝 | 2 | A cake-tasting event~蛋糕試吃活動 | celebrating a coworker's birthday 換成 a celebration for a colleague。cake 出現在原文，是他們問能不能自帶蛋糕。
+R7152 | Read a document they were sent~閱讀寄給他們的文件 | 2 | Attend a market research session~參加市場調查會議 | review the attached research summary 換成 read a document they were sent。market research 是會議議程的一項，不是會前要做的事。
+R7157 | Take an earlier flight~改搭較早的班機 | 1 | Book seats through the app for a fee~用 app 付費訂位 | rebook on an earlier flight at no charge 換成 take an earlier flight。改搭是免費的，不是付費。
+R7162 | Less than an hour~不到一小時 | 3 | Forty-five minutes after arrival~抵達後四十五分鐘 | about forty-five minutes 換成 less than an hour。
+R7163 | Handled a store's online presence~經營商店的網路形象 | 2 | Supported promotional events~支援促銷活動 | managed accounts（社群帳號）換成 handled a store's online presence。支援促銷活動是新職缺的工作內容，不是他在 FreshMart 做的。
+R7171 | To stay in touch with family abroad~和國外的家人保持聯繫 | 3 | To learn about online safety~學習網路安全 | video-call her grandchildren overseas 換成 stay in touch with family abroad。網路安全是課程內容，不是她想上課的原因。
+R7174 | A dozen~十二人 | 3 | Twelve per week~每週十二人 | twelve participants 換成 a dozen。限制是每班十二人，不是每週。
+R7176 | A figure on the form is incorrect.~表單上有個數字錯了。 | 1 | The receipt shows $54.~收據顯示 54 美元。 | 收據 45 美元，表單填 54 美元，表示表單上的數字錯了。收據是 45 不是 54，是陷阱。
+R7179 | Within a month after the trip~出差後一個月內 | 3 | Within thirty days of booking~預訂後三十天內 | within thirty days of returning 換成 within a month after the trip。三十天是從回來那天算，不是從預訂算。
+R7183 | It is being updated.~正在整修。 | 3 | It will move on August fifteenth.~8 月 15 日搬家。 | close for renovations 換成 it is being updated。8 月 15 日是重新開放的日子，不是搬家。
+R7187 | She helps teenagers learn programming.~她幫助青少年學寫程式。 | 3 | She volunteers at a weekend library club.~她在週末的圖書館社團當志工。 | volunteer at a community coding club for teenagers 換成 helps teenagers learn programming。
+R7194 | They can be used on every route.~所有路線都能用。 | 1 | They are valid only until Monday.~只到週一有效。 | remain valid on all routes 換成 can be used on every route。
+R7197 | Diving is permitted in any part of the pool.~泳池任何地方都能跳水。 | - | - | 文中只允許在標示的深水區（marked deep end）跳水，所以「任何地方都能跳水」不是規定。其他三項都是規定。
+R7201 | A delay on the railway~鐵路誤點 | 2 | The door code changed at 7:50~7:50 改了門禁密碼 | Our train is delayed 換成 a delay on the railway。7:50 是原定抵達時間。
+R7202 | Prepare a cold meal in advance~事先準備冷食 | 3 | Keep the kitchen open until 9~廚房開到九點 | leave sandwiches in the fridge 換成 prepare a cold meal in advance。廚房原本就是九點關，不是特別為他延長。
+R7209 | Reserve well in advance~提早預約 | 3 | Book thirty days ahead~提前三十天預約 | booked at least two weeks ahead 換成 reserve well in advance。三十天是開放預約的時間，不是給週末的建議。
+R7210 | Too many orders at a storage facility~倉庫訂單積壓 | 3 | The carrier called a day early~貨運提早一天打電話 | warehouse backlog 換成 too many orders at a storage facility。
+R7212 | A delivery time will be agreed on by phone.~會用電話約好送貨時間。 | 2 | The carrier will deliver one day early.~貨運會提早一天送。 | The carrier will call one day before delivery to arrange a time 換成 a delivery time will be agreed on by phone。one day before 是打電話的時間，不是提早送貨。
+R7218 | For half a year~半年 | 3 | Until the course ends~到課程結束 | six months 換成 half a year。原文說課程結束「後」還有六個月。
+R7220 | Free servicing and a guarantee on the frame~免費保養和車架保固 | 3 | A two-year warranty on all parts~所有零件兩年保固 | first tune-up… two-year warranty on the frame 換成 free servicing and a guarantee on the frame。保固只限車架，不是所有零件。
+R7224 | Spaces in a lower-cost lot run out.~便宜停車場的位子會滿。 | 3 | The economy lot opens mid-morning.~經濟停車場上午十點左右才開。 | the economy lot often fills by mid-morning 換成 spaces in a lower-cost lot run out。mid-morning 是停車場客滿的時間，不是開門時間。
+R7233 | Sign up their device and save proof of purchase~登錄產品並保留購買證明 | 3 | Subscribe to filter deliveries~訂閱濾網配送 | register your product online and keep your receipt 換成 sign up their device and save proof of purchase。訂閱濾網是另外的服務。
+R7237 | Changes to rules about working from home~在家工作規定的變更 | 3 | Probation periods for new employees~新進員工的試用期 | Updated Remote Work Policy 換成 changes to rules about working from home。試用期只是規定中的一個細節。
+R7242 | Morning meals for a child~孩子的早餐 | 3 | Breakfast for the whole family~全家人的早餐 | including breakfast for your daughter 換成 morning meals for a child。只含女兒的早餐，不是全家。
+R7248 | A few minutes~幾分鐘 | 3 | Every Saturday morning~每週六上午 | about ten minutes 換成 a few minutes。每週六上午是舉辦時間，不是檢查要多久。
+R7249 | They are divided, with a guide for each part.~拆成兩組、各有導覽員。 | 3 | They must book on weekday mornings.~要預約平日上午。 | split into two smaller groups, each with its own guide 換成 divided, with a guide for each part。平日上午是所有學校團體的規定，不是超過三十人才有的。
+R7251 | Popular dates are booked early.~熱門日期很早就被訂走。 | 3 | Weekend workshops are popular.~週末工作坊很受歡迎。 | spring dates fill quickly 換成 popular dates are booked early。週末工作坊是另一個活動。
+N7002 | Staff can take an extra day off to help charities.~員工可以多一天假去幫慈善機構。 | 0 | Employees will choose one local charity.~員工將選一個在地慈善機構。 | 有薪志工日從一天變成兩天，換成 an extra day off to help charities。選慈善機構原本就是員工自己決定，不是一月的改變。
+N7006 | Parts that wear down through normal use~正常使用造成磨損的零件 | 2 | Damage to the frame from a defect~瑕疵造成的車架損壞 | worn brake pads 換成 parts that wear down through normal use。瑕疵造成的車架問題屬於終身保固，在保固範圍內。
+N7016 | Through money from the state~州政府的經費 | 1 | Through fees from the library parking lot~圖書館停車場的停車費 | a state grant 換成 money from the state。圖書館停車場是施工期間建議民眾停車的地方，和經費無關。
+N7020 | The subject of a short talk~一段簡短發表的主題 | 0 | A summary of a client project~客戶專案摘要 | your topic（十分鐘簡報的主題）換成 the subject of a short talk。簡報是要講客戶專案，但 9 月 15 日前要寄的只有主題。
+N7025 | Put their luggage downstairs~把行李放到樓下 | 2 | Check in for the lighthouse tour~報到參加燈塔行程 | leave your luggage in the lobby 換成 put their luggage downstairs。
+N7034 | Demand from the area is high.~那個地區需求很高。 | 0 | Weekend customers want later hours.~週末客人想要更晚的營業時間。 | strong demand there、many customers drive from Westford 換成 demand from the area is high。weekend 出現在原文，但沒有提到營業時間。
+N7042 | Drinking water at no cost~免費飲用水 | 1 | Information about the main supply valve~總水閥的資訊 | bottled water… free of charge 換成 drinking water at no cost。
+N7043 | Pipes contain some air.~管線裡有空氣。 | 1 | The supply valve was not replaced.~總水閥沒有換。 | caused by air in the pipes 換成 pipes contain some air。
+N7061 | Her company is expanding to another location.~她的公司要拓點。 | 3 | Her company is buying a copier.~公司要買影印機。 | opening a second office 換成 expanding to another location。她說之後「可能」會買影印機，現在是用租的。
+N7089 | A client's schedule changed.~客戶的時程改了。 | 0 | The banners were sent a week late.~布條晚一週寄出。 | our client moved their product launch up by a week 換成 a client's schedule changed。
+N7093 | The presenter had a family matter.~講者家裡有事。 | 1 | Workshop D was moved to another room.~Workshop D 換到別的教室。 | a family emergency 換成 a family matter。改到主廳的是 Workshop C，Workshop D 是取消。
+N7110 | To supply meals to local households~為在地家庭提供餐點 | 3 | To recruit volunteer drivers~招募志工司機 | provide holiday meals to local families 換成 supply meals to local households。招募司機是方法之一，不是活動目的。
+N7115 | It will go to a business park.~它會開到商業園區。 | 3 | It will stop at Elm Street.~它會停 Elm 街。 | extended to serve the new Lakeside Business Park 換成 it will go to a business park。Route 8 是「不再」停 Elm 街。
+M7009 | With public money and gifts~公共經費和捐贈 | 2 | With a $500,000 bank loan~50 萬美元的銀行貸款 | city funds and private donations 換成 public money and gifts。50 萬美元是基金會的捐款，不是貸款。
