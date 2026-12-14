@@ -1,0 +1,47 @@
+# 第十批：環境與能源、建築與維修、教育與訓練
+## 環境與能源
+environmental | ɪnˏvaɪrənˋmɛntl̩ | adj. | 環境的 | environment n. 環境 | environmental impact = 環境影響 ; environmental protection = 環境保護 ; environmental regulations = 環保法規 ; environmental group = 環保團體 | The project must pass an environmental review. | 這個專案必須通過環境審查。
+sustainable | səˋstenəbl̩ | adj. | 永續的 | sustainability n. 永續性 | sustainable energy = 永續能源 ; sustainable growth = 永續成長 ; sustainable materials = 永續材料 ; sustainable practices = 永續做法 | The company is committed to sustainable practices. | 公司致力於永續做法。
+renewable | rɪˋnjuəbl̩ | adj. | 可再生的；可續約的 | renew v. 更新 | renewable energy = 再生能源 ; renewable resources = 可再生資源 ; renewable contract = 可續約的合約 ; non-renewable = 不可再生的 | The factory runs entirely on renewable energy. | 這座工廠完全使用再生能源。
+emission | ɪˋmɪʃən | n. | 排放 | emit v. 排放 | carbon emissions = 碳排放 ; reduce emissions = 減少排放 ; emission standards = 排放標準 ; zero emissions = 零排放 | The new buses produce zero emissions. | 新公車零排放。
+conserve | kənˋsɝv | v. | 節約；保護 | conservation n. 保育；節約 | conserve energy = 節約能源 ; conserve water = 節約用水 ; wildlife conservation = 野生動物保育 ; conservation area = 保護區 | Please turn off the lights to conserve energy. | 請關燈以節約能源。
+consumption | kənˋsʌmpʃən | n. | 消耗；消費 | consume v. 消耗 ; consumer n. 消費者 | energy consumption = 能源消耗 ; reduce consumption = 減少消耗 ; fuel consumption = 油耗 ; for public consumption = 供大眾 | The new system cut energy consumption by 20%. | 新系統讓能源消耗減少 20%。
+solar | ˋsolɚ | adj. | 太陽的 |  | solar panels = 太陽能板 ; solar energy = 太陽能 ; solar power = 太陽能發電 ; solar-powered = 太陽能驅動的 | Solar panels were installed on the roof. | 屋頂裝了太陽能板。
+waste | west | n./v. | 廢棄物；浪費 | wasteful adj. 浪費的 | waste management = 廢棄物管理 ; reduce waste = 減少浪費 ; waste of time = 浪費時間 ; food waste = 廚餘 | The cafeteria has a program to reduce food waste. | 員工餐廳推行減少廚餘的計畫。
+eco-friendly | ˏikoˋfrɛndlɪ | adj. | 環保的 |  | eco-friendly products = 環保產品 ; eco-friendly packaging = 環保包裝 ; eco-friendly materials = 環保材料 ; more eco-friendly = 更環保 | We switched to eco-friendly cleaning products. | 我們改用環保清潔用品。
+carbon | ˋkɑrbən | n. | 碳 |  | carbon footprint = 碳足跡 ; carbon neutral = 碳中和 ; carbon emissions = 碳排放 ; low-carbon = 低碳的 | The company aims to become carbon neutral by 2030. | 公司目標在 2030 年前達到碳中和。
+resource | rɪˋsors | n. | 資源 | resourceful adj. 足智多謀的 | natural resources = 天然資源 ; human resources = 人資部 ; allocate resources = 分配資源 ; limited resources = 有限資源 | Please contact Human Resources for details. | 詳情請洽人資部。
+preserve | prɪˋzɝv | v. | 保存；維護 | preservation n. 保存 | preserve the environment = 保護環境 ; preserve historic buildings = 保存古蹟 ; well preserved = 保存良好 ; preservation efforts = 保存工作 | The town works hard to preserve its historic buildings. | 這個小鎮努力保存古建築。
+disposable | dɪˋspozəbl̩ | adj. | 拋棄式的 | dispose v. 丟棄 ; disposal n. 處理 | disposable cups = 免洗杯 ; disposable income = 可支配所得 ; disposable gloves = 拋棄式手套 ; dispose of = 處理掉 | The café no longer uses disposable cups. | 這家咖啡店不再使用免洗杯。
+landfill | ˋlændˏfɪl | n. | 垃圾掩埋場 |  | sent to landfill = 送進掩埋場 ; reduce landfill waste = 減少掩埋垃圾 ; landfill site = 掩埋場 ; divert from landfill = 避免進入掩埋場 | Most of our packaging is recycled instead of sent to landfill. | 我們大部分包裝都回收，而非送去掩埋。
+climate | ˋklaɪmɪt | n. | 氣候；風氣 |  | climate change = 氣候變遷 ; economic climate = 經濟環境 ; mild climate = 溫和的氣候 ; business climate = 商業環境 | The current economic climate is challenging. | 目前的經濟環境充滿挑戰。
+power | ˋpaʊɚ | n./v. | 電力；權力；為……提供動力 | powerful adj. 強大的 | power outage = 停電 ; power supply = 電力供應 ; powered by = 由……驅動 ; power plant = 發電廠 | The plant is powered by wind energy. | 這座工廠由風力供電。
+electricity | ɪˏlɛkˋtrɪsətɪ | n. | 電 | electric adj. 電的 | electricity bill = 電費帳單 ; save electricity = 省電 ; electricity supply = 電力供應 ; electric vehicle = 電動車 | The new lights will lower our electricity bill. | 新燈具會降低我們的電費。
+## 建築與維修
+construct | kənˋstrʌkt | v. | 建造 | construction n. 建造 ; constructive adj. 建設性的 | construct a building = 興建大樓 ; newly constructed = 新建的 ; constructive feedback = 建設性意見 ; be constructed of = 由……建成 | The bridge was constructed in 1950. | 這座橋建於 1950 年。
+scaffolding | ˋskæfl̩dɪŋ | n. | 鷹架 |  | put up scaffolding = 搭鷹架 ; scaffolding around = ……周圍的鷹架 ; remove scaffolding = 拆鷹架 ; on the scaffolding = 在鷹架上 | Workers are standing on the scaffolding. | 工人站在鷹架上。
+crew | kru | n. | 工作人員；全體船員 |  | construction crew = 施工隊 ; cleaning crew = 清潔人員 ; film crew = 拍攝團隊 ; cabin crew = 機組人員 | A cleaning crew comes every evening. | 清潔人員每晚都會來。
+tool | tul | n. | 工具 |  | power tool = 電動工具 ; tool kit = 工具組 ; marketing tool = 行銷工具 ; useful tool = 有用的工具 | The tool kit is kept in the supply room. | 工具組放在備品室。
+paint | pent | v./n. | 油漆；粉刷 | painter n. 油漆工 | wet paint = 油漆未乾 ; paint the walls = 粉刷牆壁 ; coat of paint = 一層漆 ; freshly painted = 剛漆好的 | Be careful—the walls are freshly painted. | 小心，牆壁剛漆好。
+repave | riˋpev | v. | 重新鋪路 | pave v. 鋪路 ; pavement n. 人行道 | repave a road = 重鋪道路 ; repaving work = 鋪路工程 ; paved road = 柏油路 ; pave the way for = 為……鋪路 | Main Street will be closed while it is repaved. | 主街重新鋪路期間將封閉。
+upkeep | ˋʌpˏkip | n. | 維護（費） | keep up v. 維持 | upkeep costs = 維護費 ; upkeep of = ……的維護 ; responsible for upkeep = 負責維護 ; keep up with = 跟上 | The tenant is responsible for the upkeep of the garden. | 房客負責花園的維護。
+rebuild | riˋbɪld | v. | 重建 |  | rebuild after = 在……後重建 ; rebuild a system = 重建系統 ; rebuild trust = 重建信任 ; completely rebuilt = 完全重建 | The museum was rebuilt after the fire. | 博物館在火災後重建。
+structural | ˋstrʌktʃərəl | adj. | 結構的 | structure n. 結構 | structural damage = 結構損壞 ; structural engineer = 結構工程師 ; organizational structure = 組織結構 ; structural changes = 結構性改變 | The building suffered no structural damage. | 大樓沒有結構損壞。
+handyman | ˋhændɪˏmæn | n. | 雜工；修繕工 |  | hire a handyman = 請修繕工 ; handyman services = 修繕服務 ; local handyman = 附近的師傅 ; handyman jobs = 修繕工作 | We called a handyman to fix the door. | 我們請修繕師傅來修門。
+## 教育與訓練
+curriculum | kəˋrɪkjələm | n. | 課程 | curricular adj. 課程的 | school curriculum = 學校課程 ; training curriculum = 培訓課程 ; develop a curriculum = 設計課程 ; core curriculum = 核心課程 | The training curriculum covers sales and customer service. | 培訓課程涵蓋業務與客服。
+lecture | ˋlɛktʃɚ | n./v. | 講座 | lecturer n. 講師 | give a lecture = 演講 ; attend a lecture = 聽講座 ; lecture on = 關於……的講座 ; lecture series = 系列講座 | The professor will give a lecture on digital marketing. | 教授將發表數位行銷講座。
+tutorial | tjuˋtorɪəl | n. | 教學；指南 | tutor n. 家教 | online tutorial = 線上教學 ; video tutorial = 教學影片 ; step-by-step tutorial = 逐步教學 ; tutorial session = 輔導課 | Watch the video tutorial to learn the basics. | 看教學影片學基本操作。
+course | kors | n. | 課程；過程 |  | training course = 培訓課程 ; online course = 線上課程 ; in the course of = 在……過程中 ; of course = 當然 | She is taking an online course in accounting. | 她在上會計線上課程。
+instructional | ɪnˋstrʌkʃənl̩ | adj. | 教學的 | instruct v. 指導 | instructional video = 教學影片 ; instructional materials = 教材 ; instructional design = 教學設計 ; instructional manual = 說明手冊 | An instructional video is included with the product. | 產品附有教學影片。
+assessment | əˋsɛsmənt | n. | 評估 | assess v. 評估 | risk assessment = 風險評估 ; skills assessment = 技能評估 ; performance assessment = 績效評估 ; online assessment = 線上測評 | All applicants must complete a skills assessment. | 所有應徵者都須完成技能評估。
+prerequisite | priˋrɛkwəzɪt | n. | 先決條件 | requisite adj. 必要的 | prerequisite for = ……的先決條件 ; course prerequisite = 先修課程 ; no prerequisites = 無先修要求 ; essential prerequisite = 必要條件 | Basic Excel skills are a prerequisite for the course. | 基本 Excel 能力是這門課的先決條件。
+graduate | ˋgrædʒʊˏet | v./n. | 畢業；畢業生 | graduation n. 畢業 | graduate from = 從……畢業 ; recent graduate = 應屆畢業生 ; graduate school = 研究所 ; graduate program = 研究所課程 | He graduated from business school last year. | 他去年從商學院畢業。
+alumni | əˋlʌmnaɪ | n. | 校友（複數） | alumnus n. 男校友 | alumni association = 校友會 ; alumni network = 校友網絡 ; alumni event = 校友活動 ; former alumni = 校友 | The alumni association holds an event every spring. | 校友會每年春天舉辦活動。
+academic | ˏækəˋdɛmɪk | adj./n. | 學術的；學者 | academy n. 學院 | academic background = 學歷背景 ; academic year = 學年 ; academic journal = 學術期刊 ; academic qualifications = 學歷 | Please describe your academic background. | 請說明你的學歷背景。
+vocational | voˋkeʃənl̩ | adj. | 職業的 | vocation n. 職業；使命 | vocational training = 職業訓練 ; vocational school = 職業學校 ; vocational skills = 職業技能 ; vocational course = 職訓課程 | The center offers vocational training for young adults. | 這個中心為年輕人提供職業訓練。
+literacy | ˋlɪtərəsɪ | n. | 讀寫能力；素養 | literate adj. 識字的 | computer literacy = 電腦能力 ; financial literacy = 理財素養 ; literacy program = 識字計畫 ; digital literacy = 數位素養 | Computer literacy is required for all positions. | 所有職位都需要電腦能力。
+mentorship | ˋmɛntɚˏʃɪp | n. | 指導關係 | mentor n. 導師 | mentorship program = 導師計畫 ; under the mentorship of = 在……指導下 ; mentorship opportunities = 指導機會 ; peer mentorship = 同儕指導 | New employees join a six-month mentorship program. | 新員工參加為期六個月的導師計畫。
+refresher | rɪˋfrɛʃɚ | n. | 進修課程 | refresh v. 更新 | refresher course = 進修課程 ; safety refresher = 安全複訓 ; annual refresher = 年度複訓 ; refresh one's skills = 更新技能 | All drivers must take an annual refresher course. | 所有駕駛每年都須參加複訓。
+learner | ˋlɝnɚ | n. | 學習者 | learn v. 學習 ; learning n. 學習 | adult learners = 成人學習者 ; fast learner = 學得快的人 ; e-learning = 線上學習 ; learning curve = 學習曲線 | She is a fast learner. | 她學得很快。
+module | ˋmɑdʒul | n. | 單元；模組 | modular adj. 模組化的 | training module = 培訓單元 ; online module = 線上單元 ; complete a module = 完成單元 ; modular design = 模組化設計 | Each training module takes about an hour. | 每個培訓單元約需一小時。
