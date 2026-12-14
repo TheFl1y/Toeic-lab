@@ -135,6 +135,18 @@ def build_grammar(questions):
     return out, qmap
 
 
+def context_sentence(stimulus, phrase):
+    """The sentence of the passage / transcript where the original wording appears."""
+    lines = [re.sub(r"^(Woman|Man|[A-Z][a-z]+\.? ?[A-Z]?[a-z]*|Option [A-C]\.)\s*:\s*", "", l) for l in stimulus.splitlines()]
+    sentences = [x.strip() for l in lines for x in re.split(r"(?<=[.!?])\s+", l) if x.strip()]
+    low = phrase.lower()
+    hit = next((x for x in sentences if low in x.lower()), None)
+    if hit:
+        return hit
+    words = set(re.findall(r"[a-z]+", low))
+    return max(sentences, key=lambda x: len(words & set(re.findall(r"[a-z]+", x.lower()))), default="")
+
+
 def build_paraphrases(questions):
     items = {}
     qmap = defaultdict(list)
@@ -152,7 +164,7 @@ def build_paraphrases(questions):
             it = items.setdefault(key, {"id": f"x:{key}", "a": a, "b": b, "examples": [], "qids": []})
             it["qids"].append(q["id"])
             if len(it["examples"]) < 2:
-                it["examples"].append({"en": q["stem"], "zh": q.get("translation") or "", "q": q["id"]})
+                it["examples"].append({"en": context_sentence(q.get("stimulus") or "", a), "zh": "", "q": q["id"]})
             qmap[q["id"]].append(it["id"])
     return list(items.values()), qmap
 

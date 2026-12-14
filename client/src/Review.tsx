@@ -81,6 +81,7 @@ export interface ReviewQuestion {
   answer: number;
   translation: string | null;
   keyPoint: string | null;
+  why: string | null;
 }
 export interface ReviewCardLike {
   cardKey: string;
@@ -356,9 +357,26 @@ export function buildItemQuiz(
     return o && { ...o, prompt: <span className="font-exam text-3xl font-bold">{d.phrase}</span>, speakText: d.phrase, sub: "這個片語是什麼意思？", fastMs: 8000 };
   }
   if (it.type === "para") {
+    // Re-ask the question the pair came from, with the passage sentence that holds the original wording.
     const d = it.data;
-    const o = withDistractors(d.b, k.paraphrases.map((x) => x.b));
-    return o && { ...o, prompt: <span className="font-exam text-3xl font-bold">{d.a}</span>, sub: "考試中最可能換成哪個說法？", fastMs: 8000 };
+    const ex = d.examples.find((e) => e.q && questions.get(e.q));
+    const q = ex?.q ? questions.get(ex.q) : undefined;
+    if (q && ex) {
+      return {
+        prompt: (
+          <div>
+            <p className="font-exam text-lg leading-relaxed">「<Marked text={ex.en} mark={d.a} />」</p>
+            <p className="font-exam mt-3 font-semibold">{q.stem}</p>
+          </div>
+        ),
+        sub: "原文劃線的說法，選項會怎麼換句話說？",
+        options: q.options,
+        answer: q.answer,
+        questionId: q.id,
+        fastMs: 20000,
+      };
+    }
+    return null;
   }
   // Grammar: a bank question on this rule, preferring ones not answered yet.
   const qs = it.data.qids.map((id) => questions.get(id)).filter((q): q is ReviewQuestion => !!q && q.options.length >= 3);
@@ -373,6 +391,43 @@ export function buildItemQuiz(
     questionId: q.id,
     fastMs: 30000,
   };
+}
+
+/** The sentence with the original wording marked. */
+function Marked({ text, mark }: { text: string; mark: string }) {
+  const low = text.toLowerCase();
+  let i = low.indexOf(mark.toLowerCase());
+  let end = i + mark.length;
+  if (mark && i < 0) {
+    // "last without being plugged in" inside "last a full workday without being plugged in":
+    // mark from the first word to the end of the last word.
+    const words = mark.toLowerCase().split(/\s+/).filter(Boolean);
+    const first = low.search(new RegExp(`\\b${words[0]!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`));
+    const lastWord = words[words.length - 1]!;
+    let last = -1;
+    if (first >= 0) {
+      const re = new RegExp(`\\b${lastWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g");
+      re.lastIndex = first;
+      for (let m = re.exec(low); m; m = re.exec(low)) {
+        if (m.index >= first) {
+          last = m.index;
+          if (words.length === 1 || m.index > first) break;
+        }
+      }
+    }
+    if (first >= 0 && last >= 0 && last - first < 80) {
+      i = first;
+      end = last + lastWord.length;
+    }
+  }
+  if (!mark || i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="rounded bg-[var(--amber-bg)] px-0.5 font-semibold text-inherit">{text.slice(i, end)}</mark>
+      {text.slice(end)}
+    </>
+  );
 }
 
 /* ---------------- item card ---------------- */
@@ -398,7 +453,7 @@ function ExampleList({ examples }: { examples: Example[] }) {
   );
 }
 
-export function ItemCard({ item }: { item: Item }) {
+export function ItemCard({ item, questions }: { item: Item; questions?: Map<string, ReviewQuestion> }) {
   const { accent, phonetic } = pronunciationPrefs();
   const box = "rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5";
   if (item.type === "word") {
@@ -449,12 +504,36 @@ export function ItemCard({ item }: { item: Item }) {
     const d = item.data;
     return (
       <div className={box}>
-        <p className="text-xs font-bold text-[var(--dim)]">原文說法 ↔ 選項說法</p>
+        <p className="text-xs font-bold text-[var(--dim)]">換句話說</p>
         <h2 className="font-exam mt-2 text-2xl font-bold">
-          {d.a} <span className="text-[var(--dim)]">↔</span> {d.b}
+          {d.a} <span className="text-[var(--dim)]">→</span> {d.b}
         </h2>
-        <p className="mt-3 text-sm text-[var(--dim)]">聽力和閱讀的正確答案常把原文換成意思相同的說法；照抄原文字詞的選項反而常是陷阱。</p>
-        <ExampleList examples={d.examples.map((e) => ({ en: e.en, zh: e.zh }))} />
+        <p className="mt-2 text-sm text-[var(--dim)]">文章或對話裡的說法，在正確選項中會換成意思相同的另一種說法；照抄原文字詞的選項反而常是陷阱。</p>
+        {d.examples.map((e, i) => {
+          const q = e.q ? questions?.get(e.q) : undefined;
+          return (
+            <section key={i} className="mt-4 space-y-2 rounded-2xl bg-[var(--surface-alt)] p-3.5 text-sm">
+              <p>
+                <span className="text-[var(--dim)]">原文　</span>
+                <span className="font-exam text-base"><Marked text={e.en} mark={d.a} /></span>
+              </p>
+              {q && (
+                <>
+                  <p>
+                    <span className="text-[var(--dim)]">題目　</span>
+                    <span className="font-exam text-base">{q.stem}</span>
+                  </p>
+                  <p>
+                    <span className="text-[var(--dim)]">答案　</span>
+                    <span className="font-exam text-base font-semibold text-[var(--green)]">{q.options[q.answer]}</span>
+                    {q.glosses[q.answer] && <span className="text-[var(--dim)]">（{q.glosses[q.answer]}）</span>}
+                  </p>
+                  {q.why && <p className="text-[var(--text)]">{q.why}</p>}
+                </>
+              )}
+            </section>
+          );
+        })}
       </div>
     );
   }
@@ -549,7 +628,7 @@ export function ReviewApp({
     return (
       <div className="mx-auto w-full max-w-3xl px-4 pb-10">
         <Header title={it ? TYPE_LABEL[it.type] : "知識點"} onBack={() => setView({ name: "library" })} />
-        {it && <ItemCard item={it} />}
+        {it && <ItemCard item={it} questions={qById} />}
         {it && (
           <button
             type="button"
@@ -678,7 +757,7 @@ function Session({
   if (item && !quiz && picked === null) {
     return (
       <SessionFrame pos={pos} total={queue.length} onExit={() => { flush(); onDone(); }}>
-        <ItemCard item={item} />
+        <ItemCard item={item} questions={questions} />
         <button type="button" onClick={() => { record(item.id, grade(stateOf(item.id), true, false, Date.now())); next(); }} className="mt-4 w-full rounded-full bg-[var(--accent)] py-3 font-bold text-[var(--on-accent)]">
           下一個
         </button>
@@ -755,11 +834,11 @@ function Session({
           <p className={`mb-3 font-bold ${picked === quiz.answer ? "text-[var(--green)]" : "text-[var(--red)]"}`}>
             {picked === quiz.answer ? "答對了" : "答錯了，看一下重點"}
           </p>
-          {quiz.questionId && (() => {
+          {quiz.questionId && item.type === "grammar" && (() => {
             const q = questions.get(quiz.questionId);
             return q?.translation ? <p className="mb-3 text-sm text-[var(--dim)]">{q.translation}</p> : null;
           })()}
-          <ItemCard item={item} />
+          <ItemCard item={item} questions={questions} />
           <div className="mt-4 grid grid-cols-[auto_1fr] gap-2">
             <button type="button" onClick={dismiss} className="rounded-full border border-[var(--border)] px-4 py-3 text-sm font-semibold">
               我已經會了
