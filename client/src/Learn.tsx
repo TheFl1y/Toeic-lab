@@ -37,7 +37,7 @@ export interface VocabLesson {
   parts: number;
   words: string[];
 }
-interface VocabData {
+export interface VocabData {
   version: number;
   lessons: VocabLesson[];
   words: VocabWord[];
@@ -66,8 +66,8 @@ function tiersFor(target: number | null): VocabWord["tier"][] {
 
 /* ---------------- pronunciation ---------------- */
 
-type Accent = "us" | "uk";
-type Phonetic = "kk" | "ipa";
+export type Accent = "us" | "uk";
+export type Phonetic = "kk" | "ipa";
 
 function loadPref<T extends string>(key: string, fallback: T, allowed: readonly T[]): T {
   try {
@@ -77,6 +77,14 @@ function loadPref<T extends string>(key: string, fallback: T, allowed: readonly 
     return fallback;
   }
 }
+/** Pronunciation settings chosen in the learning area. */
+export function pronunciationPrefs(): { accent: Accent; phonetic: Phonetic } {
+  return {
+    accent: loadPref("toeic-lab-accent", "us", ["us", "uk"] as const),
+    phonetic: loadPref("toeic-lab-phonetic", "kk", ["kk", "ipa"] as const),
+  };
+}
+
 function savePref(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
@@ -139,15 +147,9 @@ function learnState(word: string, prev: WordState | undefined, now: number, miss
   };
 }
 
-function reviewState(s: WordState, remembered: boolean, now: number): WordState {
-  if (!remembered) return { ...s, box: 1, dueAt: now + DAY, reps: s.reps + 1, lapses: s.lapses + 1 };
-  const box = Math.min(INTERVALS.length - 1, s.box + 1);
-  return { ...s, box, dueAt: now + INTERVALS[box]! * DAY, reps: s.reps + 1 };
-}
-
 /* ---------------- shared bits ---------------- */
 
-function shuffle<T>(arr: T[]): T[] {
+export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -156,7 +158,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function SpeakButton({ text, accent, label, small }: { text: string; accent: Accent; label?: string; small?: boolean }) {
+export function SpeakButton({ text, accent, label, small }: { text: string; accent: Accent; label?: string; small?: boolean }) {
   if (!canSpeak()) return null;
   return (
     <button
@@ -176,7 +178,7 @@ function SpeakButton({ text, accent, label, small }: { text: string; accent: Acc
   );
 }
 
-function Header({ title, onBack, right }: { title: string; onBack: () => void; right?: ReactNode }) {
+export function Header({ title, onBack, right }: { title: string; onBack: () => void; right?: ReactNode }) {
   return (
     <div className="flex items-center gap-2 pt-5 pb-3">
       <button
@@ -221,7 +223,7 @@ export function ModeTabs({ mode, onChange }: { mode: "practice" | "learn"; onCha
 
 /* ---------------- word card ---------------- */
 
-function WordCard({ word, accent, phonetic }: { word: VocabWord; accent: Accent; phonetic: Phonetic }) {
+export function WordCard({ word, accent, phonetic }: { word: VocabWord; accent: Accent; phonetic: Phonetic }) {
   const pron = phonetic === "kk" ? `[${word.kk}]` : `/${kkToIpa(word.kk)}/`;
   return (
     <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -457,7 +459,6 @@ function QuizRun({
 type View =
   | { name: "home" }
   | { name: "lesson"; lessonId: string }
-  | { name: "review" }
   | { name: "word"; word: string }
   | { name: "search" };
 
@@ -465,10 +466,12 @@ export function LearnApp({
   targetScore,
   examDate,
   onPractice,
+  onReview,
 }: {
   targetScore: number | null;
   examDate: string | null;
   onPractice: () => void;
+  onReview: () => void;
 }) {
   const queryClient = useQueryClient();
   const [view, setView] = useState<View>({ name: "home" });
@@ -570,18 +573,6 @@ export function LearnApp({
       />
     );
   }
-  if (view.name === "review") {
-    return (
-      <ReviewScreen
-        due={dueWords(states, byWord)}
-        states={states}
-        accent={accent}
-        phonetic={phonetic}
-        onBack={home}
-        onSave={(updates) => persist(updates)}
-      />
-    );
-  }
   if (view.name === "word") {
     const w = byWord.get(view.word);
     return (
@@ -608,7 +599,7 @@ export function LearnApp({
       onPhonetic={setPhonetic}
       onPractice={onPractice}
       onLesson={(id) => setView({ name: "lesson", lessonId: id })}
-      onReview={() => setView({ name: "review" })}
+      onReview={onReview}
       onSearch={() => setView({ name: "search" })}
     />
   );
@@ -935,127 +926,6 @@ function LessonScreen({
           >
             開始小測驗
           </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function ReviewScreen({
-  due,
-  states,
-  accent,
-  phonetic,
-  onBack,
-  onSave,
-}: {
-  due: VocabWord[];
-  states: Map<string, WordState>;
-  accent: Accent;
-  phonetic: Phonetic;
-  onBack: () => void;
-  onSave: (updates: WordState[]) => void;
-}) {
-  // Fix the list when the screen opens so answering doesn't reshuffle it.
-  const [list] = useState(() => due.slice(0, 50));
-  const [i, setI] = useState(0);
-  const [shown, setShown] = useState(false);
-  const [forgot, setForgot] = useState(0);
-  const pending = useRef<WordState[]>([]);
-  const word = list[i];
-  useEffect(() => {
-    if (word) speak(word.w, accent);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i]);
-  useEffect(
-    () => () => {
-      if (pending.current.length > 0) onSave(pending.current);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
-  const flush = () => {
-    if (pending.current.length > 0) {
-      onSave(pending.current);
-      pending.current = [];
-    }
-  };
-  const grade = (remembered: boolean) => {
-    if (!word) return;
-    const s = states.get(word.w);
-    if (s) pending.current.push(reviewState(s, remembered, Date.now()));
-    if (!remembered) setForgot((f) => f + 1);
-    if (pending.current.length >= 20) flush();
-    setShown(false);
-    setI(i + 1);
-  };
-
-  if (!word) {
-    return (
-      <div className="mx-auto w-full max-w-3xl px-4 pb-10">
-        <Header
-          title="複習"
-          onBack={() => {
-            flush();
-            onBack();
-          }}
-        />
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
-          <p className="text-lg font-bold">{list.length === 0 ? "現在沒有要複習的字" : `複習完 ${list.length} 個字`}</p>
-          {list.length > 0 && <p className="mt-2 text-[var(--dim)]">{forgot > 0 ? `${forgot} 個字明天會再出現。` : "全部記得，下次間隔會拉長。"}</p>}
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            flush();
-            onBack();
-          }}
-          className="mt-4 w-full rounded-full bg-[var(--accent)] py-3 font-bold text-[var(--on-accent)]"
-        >
-          回學習首頁
-        </button>
-      </div>
-    );
-  }
-  return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-10">
-      <Header
-        title="複習"
-        onBack={() => {
-          flush();
-          onBack();
-        }}
-        right={<span className="text-sm text-[var(--dim)]">{i + 1} / {list.length}</span>}
-      />
-      {shown ? (
-        <WordCard word={word} accent={accent} phonetic={phonetic} />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setShown(true)}
-          className="flex min-h-[240px] w-full flex-col items-center justify-center rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6"
-        >
-          <span className="text-3xl font-bold">{word.w}</span>
-          <span className="mt-2 text-sm text-[var(--dim)]">想想看意思，再點一下看答案</span>
-        </button>
-      )}
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        {shown ? (
-          <>
-            <button type="button" onClick={() => grade(false)} className="rounded-full border border-[var(--red)] py-3 font-bold text-[var(--red)]">
-              忘了
-            </button>
-            <button type="button" onClick={() => grade(true)} className="rounded-full bg-[var(--accent)] py-3 font-bold text-[var(--on-accent)]">
-              記得
-            </button>
-          </>
-        ) : (
-          <>
-            <SpeakButton text={word.w} accent={accent} label="再聽一次" />
-            <button type="button" onClick={() => setShown(true)} className="rounded-full bg-[var(--accent)] py-3 font-bold text-[var(--on-accent)]">
-              看答案
-            </button>
-          </>
         )}
       </div>
     </div>

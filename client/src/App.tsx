@@ -43,6 +43,7 @@ import {
 } from "recharts";
 import { ApiError, api, savePassword, type ApiResponse } from "./api";
 import { LearnApp, ModeTabs } from "./Learn";
+import { ReviewApp, useReviewDeck } from "./Review";
 import {
   CATEGORY_LABELS,
   LISTENING_QUESTIONS,
@@ -110,7 +111,6 @@ import {
 
 type Progress = ApiResponse<typeof api, "getProgress">;
 type Stat = Progress["stats"][number];
-type Card = Progress["cards"][number];
 type Settings = Progress["settings"];
 type Mode = "practice" | "exam";
 type PoolKind = "smart" | Category | "wrong" | "fav";
@@ -251,7 +251,6 @@ function GradeBadge({ grade }: { grade: Grade }) {
 
 /* ---------- 複習卡內容 ---------- */
 
-
 function filledStem(q: Question): string {
   return q.stem.replace("______", q.options[q.answer] ?? "");
 }
@@ -293,9 +292,6 @@ function part2Question(q: Question): string | null {
   return first.replace(/^[^:]{1,40}:\s*/, "");
 }
 
-const stripPhrase = (kp: string, phrase: string | null) =>
-  (phrase ? kp.replace(phrase, "") : kp).replace(/[：:，,；;\s]+$/u, "").trim();
-
 /**
  * The review card for a question, or null when a card would not be worth
  * reviewing on its own (a Part 1 photo item, or a listening / reading item
@@ -336,280 +332,6 @@ function buildMainCard(q: Question): CardPayload | null {
   if (q.part === 1 || !phrase) return null;
   return { ...base, kind: "phrase", front: phrase, back: `${answerText}${gloss ? `（${gloss}）` : ""}`, example: q.translation };
 }
-
-/* ---------- 複習卡畫面（依題目即時產生，舊卡也會用新格式） ---------- */
-
-function Highlight({ text, word }: { text: string; word: string }) {
-  if (!word) return <>{text}</>;
-  const i = text.toLowerCase().indexOf(word.toLowerCase());
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <b className="rounded bg-[var(--amber-bg)] px-0.5">{text.slice(i, i + word.length)}</b>
-      {text.slice(i + word.length)}
-    </>
-  );
-}
-
-function CardSection({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="mt-4 first:mt-0">
-      <p className="text-xs font-semibold tracking-wide text-[var(--dim)]">{label}</p>
-      <div className="mt-1 text-[15px] leading-relaxed">{children}</div>
-    </div>
-  );
-}
-
-function FamilyDetails({ fam }: { fam: WordFamily | null }) {
-  if (!fam) return null;
-  return (
-    <details className="mt-4 rounded-xl border border-[var(--border)] px-4 py-2.5 text-[15px]">
-      <summary className="cursor-pointer font-semibold">單字家族：{fam.base}</summary>
-      <p className="font-exam mt-2 whitespace-pre-line leading-relaxed">{familyText(fam)}</p>
-    </details>
-  );
-}
-
-function OtherOptions({ q, label }: { q: Question; label: string }) {
-  const rows = q.options.map((o, i) => ({ o, g: q.glosses[i] ?? "", i })).filter((r) => r.i !== q.answer);
-  return (
-    <CardSection label={label}>
-      <ul className="space-y-0.5">
-        {rows.map((r) => (
-          <li key={r.i}>
-            <span className="font-exam">{r.o}</span>
-            {r.g && <span className="text-[var(--dim)]">　{r.g}</span>}
-          </li>
-        ))}
-      </ul>
-    </CardSection>
-  );
-}
-
-type CardGroup = "vocab" | "phrase" | "grammar" | "lr";
-const CARD_GROUP_LABELS: Record<CardGroup, string> = { vocab: "單字", phrase: "片語", grammar: "文法", lr: "聽力・閱讀" };
-
-interface CardView {
-  group: CardGroup;
-  tag: string;
-  title: string;
-  prompt: string;
-  front: ReactNode;
-  back: ReactNode;
-}
-
-function cardView(card: Card): CardView {
-  const q = card.cardKey.startsWith("q:") ? QUESTION_BY_ID.get(card.questionId) : undefined;
-  if (card.cardKey.startsWith("look:") || !q) {
-    // Looked-up words and cards whose question is gone: stored text.
-    const word = card.front;
-    return {
-      group: "vocab",
-      tag: KIND_LABELS[card.kind],
-      title: word,
-      prompt: "想想這個字的意思",
-      front: (
-        <>
-          <p className="font-exam text-4xl font-bold">{word}</p>
-          {card.example && (
-            <p className="font-exam mt-4 text-[17px] leading-relaxed">
-              <Highlight text={card.example} word={word} />
-            </p>
-          )}
-        </>
-      ),
-      back: (
-        <>
-          <CardSection label="意思">{card.back.split("\n\n")[0]}</CardSection>
-          <FamilyDetails fam={familyForWord(word)} />
-        </>
-      ),
-    };
-  }
-  const answer = q.options[q.answer] ?? "";
-  const gloss = q.glosses[q.answer] ?? "";
-  const sentence = filledStem(q);
-  if (q.category === "vocab") {
-    const pos = posOf(answer);
-    return {
-      group: "vocab",
-      tag: "單字",
-      title: answer,
-      prompt: "想想這個字的意思和詞性",
-      front: (
-        <>
-          <p className="font-exam text-4xl font-bold">{answer}</p>
-          <p className="font-exam mt-4 text-[17px] leading-relaxed">
-            <Highlight text={sentence} word={answer} />
-          </p>
-        </>
-      ),
-      back: (
-        <>
-          <CardSection label="意思">
-            <span className="text-lg font-semibold">{pos && <span className="mr-1.5 text-[var(--dim)]">{pos}</span>}{gloss}</span>
-          </CardSection>
-          <CardSection label="例句">
-            <span className="font-exam"><Highlight text={sentence} word={answer} /></span>
-            <span className="block text-[var(--dim)]">{q.translation}</span>
-          </CardSection>
-          {q.keyPoint && <CardSection label="用法">{q.keyPoint}</CardSection>}
-          <OtherOptions q={q} label="其他選項" />
-          <FamilyDetails fam={familyForQuestion(q)} />
-        </>
-      ),
-    };
-  }
-  if (q.category === "phrase") {
-    return {
-      group: "phrase",
-      tag: "片語",
-      title: q.keyPoint || answer,
-      prompt: "空格要填什麼？想出完整片語和意思",
-      front: <p className="font-exam text-2xl font-bold leading-relaxed">{q.stem}</p>,
-      back: (
-        <>
-          <CardSection label="答案">
-            <span className="font-exam text-lg font-semibold">{q.keyPoint || answer}</span>
-            {gloss && !(q.keyPoint ?? "").includes(gloss) && <span className="block">{gloss}</span>}
-          </CardSection>
-          <CardSection label="例句">
-            <span className="font-exam"><Highlight text={sentence} word={answer} /></span>
-            <span className="block text-[var(--dim)]">{q.translation}</span>
-          </CardSection>
-          <OtherOptions q={q} label="其他選項" />
-          <FamilyDetails fam={familyForQuestion(q)} />
-        </>
-      ),
-    };
-  }
-  if (q.category === "grammar") {
-    return {
-      group: "grammar",
-      tag: `文法・${q.topic}`,
-      title: `${q.topic}｜${q.stem}`,
-      prompt: "選出答案，並說出規則",
-      front: (
-        <>
-          <p className="font-exam text-xl font-bold leading-relaxed">{q.stem}</p>
-          <ul className="font-exam mt-4 space-y-1 text-[17px]">
-            {q.options.map((o, i) => (
-              <li key={i}>({LETTERS[i]}) {o}</li>
-            ))}
-          </ul>
-        </>
-      ),
-      back: (
-        <>
-          <CardSection label="答案">
-            <span className="font-exam text-lg font-semibold">({LETTERS[q.answer]}) {answer}</span>
-            {gloss && <span className="ml-1.5 text-[var(--dim)]">{gloss}</span>}
-          </CardSection>
-          <CardSection label="規則">{q.keyPoint}</CardSection>
-          <CardSection label="例句">
-            <span className="font-exam">{sentence}</span>
-            <span className="block text-[var(--dim)]">{q.translation}</span>
-          </CardSection>
-          <details className="mt-4 text-[15px]">
-            <summary className="cursor-pointer text-[var(--dim)]">完整解析</summary>
-            <p className="mt-1 leading-relaxed">{q.why}</p>
-          </details>
-        </>
-      ),
-    };
-  }
-  if (q.part === 2 && part2Question(q)) {
-    const ask = part2Question(q) ?? "";
-    return {
-      group: "lr",
-      tag: "聽力 Part 2 問答",
-      title: ask,
-      prompt: "最自然的回應是什麼？",
-      front: <p className="font-exam text-2xl font-bold leading-relaxed">{ask}</p>,
-      back: (
-        <>
-          <CardSection label="最佳回應">
-            <span className="font-exam text-lg font-semibold">{answer}</span>
-            {gloss && <span className="block">{gloss}</span>}
-          </CardSection>
-          <CardSection label="為什麼">{q.why}</CardSection>
-        </>
-      ),
-    };
-  }
-  const phrase = phraseFromKeyPoint(q.keyPoint);
-  const section = q.category === "listening" ? "聽力" : "閱讀";
-  if (phrase) {
-    return {
-      group: "lr",
-      tag: `${section} Part ${q.part ?? ""} 換句話說`,
-      title: phrase,
-      prompt: "題目選項會怎麼換句話說？",
-      front: (
-        <>
-          <p className="text-sm text-[var(--dim)]">原文說：</p>
-          <p className="font-exam mt-1 text-2xl font-bold leading-relaxed">{phrase}</p>
-        </>
-      ),
-      back: (
-        <>
-          <CardSection label="選項寫成">
-            <span className="font-exam text-lg font-semibold">{answer}</span>
-            {gloss && <span className="block">{gloss}</span>}
-          </CardSection>
-          <CardSection label="題目">
-            <span className="font-exam">{q.stem}</span>
-          </CardSection>
-          {stripPhrase(q.keyPoint, phrase) && <CardSection label="解題提示">{stripPhrase(q.keyPoint, phrase)}</CardSection>}
-        </>
-      ),
-    };
-  }
-  // Older cards from listening / reading items without a phrase.
-  return {
-    group: "lr",
-    tag: `${section} Part ${q.part ?? ""}`,
-    title: q.stem,
-    prompt: "想想答案的關鍵",
-    front: <p className="font-exam text-xl font-bold leading-relaxed">{q.stem}</p>,
-    back: (
-      <>
-        <CardSection label="答案">
-          <span className="font-exam text-lg font-semibold">{answer}</span>
-          {gloss && <span className="block">{gloss}</span>}
-        </CardSection>
-        <CardSection label="為什麼">{q.why}</CardSection>
-      </>
-    ),
-  };
-}
-
-function isDue(card: Card): boolean {
-// Brand-new cards are due immediately, regardless of clock skew
-// between the server that stamped dueAt and this device.
-return card.reps === 0 || new Date(card.dueAt).getTime() <= Date.now();
-}
-
-function dueLabel(card: Card): string {
-const due = new Date(card.dueAt);
-const now = new Date();
-if (isDue(card)) return "現在到期";
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const days = Math.round(
-(startOfDay(due).getTime() - startOfDay(now).getTime()) / 86400000,
-);
-if (days <= 0) return "今天到期";
-if (days === 1) return "明天到期";
-return `${due.toLocaleDateString("zh-TW", { month: "numeric", day: "numeric"})} 到期`;
-}
-
-function intervalHint(days: number): string {
-if (days < 1) return "10 分鐘後";
-if (days < 2) return "約 1 天後";
-return `約 ${Math.round(days)} 天後`;
-}
-
 
 /* ---------- 資料庫媒體（音檔／照片） ---------- */
 
@@ -1140,8 +862,6 @@ function Explanation({
   );
 }
 
-
-
 /* ---------- 單字家族（原型／變形／相關字） ---------- */
 
 function WordFamilyBox({ question }: { question: Question }) {
@@ -1232,7 +952,6 @@ return (
 );
 }
 
-
 /* ---------- 題目列（題庫瀏覽／錯題本共用） ---------- */
 
 /* ---------- 題目列（題庫瀏覽／錯題本共用） ---------- */
@@ -1305,7 +1024,6 @@ className={stat?.favorite? "fill-[var(--amber)] text-[var(--amber)]": ""}
 );
 }
 
-
 /* ---------- 首頁 ---------- */
 
 function TrendIcon({ trend }: { trend: Estimate["trend"] }) {
@@ -1353,7 +1071,8 @@ function HomeScreen({
   const events = progress?.events ?? [];
   const stats = progress?.stats ?? [];
   const cards = progress?.cards ?? [];
-  const dueCards = cards.filter(isDue).length;
+  const reviewDeck = useReviewDeck(cards);
+  const dueCards = reviewDeck.due.length;
   const wrongCount = stats.filter((s) => s.inWrongBook).length;
   const favCount = stats.filter((s) => s.favorite).length;
   const plan = dailyPlan(engine, events, {
@@ -1532,8 +1251,8 @@ function HomeScreen({
           >
             <Layers size={20} className="shrink-0" />
             <span className="flex-1">
-              <span className="block font-semibold">先複習 {dueCards} 張到期的卡片</span>
-              <span className="block text-xs opacity-80">約 {Math.max(1, Math.round(dueCards / 6))} 分鐘</span>
+              <span className="block font-semibold">先複習 {dueCards} 個到期的知識點</span>
+              <span className="block text-xs opacity-80">約 {Math.max(1, Math.round(Math.min(dueCards, 30) * 0.4))} 分鐘</span>
             </span>
             <ChevronRight size={18} />
           </button>
@@ -1580,8 +1299,8 @@ function HomeScreen({
           onClick={onCards}
           className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
         >
-          <span className="font-semibold">複習卡</span>
-          <span className="text-sm text-[var(--dim)]">{dueCards > 0 ? `${dueCards} 張到期` : `${cards.length} 張`}</span>
+          <span className="font-semibold">複習</span>
+          <span className="text-sm text-[var(--dim)]">{dueCards > 0 ? `${dueCards} 個到期` : `${reviewDeck.items.size} 個知識點`}</span>
         </button>
       </div>
 
@@ -1803,7 +1522,6 @@ function CustomScreen({
   );
 }
 
-
 /* ---------- 作答畫面（題組一起顯示、答案一起送出） ---------- */
 
 interface QuizBlock {
@@ -1826,7 +1544,6 @@ function blocksOf(questions: Question[]): QuizBlock[] {
   });
   return blocks;
 }
-
 
 /** Idle threshold per part: past this long without any input (or audio
  *  playing), the clock stops counting toward the answer time. */
@@ -3022,7 +2739,6 @@ function BrowseScreen({
 
 /* ---------- 錯題本／收藏 ---------- */
 
-
 /* ---------- 錯題本／收藏／有問題的題目 ---------- */
 
 function ReviewScreen({
@@ -3159,371 +2875,7 @@ function ReviewScreen({
   );
 }
 
-
 /* ---------- 複習卡（間隔複習） ---------- */
-
-function CardsScreen({
-  cards,
-  onGrade,
-  onDelete,
-  onBack,
-}: {
-  cards: Card[];
-  onGrade: (card: Card, grade: 0 | 1 | 2) => void;
-  onDelete: (card: Card) => void;
-  onBack: () => void;
-}) {
-  const dueCards = cards.filter(isDue);
-  const [queue, setQueue] = useState<number[]>(() => dueCards.map((c) => c.id));
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-  const [graded, setGraded] = useState({ forgot: 0, fuzzy: 0, remembered: 0 });
-  const [kindFilter, setKindFilter] = useState<"all" | CardGroup>("all");
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
-
-  const currentId = queue[index];
-  const current =
-    currentId === undefined ? undefined : cards.find((c) => c.id === currentId);
-  const finished = queue.length > 0 && index >= queue.length;
-
-  useEffect(() => {
-    if (currentId !== undefined && !current) {
-      setIndex((i) => i + 1);
-      setFlipped(false);
-    }
-  }, [currentId, current]);
-
-  const grade = (g: 0 | 1 | 2) => {
-    if (!current) return;
-    onGrade(current, g);
-    setGraded((prev) => ({
-      forgot: prev.forgot + (g === 0 ? 1 : 0),
-      fuzzy: prev.fuzzy + (g === 1 ? 1 : 0),
-      remembered: prev.remembered + (g === 2 ? 1 : 0),
-    }));
-    setFlipped(false);
-    setIndex((i) => i + 1);
-  };
-
-  const restart = (ids: number[]) => {
-    setQueue(shuffle(ids));
-    setIndex(0);
-    setFlipped(false);
-    setGraded({ forgot: 0, fuzzy: 0, remembered: 0 });
-  };
-
-  const nextDue = cards
-    .filter((c) => new Date(c.dueAt).getTime() > Date.now())
-    .sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
-  const listed = cards.filter(
-    (c) => kindFilter === "all" || cardView(c).group === kindFilter,
-  );
-  const kindCounts = (Object.keys(CARD_GROUP_LABELS) as CardGroup[])
-    .map((k) => ({
-      kind: k,
-      n: cards.filter((c) => cardView(c).group === k).length,
-    }))
-    .filter((k) => k.n > 0);
-
-  const goodInterval = current
-    ? current.reps === 0
-      ? 1
-      : current.reps === 1
-        ? 3
-        : Math.max(3, current.intervalDays * current.ease)
-    : 1;
-  const fuzzyInterval = current
-    ? Math.max(1, current.intervalDays * 1.2)
-    : 1;
-
-  return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-10">
-      <div className="flex items-center gap-2 pt-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm"
-        >
-          <ChevronLeft size={15} /> 首頁
-        </button>
-        <h1 className="inline-flex items-center gap-2 text-lg font-bold">
-          <Layers size={19} /> 複習卡
-        </h1>
-        <span className="ml-auto text-sm text-[var(--dim)]">
-          共 {cards.length} 張・到期 {dueCards.length} 張
-        </span>
-      </div>
-      <p className="mt-2 text-sm text-[var(--dim)]">
-        記得的卡間隔會拉長（1 天 → 3 天 → 越熟越久），忘記的卡 10 分鐘後再出現。
-        答錯、猜的和不熟的題目會自動做成卡片。
-      </p>
-
-      {cards.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-10 text-center">
-          <Layers size={32} className="mx-auto text-[var(--dim)]" />
-          <p className="mt-3 font-semibold">還沒有複習卡</p>
-          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--dim)]">
-            答錯、猜的或不熟的題目會自動做成卡片；詳解裡也能手動加入，閱讀文章中點單字也能存成單字卡。
-          </p>
-          <button
-            type="button"
-            onClick={onBack}
-            className="mt-4 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--on-accent)]"
-          >
-            回首頁開始練習
-          </button>
-        </div>
-      ) : (
-        <>
-          {current ? (
-            <section aria-label="複習進行中" className="mt-5">
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-semibold">
-                  第 {index + 1} / {queue.length} 張
-                </span>
-                <div
-                  className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-alt)]"
-                  role="progressbar"
-                  aria-valuenow={index}
-                  aria-valuemin={0}
-                  aria-valuemax={queue.length}
-                  aria-label="複習進度"
-                >
-                  <div
-                    className="h-full rounded-full bg-[var(--green)] transition-all"
-                    style={{ width: `${(index / queue.length) * 100}%` }}
-                  />
-                </div>
-                <span className="text-sm text-[var(--dim)]">
-                  記得 {graded.remembered}・模糊 {graded.fuzzy}・忘記 {graded.forgot}
-                </span>
-              </div>
-
-              {(() => {
-                const view = cardView(current);
-                return (
-                  <div
-                    className={`mt-4 rounded-3xl border-2 bg-[var(--surface)] px-5 py-6 ${
-                      flipped ? "border-[var(--green)]" : "border-[var(--border)]"
-                    }`}
-                  >
-                    <p className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-xs font-bold text-[var(--on-accent)]">
-                        {view.tag}
-                      </span>
-                      <span className="text-xs text-[var(--dim)]">
-                        {current.reps > 0 ? `已複習 ${current.reps} 次` : "新卡片"}
-                        {current.lapses > 0 && `・忘記過 ${current.lapses} 次`}
-                      </span>
-                    </p>
-                    {!flipped ? (
-                      <button
-                        type="button"
-                        onClick={() => setFlipped(true)}
-                        aria-label={`複習卡正面：${view.title}。${view.prompt}。點一下看答案`}
-                        className="mt-4 block w-full text-left"
-                      >
-                        {view.front}
-                        <span className="mt-6 block text-sm text-[var(--dim)]">{view.prompt}，再點一下看答案</span>
-                      </button>
-                    ) : (
-                      <div className="mt-4">
-                        <div className="border-b border-[var(--border)] pb-4 opacity-80">{view.front}</div>
-                        <div className="mt-4">{view.back}</div>
-                        <button
-                          type="button"
-                          onClick={() => setFlipped(false)}
-                          className="mt-5 text-sm text-[var(--dim)] underline"
-                        >
-                          翻回正面
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
-
-              {flipped && (
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => grade(0)}
-                    className="rounded-xl bg-[var(--red)] px-2 py-3.5 font-bold text-white"
-                  >
-                    忘記了
-                    <span className="block text-xs font-normal opacity-85">
-                      {intervalHint(0)}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => grade(1)}
-                    className="rounded-xl bg-[var(--amber-bg)] px-2 py-3.5 font-bold text-[var(--amber)]"
-                  >
-                    有點模糊
-                    <span className="block text-xs font-normal opacity-85">
-                      {intervalHint(fuzzyInterval)}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => grade(2)}
-                    className="rounded-xl bg-[var(--green)] px-2 py-3.5 font-bold text-white"
-                  >
-                    記得
-                    <span className="block text-xs font-normal opacity-85">
-                      {intervalHint(goodInterval)}
-                    </span>
-                  </button>
-                </div>
-              )}
-            </section>
-          ) : (
-            <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-5 py-8 text-center">
-              {finished ? (
-                <>
-                  <Check size={32} className="mx-auto text-[var(--green)]" />
-                  <p className="mt-3 text-lg font-bold">這輪複習完成！</p>
-                  <p className="mt-1 text-sm text-[var(--dim)]">
-                    記得 {graded.remembered} 張・模糊 {graded.fuzzy} 張・忘記{" "}
-                    {graded.forgot} 張
-                    {nextDue && `・下一張卡 ${dueLabel(nextDue)}`}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <Layers size={32} className="mx-auto text-[var(--dim)]" />
-                  <p className="mt-3 text-lg font-bold">目前沒有到期的卡片</p>
-                  <p className="mt-1 text-sm text-[var(--dim)]">
-                    {nextDue
-                      ? `下一張卡${dueLabel(nextDue)}，到時再回來複習效果最好。`
-                      : "所有卡片都複習完了。"}
-                  </p>
-                </>
-              )}
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => restart(cards.map((c) => c.id))}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 font-bold text-[var(--on-accent)]"
-                >
-                  <RotateCcw size={16} /> 複習全部 {cards.length} 張
-                </button>
-                <button
-                  type="button"
-                  onClick={onBack}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 font-bold"
-                >
-                  <Home size={16} /> 回首頁
-                </button>
-              </div>
-            </section>
-          )}
-
-          {/* 卡片清單 */}
-          <div className="mt-7 flex flex-wrap items-center gap-2">
-            <h2 className="font-bold">全部卡片</h2>
-            <div className="ml-auto flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                aria-pressed={kindFilter === "all"}
-                onClick={() => setKindFilter("all")}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold ${
-                  kindFilter === "all"
-                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                    : "border border-[var(--border)] bg-[var(--surface)]"
-                }`}
-              >
-                全部 {cards.length}
-              </button>
-              {kindCounts.map(({ kind, n }) => (
-                <button
-                  key={kind}
-                  type="button"
-                  aria-pressed={kindFilter === kind}
-                  onClick={() => setKindFilter(kind)}
-                  className={`rounded-full px-3 py-1.5 text-sm font-semibold ${
-                    kindFilter === kind
-                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                      : "border border-[var(--border)] bg-[var(--surface)]"
-                  }`}
-                >
-                  {CARD_GROUP_LABELS[kind]} {n}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-3 space-y-2">
-            {listed.map((card) => (
-              <div
-                key={card.id}
-                className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="font-exam block truncate font-semibold">
-                    {cardView(card).title}
-                  </span>
-                  <span className="block truncate text-xs text-[var(--dim)]">
-                    {cardView(card).tag}・複習 {card.reps} 次
-                  </span>
-                </span>
-                <span
-                  className={`shrink-0 text-xs font-semibold ${
-                    isDue(card)
-                      ? "text-[var(--red)]"
-                      : "text-[var(--dim)]"
-                  }`}
-                >
-                  {dueLabel(card)}
-                </span>
-                {confirmDeleteId === card.id ? (
-                  <>
-                    <button
-                      type="button"
-                      aria-label={`確定刪除卡片 ${card.front}`}
-                      className="shrink-0 rounded-full bg-[var(--red)] px-2.5 py-1 text-xs font-bold text-white"
-                      onClick={() => {
-                        onDelete(card);
-                        setConfirmDeleteId(null);
-                      }}
-                    >
-                      確定刪除
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="取消刪除"
-                      className="shrink-0 rounded-full border border-[var(--border)] px-2.5 py-1 text-xs"
-                      onClick={() => setConfirmDeleteId(null)}
-                    >
-                      取消
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    aria-label={`刪除卡片 ${card.front}`}
-                    className="shrink-0 rounded-full border border-[var(--border)] p-2 text-[var(--dim)]"
-                    onClick={() => setConfirmDeleteId(card.id)}
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                )}
-              </div>
-            ))}
-            {listed.length === 0 && (
-              <p className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-6 text-center text-sm text-[var(--dim)]">
-                這個分類還沒有卡片。
-              </p>
-            )}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-
-/* ---------- 詳細數據 ---------- */
 
 function StatCard({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -3993,6 +3345,7 @@ export function App() {
     () => new Map((progress.data?.stats ?? []).map((s) => [s.questionId, s])),
     [progress.data],
   );
+  const seenIds = useMemo(() => new Set(events.map((e) => e.questionId)), [events]);
   const estimate = useMemo(
     () => computeEstimate(stats, events, progress.data?.sessions ?? []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -4071,11 +3424,6 @@ export function App() {
       });
       setNotice("加入複習卡失敗，請再試一次。");
     },
-    onSettled: invalidate,
-  });
-  const gradeCard = useMutation({
-    mutationFn: (args: { id: number; grade: 0 | 1 | 2 }) => api.gradeCard(args),
-    onError: () => setNotice("複習進度儲存失敗，請再試一次。"),
     onSettled: invalidate,
   });
   const deleteCard = useMutation({
@@ -4332,7 +3680,8 @@ export function App() {
       .filter((_, i) => graded[i]?.grade !== "stable")
       .map(buildMainCard)
       .filter((c): c is CardPayload => c !== null)
-      .filter((c, i, arr) => !cardKeys.has(c.cardKey) && arr.findIndex((x) => x.cardKey === c.cardKey) === i)
+      // Existing cards are sent again so the server records when they were last missed.
+      .filter((c, i, arr) => arr.findIndex((x) => x.cardKey === c.cardKey) === i)
       .slice(0, 60);
     if (cards.length > 0) addCards.mutate(cards);
 
@@ -4510,6 +3859,7 @@ export function App() {
             saveMode("practice");
             goHome();
           }}
+          onReview={() => setScreen({ name: "cards" })}
         />
       ) : screen.name === "goal" ? (
         <GoalScreen
@@ -4569,10 +3919,10 @@ export function App() {
       ) : screen.name === "browse" ? (
         <BrowseScreen statsById={statsById} cardKeys={cardKeys} onAddCards={handleAddCards} onToggleFavorite={toggleFavorite} onBack={goHome} />
       ) : screen.name === "cards" ? (
-        <CardsScreen
+        <ReviewApp
           cards={progress.data?.cards ?? []}
-          onGrade={(card, grade) => gradeCard.mutate({ id: card.id, grade })}
-          onDelete={(card) => deleteCard.mutate(card.id)}
+          questions={QUESTIONS}
+          seenIds={seenIds}
           onBack={goHome}
         />
       ) : (
@@ -4590,7 +3940,6 @@ export function App() {
     </div>
   );
 }
-
 
 /* ---------- 照片：原網址載入失敗時的說明 ---------- */
 
@@ -4719,7 +4068,6 @@ function TtsPlayer({
     </div>
   );
 }
-
 
 /* ---------- 密碼（部署時設定 APP_PASSWORD 才會出現） ---------- */
 

@@ -273,6 +273,7 @@ export const actions = {
         lastGrade: numOrNull(c.last_grade),
         lastReviewedAt: c.last_reviewed_at === null || c.last_reviewed_at === undefined ? null : iso(c.last_reviewed_at),
         createdAt: iso(c.created_at),
+        updatedAt: iso(c.updated_at ?? c.created_at),
       })),
       settings: {
         targetScore: n("targetScore"),
@@ -422,11 +423,18 @@ export const actions = {
     const results = await ctx.db.batch(
       args.cards.map((c) => ({
         sql: `INSERT INTO review_cards (card_key, question_id, kind, front, back, example, ease, interval_days, reps, lapses, due_at, created_at, updated_at)
-              VALUES (?, ?, ?, ?, ?, ?, 2.5, 0, 0, 0, ?, ?, ?) ON CONFLICT(card_key) DO NOTHING`,
+              VALUES (?, ?, ?, ?, ?, ?, 2.5, 0, 0, 0, ?, ?, ?) ON CONFLICT(card_key) DO UPDATE SET updated_at = excluded.updated_at
+              RETURNING created_at`,
         args: [c.cardKey, c.questionId, c.kind, c.front, c.back, c.example, now, now, now],
       })),
     );
-    return { ok: true, added: results.reduce((a, r) => a + r.rowsAffected, 0) };
+    // Existing cards only get a new updated_at (when they were last missed); count new ones.
+    const added = new Set<number>();
+    results.forEach((r, i) => {
+      if (r.rows.some((row) => num(row.created_at) === now)) added.add(i);
+    });
+    const firstOfKey = new Set(args.cards.map((c) => args.cards.findIndex((x) => x.cardKey === c.cardKey)));
+    return { ok: true, added: [...added].filter((i) => firstOfKey.has(i)).length };
   }),
 
   gradeCard: action(
@@ -477,7 +485,7 @@ export const actions = {
 
   getVocab: action(z.object({}), async (ctx) => {
     const [words, lessons] = await ctx.db.batch([
-      { sql: "SELECT word, box, due_at, reps, lapses, learned_at FROM vocab_progress" },
+      { sql: "SELECT word, box, due_at, reps, lapses, learned_at, updated_at FROM vocab_progress" },
       { sql: "SELECT id, completed_at, best_score, attempts FROM vocab_lessons" },
     ]);
     return {
@@ -488,6 +496,7 @@ export const actions = {
         reps: num(r.reps),
         lapses: num(r.lapses),
         learnedAt: numOrNull(r.learned_at),
+        updatedAt: num(r.updated_at),
       })),
       lessons: (lessons?.rows ?? []).map((r) => ({
         id: str(r.id),
@@ -531,12 +540,66 @@ export const actions = {
     },
   ),
 
+  /* ---------------- 複習（知識點） ---------------- */
+
+  getKnowledge: action(z.object({}), async (ctx) => {
+    const r = await ctx.db.execute(
+      "SELECT item_id, box, due_at, reps, lapses, streak, status, added_at, updated_at FROM knowledge_progress",
+    );
+    return {
+      items: r.rows.map((x) => ({
+        id: str(x.item_id),
+        box: num(x.box),
+        dueAt: num(x.due_at),
+        reps: num(x.reps),
+        lapses: num(x.lapses),
+        streak: num(x.streak),
+        status: (oneOf(x.status, ["active", "graduated", "dismissed"] as const) ?? "active") as
+          | "active"
+          | "graduated"
+          | "dismissed",
+        addedAt: num(x.added_at),
+        updatedAt: num(x.updated_at),
+      })),
+    };
+  }),
+
+  saveKnowledge: action(
+    z.object({
+      items: z
+        .array(
+          z.object({
+            id: z.string().min(3).max(200),
+            box: z.number().int().min(0).max(10),
+            dueAt: z.number().int().nonnegative(),
+            reps: z.number().int().nonnegative(),
+            lapses: z.number().int().nonnegative(),
+            streak: z.number().int().nonnegative(),
+            status: z.enum(["active", "graduated", "dismissed"]),
+          }),
+        )
+        .min(1)
+        .max(80),
+    }),
+    async (ctx, args) => {
+      const now = Date.now();
+      await ctx.db.batch(
+        args.items.map((it) => ({
+          sql: "INSERT INTO knowledge_progress (item_id, box, due_at, reps, lapses, streak, status, added_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(item_id) DO UPDATE SET box = excluded.box, due_at = excluded.due_at, reps = excluded.reps, lapses = excluded.lapses, streak = excluded.streak, status = excluded.status, updated_at = excluded.updated_at",
+          args: [it.id, it.box, it.dueAt, it.reps, it.lapses, it.streak, it.status, now, now],
+        })),
+      );
+      return { ok: true };
+    },
+  ),
+
   resetProgress: action(z.object({}), async (ctx) => {
     await ctx.db.batch([
       { sql: "DELETE FROM question_stats" },
       { sql: "DELETE FROM sessions" },
       { sql: "DELETE FROM answer_events" },
       { sql: "DELETE FROM review_cards" },
+      { sql: "DELETE FROM knowledge_progress" },
       { sql: "DELETE FROM word_lookups" },
     ]);
     return { ok: true };
