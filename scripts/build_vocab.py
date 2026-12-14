@@ -26,12 +26,17 @@ TIERS = ("core", "advanced", "expert")
 LESSON_SIZE = 10
 
 
+def natural(f):
+    """core2.txt sorts before core10.txt, so lesson ids stay stable as files are added."""
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", f.name)]
+
+
 def main() -> None:
     errors: list[str] = []
     words: list[dict] = []
     seen: dict[str, str] = {}
     scenes: dict[tuple[str, str], list[str]] = {}
-    for f in sorted(SRC.glob("*.txt")):
+    for f in sorted(SRC.glob("*.txt"), key=natural):
         if f.stem.startswith("extra"):
             continue
         tier = next((t for t in TIERS if f.stem.startswith(t)), None)
@@ -80,7 +85,7 @@ def main() -> None:
             scenes.setdefault((tier, scene), []).append(w)
     # Supplements: "word | 補充變形 | 補充片語" lines add forms and phrases to existing words.
     by_key = {w["w"].lower(): w for w in words}
-    for f in sorted(SRC.glob("extra*.txt")):
+    for f in sorted(SRC.glob("extra*.txt"), key=natural):
         for ln, line in enumerate(f.read_text().splitlines(), 1):
             if not line.strip() or line.startswith("#"):
                 continue
@@ -118,8 +123,15 @@ def main() -> None:
     for (tier, scene), ws in scenes.items():
         n = max(1, math.ceil(len(ws) / LESSON_SIZE))
         size = math.ceil(len(ws) / n)
-        for i in range(n):
-            chunk = ws[i * size:(i + 1) * size]
+        chunks = [ws[i * size:(i + 1) * size] for i in range(n)]
+        if len(chunks) > 1 and len(chunks[-1]) < 6:
+            # A tiny last lesson makes a thin quiz: spread the words evenly instead.
+            base, extra = divmod(len(ws), n)
+            chunks, at = [], 0
+            for i in range(n):
+                k = base + (1 if i < extra else 0)
+                chunks.append(ws[at:at + k]); at += k
+        for i, chunk in enumerate(chunks):
             if chunk:
                 lessons.append({"id": f"{tier}-{len(lessons) + 1:03d}", "tier": tier, "scene": scene,
                                 "part": i + 1, "parts": n, "words": chunk})
