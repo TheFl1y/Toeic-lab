@@ -18,6 +18,7 @@ import {
   SpeakButton,
   WordCard,
   canSpeak,
+  confusable,
   pronunciationPrefs,
   shuffle,
   speak,
@@ -314,28 +315,31 @@ export function buildItemQuiz(
   const k = deck.knowledge!;
   const v = deck.vocab!;
   if (it.type === "word") {
-    const zhPool = [...v.words.map((w) => w.zh), ...k.words.map((w) => w.zh)];
-    const wordPool = [...v.words.map((w) => w.w), ...k.words.map((w) => w.w)];
+    const self = { w: it.title, zh: it.zh, forms: it.vocab?.forms ?? [] };
+    // Never offer a form of the same word or a word with an overlapping meaning as a wrong option.
+    const others = [...v.words.map((w) => ({ w: w.w, zh: w.zh, forms: w.forms })), ...k.words.map((w) => ({ w: w.w, zh: w.zh, forms: [] }))].filter(
+      (w) => !confusable(self, w),
+    );
     const r = Math.random();
-    if (r < 0.45) {
-      const o = withDistractors(it.zh, zhPool);
-      return o && { ...o, prompt: <span className="font-exam text-3xl font-bold">{it.title}</span>, speakText: it.title, sub: "選出正確的中文意思", fastMs: 8000 };
-    }
+    const forms = it.vocab ? it.vocab.forms.filter((f) => !/過去|分詞/.test(f.pos) && !f.w.includes(" ")).map((f) => f.w) : [];
     const ex = it.examples.find((e) => blankRe(it.title).test(e.en));
-    if (ex && r < 0.8) {
-      const forms = it.vocab ? it.vocab.forms.filter((f) => !/過去|分詞/.test(f.pos)).map((f) => f.w) : [];
-      const pool = forms.length >= 2 ? [...forms, ...wordPool] : wordPool;
-      const o = withDistractors(it.title, pool.slice(0, forms.length >= 2 ? forms.length + 40 : pool.length));
-      return (
-        o && {
+    if (ex && forms.length >= 2 && r < 0.35) {
+      // Word-form question: the options are the word's own family, and the sentence decides.
+      const o = withDistractors(it.title, forms);
+      if (o) {
+        return {
           ...o,
           prompt: <span className="font-exam text-xl leading-relaxed">{ex.en.replace(blankRe(it.title), "______")}</span>,
-          sub: "填入正確的字",
+          sub: "填入正確的詞性",
           fastMs: 15000,
-        }
-      );
+        };
+      }
     }
-    const o = withDistractors(it.title, wordPool);
+    if (r < 0.7) {
+      const o = withDistractors(it.zh, others.map((w) => w.zh));
+      return o && { ...o, prompt: <span className="font-exam text-3xl font-bold">{it.title}</span>, speakText: it.title, sub: "選出正確的中文意思", fastMs: 8000 };
+    }
+    const o = withDistractors(it.title, others.map((w) => w.w));
     return o && { ...o, prompt: <span className="text-2xl font-bold">{it.zh}</span>, sub: "選出對應的英文", fastMs: 8000 };
   }
   if (it.type === "phrase") {

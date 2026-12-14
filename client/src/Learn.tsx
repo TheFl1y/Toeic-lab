@@ -284,6 +284,49 @@ export function WordCard({ word, accent, phonetic }: { word: VocabWord; accent: 
   );
 }
 
+
+/* ---------------- confusable words ---------------- */
+
+interface WordLike {
+  w: string;
+  zh: string;
+  forms?: { w: string }[];
+}
+
+function senses(zh: string): string[] {
+  return zh
+    .replace(/[（(][^）)]*[）)]/g, "")
+    .split(/[；;、，,／/]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
+/**
+ * True when b cannot be used as a wrong option for a: it belongs to the same
+ * word family (decide / decision), shares a long stem (satisfied / satisfaction),
+ * or has a meaning that overlaps (both 「決定」).
+ */
+export function confusable(a: WordLike, b: WordLike): boolean {
+  const aw = a.w.toLowerCase();
+  const bw = b.w.toLowerCase();
+  if (aw === bw) return true;
+  const famA = new Set([aw, ...(a.forms ?? []).map((f) => f.w.toLowerCase())]);
+  const famB = new Set([bw, ...(b.forms ?? []).map((f) => f.w.toLowerCase())]);
+  for (const x of famA) if (famB.has(x)) return true;
+  let common = 0;
+  while (common < Math.min(aw.length, bw.length) && aw[common] === bw[common]) common++;
+  if (common >= 5 && common >= Math.min(aw.length, bw.length) * 0.6) return true;
+  const sa = senses(a.zh);
+  const sb = senses(b.zh);
+  for (const x of sa) {
+    for (const y of sb) {
+      if (x === y || (x.length >= 2 && y.includes(x)) || (y.length >= 2 && x.includes(y))) return true;
+      for (let i = 0; i + 2 <= x.length; i++) if (/[\u3400-\u9fff]{2}/.test(x.slice(i, i + 2)) && y.includes(x.slice(i, i + 2))) return true;
+    }
+  }
+  return false;
+}
+
 /* ---------------- quiz ---------------- */
 
 interface QuizItem {
@@ -303,10 +346,18 @@ function escapeRe(s: string): string {
 
 /** 5–8 questions built only from this lesson's words. */
 export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[] {
-  const pool = lessonWords.length >= 4 ? lessonWords : [...lessonWords, ...all.filter((w) => !lessonWords.includes(w))].slice(0, 8);
+  const pool = lessonWords;
+  // Wrong options: words from this lesson first, then other words, never a form or near-synonym of the answer.
   const pick = (exclude: VocabWord, n: number, field: (w: VocabWord) => string) => {
-    const values = pool.filter((w) => w !== exclude).map(field);
-    return shuffle([...new Set(values)].filter((v) => v !== field(exclude))).slice(0, n);
+    const ok = (w: VocabWord) => w !== exclude && !confusable(exclude, w);
+    const ordered = [...shuffle(lessonWords.filter(ok)), ...shuffle(all.filter((w) => !lessonWords.includes(w) && ok(w)))];
+    const out: string[] = [];
+    for (const w of ordered) {
+      const v = field(w);
+      if (v !== field(exclude) && !out.includes(v)) out.push(v);
+      if (out.length >= n) break;
+    }
+    return out;
   };
   const make = (word: VocabWord, kind: QuizItem["kind"]): QuizItem | null => {
     if (kind === "meaning") {
@@ -325,10 +376,10 @@ export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[
       const family = [word.w, ...word.forms.filter((f) => !/過去|分詞/.test(f.pos)).map((f) => f.w)].filter((w) => !w.includes(" "));
       const hit = family.find((f) => new RegExp(`\\b${escapeRe(f)}\\b`, "i").test(word.ex));
       if (!hit || family.length < 2) return null;
-      const base = [hit, ...new Set(family.filter((f) => f.toLowerCase() !== hit.toLowerCase()))].slice(0, 4);
-      const fill = shuffle(pool.map((w) => w.w).filter((x) => !x.includes(" ") && !base.some((b) => b.toLowerCase() === x.toLowerCase())));
-      const opts = shuffle([...base, ...fill].slice(0, 4));
-      if (opts.length < 4) return null;
+      // Options come only from the word's own family, so the sentence alone decides
+      // (another word from the lesson could also fit the sentence).
+      const opts = shuffle([hit, ...new Set(family.filter((f) => f.toLowerCase() !== hit.toLowerCase()))].slice(0, 4));
+      if (opts.length < 3) return null;
       const sentence = word.ex.replace(new RegExp(`\\b${escapeRe(hit)}\\b`, "i"), "______");
       const form = [word, ...word.forms].find((f) => ("w" in f ? f.w : "") === hit);
       return { word: word.w, kind, prompt: sentence, sub: "填入正確的字（注意詞性）", options: opts, answer: opts.indexOf(hit), explain: `${hit}${form ? `（${form.pos} ${form.zh}）` : ""}。${word.exZh}` };
