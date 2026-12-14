@@ -32,6 +32,8 @@ def main() -> None:
     seen: dict[str, str] = {}
     scenes: dict[tuple[str, str], list[str]] = {}
     for f in sorted(SRC.glob("*.txt")):
+        if f.stem.startswith("extra"):
+            continue
         tier = next((t for t in TIERS if f.stem.startswith(t)), None)
         if not tier:
             errors.append(f"{f.name}: file name must start with core/advanced/expert")
@@ -76,6 +78,38 @@ def main() -> None:
             words.append({"w": w, "kk": kk, "pos": pos, "zh": zh, "forms": forms, "phr": phrases,
                           "ex": ex, "exZh": ex_zh, "scene": scene, "tier": tier})
             scenes.setdefault((tier, scene), []).append(w)
+    # Supplements: "word | 補充變形 | 補充片語" lines add forms and phrases to existing words.
+    by_key = {w["w"].lower(): w for w in words}
+    for f in sorted(SRC.glob("extra*.txt")):
+        for ln, line in enumerate(f.read_text().splitlines(), 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            where = f"{f.name}:{ln}"
+            parts = [p.strip() for p in re.split(r"\s*\|\s*", line)]
+            if len(parts) != 3:
+                errors.append(f"{where}: expected 3 fields, got {len(parts)}")
+                continue
+            word = by_key.get(parts[0].lower())
+            if not word:
+                errors.append(f"{where}: unknown word '{parts[0]}'")
+                continue
+            have_f = {x["w"].lower() for x in word["forms"]} | {word["w"].lower()}
+            for chunk in filter(None, (c.strip() for c in parts[1].split(" ; "))):
+                m = FORM_RE.match(chunk)
+                if not m:
+                    errors.append(f"{where}: cannot read form '{chunk}'")
+                elif m.group(1).strip().lower() not in have_f:
+                    word["forms"].append({"w": m.group(1).strip(), "pos": m.group(2), "zh": (m.group(3) or "").strip()})
+                    have_f.add(m.group(1).strip().lower())
+            have_p = {x["p"].lower() for x in word["phr"]}
+            for chunk in filter(None, (c.strip() for c in parts[2].split(" ; "))):
+                if " = " not in chunk:
+                    errors.append(f"{where}: phrase without ' = ': '{chunk}'")
+                    continue
+                pp, pz = chunk.split(" = ", 1)
+                if pp.strip().lower() not in have_p:
+                    word["phr"].append({"p": pp.strip(), "zh": pz.strip()})
+                    have_p.add(pp.strip().lower())
     if errors:
         print("\n".join(errors))
         sys.exit(f"{len(errors)} problems")

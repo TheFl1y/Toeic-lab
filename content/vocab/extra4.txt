@@ -1,0 +1,145 @@
+device | devise v. 設計出 | storage device = 儲存裝置 ; safety device = 安全裝置 ; device settings = 裝置設定
+software | | software developer = 軟體開發者 ; software program = 軟體程式 ; accounting software = 會計軟體
+update | updated adj. 最新的 | status update = 進度更新 ; update records = 更新紀錄 ; latest update = 最新消息
+configure | configuration n. 設定 | configure a network = 設定網路 ; default configuration = 預設設定
+access | accessible adj. 可進入的 ; accessibility n. 無障礙 | gain access to = 取得……的使用權 ; access code = 存取碼 ; restricted access = 限制進入
+password | | change a password = 更改密碼 ; forgot password = 忘記密碼 ; password-protected = 有密碼保護的
+log in | login n. 登入資訊 | login details = 登入資料 ; log in with = 用……登入 ; stay logged in = 保持登入
+online | | online booking = 線上訂位 ; go online = 上網 ; online banking = 網路銀行 ; available online = 線上可取得
+website | | website address = 網址 ; update a website = 更新網站 ; website design = 網站設計 ; post on the website = 公告於網站
+database | | database management = 資料庫管理 ; search a database = 查資料庫 ; update the database = 更新資料庫
+technical | technically adv. 技術上 | technical difficulties = 技術問題 ; technical skills = 技術能力
+technician | technique n. 技術 | lab technician = 實驗室技術員 ; send a technician = 派技術人員 ; certified technician = 認證技師
+malfunction | | system malfunction = 系統故障 ; report a malfunction = 回報故障 ; due to a malfunction = 因故障
+troubleshoot | troubleshooting n. 疑難排解 | troubleshoot a problem = 排除問題 ; troubleshooting tips = 疑難排解小技巧
+manual | manually adv. 手動地 | instruction manual = 使用說明書 ; refer to the manual = 參閱手冊 ; manual mode = 手動模式
+compatible | compatibility n. 相容性 | fully compatible = 完全相容 ; compatible devices = 相容裝置
+function | functional adj. 功能性的 | social function = 社交聚會 ; function as = 充當 ; search function = 搜尋功能
+upload | | upload photos = 上傳照片 ; upload speed = 上傳速度
+encrypt | encryption n. 加密 | encrypt files = 加密檔案 ; data encryption = 資料加密
+backup | back up v. 備份 | backup copy = 備份檔 ; backup generator = 備用發電機 ; regular backups = 定期備份
+secure | | secure payment = 安全付款 ; secure funding = 取得資金
+security | | security check = 安檢 ; security deposit = 押金 ; data security = 資料安全
+network | networking n. 人脈經營 | network with = 與……交流 ; professional network = 專業人脈 ; network connection = 網路連線
+wireless | | wireless network = 無線網路 ; wireless access = 無線上網
+download | downloadable adj. 可下載的 | free download = 免費下載 ; download speed = 下載速度 ; available for download = 可供下載
+attach | | please find attached = 附件請查收 ; attach importance to = 重視
+attachment | | e-mail attachment = 電子郵件附件 ; send as an attachment = 以附件寄出 ; attachment to = 對……的依戀
+forward | | forward to = 轉寄給 ; move forward = 推進 ; forwarding address = 轉寄地址
+digital | digitize v. 數位化 | digital copy = 電子檔 ; digital format = 數位格式
+electronic | electronics n. 電子產品 ; electronically adv. 以電子方式 | electronic copy = 電子檔 ; consumer electronics = 消費性電子產品
+innovation | | drive innovation = 推動創新 ; product innovation = 產品創新
+automate | | fully automated = 全自動的 ; automate a process = 將流程自動化
+automatically | automatic adj. 自動的 | automatically updated = 自動更新的 ; automatically generated = 自動產生的 ; shut off automatically = 自動關閉
+spreadsheet | | spreadsheet software = 試算表軟體 ; enter data into a spreadsheet = 輸入試算表 ; attached spreadsheet = 附上的試算表
+battery | | battery charger = 充電器 ; replace the battery = 更換電池 ; low battery = 電量低
+charge | rechargeable adj. 可充電的 | extra charge = 額外費用 ; take charge of = 負責 ; charge to an account = 記入帳戶
+screen | screening n. 篩選；放映 | screen size = 螢幕尺寸 ; screen calls = 過濾來電 ; on the screen = 在螢幕上
+printer | print v. 列印 | printer paper = 影印紙 ; printer jam = 印表機卡紙 ; color printer = 彩色印表機
+copier | copy v. 影印 | copier paper = 影印紙 ; repair the copier = 修理影印機 ; jammed copier = 卡紙的影印機
+monitor | monitoring n. 監控 | closely monitor = 密切注意 ; monitor performance = 監測表現 ; heart monitor = 心跳監測器
+virtual | virtually adv. 幾乎 | virtual assistant = 線上助理 ; virtual event = 線上活動
+interface | | interface with = 與……連接 ; simple interface = 簡單的介面 ; interface design = 介面設計
+prototype | prototypical adj. 典型的 | test a prototype = 測試原型 ; working prototype = 可運作的原型 ; develop a prototype = 開發原型
+specification | specify v. 詳細說明 ; specific adj. 特定的 | meet specifications = 符合規格 ; according to specifications = 依照規格
+user-friendly | user n. 使用者 | user-friendly interface = 好用的介面 ; user-friendly website = 易用的網站 ; more user-friendly = 更好用
+cutting-edge | | cutting-edge research = 尖端研究 ; at the cutting edge of = 處於……的最前端 ; cutting-edge design = 最先進的設計
+cater | caterer n. 外燴業者 | cater for = 迎合 ; cater a wedding = 承辦婚宴
+catering | | catering staff = 外燴人員 ; catering menu = 外燴菜單 ; provide catering = 提供外燴
+banquet | | banquet room = 宴會廳 ; host a banquet = 舉辦宴會 ; banquet menu = 宴會菜單
+reception | | wedding reception = 婚宴 ; reception area = 接待區 ; poor reception = 收訊不良
+receptionist | receive v. 接待 | front desk receptionist = 櫃台接待員 ; ask the receptionist = 詢問接待人員 ; check in with the receptionist = 向接待報到
+menu | | dinner menu = 晚餐菜單 ; menu item = 菜色 ; menu option = 選單選項
+dish | | signature dish = 招牌菜 ; dish of the day = 本日菜色
+cuisine | | traditional cuisine = 傳統料理 ; fine cuisine = 精緻料理 ; regional cuisine = 地方菜
+ingredient | | main ingredient = 主要成分 ; ingredient list = 成分表 ; secret ingredient = 祕密配方
+beverage | | alcoholic beverage = 酒精飲料 ; hot beverages = 熱飲 ; beverage menu = 飲料單
+vegetarian | | vegetarian dish = 素食菜色 ; vegetarian meal = 素食餐點 ; strict vegetarian = 嚴格素食者
+dietary | diet n. 飲食 | dietary requirements = 飲食需求 ; dietary preferences = 飲食偏好
+serve | | serve customers = 服務顧客 ; first come, first served = 先到先得
+diner | | regular diners = 常客 ; local diner = 當地小餐館
+chef | | executive chef = 行政主廚 ; pastry chef = 糕點師傅 ; award-winning chef = 得獎主廚
+appetizer | | appetizer menu = 前菜菜單 ; serve as an appetizer = 當作開胃菜
+dessert | | dessert buffet = 甜點吧 ; order dessert = 點甜點 ; for dessert = 甜點吃
+bill | | bill someone for = 向某人收費 ; utility bill = 水電帳單 ; itemized bill = 明細帳單
+tip | | tip the waiter = 給服務生小費 ; tips on = 關於……的建議 ; tip jar = 小費罐
+event | | event planner = 活動策劃 ; special event = 特別活動 ; event venue = 活動場地
+organize | | well organized = 組織良好的 ; organize files = 整理檔案
+host | | host country = 主辦國 ; play host to = 主辦 ; talk show host = 節目主持人
+celebrate | celebration n. 慶祝 | celebrate success = 慶祝成功 ; cause for celebration = 值得慶祝的事 ; in celebration of = 為慶祝
+anniversary | | wedding anniversary = 結婚週年 ; celebrate an anniversary = 慶祝週年 ; mark the anniversary = 紀念週年
+ceremony | ceremonial adj. 儀式的 | graduation ceremony = 畢業典禮 ; signing ceremony = 簽約儀式 ; hold a ceremony = 舉行典禮
+invitation | | formal invitation = 正式邀請 ; by invitation only = 僅限受邀者 ; decline an invitation = 婉拒邀請
+register | | register a complaint = 正式投訴 ; cash register = 收銀機
+registration | | online registration = 線上報名 ; early registration = 提早報名 ; registration deadline = 報名截止
+admission | | admission ticket = 入場券 ; gain admission = 獲准進入 ; admission is free = 免費入場
+ticket | | ticket price = 票價 ; ticket holder = 持票人 ; book tickets = 訂票
+audience | | live audience = 現場觀眾 ; audience members = 觀眾 ; reach an audience = 觸及受眾
+toast | | make a toast = 敬酒 ; raise a glass = 舉杯 ; toast the couple = 向新人敬酒
+exhibition | | exhibition hall = 展覽館 ; hold an exhibition = 舉辦展覽
+festival | | film festival = 影展 ; festival goers = 參加節慶的人
+volunteer | voluntary adj. 自願的 | volunteer to V = 自願做 ; volunteer program = 志工計畫
+donate | | donate blood = 捐血 ; donate money = 捐錢
+sponsor | sponsorship n. 贊助 | sponsor an event = 贊助活動 ; main sponsor = 主要贊助商
+fundraiser | fundraising n. 募款 | hold a fundraiser = 舉辦募款會 ; annual fundraiser = 年度募款活動 ; fundraising dinner = 募款餐會
+charity | charitable adj. 慈善的 | charity auction = 慈善拍賣 ; raise money for charity = 為慈善募款 ; local charity = 當地慈善機構
+award | | award ceremony = 頒獎典禮 ; receive an award = 獲獎 ; award for = ……獎
+recognize | recognition n. 表彰；認可 | in recognition of = 為表彰 ; widely recognized = 廣受認可的 ; recognize achievements = 表揚成就
+seating | | seating arrangement = 座位安排 ; seating area = 座位區 ; reserved seating = 對號座位
+dine | | dine in = 內用 ; dining area = 用餐區
+outdoor | outdoors adv. 在戶外 | outdoor activities = 戶外活動 ; outdoor event = 戶外活動 ; outdoor dining = 戶外用餐
+indoor | indoors adv. 在室內 | indoor activities = 室內活動 ; indoor venue = 室內場地 ; move indoors = 移到室內
+decoration | decorate v. 裝飾 | table decorations = 餐桌裝飾 ; decorate with = 用……裝飾 ; interior decoration = 室內裝潢
+refreshments | refresh v. 使恢復精神 | refreshments will be served = 將提供茶點 ; complimentary refreshments = 免費茶點 ; refreshment break = 茶點時間
+entertainment | entertain v. 招待；娛樂 | entertainment industry = 娛樂產業 ; entertain clients = 招待客戶 ; in-flight entertainment = 機上娛樂
+gathering | gather v. 聚集 | family gathering = 家族聚會 ; gather information = 收集資訊 ; informal gathering = 非正式聚會
+attendee | attend v. 出席 | event attendees = 活動出席者 ; attendee list = 出席者名單 ; registered attendees = 已報名的出席者
+office | | office supplies = 辦公用品 ; office building = 辦公大樓 ; take office = 就職
+branch | | branch manager = 分店經理 ; local branch = 當地分行 ; branch out = 拓展業務
+headquarters | | regional headquarters = 區域總部 ; be headquartered in = 總部設在 ; move headquarters = 遷移總部
+memo | memorandum n. 備忘錄 | internal memo = 內部備忘錄 ; memo to all staff = 致全體員工的備忘錄 ; according to the memo = 根據備忘錄
+notice | | notice board = 布告欄 ; take notice of = 注意到
+announce | announcer n. 播報員 | announce plans = 宣布計畫 ; officially announce = 正式宣布 ; announce that = 宣布……
+announcement | | public announcement = 公開宣布 ; official announcement = 正式公告 ; announcement of = ……的公告
+document | documentation n. 文件資料 | official document = 正式文件 ; document a process = 記錄流程
+file | | file away = 歸檔 ; file a claim = 提出索賠 ; file cabinet = 檔案櫃
+form | | registration form = 報名表 ; consent form = 同意書 ; in the form of = 以……的形式
+submit | submission n. 提交 | submit an application = 提出申請 ; submit by = 在……前提交
+review | | customer reviews = 顧客評論 ; review process = 審核流程
+revise | revision n. 修訂 | revise a schedule = 修改時程 ; revised estimate = 修正後的估計
+draft | | rough draft = 草稿 ; final draft = 定稿 ; draft agreement = 協議草案 ; draft a proposal = 草擬提案
+extend | | extend hours = 延長營業時間 ; extended warranty = 延長保固
+extension | extensive adj. 廣泛的 | extension number = 分機號碼 ; contract extension = 合約延長 ; request an extension = 申請延期
+appointment | appoint v. 任命 | cancel an appointment = 取消預約 ; schedule an appointment = 安排預約 ; appointment as = 被任命為
+available | | available upon request = 可應要求提供 ; no longer available = 不再供應
+urgent | urgency n. 緊急 | urgent request = 緊急請求 ; in urgent need of = 急需
+convenient | | convenient location = 便利的地點 ; convenient time = 方便的時間 ; convenient for = 對……方便
+temporary | temporarily adv. 暫時地 | temporary position = 臨時職位 ; temporary solution = 暫時的解決方案 ; temporarily closed = 暫停營業
+permanent | permanently adv. 永久地 | permanent staff = 正職員工 ; permanent address = 永久地址 ; permanently closed = 永久停業
+regular | regularly adv. 定期地 | regular hours = 正常營業時間 ; regular maintenance = 定期保養 ; regular price = 原價
+routine | routinely adv. 例行地 | routine maintenance = 例行保養 ; part of the routine = 例行的一部分 ; established routine = 固定程序
+efficiently | efficient adj. 有效率的 | run efficiently = 有效運作 ; use resources efficiently = 有效利用資源 ; more efficiently = 更有效率地
+complete | | complete a project = 完成專案 ; completely free = 完全免費
+require | | as required = 依要求 ; required documents = 必要文件 ; require approval = 需要核准
+requirement | | minimum requirement = 最低要求 ; job requirements = 職務條件 ; legal requirement = 法律規定
+provide | | provide support = 提供支援 ; provided that = 只要
+handle | | handle requests = 處理要求 ; handle inquiries = 處理詢問 ; handle pressure = 承受壓力
+arrange | arrangement n. 安排 | arrange a time = 約時間 ; make arrangements = 做安排 ; arrange in order = 依序排列
+contact | | contact person = 聯絡人 ; contact us = 聯絡我們 ; lose contact with = 和……失聯 ; contact details = 聯絡資料
+inform | information n. 資訊 ; informative adj. 有益的 | inform someone that = 告知某人 ; well informed = 消息靈通的
+notify | notification n. 通知 | notify in writing = 書面通知 ; notify immediately = 立即通知 ; receive notification = 收到通知
+respond | | respond promptly = 迅速回應 ; respond to an inquiry = 回覆詢問 ; respond quickly = 快速回應
+response | responsive adj. 回應迅速的 | response time = 回應時間 ; quick response = 迅速回應 ; positive response = 正面回應
+request | | special request = 特殊要求 ; at the request of = 應……的要求 ; make a request = 提出要求 ; request form = 申請表
+permission | permit v. 允許 | without permission = 未經許可 ; grant permission = 准許 ; parking permit = 停車證
+authorize | | authorize a payment = 核准付款 ; authorized dealer = 授權經銷商
+confidential | confidentiality n. 機密性 ; confidentially adv. 祕密地 | confidential information = 機密資訊 ; keep confidential = 保密 ; confidential documents = 機密文件
+cooperation | | in cooperation with = 與……合作 ; close cooperation = 密切合作
+effective | | effective date = 生效日 ; highly effective = 非常有效
+implement | implementation n. 實施 | implement changes = 實施改變 ; implement a plan = 執行計畫 ; fully implemented = 全面實施的
+guideline | | strict guidelines = 嚴格規範 ; according to the guidelines = 依照準則 ; issue guidelines = 發布指引
+supervise | | supervise staff = 督導員工 ; closely supervise = 密切監督
+oversee | | oversee operations = 監督營運 ; oversee construction = 監督施工
+lead | | lead by example = 以身作則 ; take the lead = 帶頭 ; lead time = 前置時間
+renovate | renovation n. 整修 | renovation work = 整修工程 ; newly renovated = 新整修的 ; renovate the lobby = 整修大廳
+relocate | relocation n. 搬遷 | relocate the office = 搬遷辦公室 ; relocation costs = 搬遷費用 ; relocate staff = 調遷員工

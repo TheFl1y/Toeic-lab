@@ -1,0 +1,147 @@
+itinerary | | detailed itinerary = 詳細行程 ; change the itinerary = 變更行程 ; itinerary for = ……的行程
+reservation | | confirm a reservation = 確認預約 ; reservation number = 預約編號 ; without reservation = 毫無保留
+reserve | reserved adj. 預訂的；內向的 | reserve a seat = 訂位 ; reserved seating = 對號座位 ; in reserve = 備用
+book | | book in advance = 提前預訂 ; book a table = 訂位 ; booking confirmation = 預訂確認 ; overbooked = 超賣的
+accommodation | | provide accommodation = 提供住宿 ; accommodation costs = 住宿費
+accommodate | | accommodate needs = 配合需求 ; accommodate up to = 最多可容納
+departure | | departure lounge = 候機室 ; scheduled departure = 預定出發 ; a departure from = 偏離
+depart | | depart on time = 準時出發 ; departing flights = 出境航班
+arrival | | arrival hall = 入境大廳 ; on arrival = 抵達時 ; late arrival = 晚到
+destination | | popular destination = 熱門景點 ; destination of = ……的目的地 ; reach a destination = 抵達目的地
+delay | | delayed flight = 延誤的航班 ; cause a delay = 造成延誤 ; delay in = ……的延誤
+boarding pass | | boarding gate = 登機門 ; boarding time = 登機時間 ; begin boarding = 開始登機
+luggage | | luggage tag = 行李吊牌 ; store luggage = 寄放行李 ; lost luggage = 遺失的行李
+baggage | | excess baggage = 超重行李 ; baggage allowance = 行李限額 ; carry-on baggage = 隨身行李
+passenger | | passenger list = 乘客名單 ; passenger train = 客運列車 ; transit passenger = 轉機旅客
+fare | | fare increase = 票價上漲 ; half fare = 半票 ; pay the fare = 付車資
+round-trip | | one-way ticket = 單程票 ; round-trip flight = 來回航班
+check in | | check-in time = 入住時間 ; online check-in = 線上報到 ; check in luggage = 托運行李
+check out | | check out a book = 借書 ; check out the new store = 去看看新店
+suite | | executive suite = 行政套房 ; software suite = 軟體套件
+amenity | | basic amenities = 基本設施 ; on-site amenities = 現場設施
+complimentary | | complimentary ticket = 招待券 ; complimentary upgrade = 免費升等 ; complimentary refreshments = 免費茶點
+shuttle | | shuttle service = 接駁服務 ; free shuttle = 免費接駁 ; shuttle between = 往返於
+transportation | | ground transportation = 地面交通 ; transportation costs = 交通費 ; arrange transportation = 安排交通
+commute | | commuting time = 通勤時間 ; long commute = 長途通勤 ; commuter train = 通勤列車
+expense | | expense report = 費用報告 ; business expenses = 業務開支 ; at one's own expense = 自費
+reimburse | | fully reimburse = 全額報銷 ; reimbursement form = 報銷單 ; submit for reimbursement = 申請報銷
+receipt | | original receipt = 原始收據 ; acknowledge receipt = 確認收到 ; itemized receipt = 明細收據
+abroad | | from abroad = 來自國外 ; work abroad = 在國外工作
+overseas | | overseas trip = 出國行程 ; overseas customers = 海外顧客 ; ship overseas = 寄往海外
+passport | | passport photo = 護照照片 ; passport control = 護照查驗 ; expired passport = 過期護照
+customs | | customs officer = 海關人員 ; clear customs = 通關 ; customs duty = 關稅
+excursion | | optional excursion = 自費行程 ; half-day excursion = 半日遊
+sightseeing | | sightseeing bus = 觀光巴士 ; sightseeing spots = 觀光景點
+landmark | landmark adj. 劃時代的 | landmark building = 地標建築 ; landmark decision = 重大決定
+brochure | | company brochure = 公司簡介 ; request a brochure = 索取手冊
+venue | | wedding venue = 婚宴場地 ; book a venue = 預訂場地 ; venue for = ……的場地
+direction | | in the direction of = 朝……方向 ; under the direction of = 在……指導下 ; give directions = 指路
+local | | local residents = 當地居民 ; local branch = 本地分店 ; local area = 附近地區
+journey | | return journey = 回程 ; make a journey = 旅行 ; journey time = 旅程時間
+cruise | cruise v. 巡航 | cruise ship = 遊輪 ; dinner cruise = 晚餐遊船
+rental | | rental agreement = 租約 ; rental car = 租車 ; monthly rental = 月租
+vehicle | | company vehicle = 公司車 ; vehicle registration = 車輛登記 ; park a vehicle = 停車
+traffic | | traffic light = 紅綠燈 ; traffic delays = 交通延誤 ; web traffic = 網站流量
+platform | | departure platform = 發車月台 ; platform for = ……的平台
+terminal | | terminal building = 航廈 ; computer terminal = 電腦終端機
+aisle | | down the aisle = 沿著走道 ; window seat = 靠窗座位
+upgrade | | free upgrade = 免費升等 ; upgrade the software = 升級軟體 ; system upgrade = 系統升級
+voucher | | travel voucher = 旅遊券 ; redeem a voucher = 兌換票券 ; voucher code = 優惠碼
+scenic | | scenic spot = 景點 ; scenic drive = 景觀道路
+customer | | regular customer = 常客 ; customer base = 客群 ; customer feedback = 顧客意見 ; customer satisfaction = 顧客滿意度
+client | | new client = 新客戶 ; client list = 客戶名單 ; serve clients = 服務客戶
+purchase | | purchase order = 訂購單 ; purchase history = 購買紀錄 ; bulk purchase = 大量採購
+refund | | refund policy = 退款政策 ; request a refund = 要求退款 ; issue a refund = 退款
+exchange | exchangeable adj. 可交換的 | exchange rate = 匯率 ; exchange policy = 換貨政策 ; exchange ideas = 交流想法
+return | | return receipt = 回執 ; in return for = 作為……的回報 ; return a call = 回電
+warranty | | warranty period = 保固期 ; warranty card = 保固卡 ; void the warranty = 使保固失效
+guarantee | guaranteed adj. 保證的 | satisfaction guaranteed = 保證滿意 ; guarantee that = 保證…… ; no guarantee = 無法保證
+complaint | | customer complaint = 顧客投訴 ; respond to a complaint = 回應投訴 ; complaint about = 對……的投訴
+complain | | complain of = 抱怨（身體）不適
+inquiry | | customer inquiry = 顧客詢問 ; inquiry form = 詢問表 ; inquiry about = 關於……的詢問
+inquire | | inquire into = 調查 ; inquire whether = 詢問是否
+discount | discounted adj. 打折的 | discount code = 折扣碼 ; group discount = 團體優惠 ; at a discounted price = 以折扣價
+coupon | | coupon code = 優惠碼 ; valid coupon = 有效的優惠券 ; coupon book = 優惠券本
+in stock | | out of stock = 缺貨 ; back in stock = 重新到貨 ; stock up on = 囤貨
+inventory | | inventory control = 庫存管理 ; inventory system = 庫存系統 ; check inventory = 清點庫存
+merchandise | merchandising n. 商品陳列 | official merchandise = 官方商品 ; display merchandise = 陳列商品
+retail | | retail sales = 零售額 ; retail chain = 連鎖零售 ; retail space = 零售空間
+retailer | | major retailer = 大型零售商 ; online retailer = 網路零售商 ; authorized retailer = 授權經銷商
+wholesale | | wholesale market = 批發市場 ; wholesale supplier = 批發商 ; buy wholesale = 批發購買
+checkout | | express checkout = 快速結帳 ; checkout line = 結帳隊伍
+cashier | cash n. 現金 | cashier's desk = 收銀台 ; pay the cashier = 付款給收銀員 ; pay in cash = 付現
+payment | | advance payment = 預付款 ; payment due = 應付款 ; late payment = 逾期付款 ; payment terms = 付款條件
+invoice | invoicing n. 開立發票 | issue an invoice = 開請款單 ; invoice number = 發票號碼 ; unpaid invoice = 未付帳單
+order | | order form = 訂購單 ; order number = 訂單編號 ; in order = 井然有序 ; special order = 特別訂購
+deliver | | deliver on time = 準時送達 ; deliver results = 交出成果 ; deliver a speech = 發表演說
+delivery | | delivery date = 交貨日期 ; express delivery = 快遞 ; delivery charge = 運費 ; on delivery = 交貨時
+shipment | | partial shipment = 分批出貨 ; incoming shipment = 進貨 ; delay a shipment = 延遲出貨
+track | | keep track of = 記錄 ; on track = 進度正常 ; track record = 過往紀錄
+satisfaction | | job satisfaction = 工作滿意度 ; satisfaction survey = 滿意度調查 ; to the satisfaction of = 令……滿意
+satisfied | | fully satisfied = 非常滿意的 ; satisfied customers = 滿意的顧客
+loyal | | loyalty card = 會員卡 ; loyal to = 對……忠誠 ; customer loyalty = 顧客忠誠度
+membership | | membership card = 會員卡 ; membership benefits = 會員福利 ; annual membership = 年費會員
+valid | | valid for = 有效期間 ; no longer valid = 已失效 ; valid reason = 正當理由
+expire | expired adj. 過期的 | expiry date = 到期日 ; expire at the end of = 在……結束時到期
+policy | | privacy policy = 隱私政策 ; insurance policy = 保單 ; policy on = 關於……的政策
+assistance | | technical assistance = 技術協助 ; financial assistance = 財務援助 ; with the assistance of = 在……協助下
+representative | | sales representative = 業務代表 ; company representative = 公司代表 ; representative of = ……的代表
+apologize | | apologize sincerely = 誠摯道歉 ; please accept our apologies = 請接受我們的歉意
+inconvenience | | apologize for any inconvenience = 為任何不便致歉 ; minimize inconvenience = 將不便降到最低
+replace | | replace with = 用……替換 ; be replaced by = 被……取代
+replacement | | replacement cost = 重置成本 ; free replacement = 免費更換 ; replacement for = ……的替代品
+damaged | | badly damaged = 嚴重損壞的 ; damage to = 對……的損害
+defective | | defective goods = 瑕疵品 ; return defective items = 退回瑕疵品
+affordable | | affordable housing = 平價住宅 ; at an affordable price = 以實惠價格
+reasonable | | reasonable request = 合理的要求 ; within reason = 在合理範圍內
+selection | | product selection = 商品選擇 ; selection process = 甄選流程 ; make a selection = 做選擇
+budget | | budget cuts = 預算刪減 ; tight budget = 預算吃緊 ; annual budget = 年度預算 ; budget proposal = 預算提案
+revenue | | revenue stream = 收入來源 ; tax revenue = 稅收 ; increase revenue = 增加營收
+profit | | profit margin = 利潤率 ; gross profit = 毛利 ; profit from = 從……獲利
+profitable | | remain profitable = 保持獲利 ; profitable business = 賺錢的生意
+loss | | net loss = 淨損 ; loss of = ……的損失 ; operate at a loss = 虧損經營
+expenditure | | public expenditure = 公共支出 ; expenditure on = 在……的支出
+cost | | cost estimate = 成本估算 ; cost-effective = 有成本效益的 ; operating costs = 營運成本 ; at all costs = 不惜一切
+estimate | estimated adj. 估計的 ; estimation n. 估計 | free estimate = 免費估價 ; rough estimate = 粗估 ; conservative estimate = 保守估計
+quote | quotation n. 報價單 | request a quote = 要求報價 ; price quote = 報價 ; quote a price = 報價
+fund | | raise funds = 募款 ; emergency fund = 緊急基金 ; fund a project = 資助專案
+funding | | secure funding = 取得資金 ; government funding = 政府補助 ; funding for = ……的經費
+grant | | grant permission = 准許 ; grant a request = 同意請求 ; take for granted = 視為理所當然
+invest | | invest heavily in = 大舉投資 ; invest time = 投入時間
+investment | | investment in = 對……的投資 ; initial investment = 初期投資 ; return on investment = 投資報酬率
+investor | | potential investors = 潛在投資人 ; attract investors = 吸引投資人
+account | | account for = 說明；占 ; account number = 帳號 ; on account of = 因為 ; take into account = 考慮
+accounting | | accounting firm = 會計師事務所 ; accounting period = 會計期間
+accountant | | hire an accountant = 聘請會計師 ; chief accountant = 會計主任
+audit | | internal audit = 內部稽核 ; external audit = 外部審計 ; audit report = 審計報告
+financial | | financial advisor = 理財顧問 ; financial year = 會計年度 ; financial support = 資金支持
+fiscal | | fiscal quarter = 財務季度 ; fiscal policy = 財政政策
+quarter | | quarter of = 四分之一的 ; headquarters = 總部 ; second quarter = 第二季
+quarterly | | quarterly results = 季度業績 ; quarterly meeting = 季會
+earnings | | earnings report = 盈餘報告 ; annual earnings = 年度收益
+increase | | sharp increase = 急遽增加 ; steady increase = 穩定增加 ; on the increase = 在增加中
+decrease | | slight decrease = 小幅減少 ; decrease in = ……的減少 ; decrease by = 減少了
+decline | | sharp decline = 急遽下降 ; decline an invitation = 婉拒邀請 ; in decline = 衰退中
+significant | | significant change = 重大改變 ; statistically significant = 統計上顯著的
+substantial | | substantial amount = 大量 ; substantial increase = 大幅增加
+figure | | figure out = 想出；理解 ; sales figures = 銷售數字 ; key figure = 關鍵人物
+statement | | financial statement = 財務報表 ; make a statement = 發表聲明 ; mission statement = 使命宣言
+balance | | balance the budget = 平衡預算 ; check a balance = 查詢餘額 ; on balance = 總的來說
+deposit | | make a deposit = 存款；付訂金 ; deposit slip = 存款單 ; refundable deposit = 可退押金
+withdraw | | withdraw from = 退出 ; withdraw an offer = 撤回提議 ; make a withdrawal = 提款
+loan | | take out a loan = 貸款 ; loan application = 貸款申請 ; on loan = 借出中
+interest | | interest-free = 免息的 ; of interest = 有興趣的 ; in the interest of = 為了……的利益
+tax | | tax deduction = 減稅 ; tax return = 報稅單 ; before tax = 稅前
+asset | | asset management = 資產管理 ; fixed assets = 固定資產 ; valuable asset = 寶貴資產
+shareholder | | major shareholder = 大股東 ; shareholders' meeting = 股東大會
+merger | | merger agreement = 合併協議 ; announce a merger = 宣布合併
+acquire | acquisition n. 收購 | acquire a stake = 取得股份 ; acquired skills = 學到的技能
+payroll | | payroll system = 薪資系統 ; on the payroll = 在職 ; payroll tax = 薪資稅
+outstanding | | outstanding service = 優質服務 ; outstanding issues = 未解決的問題
+overdue | | overdue fine = 逾期罰款 ; long overdue = 早該……的
+due | | due date = 到期日 ; due to = 由於 ; be due to V = 預定 ; in due course = 在適當時候
+economy | economist n. 經濟學家 | local economy = 地方經濟 ; economy class = 經濟艙
+economical | | economical car = 省油的車 ; economical choice = 划算的選擇
+afford | | can't afford to V = 負擔不起 ; afford the time = 抽得出時間
+allocate | | allocate resources = 分配資源 ; allocate funds = 撥款 ; allocated budget = 撥給的預算
+reduce | | reduce costs = 降低成本 ; reduced price = 降價 ; reduce by half = 減半

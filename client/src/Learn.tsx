@@ -385,9 +385,14 @@ export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[
       return { word: word.w, kind, prompt: sentence, sub: "填入正確的字（注意詞性）", options: opts, answer: opts.indexOf(hit), explain: `${hit}${form ? `（${form.pos} ${form.zh}）` : ""}。${word.exZh}` };
     }
     // phrase
-    const own = word.phr[0];
+    // Any of the word's phrases can be asked; distractors must not mean the same thing
+    // as one of this word's own phrases (e.g. two different "優惠碼" phrases).
+    const own = word.phr.length ? word.phr[Math.floor(Math.random() * word.phr.length)] : undefined;
     if (!own) return null;
-    const others = shuffle([...new Set(pool.filter((w) => w !== word).flatMap((w) => w.phr.map((p) => p.zh)))]).filter((z) => z !== own.zh);
+    const core = (z: string) => z.replace(/[（）()；;，,、\s…]/g, "");
+    const mine = word.phr.map((p) => core(p.zh));
+    const clash = (z: string) => mine.some((m) => m === core(z) || (core(z).length >= 2 && (m.includes(core(z)) || core(z).includes(m))));
+    const others = shuffle([...new Set(pool.filter((w) => w !== word).flatMap((w) => w.phr.filter((p) => p.p.toLowerCase() !== own.p.toLowerCase()).map((p) => p.zh)))]).filter((z) => !clash(z));
     if (others.length < 3) return null;
     const opts = shuffle([own.zh, ...others.slice(0, 3)]);
     return { word: word.w, kind, prompt: own.p, sub: "這個片語是什麼意思？", speakText: own.p, options: opts, answer: opts.indexOf(own.zh), explain: `${own.p}＝${own.zh}` };

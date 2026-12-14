@@ -1,0 +1,100 @@
+# 補充：word | 補充變形 | 補充片語（格式同主檔；空白表示不補）
+applicant | | successful applicant = 錄取者 ; screen applicants = 篩選應徵者
+apply | | apply in person = 親自申請 ; apply online = 線上申請 ; apply pressure = 施加壓力
+candidate | | suitable candidate = 合適人選 ; leading candidate = 呼聲最高的人選 ; candidate for = ……的候選人
+qualified | | well qualified = 條件很好的 ; qualified to V = 有資格做 ; fully qualified = 完全合格的
+qualification | | academic qualifications = 學歷 ; professional qualifications = 專業資格 ; lack the qualifications = 資格不足
+résumé | resume v. 重新開始 | update a résumé = 更新履歷 ; résumé and cover letter = 履歷與求職信 ; detailed résumé = 詳細履歷
+interview | | phone interview = 電話面試 ; conduct an interview = 進行面試 ; be interviewed for = 為……接受面試 ; interview candidates = 面試應徵者
+hire | | newly hired = 新進的 ; hire from within = 內部晉用 ; hire temporary staff = 雇用臨時人員
+recruit | | recruit from = 從……招募 ; recruitment drive = 招募活動 ; recruit talent = 招募人才
+position | positional adj. 位置的 | open position = 職缺 ; hold a position = 擔任職位 ; senior position = 高階職位 ; in a position to V = 能夠做
+vacancy | | fill a vacancy = 補缺 ; vacancy rate = 空置率 ; advertise a vacancy = 刊登職缺
+employee | | employee handbook = 員工手冊 ; employee of the month = 本月最佳員工 ; part-time employee = 兼職員工
+employer | | prospective employer = 未來的雇主 ; employer contribution = 雇主提撥
+personnel | | personnel files = 人事檔案 ; personnel changes = 人事異動 ; medical personnel = 醫療人員
+colleague | | colleague of = ……的同事 ; work with colleagues = 與同事合作 ; colleagues from other departments = 其他部門的同事
+supervisor | | shift supervisor = 值班主管 ; under the supervision of = 在……監督下
+promote | | promote from within = 內部升遷 ; promote sales = 促進銷售 ; promote awareness = 提升認知
+promotion | | promotion to = 升遷為 ; eligible for promotion = 符合升遷資格 ; online promotion = 網路促銷 ; promotional event = 促銷活動
+resign | | resign as = 辭去……職位 ; submit a resignation = 提出辭呈 ; resignation takes effect = 辭職生效
+retire | | early retirement = 提早退休 ; retirement plan = 退休計畫 ; retire after = 在……之後退休
+transfer | | transfer a call = 轉接電話 ; transfer money = 匯款 ; request a transfer = 申請調職 ; transfer A to B = 把 A 轉到 B
+salary | salaried adj. 支薪的 | starting salary = 起薪 ; salary range = 薪資範圍 ; negotiate a salary = 議薪 ; monthly salary = 月薪
+wage | | wage increase = 調薪 ; earn a wage = 賺取工資 ; wage rate = 工資率
+benefit | | benefits package = 福利方案 ; employee benefits = 員工福利 ; for the benefit of = 為了……的利益
+compensation | | compensation for = ……的賠償 ; receive compensation = 獲得賠償 ; compensate for = 補償
+bonus | | holiday bonus = 節日獎金 ; signing bonus = 簽約獎金 ; receive a bonus = 領獎金 ; an added bonus = 額外的好處
+experience | experiential adj. 經驗的 | hands-on experience = 實務經驗 ; previous experience = 先前的經驗 ; gain experience = 累積經驗 ; customer experience = 顧客體驗
+experienced | inexperienced adj. 無經驗的 | experienced staff = 有經驗的員工 ; experienced in V-ing = 有做……的經驗
+skill | | technical skills = 技術能力 ; language skills = 語言能力 ; improve skills = 提升技能 ; skill set = 技能組合
+train | | be trained in = 受過……訓練 ; training session = 訓練課程 ; training program = 培訓計畫 ; fully trained = 訓練完整的
+trainee | | trainee position = 實習職位 ; trainee manager = 儲備經理
+intern | | work as an intern = 擔任實習生 ; intern program = 實習計畫 ; marketing intern = 行銷實習生
+orientation | | orientation program = 新人訓練計畫 ; customer-oriented = 以顧客為導向的 ; attend an orientation = 參加說明會
+evaluate | evaluator n. 評估者 | evaluate a proposal = 評估提案 ; evaluate results = 評估結果 ; performance evaluation = 績效評估
+performance | | outstanding performance = 優異表現 ; performance bonus = 績效獎金 ; improve performance = 提升表現 ; live performance = 現場表演
+assign | assignee n. 受指派者 | assign A to B = 把 A 分派給 B ; assigned seat = 指定座位 ; special assignment = 特殊任務
+responsibility | | share responsibility = 分擔責任 ; accept responsibility = 承擔責任 ; responsibility for = 對……的責任
+responsible | | be held responsible for = 被追究責任 ; socially responsible = 有社會責任的
+department | | accounting department = 會計部 ; sales department = 業務部 ; across departments = 跨部門
+staff | staffing n. 人員配置 | support staff = 支援人員 ; staff training = 員工訓練 ; fully staffed = 人手充足 ; staff the booth = 派人駐守攤位
+workforce | | reduce the workforce = 裁員 ; join the workforce = 投入職場 ; diverse workforce = 多元的員工組成
+reference | refer v. 提及；轉介 ; referral n. 轉介 | reference number = 參考編號 ; with reference to = 關於 ; refer to = 參考；提到 ; reference check = 背景查核
+deadline | | tight deadline = 緊迫的期限 ; deadline for = ……的截止期限 ; before the deadline = 期限前
+eligible | ineligible adj. 不符資格的 | eligible for a discount = 可享折扣 ; eligibility requirements = 資格條件
+leave | | leave of absence = 留職停薪 ; take leave = 請假 ; paid leave = 有薪假 ; leave a message = 留言
+shift | | day shift = 日班 ; shift work = 輪班工作 ; cover a shift = 代班 ; shift focus = 轉移重點
+overtime | | overtime hours = 加班時數 ; paid overtime = 有給加班
+mentor | | mentor new employees = 指導新員工 ; under the guidance of = 在……指導下
+dedicated | | dedicated team = 專職團隊 ; dedicated to V-ing = 致力於 ; dedicated parking space = 專用停車位
+expertise | expert adj. 專業的 | area of expertise = 專業領域 ; lack expertise = 缺乏專業 ; share expertise = 分享專業
+meeting | | staff meeting = 員工會議 ; board meeting = 董事會 ; schedule a meeting = 安排會議 ; call a meeting = 召開會議 ; meet the deadline = 趕上期限
+agenda | | agenda item = 議程項目 ; draw up an agenda = 擬定議程 ; next on the agenda = 議程的下一項
+attend | attendant n. 服務員 | attend a conference = 出席研討會 ; well attended = 出席踴躍的 ; flight attendant = 空服員
+attendance | | attendance record = 出席紀錄 ; high attendance = 出席率高 ; in attendance = 出席
+participant | | seminar participants = 研討會參加者 ; active participant = 積極的參與者
+participate | | participate fully = 全程參與 ; participation fee = 參加費 ; encourage participation = 鼓勵參與
+present | presenter n. 主講人 | present an award = 頒獎 ; at present = 目前 ; be present at = 出席
+presentation | | sales presentation = 銷售簡報 ; deliver a presentation = 發表簡報 ; prepare a presentation = 準備簡報 ; upon presentation of = 出示……時
+discuss | | discuss in detail = 詳細討論 ; panel discussion = 座談會 ; under discussion = 討論中
+propose | | propose a toast = 提議敬酒 ; proposed changes = 提議的變更 ; propose to V = 打算
+proposal | | business proposal = 商業提案 ; reject a proposal = 否決提案 ; draft a proposal = 草擬提案 ; proposal for = ……的提案
+approve | | approve of = 贊成 ; approved vendor = 合格供應商 ; formally approve = 正式核准
+approval | | final approval = 最終核准 ; seek approval = 尋求核准 ; approval from = 來自……的核准
+postpone | | postpone a decision = 延後決定 ; be postponed indefinitely = 無限期延後
+reschedule | | reschedule an appointment = 改約 ; rescheduled date = 改期後的日期
+cancel | | cancel an order = 取消訂單 ; cancellation policy = 取消規定 ; free cancellation = 免費取消
+conference | | press conference = 記者會 ; video conference = 視訊會議 ; conference call = 電話會議 ; attend a conference = 參加研討會
+seminar | | training seminar = 培訓講座 ; seminar room = 研討室 ; register for a seminar = 報名講座
+workshop | | writing workshop = 寫作工作坊 ; workshop participants = 研習參加者 ; run a workshop = 帶研習
+summarize | | summarize briefly = 簡短總結 ; to summarize = 總而言之
+summary | | brief summary = 簡短摘要 ; summary of = ……的摘要 ; in summary = 總之
+minutes | | approve the minutes = 確認會議記錄 ; distribute the minutes = 發會議記錄
+brief | | brief meeting = 簡短的會議 ; keep it brief = 簡短說明 ; briefing session = 簡報會
+consensus | | general consensus = 普遍共識 ; build consensus = 建立共識
+decision | | decision-making = 決策 ; reach a decision = 達成決定 ; decision on = 對……的決定
+decide | | decide to V = 決定做 ; decide whether = 決定是否
+committee | committee member n. 委員 | steering committee = 指導委員會 ; committee meeting = 委員會會議 ; form a committee = 成立委員會
+board | | board member = 董事 ; board meeting = 董事會議 ; bulletin board = 布告欄 ; room and board = 食宿
+chair | chairperson n. 主席 | chair a committee = 主持委員會 ; vice chair = 副主席
+objective | | objective view = 客觀的看法 ; meet an objective = 達成目標 ; set objectives = 訂定目標
+priority | | high priority = 高優先 ; priority seating = 博愛座；優先座位 ; set priorities = 排定優先順序
+issue | | raise an issue = 提出問題 ; at issue = 爭議中的 ; issue a refund = 退款 ; latest issue = 最新一期
+address | | address a letter = 寫信封地址 ; address concerns = 回應疑慮 ; keynote address = 主題演講
+feedback | | positive feedback = 正面回饋 ; feedback form = 意見表 ; ask for feedback = 徵求意見
+suggestion | | suggestion box = 意見箱 ; welcome suggestions = 歡迎提出建議
+suggest | | strongly suggest = 強烈建議 ; as the name suggests = 顧名思義
+recommend | | recommended dose = 建議劑量 ; letter of recommendation = 推薦信 ; recommend A to B = 向 B 推薦 A
+outline | | rough outline = 大綱草稿 ; outline the steps = 說明步驟 ; in outline = 概要地
+handout | | hand out = 分發 ; distribute handouts = 發講義
+projector | | overhead projector = 投影機 ; projected sales = 預估銷售額
+conclude | | conclude an agreement = 簽訂協議 ; conclude that = 推斷 ; concluding remarks = 結語
+schedule | | tight schedule = 緊湊的行程 ; work schedule = 工作排班 ; be scheduled to V = 預定 ; schedule conflict = 時間衝突
+coordinate | | coordinate efforts = 協調工作 ; event coordinator = 活動統籌
+collaborate | | collaborate closely = 密切合作 ; in collaboration with = 與……合作
+opinion | | public opinion = 輿論 ; opinion survey = 民意調查 ; express an opinion = 表達意見
+clarify | | clarify a policy = 釐清政策 ; ask for clarification = 要求說明
+confirm | | confirmation number = 確認編號 ; confirm receipt = 確認收到 ; send a confirmation = 寄確認信
+remind | | remind someone that = 提醒某人…… ; remind someone about = 提醒某人關於
+reminder | | gentle reminder = 委婉提醒 ; reminder e-mail = 提醒郵件 ; set a reminder = 設定提醒
