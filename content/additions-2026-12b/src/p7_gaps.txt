@@ -1,0 +1,83 @@
+### business | 商業報導：共享辦公室（單篇）
+STIM:
+Shared Workspaces Gain Ground in Riverton
+
+RIVERTON — When software developer Mia Chen left her corporate job last year to start her own company, she expected to work from her kitchen table. — [1] — Instead, she now rents a desk at Hive Commons, one of four shared workspaces that have opened downtown in the past eighteen months.
+
+Shared workspaces offer flexible memberships that let small businesses and freelancers rent a desk by the day, week, or month. Members have access to high-speed Internet, meeting rooms, printing services, and a staffed reception desk. — [2] — Prices in Riverton range from $15 for a day pass to $320 for a monthly dedicated desk.
+
+According to the Riverton Chamber of Commerce, the number of people using such spaces in the city has tripled since 2023. "Many people discovered during the pandemic that they did not need a traditional office," said Chamber president Paul Ortega. "But they also found that working alone at home can be isolating."
+
+That was certainly true for Ms. Chen. — [3] — "Being around other entrepreneurs has been invaluable," she said. "I found my first two clients through people I met in the café here."
+
+Not everyone is convinced, however. Some commercial landlords worry that the trend will reduce demand for long-term office leases. — [4] — Hive Commons plans to open a second location in the Eastgate district next spring.
+Q: 主旨 | 3 | What is the article mainly about? | The growth of shared office spaces~共享辦公空間的成長 ; A new software company~一家新軟體公司 ; Rising rents for homes~住宅租金上漲 ; A city's new business tax~城市的新營業稅 | S | 問：這篇報導主要在講什麼？答：共享辦公空間的成長。 | 標題和內文都在談共享辦公室在 Riverton 越來越多人使用。 | 主旨看標題與第一、二段
+Q: NOT 題 | 4 | What is NOT mentioned as a service available to members? | Free parking~免費停車 ; Meeting rooms~會議室 ; Printing~列印 ; Reception staff~櫃檯人員 | S | 問：哪一項沒有被提到是會員可使用的服務？答：免費停車。 | 第二段列出網路、會議室、列印、有人駐守的櫃檯，沒有提到停車。 | NOT 題：逐一刪去文中有的
+Q: 字彙 | 4 | The word "invaluable" in paragraph 4 is closest in meaning to | extremely useful~非常有用的 ; without value~沒有價值的 ; expensive~昂貴的 ; unusual~不尋常的 | S | 問：invaluable 意思最接近？答：extremely useful。 | invaluable 是「極有價值、非常寶貴」，不是「沒有價值」。in- 在這裡不是否定的意思。 | invaluable = 非常寶貴（≠ valueless）
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "After a few weeks, she felt she was losing motivation." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 1 | 問：「幾週後，她覺得自己漸漸失去動力」最適合放在哪？答：[1]。 | [1] 前一句說她原本打算在家裡廚房的桌子上工作，接著說幾週後失去動力，再接 Instead 改去共享辦公室，前後最連貫。 | 句子插入：找時間順序與轉折詞（Instead）
+
+### business | 公司備忘錄：新的報帳流程（單篇）
+STIM:
+MEMO
+To: All Sales Staff
+From: Linda Park, Finance Manager
+Date: March 3
+Subject: Changes to Travel Expense Claims
+
+Effective April 1, all travel expense claims must be submitted through the new ExpenseLink app instead of on paper forms. — [1] — The app allows you to photograph receipts with your phone and submit claims while you are still on the road.
+
+Please note the following changes:
+• Claims must be submitted within 30 days of the end of a trip. Late claims will require approval from your regional director.
+• Meals will be reimbursed up to $55 per day, an increase from the current limit of $45.
+• Taxi and rideshare receipts must show the pickup and drop-off locations.
+
+— [2] — Training sessions on the app will be held on March 18 and March 25 in Conference Room B. Each session lasts about 45 minutes. — [3] — If you are unable to attend either session, a recorded version will be available on the company intranet.
+
+Claims for trips completed before April 1 may still be submitted on paper until April 30. — [4] — After that date, paper forms will no longer be accepted.
+
+Questions may be directed to me at extension 4417.
+Q: 主旨 | 3 | What is the purpose of the memo? | To announce a new way to submit expenses~宣布新的報帳方式 ; To introduce a new finance manager~介紹新的財務經理 ; To cancel a sales trip~取消一趟業務出差 ; To report on quarterly sales~報告季度業績 | S | 問：這份備忘錄的目的是什麼？答：宣布新的報帳方式。 | 第一段說 4 月 1 日起改用 ExpenseLink 應用程式報帳。 | 主旨看標題與第一段
+Q: NOT 題 | 4 | What is NOT stated as a new rule? | Hotel bills must be approved in advance.~住宿費需事先核准。 ; Claims must be filed within 30 days.~須在 30 天內申請。 ; The daily meal limit will increase.~每日餐費上限提高。 ; Taxi receipts must show locations.~計程車收據須顯示地點。 | S | 問：哪一項沒有被列為新規定？答：住宿費需事先核准。 | 列出的變更是 30 天內申請、餐費上限提高到 55 美元、計程車收據須有上下車地點，沒有提到住宿費。 | NOT 題：對照條列項目
+Q: 字彙 | 4 | The word "directed" in the last line is closest in meaning to | sent~送交 ; managed~管理 ; pointed~指向 ; ordered~命令 | S | 問：directed 意思最接近？答：sent。 | Questions may be directed to me 是「問題請送交給我」，最接近 sent。 | be directed to + 人 = 洽詢某人
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "All sales staff are expected to attend one of them." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 3 | 問：「所有業務人員都應參加其中一場」最適合放在哪？答：[3]。 | [3] 前面剛介紹兩場訓練課程，them 指的就是這兩場課程；後面接「如果兩場都不能參加」也很連貫。 | 句子插入：代名詞 them 要有前面的名詞可以指
+
+### community | 地方新聞：市立圖書館整修（單篇）
+STIM:
+Westbrook Library Reopens After Renovation
+
+WESTBROOK — The Westbrook Public Library reopened on Saturday after a nine-month renovation that cost $4.2 million. The project was paid for by a combination of city funds and private donations, including a $500,000 gift from the Harlow Family Foundation.
+
+Visitors will notice several changes. The children's section has moved to the ground floor and is now twice its former size. — [1] — A new "maker space" on the second floor offers 3D printers, sewing machines, and video-editing equipment that members can reserve free of charge. The building also has new energy-efficient windows and a rooftop garden that will host reading events in the summer.
+
+"We wanted the library to be a place where people come not only to borrow books but also to learn new skills and meet their neighbors," said head librarian Sandra Ruiz. — [2] —
+
+The renovation was originally scheduled to finish in March but was delayed by a shortage of building materials. — [3] — To make up for the long closure, the library has extended the due date for all items borrowed before the renovation began.
+
+The library is open from 9 a.m. to 8 p.m. Monday through Saturday and from noon to 5 p.m. on Sundays. — [4] —
+Q: 細節 | 3 | How was the renovation funded? | By the city and private donors~由市政府和私人捐款 ; By a bank loan~由銀行貸款 ; By library membership fees~由圖書館會員費 ; By a state grant~由州政府補助 | S | 問：整修經費從哪裡來？答：由市政府和私人捐款。 | 由市府資金與私人捐款共同支付，包含 Harlow 家族基金會的 50 萬美元。 | paid for by = 經費來源
+Q: NOT 題 | 4 | What is NOT mentioned as a feature of the renovated library? | A café~咖啡廳 ; A larger children's area~更大的兒童區 ; Equipment for creative projects~創作用設備 ; A rooftop garden~屋頂花園 | S | 問：哪一項沒有被提到是整修後的特色？答：咖啡廳。 | 文中提到兒童區變大、maker space 設備、節能窗戶、屋頂花園，沒有提到咖啡廳。 | NOT 題：逐一核對
+Q: 字彙 | 4 | The phrase "make up for" in paragraph 4 is closest in meaning to | compensate for~彌補 ; invent~編造 ; prepare for~為……準備 ; decorate~裝飾 | S | 問：make up for 意思最接近？答：compensate for。 | 為了彌補長時間閉館，延長了借閱期限，所以是「補償、彌補」。 | make up for = compensate for
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "It also includes a quiet reading room for parents with infants." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 1 | 問：「它也包含一間給帶嬰兒家長的安靜閱讀室」最適合放在哪？答：[1]。 | [1] 前一句介紹兒童區搬到一樓、面積加倍，It 指兒童區，接著補充它的設施最連貫。 | 句子插入：It 要指前一句的主詞
+
+### business | 內部備忘錄：辦公室回收計畫（單篇）
+STIM:
+MEMORANDUM
+
+To: All Employees, Dalton Building
+From: Facilities Management
+Date: September 8
+Re: New Recycling Program
+
+As part of our commitment to reducing waste, a new recycling program will begin on Monday, September 22. — [1] — Each floor will have a recycling station near the elevators with separate bins for paper, plastic, glass, and cans.
+
+Individual trash cans at desks will be removed during the weekend of September 20–21. — [2] — Instead, employees are asked to take their waste to the nearest recycling station. Food waste should be placed in the green compost bins located in each kitchen area.
+
+Confidential documents must not be placed in the regular paper bins. Locked shredding boxes will continue to be available in the copy rooms, and their contents will be collected every Friday.
+
+— [3] — A short video explaining which items can be recycled will be sent to all staff by e-mail next week. We also encourage each department to choose one "green leader" who will answer questions from coworkers. Please send the name of your department's green leader to facilities@dalton.com by September 15. — [4] —
+
+Thank you for helping us make our workplace more sustainable.
+Q: 主旨 | 3 | Why was the memo written? | To explain a new waste program~說明新的垃圾處理計畫 ; To announce an office move~宣布辦公室搬遷 ; To introduce new elevators~介紹新電梯 ; To request funding for a kitchen~申請廚房經費 | S | 問：為什麼寫這份備忘錄？答：說明新的垃圾處理計畫。 | 第一段說 9 月 22 日起實施新的回收計畫。 | 主旨看第一段
+Q: NOT 題 | 4 | What is NOT mentioned about the recycling stations? | They will be checked by a security guard.~會由保全檢查。 ; They will be near the elevators.~會在電梯附近。 ; They will have separate bins.~有分開的回收桶。 ; There will be one on each floor.~每層樓一個。 | S | 問：關於回收站，哪一項沒有被提到？答：會由保全檢查。 | 文中說每層樓都有、在電梯附近、有分開的桶子，沒有提到保全檢查。 | NOT 題：對照第一段
+Q: 細節 | 4 | Where should employees put confidential documents? | In locked boxes in the copy rooms~影印室的上鎖箱 ; In the paper recycling bins~紙類回收桶 ; In the green compost bins~綠色廚餘桶 ; At their desks~在座位上 | S | 問：員工應把機密文件放在哪裡？答：影印室的上鎖箱。 | 機密文件不能放一般紙類回收，要放影印室上鎖的碎紙箱。 | 注意干擾：paper bins 是錯的地方
+Q: 句子插入 | 5 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "We understand that this may take some getting used to." | [1]~[1] ; [2]~[2] ; [3]~[3] ; [4]~[4] | 2 | 問：「我們了解這可能需要一段時間適應」最適合放在哪？答：[2]。 | [2] 前一句說座位旁的垃圾桶會被撤走，這是需要適應的改變；後面 Instead 接替代做法，前後最連貫。 | 句子插入：找需要「適應」的改變
