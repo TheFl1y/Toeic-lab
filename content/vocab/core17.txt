@@ -1,0 +1,95 @@
+## Part 1 照片描述常考字
+lean | lin | v. | 倚靠；傾斜 |  | lean against = 靠著 ; lean on = 倚靠 ; lean over = 俯身 ; be leaning against the wall = 靠在牆上 | A ladder is leaning against the wall. | 一把梯子靠在牆上。
+pile | paɪl | n./v. | 一堆；堆積 |  | a pile of = 一堆 ; pile up = 堆積 ; be piled on = 堆在……上 ; pile of boxes = 一堆箱子 | Boxes have been piled up near the door. | 箱子堆在門邊。
+sweep | swip | v. | 掃 | sweeper n. 清掃工 | sweep the floor = 掃地 ; sweep up = 掃起來 ; sweep the sidewalk = 掃人行道 ; sweep leaves = 掃落葉 | A man is sweeping the sidewalk. | 一名男子正在掃人行道。
+mop | mɑp | n./v. | 拖把；拖地 |  | mop the floor = 拖地 ; mop up = 擦乾 ; mop and bucket = 拖把和水桶 ; freshly mopped = 剛拖過的 | A worker is mopping the floor. | 一名工人正在拖地。
+pour | por | v. | 倒；傾注 |  | pour coffee = 倒咖啡 ; pour into = 倒進 ; pour out = 倒出 ; pouring rain = 傾盆大雨 | The waiter is pouring water into a glass. | 服務生正把水倒進杯子。
+fold | fold | v. | 摺疊 | folding adj. 可摺疊的 | fold clothes = 摺衣服 ; fold a towel = 摺毛巾 ; folding chair = 摺疊椅 ; fold in half = 對摺 | Folding chairs have been stacked against the wall. | 摺疊椅靠牆疊放。
+kneel | nil | v. | 跪 |  | kneel down = 跪下 ; kneel on the floor = 跪在地上 ; kneeling = 跪著 ; kneel beside = 跪在……旁 | A woman is kneeling to plant some flowers. | 一位女士跪著種花。
+crouch | kraʊtʃ | v. | 蹲 |  | crouch down = 蹲下 ; crouch beside = 蹲在……旁 ; crouching = 蹲著 ; crouch to inspect = 蹲下檢查 | A mechanic is crouching beside a car. | 一名技工蹲在車旁。
+railing | ˋrelɪŋ | n. | 欄杆 | rail n. 欄杆；鐵軌 | hold the railing = 扶著欄杆 ; lean on the railing = 倚著欄杆 ; metal railing = 金屬欄杆 ; along the railing = 沿著欄杆 | People are leaning on the railing. | 人們倚著欄杆。
+awning | ˋɔnɪŋ | n. | 遮雨棚 |  | under an awning = 在遮雨棚下 ; striped awning = 條紋遮陽棚 ; awning over = 在……上方的遮棚 ; shop awning = 店家遮棚 | Tables have been set up under an awning. | 桌子擺在遮雨棚下。
+pier | pɪr | n. | 碼頭 |  | fishing pier = 釣魚碼頭 ; along the pier = 沿著碼頭 ; tied to the pier = 繫在碼頭 ; walk on the pier = 在碼頭散步 | Boats are tied to the pier. | 船繫在碼頭邊。
+harbor | ˋhɑrbɚ | n. | 港口 |  | in the harbor = 在港內 ; harbor view = 港景 ; boats in the harbor = 港內的船 ; harbor cruise = 港灣遊船 | Several boats are docked in the harbor. | 幾艘船停靠在港內。
+wipe | waɪp | v. | 擦拭 |  | wipe the table = 擦桌子 ; wipe off = 擦掉 ; wipe down = 擦乾淨 ; wipe a window = 擦窗戶 | A server is wiping a table. | 一名服務生正在擦桌子。
+rake | rek | v./n. | 耙；耙子 |  | rake leaves = 耙落葉 ; rake the lawn = 耙草坪 ; garden rake = 園藝耙 ; rake into a pile = 耙成一堆 | A man is raking leaves in the yard. | 一名男子正在院子裡耙落葉。
+mow | mo | v. | 割草 | mower n. 割草機 | mow the lawn = 割草 ; lawn mower = 割草機 ; freshly mowed = 剛割過的 ; mow the grass = 割草 | A worker is mowing the lawn. | 一名工人正在割草。
+trim | trɪm | v./n. | 修剪 | trimming n. 修剪 | trim the bushes = 修剪灌木 ; trim costs = 削減成本 ; a quick trim = 稍微修剪 ; trim the hedge = 修剪樹籬 | A gardener is trimming the bushes. | 一名園丁正在修剪灌木。
+prune | prun | v. | 修剪（樹枝） |  | prune a tree = 修剪樹木 ; prune branches = 修剪樹枝 ; prune back = 剪短 ; prune the budget = 刪減預算 | A worker is pruning a tree. | 一名工人正在修剪樹木。
+stroll | strol | v./n. | 散步 |  | stroll along = 沿著……散步 ; take a stroll = 散步 ; stroll through = 漫步穿過 ; evening stroll = 傍晚散步 | People are strolling along the beach. | 人們沿著海灘散步。
+scatter | ˋskætɚ | v. | 散布 | scattered adj. 分散的 | be scattered on = 散落在 ; scattered showers = 零星陣雨 ; scattered across = 散布在 ; scatter around = 四處散落 | Papers are scattered on the desk. | 文件散落在桌上。
+drape | drep | v./n. | 披蓋；窗簾 | drapery n. 布簾 | be draped over = 披在……上 ; drape a cloth = 蓋上布 ; heavy drapes = 厚窗簾 ; draped across = 橫披在 | A jacket is draped over the back of a chair. | 一件外套披在椅背上。
+alongside | əˋlɔŋˋsaɪd | prep./adv. | 在旁邊；與……一起 |  | alongside the road = 在路邊 ; work alongside = 一起工作 ; parked alongside = 停在旁邊 ; alongside each other = 並排 | Cars are parked alongside the road. | 車子停在路邊。
+opposite | ˋɑpəzɪt | prep./adj. | 在對面；相反的 | oppose v. 反對 | opposite the bank = 在銀行對面 ; opposite side = 對面 ; the opposite direction = 相反方向 ; directly opposite = 正對面 | The café is directly opposite the station. | 咖啡店就在車站正對面。
+beneath | bɪˋniθ | prep. | 在……下方 |  | beneath the table = 在桌子下 ; beneath the surface = 在表面下 ; beneath the window = 在窗戶下方 ; underneath = 在……底下 | A box has been placed beneath the table. | 一個箱子放在桌子下方。
+diagonal | daɪˋægənl̩ | adj. | 斜的 | diagonally adv. 斜地 | diagonal line = 斜線 ; diagonally across = 斜對面 ; diagonal parking = 斜角停車 ; cut diagonally = 斜切 | The bank is diagonally across from the hotel. | 銀行在飯店斜對面。
+unoccupied | ʌnˋɑkjəˏpaɪd | adj. | 沒人使用的 | occupied adj. 有人的 | unoccupied seats = 空位 ; leave unoccupied = 空著 ; unoccupied building = 空屋 ; some seats are unoccupied = 有些座位空著 | Some of the seats are unoccupied. | 有些座位空著。
+mounted | ˋmaʊntɪd | adj. | 安裝的 | mount v. 安裝；增加 | wall-mounted = 掛壁式的 ; be mounted on = 安裝在 ; mounting costs = 不斷增加的成本 ; mount a campaign = 發起活動 | A television is mounted on the wall. | 一台電視掛在牆上。
+prop | prɑp | v. | 支撐 |  | prop open = 撐開 ; prop up = 支撐 ; be propped against = 靠在 ; prop a door open = 把門撐開 | The door has been propped open. | 門被撐開了。
+moor | mʊr | v. | 停泊 | mooring n. 繫泊處 | be moored at = 停泊在 ; moored boats = 停泊的船 ; moor a boat = 繫船 ; mooring line = 繫船繩 | Several boats are moored at the dock. | 幾艘船停泊在碼頭。
+illuminate | ɪˋluməˏnet | v. | 照亮 | illumination n. 照明 | be illuminated = 被照亮 ; illuminated sign = 燈箱招牌 ; brightly illuminated = 燈火通明 ; illuminate a room = 照亮房間 | The building is illuminated at night. | 大樓晚上燈火通明。
+canopy | ˋkænəpɪ | n. | 頂篷 |  | under a canopy = 在頂篷下 ; tree canopy = 樹冠 ; canopy over = ……上方的頂篷 ; glass canopy = 玻璃頂篷 | A canopy covers the entrance. | 入口上方有頂篷。
+podium | ˋpodɪəm | n. | 講台 |  | at the podium = 在講台上 ; step up to the podium = 走上講台 ; speak from a podium = 在講台上發言 ; behind the podium = 在講台後 | A speaker is standing at the podium. | 一位講者站在講台上。
+lectern | ˋlɛktɚn | n. | 講桌 |  | behind a lectern = 在講桌後 ; stand at the lectern = 站在講桌前 ; lectern microphone = 講桌麥克風 ; adjust the lectern = 調整講桌 | The speaker is adjusting the microphone on the lectern. | 講者正在調整講桌上的麥克風。
+easel | ˋizl̩ | n. | 畫架；展示架 |  | on an easel = 在畫架上 ; display easel = 展示架 ; set up an easel = 架起畫架 ; poster on an easel = 架上的海報 | A sign has been placed on an easel. | 一塊告示牌放在展示架上。
+ramp | ræmp | n. | 斜坡 |  | wheelchair ramp = 輪椅坡道 ; loading ramp = 裝卸坡道 ; highway ramp = 匝道 ; up the ramp = 沿坡道上去 | A worker is pushing a cart up a ramp. | 一名工人正把推車推上坡道。
+staircase | ˋstɛrˏkes | n. | 樓梯 | stairs n. 樓梯 | spiral staircase = 旋轉樓梯 ; climb the stairs = 爬樓梯 ; at the top of the staircase = 樓梯頂端 ; go down the stairs = 下樓梯 | People are walking down a staircase. | 人們正在走下樓梯。
+banister | ˋbænɪstɚ | n. | 樓梯扶手 |  | hold the banister = 扶著扶手 ; wooden banister = 木製扶手 ; slide down the banister = 從扶手滑下 ; grip the banister = 握住扶手 | A woman is holding the banister. | 一位女士扶著樓梯扶手。
+archway | ˋɑrtʃˏwe | n. | 拱門 | arch n. 拱 | through an archway = 穿過拱門 ; stone archway = 石拱門 ; under the archway = 在拱門下 ; arched window = 拱形窗 | People are walking through an archway. | 人們正穿過一道拱門。
+pillar | ˋpɪlɚ | n. | 柱子 |  | stone pillar = 石柱 ; behind a pillar = 在柱子後面 ; pillar of = ……的支柱 ; support pillar = 支撐柱 | A sign is attached to a pillar. | 一塊告示貼在柱子上。
+patio | ˋpɑtɪˏo | n. | 露台 |  | outdoor patio = 戶外露台 ; patio furniture = 露台家具 ; on the patio = 在露台上 ; patio seating = 露台座位 | Diners are eating on the patio. | 用餐者在露台上用餐。
+terrace | ˋtɛrəs | n. | 陽台；梯田 |  | rooftop terrace = 頂樓露台 ; on the terrace = 在陽台上 ; terrace restaurant = 露台餐廳 ; sunny terrace = 陽光充足的露台 | The hotel has a rooftop terrace. | 飯店有頂樓露台。
+courtyard | ˋkortˏjɑrd | n. | 中庭 |  | in the courtyard = 在中庭 ; inner courtyard = 內庭 ; courtyard garden = 中庭花園 ; overlook the courtyard = 俯瞰中庭 | Tables have been set up in the courtyard. | 桌子擺在中庭裡。
+plaza | ˋplɑzə | n. | 廣場 |  | shopping plaza = 購物廣場 ; central plaza = 中央廣場 ; in the plaza = 在廣場上 ; plaza fountain = 廣場噴泉 | People are gathered in the plaza. | 人們聚集在廣場上。
+lamppost | ˋlæmpˏpost | n. | 路燈柱 |  | next to a lamppost = 在路燈旁 ; streetlight = 路燈 ; bike locked to a lamppost = 鎖在路燈柱上的單車 ; row of lampposts = 一排路燈 | A bicycle is locked to a lamppost. | 一輛單車鎖在路燈柱上。
+trail | trel | n./v. | 小徑；落後 |  | hiking trail = 健行步道 ; walking trail = 步道 ; trail behind = 落後 ; follow a trail = 沿著小徑走 | Hikers are walking along a trail. | 健行者沿著步道走。
+vessel | ˋvɛsl̩ | n. | 船；容器 |  | cargo vessel = 貨船 ; fishing vessel = 漁船 ; board a vessel = 登船 ; glass vessel = 玻璃容器 | A cargo vessel is entering the harbor. | 一艘貨船正駛入港口。
+barrel | ˋbærəl | n. | 桶 |  | wooden barrel = 木桶 ; barrel of oil = 一桶油 ; rows of barrels = 一排排木桶 ; oil prices per barrel = 每桶油價 | Barrels are lined up in the warehouse. | 木桶在倉庫裡排成一列。
+bucket | ˋbʌkɪt | n. | 水桶 |  | a bucket of water = 一桶水 ; carry a bucket = 提水桶 ; fill a bucket = 裝滿水桶 ; mop and bucket = 拖把和水桶 | A man is carrying a bucket of water. | 一名男子提著一桶水。
+hose | hoz | n. | 水管 |  | garden hose = 澆花水管 ; water with a hose = 用水管澆水 ; hose down = 用水沖洗 ; roll up a hose = 捲起水管 | A woman is watering plants with a hose. | 一位女士用水管澆花。
+shovel | ˋʃʌvl̩ | n./v. | 鏟子；鏟 |  | shovel snow = 鏟雪 ; dig with a shovel = 用鏟子挖 ; shovel dirt = 鏟土 ; snow shovel = 雪鏟 | A worker is shoveling snow from the sidewalk. | 一名工人正在剷除人行道上的雪。
+wheelbarrow | ˋhwilˏbæro | n. | 獨輪手推車 |  | push a wheelbarrow = 推獨輪車 ; wheelbarrow full of = 裝滿……的獨輪車 ; load a wheelbarrow = 裝獨輪車 ; empty wheelbarrow = 空的獨輪車 | A man is pushing a wheelbarrow. | 一名男子推著獨輪手推車。
+toolbox | ˋtulˏbɑks | n. | 工具箱 |  | open a toolbox = 打開工具箱 ; toolbox on the floor = 地上的工具箱 ; carry a toolbox = 提著工具箱 ; tool kit = 工具組 | A toolbox has been left open on the floor. | 一個工具箱打開放在地上。
+vest | vɛst | n. | 背心 |  | safety vest = 安全背心 ; reflective vest = 反光背心 ; wear a vest = 穿背心 ; vest pocket = 背心口袋 | Workers are wearing safety vests. | 工人們穿著安全背心。
+goggles | ˋgɑgl̩z | n. | 護目鏡 |  | safety goggles = 護目鏡 ; wear goggles = 戴護目鏡 ; protective goggles = 防護眼鏡 ; swimming goggles = 泳鏡 | The technician is wearing safety goggles. | 技術人員戴著護目鏡。
+apron | ˋeprən | n. | 圍裙 |  | wear an apron = 繫圍裙 ; kitchen apron = 廚房圍裙 ; tie an apron = 綁圍裙 ; apron strings = 圍裙繫帶 | The chef is wearing an apron. | 主廚繫著圍裙。
+clipboard | ˋklɪpˏbord | n. | 寫字夾板 |  | hold a clipboard = 拿著夾板 ; write on a clipboard = 在夾板上寫字 ; copy to clipboard = 複製到剪貼簿 ; clipboard and pen = 夾板和筆 | An inspector is holding a clipboard. | 一位檢查員拿著寫字夾板。
+binder | ˋbaɪndɚ | n. | 活頁夾 | bind v. 裝訂 | three-ring binder = 三孔活頁夾 ; put in a binder = 放進活頁夾 ; binder clip = 長尾夾 ; training binder = 訓練資料夾 | The documents are organized in a binder. | 文件整理在活頁夾裡。
+notepad | ˋnotˏpæd | n. | 便條本 |  | write on a notepad = 在便條本上寫 ; hotel notepad = 飯店便條紙 ; notepad and pen = 便條本和筆 ; take notes = 做筆記 | A notepad and pen are placed beside the phone. | 電話旁放著便條本和筆。
+applaud | əˋplɔd | v. | 鼓掌 | applause n. 掌聲 | applaud a speaker = 為講者鼓掌 ; round of applause = 一陣掌聲 ; applaud the effort = 讚揚努力 ; loud applause = 熱烈掌聲 | The audience is applauding the speaker. | 觀眾正在為講者鼓掌。
+gesture | ˋdʒɛstʃɚ | n./v. | 手勢；表示 |  | gesture toward = 朝……比手勢 ; kind gesture = 好意 ; as a gesture of = 作為……的表示 ; hand gesture = 手勢 | The presenter is gesturing toward a screen. | 簡報者正朝螢幕比手勢。
+examine | ɪgˋzæmɪn | v. | 檢查；細看 | examination n. 檢查 | examine a document = 審閱文件 ; examine closely = 仔細檢查 ; examine the results = 檢視結果 ; on closer examination = 仔細檢查後 | A woman is examining a piece of fabric. | 一位女士正在仔細查看一塊布料。
+tighten | ˋtaɪtn̩ | v. | 鎖緊；收緊 | tight adj. 緊的 | tighten a screw = 鎖緊螺絲 ; tighten security = 加強保安 ; tighten the budget = 緊縮預算 ; tight schedule = 緊湊的行程 | A worker is tightening a bolt. | 一名工人正在鎖緊螺栓。
+loosen | ˋlusn̩ | v. | 鬆開 | loose adj. 鬆的 | loosen a tie = 鬆開領帶 ; loosen restrictions = 放寬限制 ; loosen a screw = 鬆開螺絲 ; come loose = 鬆脫 | He is loosening his tie. | 他正在鬆開領帶。
+unpack | ʌnˋpæk | v. | 拆開；取出 | pack v. 打包 | unpack boxes = 拆箱 ; unpack a suitcase = 打開行李 ; unpack supplies = 取出用品 ; pack up = 收拾 | Workers are unpacking boxes of supplies. | 工人正在拆用品箱。
+wrap | ræp | v. | 包裝 | wrapping n. 包裝紙 | wrap a gift = 包禮物 ; gift wrapping = 禮品包裝 ; wrap up = 結束；包好 ; individually wrapped = 單獨包裝 | Let's wrap up the meeting. | 我們來結束會議吧。
+seal | sil | v./n. | 封住；印章 | sealed adj. 密封的 | seal an envelope = 封信封 ; sealed bid = 密封投標 ; seal of approval = 認可 ; seal tightly = 密封 | Please seal the envelope before mailing it. | 寄出前請封好信封。
+label | ˋlebl̩ | n./v. | 標籤；貼標籤 |  | label clearly = 清楚標示 ; shipping label = 貨運標籤 ; price label = 價格標籤 ; be labeled with = 標有 | Each box is clearly labeled. | 每個箱子都標示清楚。
+measure | ˋmɛʒɚ | v./n. | 測量；措施 | measurement n. 尺寸 | measure the length = 量長度 ; safety measures = 安全措施 ; take measures = 採取措施 ; tape measure = 捲尺 | A man is measuring a window. | 一名男子正在量窗戶。
+sort | sɔrt | v./n. | 分類；種類 |  | sort mail = 分信件 ; sort by = 依……排序 ; sort out = 解決 ; all sorts of = 各種 | A clerk is sorting mail. | 一名職員正在分類郵件。
+restock | riˋstɑk | v. | 補貨 | stock n. 庫存 | restock shelves = 補貨上架 ; be restocked = 已補貨 ; restock supplies = 補充用品 ; out of stock = 缺貨 | An employee is restocking the shelves. | 一名員工正在補貨上架。
+shelve | ʃɛlv | v. | 擱置；放上架子 | shelf n. 架子 | shelve a plan = 擱置計畫 ; shelve books = 把書上架 ; be shelved = 被擱置 ; on the shelf = 在架上 | The plan has been shelved for now. | 這個計畫目前被擱置了。
+sip | sɪp | v./n. | 啜飲 |  | sip coffee = 啜飲咖啡 ; take a sip = 喝一小口 ; sip from a cup = 從杯子小口喝 ; sip slowly = 慢慢喝 | A woman is sipping from a cup. | 一位女士正小口喝著飲料。
+counter | ˋkaʊntɚ | n. | 櫃台；流理台 |  | at the counter = 在櫃台 ; over the counter = 不需處方 ; check-in counter = 報到櫃台 ; kitchen counter = 廚房流理台 | Customers are waiting at the counter. | 顧客在櫃台前等候。
+queue | kju | n./v. | 隊伍；排隊 |  | in a queue = 排隊 ; queue up = 排隊 ; long queue = 長長的隊伍 ; print queue = 列印佇列 | Passengers are queuing at the gate. | 旅客在登機門排隊。
+disembark | ˏdɪsɪmˋbɑrk | v. | 下船；下機 |  | disembark from = 從……下來 ; passengers disembark = 旅客下船 ; disembark at = 在……下船 ; embark = 上船 | Passengers are disembarking from the ferry. | 旅客正從渡輪下船。
+carousel | ˏkærəˋzɛl | n. | 行李轉盤 |  | baggage carousel = 行李轉盤 ; luggage on the carousel = 轉盤上的行李 ; carousel number = 轉盤號碼 ; wait at the carousel = 在轉盤前等候 | Travelers are waiting at the baggage carousel. | 旅客在行李轉盤前等候。
+overpass | ˋovɚˏpæs | n. | 天橋；高架道路 |  | pedestrian overpass = 行人天橋 ; highway overpass = 公路高架橋 ; under the overpass = 在高架橋下 ; cross the overpass = 走天橋 | Cars are driving under an overpass. | 車輛正行駛在高架橋下。
+signpost | ˋsaɪnˏpost | n. | 路標 |  | follow the signposts = 依路標走 ; clearly signposted = 標示清楚 ; signpost to = 指往……的路標 ; road sign = 路標 | The route to the museum is clearly signposted. | 往博物館的路線標示清楚。
+billboard | ˋbɪlˏbord | n. | 廣告看板 |  | advertising billboard = 廣告看板 ; billboard ad = 看板廣告 ; digital billboard = 電子看板 ; on a billboard = 在看板上 | A large billboard stands beside the highway. | 公路旁立著一塊大型廣告看板。
+banner | ˋbænɚ | n. | 橫幅 |  | hang a banner = 掛橫幅 ; banner ad = 橫幅廣告 ; under the banner of = 以……之名 ; welcome banner = 歡迎布條 | A banner is hanging over the entrance. | 入口上方掛著一條橫幅。
+storefront | ˋstorˏfrʌnt | n. | 店面 |  | storefront window = 店面櫥窗 ; online storefront = 網路商店 ; renovate a storefront = 整修店面 ; empty storefront = 空店面 | Flowers decorate the storefront. | 花卉裝飾著店面。
+mannequin | ˋmænəkɪn | n. | 人體模特兒 |  | dress a mannequin = 替模特兒穿衣 ; mannequin in the window = 櫥窗裡的模特兒 ; display mannequin = 展示模特兒 ; mannequins are displayed = 陳列著模特兒 | Clothes are displayed on mannequins. | 衣服穿在人體模特兒上展示。
+hanger | ˋhæŋɚ | n. | 衣架 | hang v. 掛 | coat hanger = 衣架 ; on a hanger = 掛在衣架上 ; hang up = 掛起 ; hang on the wall = 掛在牆上 | Shirts are hanging on hangers. | 襯衫掛在衣架上。
+fitting room | ˋfɪtɪŋ ˏrum | n. | 試衣間 | fit v. 合身 | use the fitting room = 使用試衣間 ; fitting room attendant = 試衣間服務員 ; try on = 試穿 ; fit well = 很合身 | The fitting rooms are at the back of the store. | 試衣間在店的後面。
+stitch | stɪtʃ | v./n. | 縫；針腳 |  | stitch together = 縫在一起 ; hand-stitched = 手縫的 ; stitch a hem = 縫褲腳 ; loose stitch = 鬆脫的線 | The bag is hand-stitched. | 這個包是手工縫製的。
+curtain | ˋkɝtn̩ | n. | 窗簾；布幕 |  | draw the curtains = 拉上窗簾 ; open the curtains = 拉開窗簾 ; curtain rod = 窗簾桿 ; behind the curtain = 在幕後 | The curtains have been pulled open. | 窗簾已被拉開。
+chandelier | ˏʃændl̩ˋɪr | n. | 吊燈 |  | crystal chandelier = 水晶吊燈 ; hang from the ceiling = 從天花板垂下 ; chandelier lighting = 吊燈照明 ; elegant chandelier = 典雅吊燈 | A chandelier hangs from the ceiling. | 吊燈從天花板垂下。
+socket | ˋsɑkɪt | n. | 插座 |  | electrical socket = 插座 ; wall socket = 牆上插座 ; plug into a socket = 插進插座 ; power socket = 電源插座 | Plug the charger into the wall socket. | 把充電器插進牆上插座。
+cable | ˋkebl̩ | n. | 電纜；纜線 |  | cable television = 有線電視 ; charging cable = 充電線 ; tangled cables = 纏在一起的線 ; cable car = 纜車 | Cables are running across the floor. | 地上橫著幾條纜線。
+headset | ˋhɛdˏsɛt | n. | 耳機麥克風 |  | wear a headset = 戴耳麥 ; wireless headset = 無線耳麥 ; headset and microphone = 耳機與麥克風 ; put on a headset = 戴上耳麥 | The operator is wearing a headset. | 接線人員戴著耳麥。
+shredder | ˋʃrɛdɚ | n. | 碎紙機 | shred v. 切碎 | paper shredder = 碎紙機 ; shred documents = 銷毀文件 ; put through the shredder = 放進碎紙機 ; shred confidential papers = 銷毀機密文件 | Please shred any confidential documents. | 機密文件請用碎紙機銷毀。
+scanner | ˋskænɚ | n. | 掃描器 | scan v. 掃描 | scan a document = 掃描文件 ; barcode scanner = 條碼掃描器 ; scan and email = 掃描後寄出 ; scanned copy = 掃描檔 | Please send a scanned copy of your passport. | 請寄護照的掃描檔。
+face | fes | v. | 面向；面對 |  | face the street = 面向街道 ; face a challenge = 面臨挑戰 ; be faced with = 面臨 ; facing each other = 面對面 | The chairs are facing the stage. | 椅子面向舞台。
+rest | rɛst | v./n. | 放置；休息；其餘 |  | rest on = 擱在……上 ; the rest of = ……的其餘部分 ; take a rest = 休息 ; rest assured = 請放心 | A laptop is resting on a desk. | 一台筆電放在桌上。
+line | laɪn | v./n. | 沿……排列；隊伍；線 |  | be lined with = 兩旁排列著 ; line up = 排隊 ; wait in line = 排隊等候 ; product line = 產品線 | The street is lined with trees. | 街道兩旁種滿了樹。
