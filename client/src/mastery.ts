@@ -31,6 +31,7 @@ import {
   type Category,
   type Question,
 } from "./bank";
+import { hasMisconception, misconceptionOf } from "./misconception";
 import {
   CATEGORY_WEIGHTS,
   difficultyOf,
@@ -275,12 +276,13 @@ export function weakTopicList(topics: Map<string, TopicMastery>): TopicMastery[]
 /* Distractor traps                                                     */
 /* ------------------------------------------------------------------ */
 
-export type TrapType = "wordForm" | "lookalike" | "function" | "verbForm" | "meaning";
+export type TrapType = "wordForm" | "lookalike" | "function" | "structure" | "verbForm" | "meaning";
 
 export const TRAP_LABELS: Record<TrapType, string> = {
   wordForm: "詞性／詞形陷阱",
   lookalike: "形近字陷阱",
   function: "介系詞／連接詞混淆",
+  structure: "代名詞／關係詞／比較級",
   verbForm: "時態／語態陷阱",
   meaning: "語意相近陷阱",
 };
@@ -334,6 +336,9 @@ export function trapTypeOf(q: Question, chosen: number): TrapType | null {
   if (isWord(ans) && isWord(ch) && Math.min(ans.length, ch.length) >= 5 && editDistance(ans, ch) <= 2) {
     return "lookalike";
   }
+  const key = misconceptionOf(q, chosen)?.key ?? "";
+  if (/^(rel|pron|cmp):/.test(key)) return "structure";
+  if (key.startsWith("link:")) return "function";
   if (FUNCTION_TOPICS.has(q.topic)) return "function";
   if (VERB_TOPICS.has(q.topic) || q.category === "grammar") return "verbForm";
   return "meaning";
@@ -353,6 +358,8 @@ export function hasTrap(q: Question, type: TrapType): boolean {
       );
     case "function":
       return FUNCTION_TOPICS.has(q.topic);
+    case "structure":
+      return q.options.some((_, i) => i !== q.answer && /^(rel|pron|cmp):/.test(misconceptionOf(q, i)?.key ?? ""));
     case "verbForm":
       return VERB_TOPICS.has(q.topic);
     case "meaning":
@@ -360,9 +367,17 @@ export function hasTrap(q: Question, type: TrapType): boolean {
   }
 }
 
+export interface TrapDetail {
+  key: string;
+  label: string;
+  misses: number;
+}
+
 export interface TrapStat {
   type: TrapType;
   misses: number;
+  /** The specific mistakes behind these misses, most frequent first. */
+  details: TrapDetail[];
   /** Misses in the last 30 days, net of solid answers on such items. */
   pressure: number;
   active: boolean;
@@ -373,6 +388,7 @@ export function trapStats(events: EventLike[], now: Date): TrapStat[] {
   const misses = new Map<TrapType, number>();
   const solids = new Map<TrapType, number>();
   const lastMiss = new Map<TrapType, number>();
+  const details = new Map<TrapType, Map<string, TrapDetail>>();
   for (const e of events) {
     const at = new Date(e.createdAt).getTime();
     if (at < since) continue;
@@ -383,6 +399,14 @@ export function trapStats(events: EventLike[], now: Date): TrapStat[] {
       if (t) {
         misses.set(t, (misses.get(t) ?? 0) + 1);
         lastMiss.set(t, Math.max(lastMiss.get(t) ?? 0, at));
+        const m = misconceptionOf(q, e.chosenOption);
+        if (m) {
+          const byKey = details.get(t) ?? new Map<string, TrapDetail>();
+          const d = byKey.get(m.key) ?? { key: m.key, label: m.label, misses: 0 };
+          d.misses += 1;
+          byKey.set(m.key, d);
+          details.set(t, byKey);
+        }
       }
     } else if (e.correct && gradeOfEvent(q, e) === "stable") {
       for (const t of Object.keys(TRAP_LABELS) as TrapType[]) {
@@ -395,7 +419,8 @@ export function trapStats(events: EventLike[], now: Date): TrapStat[] {
       const m = misses.get(type) ?? 0;
       const pressure = m - 0.5 * (solids.get(type) ?? 0);
       const recent = (lastMiss.get(type) ?? 0) >= now.getTime() - 14 * DAY;
-      return { type, misses: m, pressure, active: m >= 3 && pressure >= 2 && recent };
+      const ds = [...(details.get(type)?.values() ?? [])].sort((a, b) => b.misses - a.misses);
+      return { type, misses: m, details: ds, pressure, active: m >= 3 && pressure >= 2 && recent };
     })
     .filter((t) => t.misses > 0)
     .sort((a, b) => b.pressure - a.pressure);
@@ -841,6 +866,8 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
 
   // 2. Trap drill.
   const trap = allowPart5 && size >= 10 && phase !== "taper" ? engine.traps.find((t) => t.active) : undefined;
+  // Drill the single most frequent mistake when it clearly dominates.
+  const focus = trap?.details[0] && trap.details[0].misses >= 3 ? trap.details[0] : undefined;
   if (trap) {
     const target = engine.estimate.targetB;
     const pool = PART5_QUESTIONS.filter(
@@ -849,6 +876,7 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
         !used.has(q.id) &&
         !isFlagged(engine, q.id) &&
         hasTrap(q, trap.type) &&
+        (!focus || hasMisconception(q, focus.key)) &&
         !engine.states.get(q.id)?.mastered,
     ).sort((a, b) => {
       const fa = (engine.states.get(a.id)?.seen ?? 0) - (engine.states.get(b.id)?.seen ?? 0);
@@ -856,7 +884,12 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     });
     for (const q of shuffled(pool.slice(0, 12)).slice(0, 4)) {
       used.add(q.id);
-      items.push({ q, reason: `${TRAP_LABELS[trap.type]}最近錯了 ${trap.misses} 次・特訓` });
+      items.push({
+        q,
+        reason: focus
+          ? `「${focus.label}」最近錯了 ${focus.misses} 次・特訓`
+          : `${TRAP_LABELS[trap.type]}最近錯了 ${trap.misses} 次・特訓`,
+      });
     }
   }
 
@@ -1233,8 +1266,11 @@ function rawCause(
   }
   const chosen = q.options[a.answer] ?? "";
   const trap = trapTypeOf(q, a.answer);
+  const mis = misconceptionOf(q, a.answer);
   if (trap === "wordForm" || trap === "lookalike") {
-    const what = trap === "wordForm" ? `同字根的「${chosen}」，詞性不對` : `拼字相近的「${chosen}」`;
+    const what = trap === "wordForm"
+      ? mis ? `「${chosen}」——${mis.label}` : `同字根的「${chosen}」，詞性不對`
+      : `拼字相近的「${chosen}」`;
     return { cause: "trap", confidence: ratio !== null && ratio < 1 ? "high" : "low", detail: `選了${what}` };
   }
   const tm = ctx.topics.get(`${q.category}:${q.topic}`);
@@ -1243,7 +1279,7 @@ function rawCause(
     return {
       cause: "concept",
       confidence: ratio !== null && ratio > 1 ? "high" : "low",
-      detail: misses >= 2 ? `「${q.topic}」最近錯了 ${misses} 次` : `「${q.topic}」目前還不穩`,
+      detail: (misses >= 2 ? `「${q.topic}」最近錯了 ${misses} 次` : `「${q.topic}」目前還不穩`) + (mis ? `；${mis.label}` : ""),
     };
   }
   if (tm && tm.n >= 5 && tm.mastery >= 0.75 && ratio !== null && ratio < 0.8) {

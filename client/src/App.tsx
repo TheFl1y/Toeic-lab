@@ -3126,10 +3126,19 @@ function StatsScreen({
         ) : (
           <ul className="space-y-1.5">
             {engine.traps.map((t) => (
-              <li key={t.type} className="flex items-center gap-2">
-                <span className="flex-1">{TRAP_LABELS[t.type]}</span>
-                <span className="text-[var(--dim)]">錯 {t.misses} 次</span>
-                {t.active && <span className="rounded-md bg-[var(--red-bg)] px-2 py-0.5 text-xs font-bold text-[var(--red)]">特訓中</span>}
+              <li key={t.type}>
+                <div className="flex items-center gap-2">
+                  <span className="flex-1">{TRAP_LABELS[t.type]}</span>
+                  <span className="text-[var(--dim)]">錯 {t.misses} 次</span>
+                  {t.active && <span className="rounded-md bg-[var(--red-bg)] px-2 py-0.5 text-xs font-bold text-[var(--red)]">特訓中</span>}
+                </div>
+                {t.details.length > 0 && (
+                  <ul className="mt-1 space-y-0.5 pl-3 text-sm text-[var(--dim)]">
+                    {t.details.slice(0, 3).map((d) => (
+                      <li key={d.key}>・{d.label}（{d.misses} 次）</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -3213,7 +3222,7 @@ function HelpScreen({ onBack }: { onBack: () => void }) {
     ["切出畫面不算時間", "切到別的 App，或超過一段時間沒有任何操作，計時會暫停，不會被誤判成猶豫。"],
     ["每題都有自己的複習日期", "錯或猜的：隔天再出（詳解只看幾秒就跳過的，當天就再出）。不熟：1–4 天後。第一次就答得很穩：直接算掌握，不再出現。曾經錯過的題目，要在不同天穩穩答對兩次才算掌握。"],
     ["同一天重做不算學會", "剛看完詳解就重做答對，多半只是記得答案，所以不會因此移出錯題本。重練時，單題會換成同考點的新題。"],
-    ["弱點和陷阱", "系統會統計每個考點的穩定度，弱的多排、已經很穩的少排。同一種陷阱（例如詞性變化）30 天內錯 3 次以上，會自動插入特訓題。"],
+    ["弱點和陷阱", "系統會統計每個考點的穩定度，弱的多排、已經很穩的少排。同一種陷阱（例如詞性變化）30 天內錯 3 次以上，會自動插入特訓題；如果其中一種錯法特別多（例如「該用副詞卻選形容詞」），特訓就只練這一種。"],
     ["每天該做多少", "依你設定的每日時間換算題數；每組的題數依你的專注時間調整：常在第 N 題後變慢，之後每組就出 N 題左右。"],
     ["答錯的原因", "系統會從時間、選了哪種錯誤選項、這個考點的歷史、讀題時間和查過的單字，判斷是觀念不懂、單字不熟、被陷阱騙、看錯題意、粗心還是時間不夠，並安排對應的練習。判斷不對時在結果頁點一下修正；同一種修正累積 3 次以上，系統之後就會照你的修正來判斷。"],
     ["點單字查意思", "練習模式下，閱讀文章裡的單字點一下就能看意思、存成單字卡。查過的字會在之後的題目再出現；作答前查了字才答對，會算成「不熟」。"],
