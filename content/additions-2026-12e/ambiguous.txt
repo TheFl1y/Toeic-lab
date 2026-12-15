@@ -1,0 +1,94 @@
+# id | idx:新選項~中文 ; idx:新選項~中文 …（只換掉「其實也說得通」的錯誤選項，正解不變）
+V002 | 1:competent~能幹的
+V010 | 0:attract~吸引 ; 1:persuade~說服 ; 2:remain~保持
+V012 | 0:reluctant~不情願的 ; 3:affectionate~深情的
+V053 | 3:responsible~負責的
+V054 | 1:advise~建議
+V081 | 2:inform~通知 ; 3:persuade~說服
+V128 | 0:remind~提醒
+V131 | 0:underestimate~低估 ; 3:undermine~暗中破壞
+V136 | 3:repetitive~重複的
+V138 | 0:imagination~想像力 ; 1:intention~意圖
+V139 | 0:alike~相似地 ; 1:ahead~在前面
+V163 | 1:remind~提醒 ; 3:resign~辭職
+V193 | 1:expect~預期
+HV001 | 1:redeem~兌換、贖回 ; 2:replenish~補充 ; 3:recruit~招募
+HV005 | 2:capable~有能力的
+HV007 | 3:assemble~組裝、集合
+HV009 | 3:accountable~應負責的
+HV016 | 0:profitably~有利潤地
+HV018 | 0:subscribe~訂閱
+HV021 | 1:requirement~要求 ; 2:membership~會員資格
+HV023 | 0:confer~商議、授予
+XV001 | 2:anonymous~匿名的
+XV002 | 0:outgoing~外向的、即將離任的
+XV003 | 0:repeat~重複 ; 3:refuse~拒絕
+XV005 | 1:itinerary~行程表 ; 2:incentive~獎勵 ; 3:industry~產業
+XV006 | 0:headline~標題 ; 1:barrier~障礙 ; 2:warranty~保固
+XV013 | 1:outlet~插座、暢貨中心 ; 2:avenue~大道 ; 3:incentive~獎勵
+XV014 | 0:destination~目的地 ; 1:payment~付款 ; 2:license~執照
+XV016 | 0:conclusion~結論
+XV017 | 1:voucher~兌換券 ; 3:receipt~收據
+XV018 | 0:supervisors~主管
+LV004 | 0:numerous~許多的 ; 2:vacant~空著的 ; 3:punctual~準時的
+LV027 | 3:tuition~學費
+TV006 | 0:signature~簽名
+TV009 | 2:recruit~招募 ; 3:persuade~說服
+TV010 | 0:lobby~大廳
+TV012 | 0:give~給 ; 2:do~做
+TV013 | 1:punctual~準時的 ; 2:hesitant~猶豫的 ; 3:vacant~空著的
+TV014 | 2:commute~通勤
+TV017 | 1:landlord~房東 ; 2:deadline~截止期限 ; 3:paycheck~薪資
+TV019 | 1:attract~吸引
+TV021 | 3:machines~機器
+TV030 | 0:salary~薪水 ; 1:furniture~家具 ; 2:recipe~食譜
+TV031 | 0:hesitate~猶豫
+TV032 | 0:former~從前的 ; 2:absent~缺席的 ; 3:careless~粗心的
+TV033 | 1:hesitant~猶豫的 ; 2:fluent~流利的 ; 3:nutritious~營養的
+TV034 | 1:delivery~送貨
+N5071 | 3:departed~離開
+N5081 | 0:automation~自動化
+N5087 | 0:attachment~附件
+N5094 | 0:trust~信任
+K5131 | 0:exhausted~耗盡
+K5176 | 3:politely~有禮貌地
+P013 | 1:by~look by 不是片語 ; 3:with~look with 不是片語
+P025 | 1:from~hand from 不是片語 ; 2:by~hand by 不是片語
+P040 | 3:with~take with 不合語意
+P046 | 2:to~bring to 不合語意
+P056 | 0:by~by sale 不是片語
+P070 | 1:over~write over 不合語意
+P092 | 0:For~為了 ; 2:Of~……的
+P097 | 1:off~speak off 不是片語
+P100 | 2:in~work in 不合語意 ; 3:by~work by 不合語意
+P102 | 2:with~drop with 不是片語
+P141 | 3:by~check by 不是片語
+P147 | 3:by~sign by 不合語意
+HP003 | 3:opposed to~反對
+HP011 | 3:list~清單
+XP001 | 1:search~in search of：尋找 ; 2:front~in front of：在……前面
+XP003 | 3:exchange~交換
+XP011 | 0:onto~到……之上
+LP010 | 0:though~雖然
+TP015 | 1:cut up~切碎
+TP020 | 0:occurred~發生 ; 3:attended~參加
+TP025 | 1:interrupt~打斷
+G015 | 0:completion~完成（名詞）
+G017 | 1:will be~將是
+G040 | 0:into~進入……裡 ; 2:of~……的 ; 3:from~從
+G041 | 1:they~他們（主格） ; 2:them~他們（受格） ; 3:theirs~他們的（東西）
+G047 | 0:what~什麼
+G059 | 0:of~……的 ; 1:among~在……之中（三者以上） ; 3:into~進入……裡
+G093 | 1:is having~正在有
+G117 | 3:to have~去吃（不定詞）
+G146 | 2:any~任何
+XG018 | 0:any~任何
+CX023 | 2:much~非常
+N5064 | 0:nothing~沒有事物 ; 3:everything~所有事物
+N5177 | 0:departs~離開（動詞第三人稱單數）
+M5079 | 0:unless~除非
+M5081 | 2:about~關於
+M5083 | 2:who~誰
+K5038 | 0:about~關於
+M5126 | 1:notified~通知
+M5138 | 0:notified~通知 ; 2:informed~告知

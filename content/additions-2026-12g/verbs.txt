@@ -1,0 +1,228 @@
+# 等級 | 情境 | 題幹 / o 正解~中文;錯誤選項… / t 翻譯 / w 解析 / k 考點
+3 | shopping | Please use your gift card soon, as it will ______ at the end of this year and cannot be extended.
+o expire~到期;retire~退休;resign~辭職;depart~出發
+t 請盡快使用禮物卡，它將在今年年底到期，而且不能延期。
+w 卡片、證件、合約「到期」用 expire。retire 和 resign 的主詞是人，depart 是出發。
+k expire = 到期
+
+3 | dining | The restaurant manager came to our table to ______ for the long wait and offered us a free dessert.
+o apologize~道歉;complain~抱怨;apply~申請;search~尋找
+t 餐廳經理到我們桌邊，為讓我們久等道歉，還送了免費甜點。
+w apologize for + 事情是「為……道歉」。complain 接 about，而且抱怨的應該是客人。
+k apologize for = 為……道歉
+
+4 | business | The main conference room can ______ up to eighty people, so we will not need to rent a hall.
+o accommodate~容納;participate~參加;congratulate~祝賀;communicate~溝通
+t 主會議室最多可容納八十人，所以我們不需要租場地。
+w 場地 accommodate + 人數，表示「容納」。participate 要接 in，主詞是人。
+k accommodate up to = 最多容納
+
+4 | business | I have ______ a copy of the signed contract with this letter for your records.
+o enclosed~隨信附上;disclosed~揭露;imposed~強加;composed~撰寫、組成
+t 隨信附上已簽署合約的副本，供您留存。
+w enclose A with this letter 是「隨信附上」。disclose 是公開揭露，compose 是撰寫。
+k enclose = 隨信附上
+
+4 | shopping | Before your order is shipped, we will send a text message asking you to ______ your delivery address.
+o verify~確認、核實;notify~通知;qualify~符合資格;specialize~專攻
+t 在您的訂單出貨前，我們會傳簡訊請您確認送貨地址。
+w verify + 資料是「核實」。notify 的受詞是人（通知某人），qualify 和 specialize 不能直接接地址。
+k verify an address = 核實地址
+
+5 | weather | The new bridge has been designed to ______ strong winds and earthquakes of up to magnitude eight.
+o withstand~承受、抵擋;withdraw~撤回、提款;withhold~扣留;understand~理解
+t 新橋的設計能承受強風和規模八的地震。
+w withstand strong winds 是「承受強風」。withdraw 是提款或撤出，withhold 是扣留，開頭相同但意思不同。
+k withstand = 承受、抵擋
+
+4 | technology | Our support team was able to ______ the login problem within an hour of receiving your message.
+o resolve~解決;revolve~旋轉;restrict~限制;respond~回應
+t 我們的客服團隊在收到您的訊息後一小時內就解決了登入問題。
+w resolve a problem 是「解決問題」。respond 要接 to 才能接受詞，restrict 是限制。
+k resolve a problem = 解決問題
+
+4 | entertainment | The theater installed new lighting and speakers in order to ______ the experience of its audience.
+o enhance~提升;enclose~圍住;enforce~執行（法規）;enlist~徵召
+t 劇院安裝了新的燈光和喇叭，以提升觀眾的體驗。
+w enhance the experience 是「提升體驗」。enforce 的受詞是法規，enclose 是圍住或隨信附上。
+k enhance = 提升、改善
+
+5 | business | Because of the holiday season, we ______ a sharp rise in orders and have already hired temporary staff.
+o anticipate~預期;participate~參加;hesitate~猶豫;terminate~終止
+t 由於假期旺季，我們預期訂單會大幅增加，並已雇用臨時人員。
+w 已先雇人，表示「預期」會增加，用 anticipate。participate 要接 in，terminate 是終止。
+k anticipate a rise = 預期增加
+
+5 | business | Prices for fresh vegetables tend to ______ during the summer, rising and falling with the weather.
+o fluctuate~波動;evaluate~評估;deteriorate~惡化;accumulate~累積
+t 新鮮蔬菜的價格在夏天往往會波動，隨天氣漲跌。
+w rising and falling 就是 fluctuate（波動）的意思。deteriorate 只有變差，沒有上升。
+k fluctuate = 波動、上下變動
+
+5 | business | To ______ communication between its offices, the company asked all branches to use the same messaging software.
+o facilitate~促進、使便利;imitate~模仿;irritate~激怒;commemorate~紀念
+t 為了讓各辦公室溝通更順暢，公司要求所有分店使用同一套通訊軟體。
+w facilitate communication 是「促進溝通」。其他字的受詞都不會是「溝通」。
+k facilitate communication = 促進溝通
+
+4 | business | Please ask someone to ______ the brochure before it is printed, as we found several spelling mistakes last time.
+o proofread~校對;broadcast~播送;photocopy~影印;publicize~宣傳
+t 手冊付印前請找人校對，因為上次發現好幾個拼字錯誤。
+w 找出拼字錯誤是 proofread（校對）。broadcast 是播送，photocopy 是影印，都不能解決錯字。
+k proofread = 校對
+
+5 | shopping | Members can ______ their reward points for discounts on clothing, travel, and household goods.
+o redeem~兌換;resume~恢復;remodel~改建;reclaim~取回
+t 會員可以用紅利點數兌換服飾、旅遊和家用品的折扣。
+w redeem points for 是「用點數兌換」。reclaim 是取回自己的東西，例如行李或退稅。
+k redeem points for = 用點數兌換
+
+5 | business | As there were no further questions, the chairperson decided to ______ the meeting until the following Tuesday.
+o adjourn~休會;admit~承認;assemble~集合;advise~建議
+t 因為沒有其他問題，主席決定休會到下星期二。
+w adjourn a meeting until 是「休會到……」。assemble 是集合，和「沒有其他問題」的結束情境相反。
+k adjourn a meeting = 休會
+
+5 | business | Rather than train its own programmers, the bank chose to ______ the work to a specialized software company.
+o outsource~外包;outweigh~勝過;overhear~無意中聽到;overcome~克服
+t 銀行選擇把工作外包給專業軟體公司，而不是訓練自己的程式設計師。
+w outsource A to B 是「把 A 外包給 B」。outweigh 是重要性超過，overcome 是克服。
+k outsource work to = 把工作外包給
+
+4 | business | Every year, staff members may ______ one colleague for the award given to the most helpful employee.
+o nominate~提名;dominate~支配;eliminate~淘汰;illuminate~照亮
+t 每年員工可以提名一位同事，角逐頒給最樂於助人員工的獎項。
+w nominate + 人 + for an award 是「提名某人得獎」。eliminate 是淘汰，意思相反。
+k nominate someone for = 提名某人
+
+5 | business | The director wrote a letter to ______ the night crew for repairing the pipes so quickly.
+o commend~表揚;command~命令;commute~通勤;comment~評論
+t 主任寫信表揚夜班人員這麼快修好水管。
+w commend + 人 + for 是「為……表揚某人」。command 是命令，接 to do；comment 要接 on。
+k commend someone for = 為……表揚某人
+
+5 | business | Both companies agreed to ______ the contract so that deliveries could be made twice a month instead of once.
+o amend~修訂;attend~出席;pretend~假裝;ascend~上升
+t 兩家公司同意修訂合約，讓交貨從每月一次改為兩次。
+w amend a contract 是「修訂合約」，後面說明改了什麼。attend 的受詞是會議或課程。
+k amend a contract = 修訂合約
+
+5 | community | The town council will ______ a special session on Thursday to discuss the damage caused by the flood.
+o convene~召開;convert~轉換;convey~傳達;convince~說服
+t 鎮議會星期四將召開特別會議，討論水災造成的損害。
+w convene a session / meeting 是「召開會議」。四個字開頭相同，convert 是轉換，convey 是傳達，convince 是說服。
+k convene a meeting = 召開會議
+
+5 | business | The board voted to ______ the opening of the new branch until the economy shows signs of recovery.
+o defer~延後;deter~阻止;infer~推論;confer~商議
+t 董事會投票決定延後新分店的開幕，直到經濟出現復甦跡象。
+w defer A until 是「把 A 延到……」。deter 是使打消念頭，常用 deter someone from，不接 until。
+k defer = 延後；deter = 阻止
+
+5 | business | Kitchen staff should ______ the supply of napkins and cups at each coffee station every two hours.
+o replenish~補充;relinquish~放棄;refurbish~翻修;diminish~減少
+t 廚房人員應每兩小時補充各咖啡區的餐巾紙和杯子。
+w replenish the supply 是「補充用品」。diminish 是減少，refurbish 是翻修建築或房間。
+k replenish supplies = 補充用品
+
+5 | business | Each speaker will be ______ twenty minutes, so please keep your slides short and leave time for questions.
+o allotted~分配;assembled~集合;admitted~准許進入;adjusted~調整
+t 每位講者會分配到二十分鐘，所以請讓投影片簡短，並留時間回答問題。
+w be allotted + 時間是「被分配到（多少時間）」。其他三個字的被動式都不能直接接一段時間。
+k be allotted twenty minutes = 分配到二十分鐘
+
+4 | travel | Children under twelve must be ______ by an adult when using the hotel swimming pool.
+o accompanied~陪同;accomplished~完成;accustomed~習慣;acquainted~認識
+t 十二歲以下的兒童使用飯店泳池時，必須有成人陪同。
+w be accompanied by 是「由……陪同」。accustomed 接 to，acquainted 接 with。
+k be accompanied by = 由……陪同
+
+5 | business | We will adjust our training program so that it ______ with the company's long-term goals.
+o aligns~一致、配合;argues~爭論;competes~競爭;interferes~干擾
+t 我們會調整訓練計畫，使它符合公司的長期目標。
+w align with goals 是「和目標一致」。interfere with 是干擾，和調整的目的相反。
+k align with = 與……一致
+
+5 | shopping | The company plans to ______ this model next month, so spare parts may become difficult to find.
+o discontinue~停產;discourage~勸阻;disconnect~切斷;distribute~配送
+t 公司計畫下個月停產這個型號，所以備用零件可能會變得難找。
+w discontinue a model 是「停產某型號」，後面說零件難找就是結果。
+k discontinue a product = 停產
+
+5 | business | Thanks to the new advertising campaign, this quarter's sales are expected to ______ last year's record.
+o surpass~超越;surround~圍繞;surrender~投降;supervise~監督
+t 多虧新的廣告活動，本季銷售額可望超越去年的紀錄。
+w surpass a record 是「超越紀錄」。supervise 是監督人或工作。
+k surpass a record = 超越紀錄
+
+5 | business | The savings from using less paper will help to ______ the cost of the new computer system.
+o offset~抵銷;outline~概述;oversee~監督;outlast~比……持久
+t 少用紙張省下的錢，有助於抵銷新電腦系統的成本。
+w offset the cost 是「抵銷成本」。outline 是概述，oversee 是監督，受詞都不會是成本的抵銷。
+k offset the cost of = 抵銷……的成本
+
+4 | business | The hospital will ______ a new appointment system in May to reduce the time patients spend waiting.
+o implement~實施;compliment~稱讚;experiment~做實驗;comment~評論
+t 醫院五月將實施新的預約系統，以減少病人等候的時間。
+w implement a system 是「實施制度」。compliment 的受詞是人，experiment 要接 with。
+k implement a system = 實施制度
+
+5 | business | The company intends to ______ its three small warehouses into one large facility near the airport.
+o consolidate~合併;collaborate~合作;duplicate~複製;evacuate~疏散
+t 公司打算把三個小倉庫合併成機場附近的一個大型場地。
+w consolidate A into B 是「把 A 合併成 B」。collaborate 接 with，不能直接接倉庫。
+k consolidate A into B = 把 A 合併為 B
+
+5 | daily | Tenants must ______ the apartment by noon on the last day of the lease and return both keys.
+o vacate~搬離、騰空;evade~逃避;invade~侵入;vary~變化
+t 房客必須在租約最後一天中午前搬離公寓，並交還兩把鑰匙。
+w vacate the apartment 是「搬離、騰空公寓」。evade 是逃避責任或問題，不接房屋。
+k vacate the apartment = 搬離公寓
+
+5 | technology | If you accidentally delete a file, you can ______ it from the backup folder within thirty days.
+o retrieve~取回;deceive~欺騙;conceive~構想;relieve~減輕
+t 如果不小心刪除檔案，可以在三十天內從備份資料夾取回。
+w retrieve A from B 是「從 B 取回 A」。其他三個字拼法相近，但意思都和檔案無關。
+k retrieve a file = 取回檔案
+
+5 | business | The famous tennis player has agreed to ______ the company's new line of running shoes in television commercials.
+o endorse~代言;enclose~附上;endure~忍受;enroll~註冊
+t 這位知名網球選手同意在電視廣告中為公司新款跑鞋代言。
+w 名人在廣告中 endorse a product 是「代言產品」。endure 是忍受，enroll 是註冊課程。
+k endorse a product = 代言產品
+
+5 | community | Volunteers stood outside the supermarket to ______ donations for families affected by the fire.
+o solicit~募集、請求;solidify~鞏固;suppress~壓制;simplify~簡化
+t 志工站在超市外，為受火災影響的家庭募款。
+w solicit donations 是「募集捐款」。
+k solicit donations = 募集捐款
+
+4 | business | Ms. Dunn was asked to ______ a list of all the suppliers the company has used since 2015.
+o compile~彙整;compete~競爭;compel~強迫;conform~遵守
+t Dunn 女士被要求彙整公司自 2015 年以來合作過的所有供應商名單。
+w compile a list 是「彙整清單」。compete 和 conform 是不及物動詞，compel 的受詞是人。
+k compile a list = 彙整清單
+
+5 | business | Our architects are too busy to ______ another large project before the stadium is completed.
+o undertake~承接、著手;underline~強調;overtake~超越;undergo~經歷
+t 我們的建築師太忙，在體育場完工前無法再承接另一個大型專案。
+w undertake a project 是「承接專案」。undergo 是經歷（手術、改變），主詞是承受的一方。
+k undertake a project = 承接專案
+
+5 | shopping | For an additional fee, we can ______ your order so that it arrives within twenty-four hours.
+o expedite~加快;exclude~排除;exceed~超過;expel~驅逐
+t 支付額外費用，我們就能加急處理您的訂單，讓它在二十四小時內送達。
+w expedite an order 是「加快處理訂單」，後面 within twenty-four hours 是結果。
+k expedite an order = 加急處理訂單
+
+5 | business | The position of regional manager ______ frequent travel, often with only a day or two of notice.
+o entails~需要、牽涉;entitles~使有資格;entertains~娛樂;entrusts~委託
+t 區域經理這個職位需要經常出差，而且常常只有一兩天前才通知。
+w 工作 entail + 內容，表示「必然包含」。entitle 的受詞是人：entitle someone to。
+k entail = 必然包含、需要
+
+4 | business | The monthly cost of your parking space will be ______ automatically from your salary.
+o deducted~扣除;deposited~存入;detected~察覺;devoted~奉獻
+t 您停車位的每月費用會自動從薪水中扣除。
+w be deducted from 是「從……扣除」。deposited 是存入，接 into，方向相反。
+k be deducted from = 從……扣除

@@ -73,7 +73,7 @@ const MEDIA_COLS = "id, group_id, kind, file_name, blob_key, source_url, speaker
 
 async function generateAudio(ctx: Ctx, row: Row): Promise<MediaInfo> {
   if (!ctx.ai) {
-    return serializeMedia(row, { status: "failed", error: "這個網站還沒設定語音服務（Workers AI）" });
+    return serializeMedia(row, { status: "failed", error: "沒有設定語音服務" });
   }
   const groupRes = await ctx.db.execute("SELECT stimulus FROM question_groups WHERE id = ?", [str(row.group_id)]);
   const transcript = str(groupRes.rows[0]?.stimulus);

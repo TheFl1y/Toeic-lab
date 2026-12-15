@@ -1,0 +1,97 @@
+# id | 新的解析（選項換掉後，原解析提到的字已不在選項裡）
+V002 | complimentary 指「免費提供的」，是飯店業高頻字；complementary 是「互補的」，拼字只差一個字母，是經典陷阱。competent（能幹的）用來形容人，complicated 是複雜的。
+V010 | schedule a meeting 指安排會議時間；attract 吸引、persuade 說服、remain 保持，都不能接 a meeting。
+V012 | valuable information 指有價值的資訊；available 是「可取得的」，通常放在名詞後面；reluctant（不情願的）和 affectionate（深情的）用來形容人。
+V053 | be available in several languages 指備有多種語言版本；affordable 指價格、acceptable 指可接受、responsible 指負責任的，都不能接 in several languages 表示版本。
+V054 | address a problem 是正式用語，意為「處理問題」；admire 欣賞、advise 建議、adopt 採用都不合句意。
+V081 | recommend that someone do something 是建議句型；remind、inform、persuade 後面都要先接人，不能直接接 that 子句。
+V128 | reduce costs 指降低成本；reuse 重複使用、refuse 拒絕都不合句意，remind（提醒）後面要接人。
+V131 | undergo a review 指接受考核；underestimate 低估、undermine 暗中破壞、underline 劃底線，都不合句意。
+V136 | be comparable in quality 指品質可相比；compatible 是相容的、repetitive 是重複的、comfortable 是舒適的。
+V138 | bring identification 指攜帶身分證件；imagination 想像力、intention 意圖、instruction 指示都不是面試要帶的東西。
+V139 | also open 指「也」營業；almost 是幾乎、alike 是相似地、ahead 是在前面，都不能放在這裡修飾 open on Sundays。
+V163 | review a proposal 指審查提案；revive 復甦、remind 提醒、resign 辭職都不能接 the budget proposal。
+V193 | extend hours 指延長營業時間；expect 預期、expend 花費、export 出口都不合句意。
+HV001 | rescind a decision 是「撤銷決定」；redeem 是兌換或贖回、replenish 是補充、recruit 是招募。同義字 revoke（吊銷執照）、repeal（廢除法律）也常考，差別在搭配的對象。
+HV005 | be eligible for 表示「符合……資格」，是政策文件高頻用法；entitled 後接 to 不接 for，capable 後接 of，liable 是「須負責任的」。
+HV007 | allocate funds to 是「撥款給」；assemble 是組裝或集合，appoint 是任命人，attribute A to B 是把 A 歸因於 B。
+HV009 | feasible 指計畫在條件限制下「做得到」；accountable 是應負責的、eligible 是有資格的，都用來形容人；available 談可取得性，與預算和期限無關。
+HV016 | promptly 是「及時、迅速地」，符合通知流程；precisely 精確地、previously 先前、profitably 有利潤地，都不能修飾這裡的 notified。
+HV018 | streamline a process 是商務高頻搭配「簡化流程使其更有效率」；subscribe 是訂閱（接 to），shrink 是縮小尺寸，suppress 是壓制。
+HV020 | 句尾說沒參加的人不能進入生產區，所以是 mandatory「強制必須的」；voluntary 與 optional 都是自願可選，customary 是慣例上的，都與句尾矛盾。
+HV021 | merger 指兩家公司「合併」成一家；requirement 是要求、membership 是會員資格、franchise 是加盟授權。
+HV023 | terminate an agreement/contract 是「終止合約」；expire 是合約自行到期（不及物），complete 是完成，confer 是商議。
+XV001 | subject to final approval 表示還沒定案，所以是 provisional（暫定的）；permanent 與 binding 都表示已確定，與尚待核准矛盾；anonymous 是匿名的，和 unanimous（全體一致）只差幾個字母。
+XV002 | more than thirty days overdue 是「逾期超過三十天」；outgoing 是外向的或即將離任的，overpaid 是多付、overcharged 是被多收，都不合。
+XV003 | reimburse someone for expenses 是「報銷某人的費用」；reward 是獎勵，憑收據給的不是獎勵；repeat 重複、refuse 拒絕都不合句意。
+XV005 | inventory 是「庫存」，count/take inventory 是盤點庫存；itinerary 是行程表、incentive 是獎勵、industry 是產業，字首相近但意思不同。
+XV006 | wholly owned subsidiary 是「全資子公司」的固定用語；headline 是標題、barrier 是障礙、warranty 是保固。
+XV013 | 查核財務紀錄用 audit（審計）；outlet 是插座或暢貨中心、avenue 是大道、incentive 是獎勵。
+XV014 | shipment 指「一批運送的貨物」，a shipment of monitors；destination 是目的地、payment 是付款、license 是執照。
+XV016 | 看醫生的預約用 appointment；reservation 多用於餐廳座位與飯店房間，interview 是面試，conclusion 是結論。
+XV017 | 介紹景點與服務的宣傳冊是 brochure；manual 是操作手冊、voucher 是兌換券、receipt 是收據。
+XV018 | 進入面試階段的應徵者稱 candidates；supervisors 是主管、employees 是現職員工、colleagues 是同事，都不是來應徵的人。
+LV004 | signature dish 是「招牌菜」，強調店家代表作；numerous（許多的）後接複數名詞，vacant 是空著的，punctual 是準時的。
+LV027 | 結業後頒發的是 certificate（證書）；tuition 學費、textbook 教科書、semester 學期都不合。
+TV006 | 傳送到手機的六位數是 verification code；signature 是簽名，username 與 profile 也不是每次登入寄送的六位數。
+TV009 | 鼓勵主管「安排」定期會議用 schedule；cancel 是取消（語意相反），recruit 招募和 persuade 說服的受詞都是人。
+TV010 | 從任何裝置存取最新版是 cloud storage（雲端儲存）；lobby 是大廳、printer 是印表機、server room 是實體機房，都不能讓人從任何裝置存取檔案。
+TV012 | meet a deadline 是「趕上期限」的固定搭配；give、do、take a deadline 都不是這個意思。
+TV013 | 句中的 billing period（計費週期）對應 monthly plan（月訂方案）；punctual 是準時的、hesitant 是猶豫的、vacant 是空著的，都不能形容方案。
+TV014 | 通過測驗後頒發的是 certificate（證書）；textbook 是教科書、classroom 是教室、commute 是通勤。
+TV016 | so that the changes can take effect 說明目的是讓更新生效，所以要 restart（重新啟動）；replace、return、remove 都無法讓更新生效。
+TV017 | 可預訂、按次付清潔費的共享設施是 workspace；landlord 是房東、deadline 是截止期限、paycheck 是薪資。
+TV019 | 透過網站「預約」門診用 book an appointment；keep 是赴約、miss 是錯過，attract 是吸引。
+TV021 | 可線上舉行、與親自拜訪對比的是 meetings；dinners、gifts、machines 都不合對比。
+TV030 | 機場快線的班次延誤是 service delays；salary 薪水、furniture 家具、recipe 食譜都不能和 delays 搭配。
+TV031 | collaborate on a project 是「合作進行專案」；compete 是競爭（相反），hesitate 是猶豫，advertise 是打廣告。
+TV032 | 上班族下班後能上的是 evening classes（晚間課程）；former 是從前的、absent 是缺席的、careless 是粗心的。
+TV033 | 為特定住戶劃設的是 designated parking（專用停車位）；hesitant 是猶豫的、fluent 是流利的、nutritious 是營養的。
+TV034 | 取得權限前要完成的是 training（訓練課程）；meeting、delivery、holiday 都不是能「完成」後取得權限的項目。
+N5071 | devise a strategy / plan 是「擬定策略」。depart 是離開，deprive 是剝奪，deposit 是存放。
+N5081 | have the authority to V 是「有權做某事」。automation 是自動化，authenticity 是真實性，authorship 是作者身分。
+K5131 | 合併已經核准，還差的是主管機關審查後「正式完成」。proposed 早就發生了，rejected 前後矛盾，exhausted 是耗盡。
+K5176 | over the past five years 搭配「穩定地」成長最自然；suddenly 不搭配五年的長期間，rarely 是很少，politely 是有禮貌地。
+P013 | look over 指檢查、瀏覽文件；look after 是照顧，look by、look with 不是片語。look for（尋找）也常考，注意區別。
+P025 | hand in 指繳交作業或文件；hand up、hand from、hand by 都不是慣用搭配。hand out（分發）也常考，注意區別。
+P040 | take over 指接管或收購公司；take off 起飛、take up 開始從事，都不合句意，take with 不能接公司。
+P046 | bring about 指導致、造成改變；bring up 提出話題、bring out 推出，都不合句意，bring to 後面要接地點或人。
+P056 | on sale 指出售中或特價中；in、at、by 都不能與 sale 組成這個片語。for sale 則是「待售」。
+P070 | write down 指寫下記錄；write up 是撰寫正式報告、write off 是註銷，write over 不合句意。
+P092 | At the beginning of 指在某段時間之初；On、For、Of 都不能和 the beginning of the year 這樣用。
+P097 | speak up 指提高音量說話；speak on 繼續談、speak over 蓋過別人的聲音，都不合句意，speak off 不是片語。
+P100 | work out a plan 指制定出計畫；work off 是消除，work in、work by 都不能接 a plan 表示制定。
+P102 | drop by 指順道拜訪；drop off 是放下或睡著、drop out 是退出，drop with 不是片語。
+P141 | check out 指去看看、試試新事物；check in 辦理入住、check up 檢查，都不合句意，check by 不是片語。
+P147 | sign up for 指報名參加；sign out 簽退、sign on 簽約，都不合句意，sign by 也不能接 for the workshop。
+HP003 | be subject to change 是商務文件固定說法「可能變更」；opposed to 是反對，accustomed to 是習慣，committed to 是致力於，主詞都要是人或組織。
+HP011 | on the verge of + V-ing 是固定片語「即將做某事」；border、limit、list 都不能這樣接 V-ing。
+XP001 | be in charge of 是「負責」；in search of 是「尋找」，in front of 是「在……前面」，in care of 是「由……轉交」（信件用語）。
+XP003 | in accordance with 是正式用語「依照」；in addition 要接 to，in advance 是「事先」，in exchange 要接 for。
+XP011 | look into 是「調查」；look after 是照顧，look forward 要接 to，look onto 是「面向」，用在窗戶或房間。
+LP010 | throughout the day 是「一整天」；though 是連接詞「雖然」、thorough 是形容詞、thought 是名詞，形近但用法不同。
+TP015 | cut down on 是「減少、削減」；cut off 切斷、cut in 插話、cut up 切碎。
+TP020 | reach an agreement 是「達成協議」；arrive 和 occur 是不及物動詞，不能直接接受詞；attend 是參加活動。
+TP025 | incorporate A into B 是「將 A 納入 B」；include、involve 不接 into，interrupt 是打斷。
+G015 | report 是被完成的，用過去分詞 completed 修飾；completing 表示主動進行，completion 是名詞，completely 是副詞。
+G017 | 與現在事實相反的假設，be 動詞用 were；am、be、will be 都不合假設語氣規則。
+G040 | 在平面上用 on the table；into 表示進入、from 表示來自、of 表示所屬，都不合句意。
+G041 | 空格後是名詞 lunch，要用所有格 their。Everyone 在現代用法中可用 their 表示不分性別；they 是主格、them 是受格、theirs 後面不接名詞。
+G047 | 先行詞 reason 後用 why 引導關係子句；which 後需缺主詞或受詞，whom 用於人，what 前面不能有先行詞。
+G059 | under the bed 指在床底下；of 表示所屬，among 用在三者以上，into 表示移動進入，都不合句意。
+G093 | team 視為整體單位時用單數動詞 has；is having、having、to have 都不能和 won 組成完成式。
+G117 | every day 表示習慣，用現在式；主詞 We 是複數，用 have。has 是第三人稱單數，having 和 to have 不能當主要動詞。
+G146 | 樂器前加 the：play the piano；a、an 不用於「會彈某種樂器」，any 用於疑問或否定句。
+XG018 | director of operations 是公司中唯一的特定職位，用定冠詞 the；an 要接母音開頭的字，some、any 不用於已知的單一職位。
+CX023 | 三者比較用最高級 the most reliable；more 與 the more 用於兩者比較，much 不能直接修飾原級形容詞 reliable。
+N5064 | to back up 的主詞要是人，提醒「所有人」用 everyone。nothing、everything 指事物；anyone 多用於疑問或否定句。
+N5177 | 介系詞 before 後接名詞，用 departure。depart、departs 是動詞，departed 是過去式或過去分詞。
+M5079 | 「是否」用 whether（或 if）。unless 是「除非」；what 後面要缺主詞或受詞；about 是介系詞，後面不接完整子句。
+M5081 | 空格後是完整子句（most customers prefer to shop online），用 that。what 和 which 後面要缺少成分；about 是介系詞。
+M5083 | 後面是完整子句，且語意是「原因」，用 why。what、which、who 後面都要缺少成分。
+K5038 | 空格後是完整子句，當 indicate 的受詞，用 that。about 是介系詞；which、what 後面要缺少成分。
+M5126 | 空格後直接接 that 子句，且子句用原形 reduce，用 suggest。inform、tell、notify 後面要先接人。
+M5138 | 空格後直接接 that 子句，用 recommend。tell、inform、notify 後面要先接人。that 子句中的 bring 是原形動詞。
+L255 | Why 問原因，(C) 說明天氣原因。(A) 講的是座椅顏色、(B) 是地點。
+N2013 | How did... respond 問反應，回答客戶想再談價格。(A) 用 Yes 回答 How 問句，(B) 重複 proposal/proposed，是同字陷阱。
+N2060 | 說明正在處理。(B) 的 figure 是「估計」，和 figure out（弄清楚）意思不同，是同字陷阱。

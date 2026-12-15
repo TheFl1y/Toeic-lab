@@ -1,0 +1,224 @@
+# 等級 | 情境 | 題幹 / o 正解~中文;錯誤選項… / t 翻譯 / w 解析 / k 考點
+## 形容詞
+4 | business | The dates on this schedule are ______ and may change once the guest speakers have replied.
+o tentative~暫定的;talented~有才華的;tense~緊張的;tedious~乏味的
+t 這份時間表上的日期是暫定的，等受邀講者回覆後可能會更改。
+w may change（可能更改）表示日期是 tentative（暫定的）。
+k a tentative schedule = 暫定的時間表
+
+3 | shopping | These work boots cost more than others, but they are so ______ that most customers wear them for ten years.
+o durable~耐用的;available~有貨的;capable~有能力的;edible~可食用的
+t 這雙工作靴比其他的貴，但非常耐用，大多數顧客可以穿十年。
+w 能穿十年就是 durable（耐用）。capable 形容能力，要接 of。
+k durable = 耐用的
+
+5 | transport | ______ goods such as milk and fresh fish must be transported in refrigerated trucks at all times.
+o Perishable~易腐壞的;Permanent~永久的;Plausible~似乎合理的;Profitable~有利潤的
+t 牛奶和鮮魚等易腐壞的商品，必須全程用冷藏車運送。
+w 牛奶、鮮魚要冷藏，因為是 perishable goods（易腐商品）。
+k perishable goods = 易腐商品
+
+5 | business | A reminder will be sent to customers who still have an ______ balance on their account after sixty days.
+o outstanding~未付清的;outgoing~即將離任的;outspoken~直言的;outdated~過時的
+t 六十天後帳戶仍有未付清餘額的顧客，會收到提醒通知。
+w outstanding 除了「傑出的」，還有「未付清的」意思：outstanding balance 是未結清的餘額。
+k outstanding balance = 未付清的餘額
+
+3 | daily | The store next to the bakery has been ______ for six months, and the owner is still looking for a tenant.
+o vacant~空著的;vague~模糊的;valid~有效的;vital~極重要的
+t 麵包店隔壁的店面已經空了六個月，屋主還在找承租人。
+w 還在找 tenant（承租人），表示店面是 vacant（空著的）。
+k vacant = 空著的
+
+3 | transport | Please mark any boxes containing glass as ______ so that the movers will handle them with care.
+o fragile~易碎的;frequent~頻繁的;flexible~有彈性的;familiar~熟悉的
+t 請把裝有玻璃的箱子標示為易碎，讓搬運人員小心處理。
+w 玻璃要小心搬，標示是 fragile（易碎）。flexible 是有彈性，玻璃剛好相反。
+k fragile = 易碎的
+
+5 | business | For the third ______ year, Hartwell Foods has been named the best employer in the region.
+o consecutive~連續的;considerate~體貼的;conclusive~決定性的;competitive~有競爭力的
+t Hartwell Foods 連續第三年被評為該地區最佳雇主。
+w for the third consecutive year 是「連續第三年」，固定說法。
+k for the third consecutive year = 連續第三年
+
+5 | business | The agent will show the office to three ______ buyers on Monday, all of whom have seen the photographs online.
+o prospective~潛在的、可能的;respective~各自的;productive~有生產力的;protective~保護的
+t 仲介星期一會帶三位潛在買家看辦公室，他們都在網路上看過照片。
+w prospective buyers 是「可能會買的人」。respective 是「各自的」，後面接複數名詞但要有對應的人。
+k prospective buyers = 潛在買家
+
+5 | technology | This ______ kitchen tool can be used to chop vegetables, mix dough, and even make ice cream.
+o versatile~多用途的;fragile~易碎的;volatile~不穩定的;hostile~敵對的
+t 這個多用途廚房工具可以用來切菜、揉麵，甚至做冰淇淋。
+w 一個工具做很多事是 versatile。volatile 是不穩定、易變動。
+k versatile = 多用途的
+
+5 | technology | Within ten years, the machines had become ______, and replacement parts were no longer being made.
+o obsolete~過時淘汰的;absolute~絕對的;obedient~服從的;authentic~真品的
+t 不到十年，這些機器就過時淘汰了，替換零件也不再生產。
+w 零件都停產了，表示機器 obsolete（過時淘汰）。absolute 是絕對的，拼字相近。
+k become obsolete = 過時淘汰
+
+4 | shopping | Any customer who receives a ______ item may return it to the store for a full refund.
+o defective~有瑕疵的;decisive~果斷的;selective~有選擇性的;reflective~反光的
+t 任何收到瑕疵品的顧客，都可以退回商店並獲得全額退款。
+w defective item 是「瑕疵品」，所以能全額退款。
+k a defective item = 瑕疵品
+
+4 | dining | The waiters at Bella Roma are always ______, greeting every guest warmly and answering questions with patience.
+o courteous~有禮貌的;cautious~小心的;curious~好奇的;anxious~焦慮的
+t Bella Roma 的服務生總是彬彬有禮，熱情招呼每位客人，並耐心回答問題。
+w 熱情招呼、耐心回答是 courteous（有禮貌）。cautious 是小心謹慎。
+k courteous service = 有禮貌的服務
+
+5 | travel | Guests may leave their cars in the parking area ______ to the hotel for ten dollars per night.
+o adjacent~相鄰的;equivalent~相等的;accustomed~習慣的;indifferent~不在乎的
+t 房客可以把車停在飯店旁的停車場，每晚十美元。
+w adjacent to + 地點是「緊鄰……」。四個字都接 to，但只有 adjacent 表示位置。
+k adjacent to = 緊鄰
+
+5 | business | The owner was ______ to raise prices, as he feared that regular customers would go elsewhere.
+o reluctant~不情願的;eligible~有資格的;eager~渴望的;bound~一定會的
+t 老闆不願意漲價，因為擔心常客會跑去別家。
+w 因為擔心，所以不願意：be reluctant to do。eager 是渴望，意思相反。
+k be reluctant to do = 不願意做某事
+
+5 | business | Signing a ______ contract with a national supermarket chain allowed the small bakery to open two more shops.
+o lucrative~獲利豐厚的;primitive~原始的;tentative~暫定的;fugitive~短暫的
+t 與全國連鎖超市簽下獲利豐厚的合約，讓這家小麵包店得以再開兩家店。
+w 有錢再開兩家店，表示合約 lucrative（很賺錢）。tentative 的合約還不確定，不足以帶來擴店。
+k a lucrative contract = 獲利豐厚的合約
+
+4 | business | Please keep your report ______, as the directors have time to read only one or two pages.
+o concise~簡潔的;precious~珍貴的;spacious~寬敞的;conscious~有意識的
+t 請讓報告保持簡潔，因為董事們只有時間讀一兩頁。
+w 只能讀一兩頁，所以要 concise（簡潔）。
+k keep it concise = 保持簡潔
+
+5 | education | Students may borrow laptops from the library for a ______ fee of one dollar per day.
+o nominal~象徵性的、極少的;verbal~口頭的;numerous~眾多的;mutual~互相的
+t 學生可以用每天一美元的象徵性費用向圖書館借筆電。
+w nominal fee 是「象徵性的小額費用」，一天一美元就是線索。numerous 要接複數名詞。
+k a nominal fee = 象徵性的費用
+
+5 | technology | Before any toy is sold, it must pass a series of ______ tests to prove that it is safe for children.
+o rigorous~嚴格的;generous~慷慨的;humorous~幽默的;prosperous~繁榮的
+t 任何玩具上市前，都必須通過一連串嚴格測試，證明對兒童安全。
+w rigorous tests 是「嚴格的測試」。
+k rigorous testing = 嚴格測試
+
+3 | daily | The apartment is surprisingly ______, with enough room for a large dining table and two sofas.
+o spacious~寬敞的;dusty~滿是灰塵的;previous~先前的;noisy~吵雜的
+t 這間公寓出乎意料地寬敞，放得下一張大餐桌和兩張沙發。
+w 放得下大餐桌和兩張沙發，就是 spacious（寬敞）。灰塵多或吵雜都和空間無關。
+k spacious = 寬敞的
+
+5 | community | With the closing of the factory now ______, the city is helping workers to find new jobs before December.
+o imminent~即將發生的;eminent~著名的;dominant~主要的;prominent~顯著的
+t 工廠即將關閉，市府正協助員工在十二月前找到新工作。
+w 工廠「快要」關了，用 imminent。eminent 是著名的，只差一個字母，要小心。
+k imminent = 即將發生的；eminent = 著名的
+
+3 | travel | The guided tour is ______, so guests who prefer to explore the old town on their own are free to do so.
+o optional~可自由選擇的;essential~必要的;official~官方的;accidental~意外的
+t 導覽行程可自由參加，所以想自己逛老城區的客人也可以自行前往。
+w 可以不參加，表示 optional（自選）。essential 是必要的，意思相反。
+k optional = 可自由選擇的
+
+4 | shopping | The department store hires several hundred ______ workers every December to help with the holiday rush.
+o seasonal~季節性的;sensible~明智的;sincere~真誠的;secondary~次要的
+t 百貨公司每年十二月會雇用數百名季節性員工，應付假期人潮。
+w 每年十二月才雇用的是 seasonal workers（季節性員工）。
+k seasonal workers = 季節性員工
+
+5 | business | Investors remain ______ about the plan, pointing out that two similar projects have already failed.
+o skeptical~懷疑的;optimistic~樂觀的;enthusiastic~熱衷的;identical~相同的
+t 投資人對這項計畫仍抱持懷疑，指出已有兩個類似專案失敗。
+w 舉出失敗例子，表示 skeptical about（懷疑）。optimistic 和 enthusiastic 都是正面態度，不合。
+k be skeptical about = 對……存疑
+
+5 | business | Dr. Novak's advice has been ______ to our team; we could not have finished the project without it.
+o invaluable~極為寶貴的;invisible~看不見的;invalid~無效的;inevitable~不可避免的
+t Novak 博士的建議對我們團隊極為寶貴，沒有它我們無法完成專案。
+w invaluable 是「非常寶貴」，不是「沒有價值」；沒有價值是 worthless。
+k invaluable = 極為寶貴（不是「無價值」）
+
+## 副詞
+3 | transport | The station's west entrance will be ______ closed next week while workers replace the stairs.
+o temporarily~暫時地;originally~原本;equally~同樣地;personally~親自
+t 下週工人更換樓梯期間，車站西側入口將暫時關閉。
+w 只關一週，是 temporarily closed（暫時關閉）。
+k temporarily closed = 暫時關閉
+
+3 | transport | The bus ride from the airport to the city center takes ______ forty minutes, depending on traffic.
+o approximately~大約;immediately~立刻;accidentally~意外地;separately~分開地
+t 從機場到市中心的公車車程大約四十分鐘，視路況而定。
+w 數字前用 approximately，等於 about。
+k approximately + 數字 = 大約
+
+4 | education | Classes begin ______ at nine o'clock, and students who arrive late must wait outside until the first break.
+o punctually~準時地;partially~部分地;previously~先前;possibly~可能
+t 課程九點準時開始，遲到的學生必須在外面等到第一次下課。
+w 遲到就不能進去，表示 punctually（準時）開始。
+k begin punctually at = 準時於……開始
+
+4 | shopping | This jacket is sold ______ through our Web site and cannot be found in any store.
+o exclusively~僅、獨家地;excessively~過度地;externally~外部地;extremely~極度地
+t 這件外套只在我們的網站獨家販售，任何店面都買不到。
+w 店面買不到，表示只在網站賣：exclusively。extremely 修飾形容詞或副詞，不修飾 sold。
+k be sold exclusively = 獨家販售
+
+5 | technology | The smoke alarms in the building are tested ______, usually once every three months.
+o periodically~定期地;permanently~永久地;previously~先前;potentially~可能地
+t 大樓裡的煙霧警報器會定期測試，通常每三個月一次。
+w once every three months 就是 periodically（定期）。
+k periodically = 定期地
+
+3 | business | Mr. Adams spoke only ______ at the ceremony because he had a train to catch in half an hour.
+o briefly~簡短地;loudly~大聲地;rarely~很少;widely~廣泛地
+t Adams 先生在典禮上只簡短致詞，因為半小時後要趕火車。
+w 要趕火車，所以講得很短：speak briefly。rarely 已有否定意思，不和 only 連用。
+k speak briefly = 簡短發言
+
+5 | business | The two firms hope to sign a ______ beneficial agreement that will lower costs for both of them.
+o mutually~互相地;manually~手動地;morally~道德上;merely~僅僅
+t 兩家公司希望簽訂互惠的協議，為雙方降低成本。
+w mutually beneficial 是「互惠的」，for both of them 就是線索。
+k mutually beneficial = 互惠的
+
+4 | education | The online course was developed ______ by a university in Toronto and a museum in Madrid.
+o jointly~共同地;justly~公正地;scarcely~幾乎不;tightly~緊緊地
+t 這門線上課程由多倫多的一所大學和馬德里的一間博物館共同開發。
+w 由兩個單位一起做，用 jointly。justly 是公正地，scarcely 是幾乎不。
+k jointly developed by A and B = 由 A 和 B 共同開發
+
+5 | entertainment | The concert will be shown ______ on television and on the radio, beginning at eight o'clock.
+o simultaneously~同時地;spontaneously~自發地;suspiciously~可疑地;sufficiently~足夠地
+t 音樂會將於八點開始，同時在電視和廣播播出。
+w 兩個地方同一時間播出，用 simultaneously。spontaneously 是臨時起意或自發。
+k simultaneously = 同時地
+
+5 | business | An assistant ______ sent the confidential file to the wrong client and reported the mistake at once.
+o inadvertently~不小心地;intentionally~故意地;independently~獨立地;indefinitely~無限期地
+t 一名助理不小心把機密檔案寄給錯的客戶，並立刻回報這個失誤。
+w 後面說是 mistake（失誤），所以是 inadvertently（無意中）。intentionally 意思相反。
+k inadvertently = 無意中、不小心
+
+4 | travel | Please make sure that your seat belt is ______ fastened before the plane begins to move.
+o securely~牢固地;scarcely~幾乎不;severely~嚴重地;secretly~秘密地
+t 飛機開始移動前，請確認安全帶已牢牢繫好。
+w securely fastened 是「繫牢」。scarcely 是幾乎沒有，意思相反。
+k securely fastened = 牢牢繫好
+
+5 | business | Please read the new safety rules carefully and update your department's training materials ______.
+o accordingly~依此、相應地;accidentally~意外地;exceedingly~非常;increasingly~越來越
+t 請仔細閱讀新的安全規定，並依此更新部門的訓練教材。
+w accordingly 放在句尾，表示「依照前面說的去做」。
+k update… accordingly = 依此更新
+
+4 | shopping | The new phone is ______ inexpensive compared with similar models from other well-known brands.
+o relatively~相對地;repeatedly~重複地;respectively~分別地;reluctantly~不情願地
+t 和其他知名品牌的類似型號相比，這款新手機相對便宜。
+w 有 compared with（和……相比），所以用 relatively（相對地）。respectively 是「依序分別」。
+k relatively + 形容詞 = 相對……

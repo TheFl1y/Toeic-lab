@@ -1,0 +1,7 @@
+# id | 欄位（stem、translation、why、key_point） | 新內容
+HV020 | stem | Attendance at the safety briefing is ______ for all employees who operate machinery, and anyone who misses it will not be allowed into the production area.
+TV016 | stem | Please ______ your device after installing the update so that the changes can take effect.
+HV020 | translation | 所有操作機械的員工都必須參加安全簡報，沒有參加的人不得進入生產區。
+TV016 | translation | 安裝更新後請重新啟動裝置，讓變更生效。
+TV016 | key_point | restart a device = 重新啟動裝置；take effect 生效
+HV001 | key_point | rescind a decision/contract = 撤銷決定／合約

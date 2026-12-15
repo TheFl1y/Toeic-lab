@@ -1,0 +1,114 @@
+# id | 選項 idx | 新的錯誤選項 | 中文
+L201 | 2 | It starts at nine o'clock and ends just before lunch. | 九點開始，午餐前結束。
+L202 | 0 | About fifty pages, including the price list. | 大約五十頁，包含價目表。
+L203 | 0 | It lasts for three days, including the final test. | 為期三天，包含最後的測驗。
+L204 | 2 | At three in the afternoon instead of ten o'clock. | 改在下午三點，而不是十點。
+L205 | 0 | Yes, the airport is very busy during the summer holidays. | 是的，暑假期間機場很忙。
+L207 | 0 | Yes, it's a new printer with a larger paper tray. | 是的，這是紙匣比較大的新印表機。
+L209 | 1 | The contract was signed by both companies last week. | 那份合約上週兩家公司都簽了。
+L211 | 0 | I proposed a new idea at yesterday's budget meeting. | 我在昨天的預算會議上提出了新點子。
+L213 | 0 | The figures are on the second page of the handout. | 數字在講義的第二頁。
+L215 | 1 | The sessions last two hours, with a short break. | 課程兩小時，中間有短暫休息。
+L217 | 2 | Yes, I had lunch there with a client yesterday. | 是的，我昨天和客戶在那裡吃午餐。
+L219 | 0 | Yes, the ship is quite large, with over two hundred cabins. | 是的，那艘船很大，有兩百多間客艙。
+L221 | 1 | The third floor is being renovated until next month. | 三樓整修到下個月。
+L222 | 1 | The flight was delayed by an hour because of the fog. | 班機因為起霧延誤了一小時。
+L224 | 1 | The proposal is on your desk, under the blue folder. | 提案在你桌上，藍色資料夾下面。
+L225 | 0 | The airport is about an hour away from the city center by bus. | 機場離市中心搭公車約一小時。
+L227 | 2 | I printed the sales report on both sides yesterday. | 我昨天把銷售報告雙面列印了。
+L228 | 1 | It was renovated last year, along with the main entrance. | 去年和大門一起整修過了。
+L230 | 1 | About two weeks in August, right after the summer sale ends. | 八月大約兩週，就在夏季特賣結束後。
+L231 | 1 | About twenty minutes by car if there isn't much traffic. | 不塞車的話開車約二十分鐘。
+L233 | 1 | It starts at seven thirty and lasts about two hours. | 七點半開始，大約兩小時。
+L235 | 0 | Yes, I swim every day before I go to work. | 是的，我每天上班前都游泳。
+L237 | 1 | The store closes at nine on weekdays and at ten on Saturdays. | 這家店平日九點關門，週六十點。
+L239 | 1 | The training room seats forty people and has two large screens. | 訓練教室可坐四十人，還有兩個大螢幕。
+L240 | 1 | The morning train on Thursday was crowded, as usual. | 週四早上的火車照樣很擠。
+L241 | 2 | The photo was taken on a beach last summer. | 那張照片是去年夏天在海邊拍的。
+L242 | 2 | I reserved a table for two at the restaurant near the airport. | 我在機場附近的餐廳訂了兩人桌。
+L245 | 1 | The workshop is on the third floor, next to the elevators. | 工作坊在三樓，電梯旁邊。
+L246 | 0 | Yes, I'd love to meet you and your family someday. | 是的，我很想哪天見見你和你的家人。
+L248 | 1 | I delivered the presentation to the board yesterday. | 我昨天向董事會做了簡報。
+L250 | 0 | I recorded a song with my friends last week. | 我上週和朋友錄了一首歌。
+L252 | 0 | The gym opens at five thirty in the morning on weekdays. | 健身房平日早上五點半開門。
+L254 | 2 | The conference starts at two and should end around five. | 會議兩點開始，大約五點結束。
+L255 | 0 | The outdoor seats were painted green last month. | 戶外座椅上個月漆成了綠色。
+L257 | 1 | The room has a nice view of the harbor and the bridge. | 房間可以看到港口和大橋，景色很好。
+L259 | 2 | Yes, the printer is next to the boarding gate. | 是的，印表機在登機門旁邊。
+L260 | 2 | Online, through a link on our company website. | 線上，透過我們公司網站上的連結。
+L261 | 0 | The office is on the fifth floor, across from the elevators. | 辦公室在五樓，電梯對面。
+L262 | 2 | At nine on Saturday morning, if the weather is good. | 天氣好的話，週六早上九點。
+L264 | 0 | The storage room is larger than it looks. | 儲藏室比看起來還大。
+L266 | 1 | The ferry ride takes about an hour each way. | 渡輪單程大約一小時。
+L268 | 2 | The afternoon meeting starts at two in the main conference room. | 下午的會議兩點在大會議室開始。
+L270 | 0 | Yes, it's a new printer that we bought in March. | 是的，這是我們三月買的新印表機。
+L272 | 2 | About fifty thousand dollars, not including the furniture. | 大約五萬美元，不含家具。
+L274 | 2 | The expenses were quite high because of the hotel. | 因為住宿的關係，費用相當高。
+L276 | 1 | For about two weeks, starting on Sunday. | 大約兩週，從星期日開始。
+L278 | 1 | About forty minutes, depending on the traffic. | 大約四十分鐘，看交通狀況。
+L281 | 2 | I charged it to my credit card yesterday morning. | 我昨天早上用信用卡付了。
+L282 | 0 | The conference is in Chicago, at a hotel near the airport. | 研討會在芝加哥一家機場附近的飯店舉行。
+L283 | 0 | The soup is served with bread. | 湯會附麵包。
+L285 | 1 | Yes, I booked a flight and a hotel room for the afternoon. | 是的，我訂了下午的班機和飯店房間。
+L287 | 2 | The team has twelve people, including the new interns. | 團隊有十二個人，包含新來的實習生。
+L289 | 2 | Yes, the software is expensive, but the company paid for it. | 是的，這套軟體很貴，但是公司付的錢。
+L291 | 0 | The campaign starts next Monday in three major cities. | 活動下週一在三個主要城市展開。
+L292 | 1 | The soup of the day is tomato with fresh basil. | 今日例湯是番茄配新鮮羅勒。
+L295 | 2 | The express train is very comfortable, even in second class. | 特快車很舒適，連二等車廂也是。
+L296 | 2 | Jackets are on sale this week, and so are all of our winter coats. | 外套本週特價，冬季大衣也都特價。
+L298 | 2 | The clouds were beautiful yesterday, just before sunset. | 昨天日落前的雲很美。
+L299 | 1 | The client called twice yesterday about the new contract. | 客戶昨天為了新合約打了兩次電話。
+L2100 | 2 | I was away last week too, visiting my grandparents. | 我上週也不在，去看祖父母。
+L2101 | 2 | Concerts are held every month in the city park. | 音樂會每個月在市立公園舉行。
+L2104 | 2 | Invoices are usually paid in thirty days, or sixty at the latest. | 發票通常三十天內付款，最晚六十天。
+L2105 | 2 | Noon is when the cafeteria opens for lunch on weekdays. | 員工餐廳平日中午開始供應午餐。
+L2107 | 2 | Yesterday was a holiday, so the bank was closed. | 昨天是假日，所以銀行沒開。
+L2108 | 0 | The museum opens at ten every day except Monday. | 博物館除了週一，每天十點開門。
+L2109 | 2 | Four people ordered the set menu, and one had the soup. | 四個人點了套餐，一個人點了湯。
+L2112 | 0 | The hallway was painted light green last spring. | 走廊去年春天漆成了淺綠色。
+L2113 | 0 | The documentary won an award in Canada last year. | 那部紀錄片去年在加拿大得了獎。
+L2115 | 0 | Checkout is on the ground floor, right across from the restaurant. | 退房在一樓，餐廳正對面。
+L2118 | 0 | The checkup takes about an hour, including the blood test. | 健檢大約一小時，包含抽血。
+L2119 | 0 | The airport is very busy today because of the holiday. | 因為假日，今天機場很忙。
+L2120 | 0 | The bill includes a ten percent service charge and tax. | 帳單含一成服務費和稅。
+L2125 | 2 | Books are on the second floor, next to the magazines. | 書在二樓，雜誌旁邊。
+L2127 | 2 | Tonight's movie starts at eight, so we have time for dinner. | 今晚的電影八點開始，所以我們有時間吃晚餐。
+L2128 | 2 | Files are stored on the server and backed up every Friday. | 檔案存在伺服器上，每週五備份。
+N2001 | 1 | On the third floor, next to the copy room. | 在三樓，影印室旁邊。
+N2002 | 2 | In the main conference room on the second floor. | 在二樓的大會議室。
+N2003 | 0 | They were delivered yesterday, along with the new chairs. | 昨天和新椅子一起送來的。
+N2004 | 1 | At the auto shop on the corner of Pine Street. | 在松樹街轉角的修車廠。
+N2005 | 0 | Yes, he's a new client from our Singapore office. | 是的，他是新加坡辦公室的新客戶。
+N2006 | 2 | It takes about thirty minutes, or forty in heavy traffic. | 大約三十分鐘，塞車時四十分鐘。
+N2010 | 0 | We need about 500 units by the end of the month. | 我們月底前需要約 500 件。
+N2011 | 1 | I'm working late tonight to finish the budget. | 我今晚要加班完成預算。
+N2014 | 1 | It's on sale this week at all of our stores. | 本週在我們所有分店特價。
+N2016 | 2 | The account number is 4032, not 4023. | 帳號是 4032，不是 4023。
+N2017 | 2 | I met the client at the airport yesterday. | 我昨天在機場和客戶見面。
+N2019 | 0 | I like the afternoon class better than the morning one. | 比起早上的課，我更喜歡下午的。
+N2021 | 0 | I opened the window because it was warm in here. | 這裡很熱，所以我開了窗。
+N2023 | 2 | Yes, it copies quickly and quietly. | 是的，它印得又快又安靜。
+N2025 | 0 | She works in accounting, on the same floor as Mr. Kim. | 她在會計部，和金先生同一層樓。
+N2026 | 2 | The flight attendant was helpful and very friendly. | 空服員很幫忙，也很親切。
+N2029 | 1 | I need a new card because mine expired last week. | 我需要新卡，因為我的上週過期了。
+N2030 | 0 | I'm in the office most days, except on Fridays. | 除了週五，我大多在辦公室。
+N2032 | 2 | Yes, the printer is by the window. | 是的，印表機在窗邊。
+N2034 | 0 | Because I already ate at the café across the street. | 因為我已經在對街的咖啡館吃過了。
+N2035 | 1 | She returned the documents to the records office. | 她把文件還給檔案室了。
+N2036 | 0 | Yes, it's a good presentation with a lot of photos. | 是的，這份簡報很好，有很多照片。
+N2038 | 1 | The prices went up by five percent last year. | 去年價格漲了百分之五。
+N2039 | 1 | The project line is on extension 4052, not 4025. | 專案專線是分機 4052，不是 4025。
+N2040 | 1 | It closes at six, but at five on Sundays. | 六點關門，但週日五點。
+N2042 | 0 | She's from the Boston office, like Mr. Grant. | 她和格蘭特先生一樣來自波士頓辦公室。
+N2044 | 1 | Since the new highway opened last year. | 從去年新公路開通以來。
+N2047 | 2 | I bought it last week at the store next to the bank. | 我上週在銀行旁邊的店買的。
+N2050 | 0 | It's a four-star hotel with an outdoor pool. | 那是有戶外泳池的四星級飯店。
+N2052 | 0 | She's very qualified, with ten years of experience. | 她很夠格，有十年經驗。
+N2054 | 0 | I parked on the second level, near the elevator. | 我停在二樓，靠近電梯。
+N2055 | 2 | The chairperson is giving a speech to everyone. | 主席正在對所有人演講。
+N2057 | 0 | The board approved it at the last meeting of the year. | 董事會在今年最後一次會議通過了。
+N2059 | 2 | I left at six because I had a dental appointment. | 我六點離開，因為約了看牙醫。
+N2061 | 2 | Yes, it's a busy week for the whole sales team. | 是的，整個業務團隊這週都很忙。
+N2062 | 1 | It's a large library with a quiet reading room upstairs. | 那是一間大圖書館，樓上有安靜的閱覽室。
+N2013 | 0 | Yes, he's our oldest client in the region. | 是的，他是我們這一區最老的客戶。
+N2060 | 1 | Yes, I figured the cost was about two thousand dollars. | 是的，我估計費用大約兩千美元。

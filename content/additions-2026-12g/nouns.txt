@@ -1,0 +1,270 @@
+# 等級 | 情境 | 題幹 / o 正解~中文;錯誤選項… / t 翻譯 / w 解析 / k 考點
+3 | travel | Passengers whose flight was canceled last night each received a meal ______ worth fifteen dollars to use at any airport restaurant.
+o voucher~餐券、抵用券;passport~護照;schedule~時刻表;terminal~航廈
+t 昨晚航班被取消的旅客，每人都收到一張價值十五美元的餐券，可在機場任何餐廳使用。
+w meal voucher 是「餐券」，後面的 worth fifteen dollars 表示有面額。其他三個字都不會有「價值十五美元、可在餐廳使用」的意思。
+k meal voucher = 餐券
+
+3 | business | Light ______, including coffee, fruit, and sandwiches, will be served in the lobby before the keynote speech begins.
+o refreshments~茶點;ingredients~食材;utensils~餐具;portions~份量
+t 主題演講開始前，大廳會供應咖啡、水果和三明治等茶點。
+w light refreshments 是「簡單茶點」，後面列的咖啡、水果、三明治就是內容。ingredients 是做菜的食材，utensils 是餐具，portions 是份量。
+k light refreshments = 簡單茶點
+
+3 | health | The pharmacist cannot give you this medicine unless you present a written ______ signed by your doctor.
+o prescription~處方箋;description~描述;subscription~訂閱;invitation~邀請函
+t 除非你出示醫生簽名的處方箋，否則藥劑師不能給你這種藥。
+w 向藥劑師領藥要有醫生簽名的 prescription。description 是描述，subscription 是訂閱，拼字相近但意思不同。
+k a written prescription = 書面處方
+
+4 | transport | Because Elm Street is closed for roadwork, drivers heading downtown must follow a ______ along the river until Friday.
+o detour~改道路線;sidewalk~人行道;mileage~里程數;toll~通行費
+t 由於榆樹街因道路施工封閉，前往市中心的駕駛到星期五前都必須沿河改道。
+w 道路封閉時走的替代路線是 detour，搭配 follow a detour。sidewalk 給行人走，mileage 是里程數，toll 是通行費。
+k follow a detour = 依改道路線行駛
+
+4 | travel | The resort's ______ include an indoor pool, a fitness center, and free bicycle rental for overnight guests.
+o amenities~便利設施;itineraries~行程表;vacancies~空房;souvenirs~紀念品
+t 這家度假村的設施包括室內泳池、健身中心，以及提供給過夜房客的免費腳踏車租借。
+w 飯店提供的設施與服務叫 amenities，後面列的泳池、健身中心都是。vacancies 是空房，不會「包括」泳池。
+k hotel amenities = 飯店設施與服務
+
+4 | shopping | Customers who cannot pay the full price of the sofa at once may divide it into six monthly ______.
+o installments~分期付款;refunds~退款;discounts~折扣;receipts~收據
+t 無法一次付清沙發全額的顧客，可以分成六個月分期付款。
+w 把總價分成每月支付的一期叫 installment，搭配 monthly installments。refunds 是退款，方向相反。
+k monthly installments = 每月分期付款
+
+4 | business | After two members of the team resigned, the remaining accountants complained that their ______ had become impossible to manage.
+o workload~工作量;workshop~工作坊;payroll~薪資總額;vacancy~職缺
+t 兩名組員離職後，留下來的會計抱怨工作量已經大到無法負荷。
+w 人少了，每人要做的事變多，是 workload。workshop 是工作坊，payroll 是薪資總額，vacancy 雖和離職有關，但不是「他們的」負擔。
+k heavy workload = 沉重的工作量
+
+4 | business | The firm hired an outside consultant because none of its own staff had ______ in international tax law.
+o expertise~專業知識;intention~意圖;coverage~涵蓋範圍;permission~許可
+t 這家公司聘請外部顧問，因為自己的員工都沒有國際稅法的專業知識。
+w have expertise in + 領域，表示「具備某領域的專業」。intention 是意圖，permission 是許可，都不接 in international tax law。
+k expertise in = 在某領域的專業知識
+
+5 | business | After three hours of discussion, the committee finally reached a ______ on where to build the new research center.
+o consensus~共識;controversy~爭議;conference~會議;congestion~壅塞
+t 討論三個小時後，委員會終於就新研究中心的地點達成共識。
+w reach a consensus on 是固定搭配「就……達成共識」。controversy 是爭議，會 cause，不會 reach。
+k reach a consensus on = 就……達成共識
+
+4 | shopping | The gift shop near the museum entrance sells a wide ______ of postcards, books, and handmade jewelry.
+o assortment~各式各樣;arrangement~安排;attendance~出席人數;assignment~任務
+t 博物館入口附近的禮品店販售各式各樣的明信片、書籍和手工首飾。
+w a wide assortment of 等於 a wide variety of，「各式各樣的」。arrangement 是安排，不和 wide 這樣搭配。
+k a wide assortment of = 各式各樣的
+
+5 | business | For safety reasons, visitors are not allowed on the factory ______ without a staff member and protective clothing.
+o premises~廠區、場所;promises~承諾;purposes~目的;processes~流程
+t 基於安全，訪客若沒有員工陪同及穿著防護衣，不得進入廠區。
+w on the premises 是「在場所內」，premises 指建築物和所屬土地，固定用複數。promises 只是拼字相近。
+k on the premises = 在場所內
+
+4 | transport | The city hopes that lower subway fares will reduce traffic ______ during the morning rush hour.
+o congestion~壅塞;collection~收集;regulation~法規;transportation~運輸
+t 市政府希望降低地鐵票價能減少早上尖峰時間的交通壅塞。
+w traffic congestion 是「塞車」，正是市府想減少的事。traffic regulation 是交通法規，票價降低不會減少法規。
+k traffic congestion = 交通壅塞
+
+5 | business | Since flexible hours were introduced, staff ______ has improved, and far fewer employees are looking for jobs elsewhere.
+o morale~士氣;removal~移除;expense~開銷;rental~租金
+t 自從實施彈性工時後，員工士氣提升，想另謀他職的人少了很多。
+w staff morale 是「員工士氣」，improved 表示變好。想離職的人變少也是線索。removal 是移除，rental 是租金。
+k staff morale = 員工士氣
+
+5 | shopping | The furniture store is holding a ______ sale this week to make room for next season's collection.
+o clearance~清倉;insurance~保險;reference~參考;maintenance~維修
+t 這家家具店本週舉行清倉特賣，好為下一季的新品騰出空間。
+w clearance sale 是「清倉特賣」，後面 make room for（騰出空間）就是線索。
+k clearance sale = 清倉特賣
+
+5 | community | Organizers were delighted by the high ______ at Saturday's charity run, which attracted nearly two thousand participants.
+o turnout~出席人數;output~產量;outlook~前景;outlet~銷售點
+t 星期六的慈善路跑出席人數眾多，吸引了將近兩千名參加者，主辦單位非常高興。
+w turnout 是活動的「到場人數」，搭配 high turnout。output 是產量，outlook 是前景，outlet 是暢貨店。
+k a high turnout = 出席踴躍
+
+5 | business | Unless ticket sales increase next month, the theater will face a budget ______ of around forty thousand dollars.
+o shortfall~短缺、不足額;surplus~盈餘;proposal~提案;estimate~估價
+t 除非下個月票房增加，否則劇院將面臨約四萬美元的預算缺口。
+w 票賣不好就會 face a budget shortfall（預算不足）。surplus 是盈餘，意思相反。
+k budget shortfall = 預算缺口
+
+4 | transport | The airline adds a fuel ______ of twenty dollars to every ticket when the price of oil rises sharply.
+o surcharge~附加費;allowance~津貼;deposit~押金;bonus~獎金
+t 油價大漲時，這家航空公司每張機票會加收二十美元的燃油附加費。
+w fuel surcharge 是「燃油附加費」，surcharge 指原價以外多收的錢。deposit 是押金，之後會退還。
+k fuel surcharge = 燃油附加費
+
+4 | business | As an ______ to finish early, the contractor will receive an extra payment if the bridge opens before June.
+o incentive~誘因、獎勵;objection~反對;obstacle~障礙;invoice~請款單
+t 作為提早完工的獎勵，如果橋在六月前通車，承包商會得到額外款項。
+w as an incentive to do 是「作為做某事的誘因」，後面的 extra payment 就是獎勵。
+k an incentive to do = 做某事的誘因
+
+4 | community | The mayor praised local businesses for their long-standing ______ to providing summer jobs for high school students.
+o commitment~投入、承諾;requirement~規定;consent~同意;tendency~傾向
+t 市長稱讚當地企業長期致力於提供暑期工作給高中生。
+w commitment to + 名詞／動名詞是「對……的投入」，to 是介系詞所以接 providing。tendency 接 to + 原形動詞，也不會是被稱讚的事。
+k commitment to doing = 致力於做某事
+
+5 | business | Selling its one-millionth bicycle was an important ______ in the history of the family-owned company.
+o milestone~里程碑;bookmark~書籤;landscape~風景;backdrop~背景
+t 賣出第一百萬輛腳踏車，是這家家族企業歷史上的重要里程碑。
+w an important milestone in the history of 是「歷史上的重要里程碑」。bookmark 是書籤，backdrop 是背景，都不能指一個事件。
+k an important milestone = 重要里程碑
+
+4 | weather | As a ______ against flooding, shop owners along the river placed sandbags in front of their doors.
+o precaution~預防措施;prediction~預測;permission~許可;preference~偏好
+t 為了預防淹水，沿河的店家在門口放了沙包。
+w as a precaution against 是「作為預防……的措施」。prediction 是預測，放沙包不是預測。
+k a precaution against = 預防……的措施
+
+5 | business | The construction project suffered a major ______ when a storm damaged the equipment that had just been delivered.
+o setback~挫折、延誤;output~產量;upgrade~升級;deadline~截止日
+t 暴風雨損壞了剛送達的設備，使這項工程受到重大挫折。
+w suffer a setback 是「遭受挫折」，設備受損會讓進度倒退。
+k suffer a setback = 遭受挫折
+
+4 | technology | Please make sure that the replacement part matches the ______ listed on page twelve of the user manual.
+o specifications~規格;reservations~預約;occupations~職業;negotiations~協商
+t 請確認替換零件符合使用手冊第十二頁列出的規格。
+w 零件要符合的是 specifications（規格），搭配 match / meet the specifications。
+k meet the specifications = 符合規格
+
+5 | technology | Engineers will spend three months testing a ______ of the electric scooter before the final version goes into production.
+o prototype~原型、樣機;counterpart~對應的人或物;profile~簡介;pamphlet~小冊子
+t 工程師會花三個月測試電動滑板車的樣機，之後最終版本才會投入生產。
+w 量產前用來測試的第一版叫 prototype。counterpart 是（另一方的）對應人物，不能拿來測試。
+k test a prototype = 測試原型
+
+5 | travel | Many business travelers choose the Grand Plaza because of its ______ to the convention center and the train station.
+o proximity~鄰近;similarity~相似;hospitality~好客;capability~能力
+t 許多商務旅客選擇 Grand Plaza，因為它鄰近會議中心和火車站。
+w proximity to + 地點是「離……很近」。hospitality 雖然常和飯店有關，但不會說「對會議中心的好客」。
+k proximity to = 鄰近
+
+5 | business | New employees remain on ______ for three months, after which their performance is reviewed by the department head.
+o probation~試用期;vacation~休假;location~現場;commission~佣金
+t 新進員工有三個月的試用期，之後由部門主管考核表現。
+w on probation 是「在試用期」，三個月後考核就是線索。on commission 是領佣金，on vacation 是休假。
+k on probation = 在試用期
+
+5 | business | The new sales director plans to keep most of the changes that were introduced by her ______ before he retired.
+o predecessor~前任;successor~繼任者;applicant~應徵者;trainee~受訓者
+t 新任業務總監打算保留前任退休前推行的大部分改變。
+w 在她之前、已經退休的人是 predecessor（前任）。successor 是接任的人，方向相反。
+k predecessor = 前任；successor = 繼任者
+
+5 | business | Ms. Ortiz will serve as the ______ between the design team and the overseas factory, passing on questions and answers.
+o liaison~聯絡人;tenant~房客;recipient~收件人;spectator~觀眾
+t Ortiz 女士將擔任設計團隊和海外工廠之間的聯絡人，負責傳達問題與答覆。
+w serve as a liaison between A and B 是「擔任 A 與 B 之間的聯絡人」，後面的傳達問題就是工作內容。
+k a liaison between A and B = A 與 B 之間的聯絡人
+
+5 | technology | The only ______ of the new laptop is its battery, which lasts just four hours on a full charge.
+o drawback~缺點;feature~特色;guarantee~保固;component~零件
+t 這款新筆電唯一的缺點是電池，充飽電只能用四小時。
+w lasts just four hours 表示電池不好，所以是 drawback（缺點）。只有電池「一項特色」或「一個零件」都不合理。
+k drawback = 缺點
+
+5 | technology | A power ______ caused by the storm left more than three thousand homes without electricity for several hours.
+o outage~停電、中斷;supply~供應;source~來源;station~發電廠
+t 暴風雨造成的停電，讓三千多戶家庭好幾個小時沒有電。
+w power outage 是「停電」。power supply 是供電，不會讓家裡沒電。
+k power outage = 停電
+
+3 | daily | The landlord will paint the apartment before the new ______ moves in at the beginning of next month.
+o tenant~房客;plumber~水管工;broker~仲介;cashier~收銀員
+t 房東會在下個月初新房客搬進來之前粉刷公寓。
+w 租屋入住的人是 tenant。句首的 landlord（房東）就是把房子租給他的人。
+k tenant = 房客；landlord = 房東
+
+4 | business | If the documents must arrive today, please send them by ______ rather than by ordinary mail.
+o courier~快遞;receiver~接收者;postage~郵資;envelope~信封
+t 如果文件今天一定要送到，請用快遞寄，不要用普通郵件。
+w by courier 是「用快遞」，和 by ordinary mail 對比。postage 是郵資，不是寄送方式。
+k by courier = 用快遞寄送
+
+5 | business | Salespeople who meet their monthly ______ of twenty new contracts will be given an additional day off.
+o quota~配額、業績目標;agenda~議程;premium~保費;inventory~庫存
+t 達到每月二十份新合約業績目標的業務員，會多得到一天休假。
+w meet a quota 是「達成業績目標」，of twenty new contracts 說明數量。
+k meet a quota = 達成業績目標
+
+4 | business | Inviting customers to our planning meetings has given us a completely new ______ on how our products are used.
+o perspective~觀點;procedure~程序;permit~許可證;pension~退休金
+t 邀請顧客參加規劃會議，讓我們對產品的使用方式有了全新的觀點。
+w a new perspective on 是「對……的新觀點」，介系詞用 on。procedure 接 for，permit 是許可證。
+k a perspective on = 對……的觀點
+
+5 | education | Completion of the introductory accounting course is a ______ for anyone who wants to enroll in the advanced class.
+o prerequisite~先修條件;consequence~後果;certificate~證書;substitute~代替品
+t 想報名進階班的人，必須先修完會計入門課程。
+w prerequisite for 是「……的先決條件」，入門課要先修完。consequence 是結果，順序相反。
+k a prerequisite for = ……的先決條件
+
+4 | business | A deposit of thirty percent is due today, and the ______ must be paid when the goods are delivered.
+o remainder~剩餘部分;reminder~提醒;container~容器;retailer~零售商
+t 今天要付三成訂金，其餘款項在交貨時付清。
+w 付了三成，剩下的是 the remainder。reminder 是「提醒」，拼字很像，要小心。
+k the remainder = 剩餘部分；reminder = 提醒
+
+5 | entertainment | The concert organizers have a ______ plan in case heavy rain makes it impossible to use the outdoor stage.
+o contingency~應變、備用;consistency~一致性;competency~能力;currency~貨幣
+t 音樂會主辦單位有應變計畫，以防大雨使戶外舞台無法使用。
+w contingency plan 是「應變計畫」，in case 後面說明應付的狀況。
+k contingency plan = 應變計畫
+
+3 | transport | Before leaving the train, please check that you have all of your personal ______ with you.
+o belongings~個人物品;surroundings~周遭環境;buildings~建築物;findings~調查結果
+t 下車前，請確認您隨身攜帶了所有個人物品。
+w personal belongings 是「隨身物品」，固定用複數。其他三個字都不是可以帶在身上的東西。
+k personal belongings = 個人物品
+
+5 | business | Hotel managers may offer free room upgrades at their ______ when guests have experienced a problem.
+o discretion~自行決定權;description~描述;distinction~區別;destination~目的地
+t 當房客遇到問題時，飯店經理可以自行決定提供免費升等。
+w at one's discretion 是「由某人自行決定」。其他字都沒有 at their ______ 的這種用法。
+k at one's discretion = 由某人自行決定
+
+5 | health | Scientists at the university have announced a major ______ in the treatment of heart disease after ten years of research.
+o breakthrough~突破;breakdown~故障;layout~版面;turnaround~轉變、周轉
+t 大學的科學家經過十年研究，宣布在心臟病治療上有重大突破。
+w a breakthrough in + 領域是「在……的突破」。breakdown 是故障或崩潰，意思相反。
+k a breakthrough in = 在……的突破
+
+4 | business | Employees on overseas trips receive a daily ______ of sixty dollars to cover meals and local transportation.
+o allowance~津貼;tuition~學費;revenue~營收;fine~罰款
+t 到海外出差的員工每天有六十美元津貼，用來支付餐費和當地交通。
+w daily allowance 是「每日津貼」，由公司發給員工花用。revenue 是公司的營收，fine 是罰款。
+k daily allowance = 每日津貼
+
+5 | community | The government will invest two billion dollars in ______, including new roads, bridges, and water systems.
+o infrastructure~基礎建設;merchandise~商品;agriculture~農業;architecture~建築學
+t 政府將投資二十億美元在基礎建設上，包括新的道路、橋梁和供水系統。
+w 道路、橋梁、供水系統合稱 infrastructure。architecture 是建築設計，不包括供水系統。
+k infrastructure = 基礎建設
+
+5 | business | All ______ about your insurance claim, including letters and e-mails, should be kept until the case is closed.
+o correspondence~往來信件;conversation~談話;compensation~賠償金;circulation~發行量
+t 所有關於您理賠案件的往來信件，包括信函和電子郵件，都應保留到結案為止。
+w including letters and e-mails 說明是 correspondence（往來信件）。conversation 是口頭談話，compensation 是賠償金。
+k correspondence = 往來信件（不可數）
+
+5 | technology | Replacing the old servers over the weekend kept ______ to a minimum, so most customers never noticed the change.
+o downtime~停機時間;overtime~加班;timetable~時刻表;workforce~人力
+t 在週末更換舊伺服器，把停機時間減到最少，所以大多數顧客都沒有察覺。
+w downtime 是系統「停止運作的時間」，keep… to a minimum 是「減到最少」。overtime 是加班，和顧客有沒有察覺無關。
+k keep downtime to a minimum = 把停機時間減到最少
+
+4 | travel | There are several good seafood restaurants in the ______ of the hotel, all within a ten-minute walk.
+o vicinity~附近;variety~多樣性;capacity~容量;facility~設施
+t 飯店附近有好幾家不錯的海鮮餐廳，走路都在十分鐘以內。
+w in the vicinity of 是「在……附近」，後面的 within a ten-minute walk 就是線索。
+k in the vicinity of = 在……附近

@@ -1,0 +1,402 @@
+### R7-28
+[Advertisement]
+Harbor Hotel — Stay Longer, Save More
+
+This autumn, spend a little more time by the sea. Guests who book three or more consecutive nights between September 15 and November 30 will receive twenty percent off the standard room rate. The offer does not apply to the nights of October 9 through October 11, when the city hosts its annual Lantern Festival.
+
+Every stay includes a buffet breakfast and the use of our bicycles. Sea-view rooms have private balconies, and the heated rooftop pool is open daily until 10 P.M. Guests who reserve directly through our Web site, rather than through a travel agency, may also check out as late as 2 P.M. at no charge.
+
+Reception is staffed until 11 P.M. Guests arriving after that time should call ahead to receive a door code. Parking is available beneath the building for $15 per night; because there are only twenty spaces, we suggest reserving one when you book.
+
+[E-mail]
+To: reservations@harborhotel.example
+From: Daniel Kim
+Date: October 2
+Subject: Upcoming visit
+
+Dear Reservations Team,
+
+My wife and I stayed with you two years ago and still talk about the view from our balcony. We would like to return this month for four nights, arriving on October 12 and leaving on October 16. I tried to reserve a sea-view double room on your Web site this morning, but the page froze before I could enter my payment details. Could you tell me whether the booking went through? If it did not, I would be grateful if you could complete it for me and still honor the benefits offered to online customers, since the problem was not on my side.
+
+We will be driving down after work, and I do not expect to reach the hotel until around 11:30 P.M. Please let me know what we should do when we get there. We will also need a place to leave the car for the whole stay.
+
+Finally, we are celebrating our tenth anniversary on October 14. If there is a restaurant nearby that you would recommend for the occasion, I would love to hear about it.
+
+Best regards,
+Daniel Kim
+---
+Q 4 主旨 | What is one purpose of the e-mail? | 這封電子郵件的目的之一是什麼？
+= To check the status of a reservation ~ 確認訂房狀態
+x To complain about a previous stay ~ 抱怨上次住宿
+x To request a refund for a canceled trip ~ 要求退還取消行程的費用
+x To change the dates of a confirmed booking ~ 更改已確認訂房的日期
+W Mr. Kim 訂到一半網頁當掉，所以問 whether the booking went through（訂房有沒有成功）。他對上次住宿很滿意，也還沒有確認的訂房可以更改。
+K whether the booking went through = the status of a reservation
+Q 5 雙篇推論 | What is suggested about Mr. Kim's stay? | 關於金先生的住宿，可以推知什麼？
+= It qualifies for a reduced rate. ~ 符合優惠價格。
+x It overlaps with a local festival. ~ 與當地節慶重疊。
+x It was booked by a travel agency. ~ 是由旅行社預訂的。
+x It will be his first visit to the hotel. ~ 這是他第一次住這家飯店。
+W 廣告說 9/15–11/30 連住三晚以上打八折，只排除 10/9–10/11。信中是 10/12–10/16 四晚，所以符合。他兩年前住過，也是自己上網訂。
+K twenty percent off = a reduced rate
+Q 5 雙篇對照 | What will Mr. Kim most likely be asked to do? | 金先生最可能被要求做什麼？
+= Telephone before he arrives ~ 抵達前先打電話
+x Pick up a key at a restaurant ~ 到餐廳拿鑰匙
+x Pay for an additional night ~ 多付一晚費用
+x Reach the hotel before 10 P.M. ~ 晚上十點前抵達飯店
+W 信中說大約 11:30 P.M. 才到，廣告說櫃檯到 11 P.M.，之後抵達的客人要 call ahead 取得門鎖密碼。
+K call ahead = telephone before arriving
+Q 4 雙篇計算 | How much will Mr. Kim probably pay for parking? | 金先生大概要付多少停車費？
+= $60 ~ 60 美元
+x $15 ~ 15 美元
+x $45 ~ 45 美元
+x $75 ~ 75 美元
+W 廣告說停車每晚 15 美元；信中住四晚，而且整段住宿都要停車，15 × 4 = 60。
+K 雙篇計算：單價在一篇，天數在另一篇
+Q 4 字彙 | In the e-mail, the word "honor" in paragraph 1 is closest in meaning to | 電子郵件第一段的 honor 意思最接近
+= grant ~ 給予、兌現
+x respect ~ 尊敬
+x celebrate ~ 慶祝
+x reward ~ 獎勵
+W honor the benefits 是「兌現、給予（承諾過的）優惠」，所以選 grant。respect 是 honor 的另一個常見意思，放在這裡不通。
+K honor the benefits = grant the benefits
+
+### R7-29
+[Job Advertisement]
+Customer Service Representative — Brightway Travel
+
+Brightway Travel is expanding its support team in Taipei and is looking for two full-time customer service representatives to begin on June 3. Representatives answer questions from travelers by telephone and online chat, change or cancel bookings, and work with airlines and hotels to solve problems.
+
+Requirements:
+• At least two years of experience in a customer service role
+• Fluent English and Mandarin; a third language is an advantage
+• Willingness to work one weekend shift per month
+
+Experience in the travel industry is welcome but not necessary, as all new staff complete a three-week paid training course. After six months, employees may apply to work from home up to two days a week.
+
+To apply, send a résumé and a cover letter to Helen Wu at careers@brightway.example by May 10. Shortlisted candidates will be invited to a video interview during the week of May 13, followed by a short writing test at our office.
+
+[E-mail]
+To: Helen Wu
+From: Marco Silva
+Date: May 8
+Subject: Customer Service Representative
+
+Dear Ms. Wu,
+
+I am writing to apply for the position advertised on your Web site. My résumé is attached.
+
+For the past three years I have worked at the front desk of the Riverside Hotel, where I assist around eighty guests a day. Last spring I was asked to rewrite the hotel's replies to common guest complaints, and the new versions are now used at all five of our locations. I believe this experience would be useful when helping your customers by chat.
+
+I grew up speaking Portuguese, studied in London, and have lived in Taipei for six years, so I am comfortable using Mandarin at work. I have not worked for a travel agency before, but I deal with airlines almost every week on behalf of guests whose flights have been delayed.
+
+I should mention that my current contract requires thirty days' notice. If I were offered the job by May 20, I could start no earlier than June 20. I hope that a short delay would not be a problem.
+
+Thank you for your time. I look forward to hearing from you.
+
+Sincerely,
+Marco Silva
+---
+Q 3 細節 | What is indicated about new employees at Brightway Travel? | 關於 Brightway Travel 的新員工，文中提到什麼？
+= They are paid while being trained. ~ 受訓期間有薪水。
+x They must work every weekend. ~ 每個週末都要上班。
+x They may work from home immediately. ~ 可以立刻在家工作。
+x They need a background in the travel business. ~ 需要旅遊業背景。
+W 廣告說新人都要上 three-week paid training course。週末班是每月一次，在家工作要滿六個月才能申請，旅遊業經驗不是必要。
+K paid training course = paid while being trained
+Q 5 雙篇對照 | Which qualification listed as an advantage does Mr. Silva have? | Silva 先生具備哪一項「加分」條件？
+= He speaks an additional language. ~ 他會說另一種語言。
+x He has managed a travel agency. ~ 他管理過旅行社。
+x He has lived in several countries. ~ 他住過好幾個國家。
+x He has trained customer service staff. ~ 他訓練過客服人員。
+W 廣告的 advantage 是 a third language。信中說他從小說葡萄牙語，加上英語和中文，就是第三種語言。
+K a third language = an additional language
+Q 5 雙篇推論 | What might be a problem with Mr. Silva's application? | Silva 先生的應徵可能有什麼問題？
+= His availability ~ 他能到職的時間
+x His lack of experience ~ 他缺乏經驗
+x His missing cover letter ~ 他沒有附求職信
+x His late application ~ 他太晚應徵
+W 廣告要 6 月 3 日到職，他最早 6 月 20 日才能開始。他有三年經驗，這封信本身就是求職信，而且在 5 月 10 日截止前寄出。
+K 雙篇對照：比對兩篇的日期
+Q 4 推論 | What is suggested about the Riverside Hotel? | 關於 Riverside Hotel，可以推知什麼？
+= It has more than one location. ~ 有不只一個據點。
+x It recently hired Ms. Wu. ~ 最近雇用了吳女士。
+x It is owned by an airline. ~ 由航空公司擁有。
+x It is closing in the spring. ~ 春天要結束營業。
+W 信中說他寫的回覆 are now used at all five of our locations，表示飯店有五個據點。
+K all five of our locations = more than one location
+Q 3 細節 | What will shortlisted candidates do after the video interview? | 入選的應徵者在視訊面試後要做什麼？
+= Take a writing test ~ 參加寫作測驗
+x Submit a cover letter ~ 繳交求職信
+x Meet the airline partners ~ 與航空公司夥伴見面
+x Attend a training course ~ 參加訓練課程
+W 廣告最後一句：video interview... followed by a short writing test at our office。求職信是應徵時就要交的。
+K A, followed by B：先 A 後 B
+
+### R7-30
+[Web Page]
+Green Leaf Books — Shipping Information
+
+Orders placed before 1 P.M. on a business day leave our warehouse the same afternoon. Orders placed later, or on weekends, are sent on the next business day.
+
+Standard delivery (3–5 business days): $4, or free on orders over $50
+Express delivery (next business day after dispatch): $12
+Store pickup (Maple Avenue branch only): free; held for seven days
+
+Gift wrapping is available for $3 per item. Please note that wrapped items cannot be sent by express delivery, as they are prepared by hand at a separate location.
+
+If an item arrives damaged, send us a photograph within fourteen days and we will mail a replacement at no cost. Unwanted books may be returned within thirty days, but the customer is responsible for return postage.
+
+[E-mail]
+To: orders@greenleafbooks.example
+From: Olivia Grant
+Date: Wednesday, March 6
+Subject: Order 58213
+
+Hello,
+
+Late last night I ordered three items from your Web site: the cookbook Simple Suppers ($28), a children's atlas ($19), and a wall calendar ($9). I chose express delivery and gift wrapping for the atlas, and your system accepted both. However, I have just read your shipping page more carefully, and I see that this combination should not be possible.
+
+The atlas is a present for my nephew, whose birthday party is this Saturday, so receiving it in time matters more to me than the wrapping. Please remove the wrapping and send everything by express. I can easily wrap it myself.
+
+One more question. The last time I ordered from you, in January, a novel arrived with a torn cover. I decided to keep it because I was leaving on a trip and had no time to contact you. Is it too late to ask for another copy? I still have the photograph I took that day.
+
+Thank you for your help. Apart from that one book, I have always been pleased with your service.
+
+Olivia Grant
+---
+Q 4 主旨 | Why did Ms. Grant write the e-mail? | Grant 女士為什麼寫這封信？
+= To modify an order ~ 修改訂單
+x To cancel an order ~ 取消訂單
+x To report a late delivery ~ 反映送貨延遲
+x To ask about a job opening ~ 詢問職缺
+W 她請對方 remove the wrapping and send everything by express，是修改訂單內容，不是取消。
+K remove the wrapping = modify an order
+Q 5 雙篇推論 | When will Ms. Grant's order most likely leave the warehouse? | Grant 女士的訂單最可能何時出庫？
+= On Wednesday ~ 星期三
+x On Tuesday ~ 星期二
+x On Friday ~ 星期五
+x On Saturday ~ 星期六
+W 信是星期三寫的，她是 late last night（星期二深夜）下單，已過下午 1 點，所以隔一個工作天，也就是星期三出庫。
+K 雙篇對照：下單時間＋出貨規則
+Q 5 雙篇推論 | What will Ms. Grant probably be told about the novel? | 關於那本小說，Grant 女士大概會得到什麼回覆？
+= The time limit has passed. ~ 已經超過期限。
+x A replacement is on its way. ~ 替換的書正在寄送。
+x She needs to take a photograph. ~ 她需要拍照。
+x She must visit the Maple Avenue branch. ~ 她必須到 Maple Avenue 分店。
+W 網頁規定書本損壞要在 fourteen days 內寄照片。她是一月收到、三月才問，早就超過 14 天；照片她已經有了。
+K within fourteen days = a time limit
+Q 4 NOT 題 | What is NOT mentioned as a service offered by Green Leaf Books? | 哪一項不是文中提到的 Green Leaf Books 服務？
+= Same-day home delivery ~ 當日送到家
+x Pickup at a store ~ 門市取貨
+x Wrapping of presents ~ 禮物包裝
+x Replacement of damaged items ~ 更換損壞商品
+W 最快的 express 是出貨後的下一個工作天送達。same afternoon 指的是「出庫」，不是送到家。
+K NOT 題：same afternoon 說的是出庫，不是送達
+Q 3 細節 | What does Ms. Grant say about the atlas? | Grant 女士說地圖集怎麼樣？
+= It is a gift for a relative. ~ 是送給親戚的禮物。
+x It has a torn cover. ~ 封面破了。
+x It should be returned. ~ 應該退還。
+x It was cheaper in January. ~ 一月時比較便宜。
+W a present for my nephew 就是送給親戚的禮物。封面破掉的是一月買的小說。
+K a present for my nephew = a gift for a relative
+
+### R7-31
+[Brochure]
+Lakeside Community College — Evening and Weekend Courses, Fall Term
+September 9 to November 30
+
+Spanish for Beginners — Mondays, 6:30–8:30 P.M. — $180
+Digital Photography — Tuesdays, 7:00–9:00 P.M. — $210
+Accounting Basics — Wednesdays, 6:30–8:30 P.M. — $195
+Business Writing — Thursdays, 7:00–9:00 P.M. — $165
+Business Writing (online) — Saturdays, 9:00–11:00 A.M. — $150
+
+Register by August 25 to receive ten percent off one course. Residents of Lakeside pay no registration fee; all others are charged $20 per term, regardless of the number of courses taken.
+
+Textbooks are not included in the prices above. Photography students must bring their own camera, although the college has a small number that may be borrowed for the length of the course. Classes with fewer than eight students may be canceled, in which case fees will be returned in full.
+
+[E-mail]
+To: evening@lakesidecollege.example
+From: Priya Nair
+Date: August 21
+Subject: Fall courses
+
+Hello,
+
+I am interested in two of your courses, and I have a few questions before I register.
+
+My manager has suggested that I improve my written reports, so I would like to take Business Writing. Unfortunately, I work late every Thursday, so I would have to join the other group. Will the instructor still read and comment on my assignments, or is that group based only on recorded lectures? My company will cover the cost as long as I receive personal feedback, so I need to be sure.
+
+The second course is for pleasure. I have wanted to learn photography for years, but I sold my camera last winter. Could you tell me whether any of the college's cameras are still available? If they have all been taken, I will wait until the spring term rather than buy a new one.
+
+I moved to the neighboring town of Westbrook in June, so I understand that I will have to pay the additional fee. I plan to register by the end of this week and would appreciate a reply before then.
+
+Many thanks,
+Priya Nair
+---
+Q 5 雙篇對照 | On which day would Ms. Nair attend her writing course? | Nair 女士會在星期幾上寫作課？
+= Saturday ~ 星期六
+x Thursday ~ 星期四
+x Tuesday ~ 星期二
+x Wednesday ~ 星期三
+W 她星期四要加班，只能 join the other group。課程表上另一班 Business Writing 是星期六的線上課。
+K the other group：回到課程表找同名的另一班
+Q 5 雙篇推論 | What is true about Ms. Nair? | 關於 Nair 女士，何者正確？
+= She will be charged a registration fee. ~ 她會被收報名費。
+x She is a resident of Lakeside. ~ 她是 Lakeside 居民。
+x She has missed the date for a discount. ~ 她錯過了優惠日期。
+x She has already bought a new camera. ~ 她已經買了新相機。
+W 她住在鄰鎮 Westbrook，不是 Lakeside 居民，所以要付 20 美元報名費。信是 8 月 21 日寫的，還沒過 8 月 25 日的優惠期限。
+K the additional fee = a registration fee
+Q 4 細節 | What does Ms. Nair's employer require? | Nair 女士的雇主要求什麼？
+= Comments from an instructor ~ 講師給予評語
+x A certificate of completion ~ 結業證書
+x Attendance in person ~ 親自到場上課
+x A copy of the textbook ~ 一本課本
+W My company will cover the cost as long as I receive personal feedback，公司付費的條件是有講師個別回饋。
+K personal feedback = comments from an instructor
+Q 4 推論 | What will Ms. Nair do if no camera can be borrowed? | 如果借不到相機，Nair 女士會怎麼做？
+= Postpone taking the course ~ 延後上課
+x Buy a used camera ~ 買二手相機
+x Take Spanish instead ~ 改上西班牙文
+x Ask her company to pay for one ~ 請公司出錢買
+W I will wait until the spring term rather than buy a new one，也就是延到春季班。
+K wait until the spring term = postpone taking the course
+Q 3 細節 | According to the brochure, what may happen if a class is too small? | 根據簡章，班級人數太少會怎樣？
+= Students will get their money back. ~ 學生可以拿回費用。
+x The class will be moved online. ~ 課程改為線上。
+x The price of the course will increase. ~ 課程價格會提高。
+x The class will be combined with another. ~ 會與另一班合併。
+W 少於八人的課可能取消，fees will be returned in full（全額退費）。
+K fees will be returned in full = get their money back
+
+### R7-32
+[Notice]
+Riverside Dental Clinic — Changes from April 1
+
+To shorten waiting times, we are changing the way we schedule visits. From April 1, all routine checkups and cleanings must be booked in advance, either on our Web site or by calling 555-0173. Walk-in patients will be seen only for urgent problems such as severe pain or a broken tooth.
+
+We will also open on Saturdays from 9 A.M. to 1 P.M. Saturday visits are limited to cleanings and to patients under sixteen. Our weekday hours, 8:30 A.M. to 6 P.M., will not change.
+
+New patients are asked to arrive fifteen minutes early to complete a health form, or to download it from our Web site and bring it with them. If you need to change an appointment, please let us know at least twenty-four hours beforehand. Otherwise, a charge of $30 will be added to your next bill.
+
+Dr. Alan Pierce will retire on March 29 after twenty-six years at the clinic. His patients will be cared for by Dr. Susan Cho, who joined us in January.
+
+[E-mail]
+To: info@riversidedental.example
+From: Tom Becker
+Date: Monday, April 8, 4:40 P.M.
+Subject: Appointment tomorrow
+
+Hello,
+
+I have an appointment for a filling at 10 A.M. tomorrow, but my office has just called an urgent meeting for the whole morning. I am sorry for the short notice. Would it be possible to move the appointment to later in the week? Any time after 3 P.M. on Thursday or Friday would suit me. I would have preferred a Saturday, but I understand from your notice that this kind of treatment is not offered then.
+
+This will be my first visit since Dr. Pierce left. He looked after my teeth for more than ten years, and I would like to be sure that his notes have been passed on to the new dentist, particularly the information about my allergy to one type of pain medicine.
+
+I would also like to make an appointment for my daughter, Emma, who is nine. She has never been to your clinic. She has school on weekdays, so a weekend would be best. Could you tell me the earliest date available?
+
+Thank you,
+Tom Becker
+---
+Q 5 雙篇推論 | What will most likely happen as a result of Mr. Becker's request? | Becker 先生的請求最可能造成什麼結果？
+= He will have to pay a fee. ~ 他必須付一筆費用。
+x He will be seen on Saturday. ~ 他會在星期六看診。
+x He will receive a discount. ~ 他會得到折扣。
+x He will be sent to another clinic. ~ 他會被轉到別家診所。
+W 公告規定改約要提前 24 小時，否則加收 30 美元。他在前一天下午 4:40 才改隔天早上 10 點的預約，不到 24 小時。
+K a charge of $30 = a fee
+Q 5 雙篇推論 | Who will most likely treat Mr. Becker? | 誰最可能為 Becker 先生看診？
+= Dr. Cho ~ 卓醫師
+x Dr. Pierce ~ Pierce 醫師
+x A children's dentist ~ 兒童牙醫
+x A visiting specialist ~ 外來的專科醫師
+W 信中說他原本由 Dr. Pierce 看診，公告說 Dr. Pierce 退休後，病人由 Dr. Susan Cho 接手。
+K be cared for by = be treated by
+Q 5 雙篇對照 | What is indicated about Emma's appointment? | 關於 Emma 的預約，可以知道什麼？
+= It can be arranged for a weekend. ~ 可以安排在週末。
+x It must take place after 3 P.M. ~ 必須在下午三點後。
+x It will be her second visit to the clinic. ~ 這是她第二次到這家診所。
+x It does not require any forms. ~ 不需要填任何表格。
+W 公告說星期六開放給 16 歲以下的病人，Emma 九歲。她是新病人，仍要填健康表格。
+K patients under sixteen：對照 Emma, who is nine
+Q 4 字彙 | In the e-mail, the phrase "passed on" in paragraph 2 is closest in meaning to | 電子郵件第二段的 passed on 意思最接近
+= given ~ 交給
+x rejected ~ 拒絕
+x ignored ~ 忽略
+x approved ~ 核准
+W notes have been passed on to the new dentist 是「病歷已轉交給新醫師」，等於 given to。
+K passed on to the new dentist = given to the new dentist
+Q 3 細節 | According to the notice, who can be seen without an appointment? | 根據公告，誰不用預約就能看診？
+= A person in serious pain ~ 劇烈疼痛的人
+x A person who needs a cleaning ~ 需要洗牙的人
+x A person who needs a checkup ~ 需要定期檢查的人
+x A person visiting for the first time ~ 第一次來的人
+W Walk-in patients will be seen only for urgent problems such as severe pain。
+K severe pain = serious pain
+
+### R7-33
+[Memo]
+To: All staff
+From: Grace Lin, Facilities Manager
+Date: May 6
+Subject: Move to the fifth floor
+
+As you know, our lease on the second floor ends this month. The move to our new space on the fifth floor will take place on Friday, May 17, beginning at 1 P.M. The office will close at noon that day, and everyone should plan to work from home in the afternoon.
+
+Before you leave on Thursday, May 16, please do the following:
+• Pack your personal belongings in the boxes provided and write your name and new desk number on each one.
+• Empty your drawers. The movers will not carry desks that contain anything.
+• Unplug your computer, but leave it on your desk. The IT team will move all computers themselves.
+
+Desk numbers will be posted in the break room on Wednesday. The sales and design teams will sit on the east side, next to the new meeting rooms. The large printer will be out of service from Friday noon until Monday afternoon, so please print anything you need for Monday morning in advance.
+
+[Text-Message Chain]
+Thursday, May 16
+
+Kevin Yang (3:12 P.M.): Grace, I'm still with a client in Hsinchu, and I won't be back at the office today. I haven't packed anything yet.
+Grace Lin (3:14 P.M.): That could be a problem. The movers start right after lunch tomorrow.
+Kevin Yang (3:15 P.M.): I can come in early tomorrow. It shouldn't take me more than an hour.
+Grace Lin (3:17 P.M.): That works. There are still a few boxes by the elevator. Do you know where you'll be sitting?
+Kevin Yang (3:18 P.M.): No, I've been traveling since Tuesday, so I haven't seen the list.
+Grace Lin (3:20 P.M.): You're at 5-27, next to Mei from design. Please write that on everything.
+Kevin Yang (3:21 P.M.): Got it. One more thing. I'm presenting our prices to the Orion people at 9 on Monday, and they like paper copies.
+Grace Lin (3:23 P.M.): Then you'd better take care of that tomorrow morning as well.
+Kevin Yang (3:24 P.M.): Will do. I owe you a coffee.
+---
+Q 3 細節 | Why is the company moving its office? | 公司為什麼要搬辦公室？
+= A rental agreement is ending. ~ 租約即將到期。
+x The staff has doubled in size. ~ 員工人數增加一倍。
+x The building is being repaired. ~ 大樓正在整修。
+x A client requested more space. ~ 客戶要求更大空間。
+W our lease on the second floor ends this month，租約到期。
+K lease = a rental agreement
+Q 4 NOT 題 | What are employees NOT asked to do before the move? | 備忘錄沒有要求員工在搬家前做什麼？
+= Carry their computers upstairs ~ 把電腦搬上樓
+x Label their boxes ~ 在箱子上標示
+x Remove items from their drawers ~ 清空抽屜
+x Disconnect their computers ~ 拔掉電腦線
+W 電腦只要拔線並留在桌上，IT team will move all computers themselves。
+K unplug = disconnect
+Q 5 雙篇推論 | What is suggested about Mr. Yang? | 關於楊先生，可以推知什麼？
+= He will pack on the day of the move. ~ 他會在搬家當天打包。
+x He works in the facilities department. ~ 他在設施部門工作。
+x He will move his desk by himself. ~ 他會自己搬桌子。
+x He has already seen his desk number. ~ 他已經看過座位號碼。
+W 備忘錄說要在星期四下班前打包，他在外地回不來，說 I can come in early tomorrow，也就是星期五搬家當天早上。
+K come in early tomorrow：對照 Friday, May 17
+Q 5 言外之意 | At 3:23 P.M., what does Ms. Lin mean when she writes, "Then you'd better take care of that tomorrow morning as well"? | 林女士下午 3:23 寫這句話是什麼意思？
+= Mr. Yang should print his documents early. ~ 楊先生應該提早列印文件。
+x Mr. Yang should reschedule his meeting. ~ 楊先生應該改會議時間。
+x Mr. Yang should visit the client again. ~ 楊先生應該再拜訪客戶。
+x Mr. Yang should reserve a meeting room. ~ 楊先生應該預約會議室。
+W 他星期一早上 9 點簡報要紙本，而備忘錄說大印表機從星期五中午停用到星期一下午，所以要在星期五早上先印好。
+K 意圖題：把對話和另一篇的資訊（印表機停用）接起來
+Q 4 雙篇推論 | In which department does Mr. Yang most likely work? | 楊先生最可能在哪個部門工作？
+= Sales ~ 業務
+x Facilities ~ 設施
+x Information technology ~ 資訊科技
+x Human resources ~ 人力資源
+W 備忘錄說 sales and design teams 坐在東側；楊先生坐在設計部 Mei 旁邊，又負責拜訪客戶和報價，所以最可能是業務。
+K 雙篇推論：座位＋工作內容

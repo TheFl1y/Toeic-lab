@@ -1,0 +1,402 @@
+### R7-34
+[Advertisement]
+Riverfront Film Festival
+July 12–14, Riverside Park
+
+Bring a blanket and enjoy three evenings of films under the stars. All screenings begin at 8:30 P.M., and the gates open at 7:00.
+
+Friday, July 12: The Last Lighthouse (drama, 118 minutes)
+Saturday, July 13: Paper Moons (animation, 94 minutes) — followed by a conversation with director Ana Torres
+Sunday, July 14: Northbound (documentary, 102 minutes)
+
+Tickets are $12 per evening, or $30 for all three. Children under ten enter free with an adult. Tickets may be bought online or, if any remain, at the gate. In case of rain, the film will be shown at the same time in the Civic Hall on Bridge Street, where seating is limited to the first four hundred ticket holders to arrive.
+
+Food trucks will be parked near the south gate. Glass bottles, tents, and pets are not permitted in the park during the festival.
+
+[Text-Message Chain]
+Friday, July 12
+
+Sam Reed (2:05 P.M.): Are we still on for a film this weekend? I can't do tonight because I have a late shift, but tomorrow or Sunday is fine.
+Lily Chen (2:08 P.M.): Tomorrow, please! I wrote about Ana Torres in my final year at university, so I can't miss that one.
+Sam Reed (2:09 P.M.): Great. I'll buy two tickets online now.
+Lily Chen (2:11 P.M.): Could you get one more for my cousin? She's visiting from Denver. And her son is coming too, but he's only six.
+Sam Reed (2:12 P.M.): So we won't need one for him. Have you seen the forecast, though? They're saying heavy rain from six o'clock tomorrow until midnight.
+Lily Chen (2:14 P.M.): Then let's not leave it until eight. I don't want to end up standing outside.
+Sam Reed (2:15 P.M.): Good point. How about getting there at seven?
+Lily Chen (2:16 P.M.): Perfect. Can you drive? The bus doesn't stop on Bridge Street after six.
+Sam Reed (2:18 P.M.): Sure. I'll pick you all up at 6:40.
+Lily Chen (2:19 P.M.): Thanks. Dinner afterward is on me.
+---
+Q 4 雙篇對照 | What film will the group most likely see? | 這群人最可能看哪部電影？
+= Paper Moons ~ 《Paper Moons》
+x Northbound ~ 《Northbound》
+x The Last Lighthouse ~ 《The Last Lighthouse》
+x A film about Denver ~ 一部關於丹佛的電影
+W 他們決定明天（7 月 13 日星期六）去，Lily 又想見導演 Ana Torres，廣告上那晚播的是 Paper Moons。
+K tomorrow：對照簡訊日期，是 Saturday, July 13
+Q 5 雙篇計算 | How much will Mr. Reed pay for the tickets? | Reed 先生會付多少票錢？
+= $36 ~ 36 美元
+x $24 ~ 24 美元
+x $30 ~ 30 美元
+x $48 ~ 48 美元
+W 原本買兩張，再加表姊一張，共三張；六歲的小孩未滿十歲免費。12 × 3 = 36。30 美元是一個人看三晚的套票。
+K enter free = do not need a ticket
+Q 5 雙篇推論 | Why does Ms. Chen want to arrive early? | 陳女士為什麼想早點到？
+= The number of seats is limited. ~ 座位數量有限。
+x The tickets have not been paid for. ~ 票還沒付款。
+x The director will speak before the film. ~ 導演會在電影前演講。
+x The food trucks will close at eight. ~ 餐車八點收攤。
+W 預報下雨，電影會改到 Civic Hall，只有前四百名持票者有座位，所以她怕 end up standing outside。導演座談是在電影之後。
+K 雙篇推論：下雨 → 改在室內 → 座位有限
+Q 4 雙篇推論 | Where will the group most likely watch the film? | 這群人最可能在哪裡看電影？
+= In the Civic Hall ~ 在市民會堂
+x In Riverside Park ~ 在河濱公園
+x At a university ~ 在大學
+x At Mr. Reed's home ~ 在 Reed 先生家
+W 廣告說下雨時改在 Civic Hall on Bridge Street 放映，Lily 也提到公車不停 Bridge Street，表示他們知道要去那裡。
+K in case of rain：回廣告找下雨時的地點
+Q 3 細節 | According to the advertisement, what is not allowed in the park during the festival? | 根據廣告，影展期間公園裡不允許什麼？
+= Animals ~ 動物
+x Blankets ~ 毯子
+x Children ~ 兒童
+x Cameras ~ 相機
+W pets are not permitted。毯子是鼓勵攜帶的，小孩可免費入場，相機沒有提到。
+K pets = animals
+
+### R7-35
+[Quotation]
+Pacific Office Supply
+Quotation No. 4471, prepared for Solaris Design
+Valid until August 31
+
+Item / Quantity / Unit price / Total
+Ergonomic desk chair, gray / 20 / $95 / $1,900
+Adjustable standing desk / 8 / $310 / $2,480
+Desk lamp / 20 / $22 / $440
+Delivery / — / — / $120
+Total: $4,940
+
+Notes
+• Orders of 25 or more units of the same item receive ten percent off that item.
+• Delivery is free on orders over $5,000.
+• Assembly of desks is available for $25 each. Chairs arrive fully assembled.
+• Goods are shipped within ten business days of receiving a signed order form and a thirty percent deposit. The balance is due within thirty days of delivery.
+
+[E-mail]
+To: Peter Lang, Pacific Office Supply
+From: Nadia Rossi, Solaris Design
+Date: August 26
+Subject: Quotation 4471
+
+Dear Mr. Lang,
+
+Thank you for sending the quotation so quickly. I shared it with our director this morning, and she is happy with the quality of the samples you brought us last week. Before we sign, however, we would like to make a few changes.
+
+First, we have decided to hire five more designers in the autumn, so please raise the number of chairs to twenty-five. The number of lamps can stay the same. Second, two of our teams will share standing desks, so six will be enough. We would like your staff to put these together for us, as we do not have the right tools.
+
+We also have a question about timing. Our new studio will not be ready until September 20. If we return the signed form this week, could you hold the goods at your warehouse until then? We are prepared to pay the deposit immediately, but we would prefer not to pay for storage.
+
+Please send a revised quotation when you have a moment. I will be out of the office on Friday, so if you have any questions that day, please contact my colleague, Ivan Petrov.
+
+Best regards,
+Nadia Rossi
+---
+Q 4 主旨 | What is the main purpose of the e-mail? | 這封電子郵件的主要目的是什麼？
+= To request an updated price list ~ 要求更新後的報價
+x To accept an offer without changes ~ 原封不動接受報價
+x To complain about product samples ~ 抱怨產品樣品
+x To cancel an order for furniture ~ 取消家具訂單
+W 信中列出修改數量，最後說 Please send a revised quotation。樣品他們很滿意，也沒有取消。
+K a revised quotation = an updated price list
+Q 5 雙篇推論 | What is true about the chairs Ms. Rossi wants to order? | 關於 Rossi 女士要訂的椅子，何者正確？
+= They will cost less per unit. ~ 單價會變低。
+x They must be assembled at her office. ~ 必須在她的辦公室組裝。
+x They will be shipped before the desks. ~ 會比桌子先出貨。
+x They will be a different color. ~ 會是不同顏色。
+W 椅子改為 25 張，達到報價單上「同品項 25 件以上打九折」的條件。椅子本來就是組裝好才送來。
+K ten percent off that item = cost less per unit
+Q 5 雙篇計算 | How much will Solaris Design pay for desk assembly? | Solaris Design 要付多少桌子組裝費？
+= $150 ~ 150 美元
+x $25 ~ 25 美元
+x $200 ~ 200 美元
+x $625 ~ 625 美元
+W 信中把升降桌減為六張，並請對方組裝；報價單說每張桌子組裝 25 美元，25 × 6 = 150。200 是原本八張的金額。
+K put these together = assemble these
+Q 4 字彙 | In the e-mail, the word "hold" in paragraph 3 is closest in meaning to | 電子郵件第三段的 hold 意思最接近
+= keep ~ 保存、留著
+x carry ~ 搬運
+x delay ~ 延誤
+x conduct ~ 舉行
+W hold the goods at your warehouse until then 是「把貨先留在你們倉庫」，所以選 keep。
+K hold the goods = keep the goods
+Q 4 推論 | What is suggested about Solaris Design? | 關於 Solaris Design，可以推知什麼？
+= It plans to increase its staff. ~ 打算增加員工。
+x It recently changed its director. ~ 最近換了主管。
+x It is closing its office on Friday. ~ 星期五關閉辦公室。
+x It has its own warehouse. ~ 有自己的倉庫。
+W we have decided to hire five more designers in the autumn，秋天要再請五位設計師。
+K hire five more designers = increase its staff
+
+### R7-36
+[Notice]
+Volunteers Needed — Greenfield Animal Shelter
+
+The shelter currently cares for more than ninety dogs and cats, and we could not do so without our volunteers. We are now looking for people to help in the following areas:
+
+Dog walking: weekday mornings, 7:00–9:00
+Cat care and cleaning: any day, 10:00 A.M.–1:00 P.M.
+Adoption events: the first Saturday of each month, 11:00 A.M.–4:00 P.M.
+Driving: as needed, mostly in the evening; a valid license is required
+
+Volunteers must be at least sixteen and must give at least four hours a month for six months. Those under eighteen need written permission from a parent. Everyone attends a two-hour introduction, held on the second Sunday of every month, before starting work. Boots and gloves are provided.
+
+To apply, please write to Martha Jones, volunteer coordinator, at help@greenfieldshelter.example, and tell us which area interests you and why.
+
+[E-mail]
+To: Martha Jones
+From: Jason Wu
+Date: February 20
+Subject: Volunteering
+
+Dear Ms. Jones,
+
+I saw your notice at the public library and would like to help at the shelter. I am seventeen and in my last year at Greenfield High School. I hope to study animal science at university, so this would be valuable experience for me. — [1] —
+
+I would most like to walk the dogs, as we had two large ones at home when I was younger. — [2] — However, my classes begin at 7:45, so I am not free at the time listed in your notice. I could help with the cats on Sundays instead. — [3] — I passed my driving test last month, but my parents would rather I did not drive at night yet. On Saturdays I work at my uncle's store.
+
+My mother has agreed to sign any forms you need. I can attend the next introduction in March, and I am happy to stay until the middle of September, when I expect to leave for university. — [4] —
+
+Thank you for considering my application.
+
+Yours sincerely,
+Jason Wu
+---
+Q 5 雙篇推論 | In which area will Jason most likely volunteer? | Jason 最可能在哪個項目當志工？
+= Cat care ~ 照顧貓
+x Dog walking ~ 遛狗
+x Driving ~ 開車
+x Adoption events ~ 領養活動
+W 遛狗是平日早上 7–9 點，和他的課衝突；開車多在晚上，父母不同意；領養活動在星期六，他要打工。照顧貓是 any day，所以星期日可以。
+K any day：對照 on Sundays
+Q 5 雙篇推論 | What will Jason need to provide? | Jason 需要提供什麼？
+= A document signed by his mother ~ 母親簽名的文件
+x A copy of his driver's license ~ 駕照影本
+x His own boots and gloves ~ 自己的靴子和手套
+x A letter from his school ~ 學校的信
+W 他 17 歲，公告規定未滿 18 歲要 written permission from a parent。靴子和手套由收容所提供。
+K written permission from a parent = a document signed by his mother
+Q 4 雙篇對照 | When will Jason probably attend the introduction? | Jason 大概什麼時候參加說明會？
+= On a Sunday in March ~ 三月的某個星期日
+x On a Saturday in March ~ 三月的某個星期六
+x On a Sunday in February ~ 二月的某個星期日
+x On a weekday in September ~ 九月的某個平日
+W 他說可以參加三月的說明會；公告說明會在每月第二個星期日。
+K the second Sunday of every month：對照 in March
+Q 5 句子插入 | In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "I am used to their energy and enjoy being outdoors with them." | 下面這句話最適合放在哪個位置？
+= [2] ~ 位置 2
+x [1] ~ 位置 1
+x [3] ~ 位置 3
+x [4] ~ 位置 4
+W their 和 them 指的是前一句的 two large ones（兩隻大狗），而且和 walk the dogs 的戶外活動相符，所以接在 [2]。
+K 句子插入：找 their / them 指的是誰
+Q 3 細節 | What is indicated about the shelter's volunteers? | 關於收容所的志工，文中提到什麼？
+= They must help for at least half a year. ~ 至少要幫忙半年。
+x They must be eighteen years old or older. ~ 必須年滿 18 歲。
+x They work only at the weekend. ~ 只在週末工作。
+x They must buy their own equipment. ~ 必須自備裝備。
+W must give at least four hours a month for six months。年齡限制是 16 歲以上，靴子和手套由收容所提供。
+K for six months = for half a year
+
+### R7-37
+[Web Page]
+FitTrack 5.0 — What's New
+
+We have rebuilt FitTrack from the ground up. Here are the main changes in version 5.0, released on March 1.
+
+• Automatic recording: The app now recognizes walking, running, and cycling, so you no longer have to press Start.
+• Sleep reports: See how long and how well you sleep. A compatible watch is required.
+• Family plan: Up to five people can share one subscription for $12 a month. Individual plans remain $6 a month.
+• Larger text: Choose one of three text sizes under Settings.
+
+Because of the new design, version 5.0 does not work on phones made before 2019. Owners of older phones may continue to use version 4.8, which will receive security updates until the end of the year but no new features.
+
+Found a problem? Tell us at support@fittrack.example. Customers whose reports help us fix a fault receive one month free.
+
+[Online Review]
+FitTrack 5.0 — ★★★☆☆
+Posted by Rosa Delgado on March 18
+
+I have used FitTrack almost every day for four years, and I was excited about this update. Much of it is excellent. I often forget to press the button before a run, so I love that I no longer need to. The bigger letters are also a relief for my tired eyes. My husband and our two daughters have joined me on the new plan, and it costs us half of what four separate subscriptions would.
+
+So why only three stars? After I installed the update, my running history from before this year disappeared. I wrote to the support team, and they answered within a day. It turned out that the fault affected anyone who had changed their e-mail address, as I did last December. They restored my records within a week and thanked me for helping them find the cause.
+
+I was impressed by their honesty, but four years of records are precious to me, and I should not have had to worry about losing them. If the next few months pass without trouble, I will gladly come back and give the app a higher rating.
+---
+Q 5 雙篇對照 | Which new feature does Ms. Delgado NOT mention? | Delgado 女士沒有提到哪項新功能？
+= Sleep reports ~ 睡眠報告
+x Automatic recording ~ 自動記錄
+x Larger text ~ 較大的文字
+x The family plan ~ 家庭方案
+W 她提到不用再按按鈕（自動記錄）、bigger letters（大字）、和先生與兩個女兒共用方案（家庭方案），沒有提到睡眠。
+K bigger letters = larger text
+Q 5 雙篇推論 | What will Ms. Delgado most likely receive? | Delgado 女士最可能得到什麼？
+= A month of free service ~ 一個月免費服務
+x A compatible watch ~ 相容的手錶
+x A replacement telephone ~ 更換的手機
+x A discount on a family plan ~ 家庭方案折扣
+W 網頁說回報問題並協助修正的客戶可免費一個月；評論說客服 thanked me for helping them find the cause。
+K one month free = a month of free service
+Q 4 細節 | What caused the problem Ms. Delgado experienced? | Delgado 女士遇到的問題是什麼造成的？
+= A change to her contact information ~ 她更改了聯絡資料
+x The age of her phone ~ 她的手機太舊
+x A mistake in her payment ~ 她付款出錯
+x The number of people sharing her plan ~ 共用方案的人數
+W the fault affected anyone who had changed their e-mail address，她去年十二月改過電子郵件地址。
+K changed their e-mail address = a change to contact information
+Q 4 雙篇推論 | What is suggested about Ms. Delgado's phone? | 關於 Delgado 女士的手機，可以推知什麼？
+= It was made in 2019 or later. ~ 是 2019 年或之後製造的。
+x It was bought last December. ~ 是去年十二月買的。
+x It cannot run the latest version. ~ 無法執行最新版本。
+x It is shared with her husband. ~ 和先生共用。
+W 她已經安裝 5.0 版，而 5.0 不能在 2019 年以前製造的手機上使用，所以她的手機是 2019 年或之後的。
+K does not work on phones made before 2019：反推手機年份
+Q 4 字彙 | In the review, the word "pass" in paragraph 3 is closest in meaning to | 評論第三段的 pass 意思最接近
+= go by ~ （時間）過去
+x succeed ~ 成功
+x hand over ~ 交出
+x approve ~ 核准
+W If the next few months pass without trouble 是「如果接下來幾個月平安過去」，pass 指時間經過。
+K months pass = months go by
+
+### R7-38
+[Menu]
+Casa Verde — Set Dinner Menus
+
+Garden Menu ($32): tomato soup, grilled vegetables with rice, lemon cake
+Coast Menu ($45): shrimp salad, baked sea bass, vanilla ice cream
+Classic Menu ($40): onion soup, roast chicken with potatoes, apple tart (contains nuts)
+
+Set menus are served from Tuesday to Thursday. Every guest at the table may choose a different menu.
+
+Groups of eight or more must order at least two days in advance and pay a deposit of $10 per person, which will be taken off the final bill. Our private room seats up to fourteen and is free of charge for groups that spend over $400 on food. For smaller amounts, the charge is $50.
+
+Please tell us about any allergies when you book. Our kitchen can replace most ingredients if we know in time. We are closed on Mondays and on the last Sunday of every month.
+
+[E-mail]
+To: bookings@casaverde.example
+From: Hiro Tanaka
+Date: Monday, May 13
+Subject: Dinner for ten
+
+Hello,
+
+I would like to book dinner for ten people on Thursday, May 16, at 7 P.M. We are saying goodbye to a colleague who is returning to Brazil after six years with our firm, so we would like to use your private room, if it is free that evening.
+
+Two of my colleagues do not eat meat or fish, so they will have the Garden Menu. The other eight, including me, would like the Classic Menu. One of them is allergic to nuts, however. Could the kitchen prepare a different dessert for her? She says that a little fruit would be fine.
+
+I can stop by tomorrow afternoon to pay the deposit, or I can do it by bank transfer if you send me the details.
+
+Finally, we would like to bring our own cake, with a message written on it. Is that allowed, and would there be a charge for plates? If it is a problem, please do not worry. We can cut it at the office on Friday morning instead, before our colleague leaves for the airport.
+
+Thank you very much,
+Hiro Tanaka
+---
+Q 3 主旨 | What is the occasion for the dinner? | 這頓晚餐是為了什麼？
+= A coworker is leaving the company. ~ 同事要離開公司。
+x A company is opening an office in Brazil. ~ 公司要在巴西開辦公室。
+x A client is visiting from overseas. ~ 有海外客戶來訪。
+x A colleague is celebrating a birthday. ~ 同事慶生。
+W We are saying goodbye to a colleague who is returning to Brazil，是歡送會。
+K saying goodbye to a colleague = a coworker is leaving
+Q 5 雙篇計算 | How much will Mr. Tanaka most likely be charged for the private room? | 田中先生使用包廂最可能要付多少錢？
+= $50 ~ 50 美元
+x $0 ~ 0 美元
+x $10 ~ 10 美元
+x $100 ~ 100 美元
+W 兩份 Garden（32 × 2 = 64）加八份 Classic（40 × 8 = 320）共 384 美元，沒有超過 400，所以要付 50 美元包廂費。
+K 雙篇計算：先算總額，再看門檻
+Q 5 雙篇對照 | What part of the meal will have to be changed for one guest? | 有一位客人的哪道餐點必須更換？
+= The apple tart ~ 蘋果塔
+x The onion soup ~ 洋蔥湯
+x The lemon cake ~ 檸檬蛋糕
+x The roast chicken ~ 烤雞
+W 對堅果過敏的客人點 Classic Menu，菜單上寫這套的 apple tart contains nuts。
+K a different dessert：對照 apple tart (contains nuts)
+Q 4 雙篇推論 | What is true about Mr. Tanaka's request? | 關於田中先生的要求，何者正確？
+= It was made early enough. ~ 提出的時間夠早。
+x It is for a day when the restaurant is closed. ~ 是餐廳公休日。
+x It is for too many people for the private room. ~ 人數超過包廂容量。
+x It includes all three of the set menus. ~ 包含全部三種套餐。
+W 八人以上要提前兩天訂，他星期一寫信訂星期四，提前三天。包廂可坐十四人；他們只點兩種套餐。
+K at least two days in advance = early enough
+Q 4 推論 | What will Mr. Tanaka do if he cannot bring a cake to the restaurant? | 如果不能帶蛋糕去餐廳，田中先生會怎麼做？
+= Serve it at his workplace ~ 在公司切蛋糕
+x Order one from the menu ~ 從菜單點一個
+x Choose another restaurant ~ 換一家餐廳
+x Ask for some fruit instead ~ 改要水果
+W We can cut it at the office on Friday morning instead。要水果的是對堅果過敏的同事。
+K cut it at the office = serve it at his workplace
+
+### R7-39
+[Agenda]
+Quarterly Sales Meeting
+Tuesday, October 8 — Conference Room B
+
+9:00 Welcome and third-quarter results — Laura Finch, Sales Director
+9:30 New customer database: demonstration — Omar Aziz, IT
+10:15 Break
+10:30 Regional reports (ten minutes each) — South: Julia Santos; North: Ken Mori; East: David Ross
+11:00 Plans for the spring trade fair — Julia Santos
+11:45 Questions and closing remarks — Laura Finch
+
+Please send your slides to Amy Park by 5 P.M. on Monday so that they can be loaded onto the meeting-room computer. Lunch will be provided in the staff restaurant for those who reply to Amy by Friday, October 4.
+
+Staff who cannot attend in person may join by video. The link will be sent on Tuesday morning. A recording will also be available for one month, so colleagues who are on leave that week will be able to watch it when they return.
+
+[Text-Message Chain]
+Tuesday, October 8
+
+Julia Santos (7:48 A.M.): Laura, bad news. All trains from the south are stopped because of the storm. The earliest I can be there is 11:15.
+Laura Finch (7:50 A.M.): Oh no. Are you somewhere with a good connection? You could do your regional report by video.
+Julia Santos (7:52 A.M.): I'm in the station café. It's noisy, but it should be fine for ten minutes. The trade fair talk is different. I really want to pass around the booth samples.
+Laura Finch (7:54 A.M.): Agreed. We could start that at 11:15 instead of 11.
+Julia Santos (7:55 A.M.): I'd still have to unpack everything and set it up.
+Laura Finch (7:57 A.M.): OK, then let's change the order. We'll have the regional reports right after my opening and move Omar's part to 11. You'd go last, at 11:45, and I'll skip the closing remarks.
+Julia Santos (7:59 A.M.): That would be perfect. Amy already has both of my files, so nothing needs to be sent again.
+Laura Finch (8:00 A.M.): Good. I'll let everyone know. Travel safely.
+---
+Q 3 細節 | Why will Ms. Santos be late? | Santos 女士為什麼會遲到？
+= Bad weather has stopped the trains. ~ 壞天氣讓火車停駛。
+x She missed the train she usually takes. ~ 她錯過平常搭的火車。
+x She is meeting a customer in a café. ~ 她在咖啡館見客戶。
+x Her presentation is not ready yet. ~ 她的簡報還沒準備好。
+W All trains from the south are stopped because of the storm。
+K storm = bad weather
+Q 5 雙篇推論 | What will most likely begin at 9:30? | 9:30 最可能開始進行什麼？
+= The regional reports ~ 各區報告
+x The database demonstration ~ 資料庫示範
+x The trade fair presentation ~ 商展簡報
+x The closing remarks ~ 閉幕致詞
+W 議程上 9:30 原本是 Omar 的示範，但 Laura 把他移到 11 點，並把各區報告放在 right after my opening，也就是 9:30。
+K right after my opening：對照議程的 9:00–9:30
+Q 5 雙篇對照 | What is suggested about Ms. Santos? | 關於 Santos 女士，可以推知什麼？
+= She submitted her slides before the meeting. ~ 她在會議前就交了投影片。
+x She will not give a report about the South. ~ 她不會做南區報告。
+x She has asked Mr. Mori to speak for her. ~ 她請 Mori 先生代為報告。
+x She will leave before the meeting has ended. ~ 她會在會議結束前離開。
+W 議程要求星期一下午 5 點前把投影片寄給 Amy；她說 Amy already has both of my files。南區報告她會用視訊做。
+K Amy already has both of my files = she submitted her slides
+Q 4 推論 | Why does Ms. Santos want to give the trade fair talk in person? | Santos 女士為什麼想親自做商展報告？
+= She has items to show the group. ~ 她有東西要給大家看。
+x She has a poor video connection. ~ 她的視訊連線不好。
+x She needs to speak with Mr. Aziz. ~ 她需要和 Aziz 先生談話。
+x She wants to have lunch with the staff. ~ 她想和同事吃午餐。
+W I really want to pass around the booth samples（傳閱攤位樣品），所以要到現場。
+K pass around the booth samples = show items to the group
+Q 5 言外之意 | At 7:55 A.M., what does Ms. Santos imply when she writes, "I'd still have to unpack everything and set it up"? | Santos 女士上午 7:55 寫這句話，暗示什麼？
+= She would need more time. ~ 她需要更多時間。
+x She would like someone to help her. ~ 她希望有人幫忙。
+x She has forgotten to bring the samples. ~ 她忘了帶樣品。
+x She would rather give the talk by video. ~ 她寧可用視訊報告。
+W Laura 提議 11:15 開始，但她 11:15 才到，還要拆箱布置，表示時間不夠。所以 Laura 接著改變順序，讓她最後講。
+K 意圖題：看下一句對方怎麼回應

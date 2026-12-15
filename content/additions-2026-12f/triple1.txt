@@ -1,0 +1,303 @@
+### R7-40
+[Notice]
+Northern Star Airlines — Notice to Passengers
+December 4
+
+Because of work on the main runway at Westfield Airport, several flights will be rescheduled between December 9 and December 13. Passengers whose departure time changes by two hours or more may move to another Northern Star flight within seven days at no cost, or request a full refund. Passengers whose flights are delayed overnight will be given a hotel room and breakfast.
+
+New departure times from Westfield:
+NS204 to Oakridge: 8:15 A.M. (was 7:45 A.M.)
+NS318 to Lakewood: 4:40 P.M. (was 1:30 P.M.)
+NS522 to Port Ellis: no change
+
+[Booking Confirmation]
+Passenger: Elena Petrova
+Booking reference: K7Q2MD
+December 10 — NS318, Westfield to Lakewood, Seat 14C
+December 12 — NS319, Lakewood to Westfield, Seat 9A
+Fare type: Saver (changes: $60 per flight; no refunds)
+Baggage: one checked bag included
+Total paid: $248
+
+Please arrive at the airport at least ninety minutes before departure. Checked bags will not be accepted later than forty-five minutes before departure.
+
+[Text-Message Chain]
+December 5
+
+Elena Petrova (10:02 A.M.): Marcus, did you see the notice from the airline? My flight on the tenth has been moved. I won't land in Lakewood until almost six.
+Marcus Hale (10:05 A.M.): But the dinner with the Fenway clients starts at half past five!
+Elena Petrova (10:06 A.M.): I know. There's a flight at 9:20 that morning with a few seats left. I'm going to switch to that one.
+Marcus Hale (10:08 A.M.): Isn't your ticket the cheap kind? They'll make you pay.
+Elena Petrova (10:09 A.M.): Not this time. Read the first paragraph of the notice.
+Marcus Hale (10:11 A.M.): Ah, I see. In that case, could you come by our office before dinner? We could go over the contract one last time.
+Elena Petrova (10:12 A.M.): Good idea. I'll need an hour to drop my bag at the hotel, but I could be there by one.
+Marcus Hale (10:13 A.M.): Great. I'll order some sandwiches.
+---
+Q 3 細節 | Why were the flight times changed? | 航班時間為什麼更改？
+= An airport is being repaired. ~ 機場正在整修。
+x Bad weather is expected. ~ 預期會有壞天氣。
+x The airline has too few aircraft. ~ 航空公司飛機不足。
+x More passengers than usual are traveling. ~ 旅客比平常多。
+W Because of work on the main runway，因為主跑道施工。
+K work on the main runway = repairs at an airport
+Q 5 三篇推論 | Why does Ms. Petrova believe she can change her flight for free? | Petrova 女士為什麼認為可以免費改班機？
+= Her departure was delayed by over two hours. ~ 她的起飛時間延後超過兩小時。
+x She bought a more expensive type of ticket. ~ 她買了比較貴的票種。
+x She will have to stay overnight at a hotel. ~ 她必須在飯店過夜。
+x She has not yet paid for her booking. ~ 她還沒付款。
+W 她的票是 Saver，一般改票要 60 美元。但 NS318 從 1:30 改到 4:40，延後三小時多，符合公告「改變兩小時以上可免費改」。
+K 三篇整合：票種規定＋公告例外＋新舊時間
+Q 5 三篇推論 | What is suggested about flight NS204? | 關於 NS204 班機，可以推知什麼？
+= Its passengers cannot request a refund under the notice. ~ 依公告，這班的旅客不能要求退款。
+x It will leave from a different airport on those days. ~ 那幾天會改從另一個機場起飛。
+x It has been canceled until the runway work is finished. ~ 在跑道完工前停飛。
+x It will be delayed longer than the flight to Lakewood. ~ 延誤比飛 Lakewood 的班機更久。
+W NS204 只從 7:45 改到 8:15，延後 30 分鐘，沒有達到「兩小時以上」的退款條件。
+K by two hours or more：逐一比對新舊時間
+Q 4 三篇對照 | What will Ms. Petrova most likely do before dinner on December 10? | Petrova 女士 12 月 10 日晚餐前最可能做什麼？
+= Review an agreement ~ 檢查合約
+x Meet the Fenway clients for lunch ~ 和 Fenway 客戶吃午餐
+x Change her return flight ~ 更改回程班機
+x Visit the airline's office ~ 拜訪航空公司辦公室
+W Marcus 請她晚餐前到辦公室 go over the contract one last time，她答應一點到。
+K go over the contract = review an agreement
+Q 4 字彙 | In the text-message chain, the word "drop" at 10:12 A.M. is closest in meaning to | 簡訊中 10:12 的 drop 意思最接近
+= leave ~ 留下、放置
+x lose ~ 遺失
+x lower ~ 降低
+x cancel ~ 取消
+W drop my bag at the hotel 是「把行李放在飯店」，所以選 leave。
+K drop my bag at the hotel = leave my bag at the hotel
+
+### R7-41
+[Job Advertisement]
+Bloom Media — Marketing Assistant
+
+Bloom Media helps small food and drink companies reach new customers online. We are looking for a marketing assistant to join our team of fourteen in Taichung.
+
+The successful applicant will write posts for our clients' social media pages, prepare monthly reports on the results, and help to organize two large tasting events each year. The job involves regular travel to clients' farms and factories, so a driver's license is essential. Skill in photography would be a plus.
+
+Applicants should have a degree in marketing, communications, or a related field, and at least one year of work experience. Please send a résumé and two samples of your writing to jobs@bloommedia.example by September 15.
+
+[Résumé]
+Nina Torres
+
+Education
+Bachelor's degree in Communications, Hillview University
+
+Experience
+Content writer, Daily Table food magazine (two years)
+• Wrote a weekly column about local restaurants
+• Took the photographs for more than sixty articles
+Part-time guide, Hillview Art Museum (one year, while studying)
+
+Skills
+English and Spanish (fluent), Mandarin (intermediate), photo editing, driver's license
+
+Other
+Organized the university's annual food fair in her final year (3,000 visitors)
+
+[E-mail]
+To: Nina Torres
+From: Paul Reyes, Bloom Media
+Date: September 20
+Subject: Your application
+
+Dear Ms. Torres,
+
+Thank you for applying to Bloom Media. Your articles made the whole office hungry, and we were also impressed by the pictures that went with them.
+
+We would like to invite you to an interview on Tuesday, September 26, at 2 P.M. It will last about an hour, and you will meet me and our director, Sophie Lang. Please come prepared to talk for ten minutes about a food or drink company whose advertising you admire. There is no need to make slides.
+
+As you may know, most of our clients communicate in Mandarin. Nobody expects perfection, but part of the interview will be held in that language so that we can decide what kind of support you might need.
+
+Our building is being painted, so the front door is locked. Please use the side entrance on Park Lane and take the stairs to the third floor. If the time does not suit you, let me know by Friday and we will find another.
+
+Best regards,
+Paul Reyes
+---
+Q 4 細節 | What is NOT mentioned as a duty of the marketing assistant? | 哪一項不是文中提到的行銷助理職務？
+= Designing packages ~ 設計包裝
+x Writing for the Internet ~ 為網路撰文
+x Preparing regular reports ~ 準備定期報告
+x Helping to arrange events ~ 協助安排活動
+W 廣告列出的是寫社群貼文、每月報告、協辦試吃活動，沒有包裝設計。
+K write posts for our clients' social media pages = write for the Internet
+Q 5 三篇對照 | What additional skill mentioned in the advertisement does Ms. Torres have? | Torres 女士具備廣告提到的哪一項加分能力？
+= Taking photographs ~ 攝影
+x Speaking Spanish ~ 說西班牙語
+x Driving a truck ~ 開卡車
+x Guiding tours ~ 導覽
+W 廣告說 Skill in photography would be a plus；履歷寫她為六十多篇文章拍照。西班牙語和導覽雖然在履歷上，但廣告沒有提到。
+K skill in photography = taking photographs
+Q 5 三篇推論 | What did Ms. Torres most likely send with her résumé? | Torres 女士隨履歷最可能附上什麼？
+= Articles from a magazine ~ 雜誌文章
+x A video of a food fair ~ 美食展影片
+x Slides about a company ~ 介紹公司的投影片
+x A letter from a museum ~ 博物館的信
+W 廣告要求 two samples of your writing，她的工作是在 Daily Table 雜誌寫文章，信中又說 Your articles made the whole office hungry。
+K samples of your writing = articles from a magazine
+Q 5 三篇推論 | What part of the interview might be difficult for Ms. Torres? | 面試的哪個部分對 Torres 女士可能比較難？
+= Speaking in Mandarin ~ 用中文交談
+x Discussing an advertisement ~ 討論廣告
+x Answering questions about food ~ 回答食物相關問題
+x Showing her driver's license ~ 出示駕照
+W 信中說部分面試會用中文，而履歷上她的 Mandarin 是 intermediate（中級），不像英語和西班牙語那麼流利。
+K intermediate：對照 fluent，程度較低
+Q 3 細節 | What is Ms. Torres told about the building? | Torres 女士得知大樓的什麼事？
+= She should not use the main entrance. ~ 她不該走正門。
+x She should take the elevator. ~ 她應該搭電梯。
+x It is closed on Fridays. ~ 星期五不開放。
+x It has recently been sold. ~ 最近被賣掉了。
+W the front door is locked. Please use the side entrance，要走側門並走樓梯。
+K the front door = the main entrance
+
+### R7-42
+[Advertisement]
+TechStore Anniversary Sale
+November 18–24, in stores and online
+
+• Laptops: twenty percent off all models
+• Wireless headphones: buy one, get a second pair at half price
+• Tablets: $50 off, plus a free cover
+• Smart watches: free strap with every purchase
+
+Sale prices cannot be combined with student discounts or gift coupons. Online orders over $100 are delivered free; for smaller orders, delivery is $8. Items bought during the sale may be exchanged within thirty days, but refunds are available only for unopened products. Members of the TechStore Club also receive a one-year extension of the maker's warranty on anything they buy this week.
+
+[Order Confirmation]
+Order number: 90417
+Customer: Alex Morgan (TechStore Club member since 2021)
+Order date: November 20
+
+2 × SoundPeak wireless headphones (black): $120.00
+1 × Tablet cover, 10-inch (gray): $18.00
+Delivery: free
+Total: $138.00
+
+Expected delivery: November 23
+You can change or cancel your order until it is packed. You will receive a message when this happens.
+
+[Online Chat]
+November 25
+
+Alex: Hi, my order number is 90417. My headphones arrived on time, and they sound great. But one pair was meant for my sister, and she already has the same ones. Can I send that pair back for my money?
+Support (Dana): Hello, Alex. Has the box been opened?
+Alex: Yes, I'm afraid so. I checked that both pairs were working before I wrapped them.
+Support (Dana): I see. Then I can't offer what you asked for, but you have another option. Would your sister like a different product of the same value?
+Alex: Maybe. She did say she needed a speaker for her kitchen.
+Support (Dana): We have several at that price. I can e-mail you a link with the choices. Just return the headphones to any of our stores, or use the label I'll attach.
+Alex: That would be great. How long do I have?
+Support (Dana): Thirty days from the day you placed the order.
+Alex: Perfect. One more thing. The cover is slightly too small for my tablet. It's still sealed, though.
+Support (Dana): In that case, you can choose either a refund or a larger one.
+---
+Q 5 三篇計算 | What is the regular price of one pair of SoundPeak headphones? | 一副 SoundPeak 耳機的原價是多少？
+= $80 ~ 80 美元
+x $60 ~ 60 美元
+x $100 ~ 100 美元
+x $120 ~ 120 美元
+W 廣告說第二副半價，訂單上兩副共 120 美元。一副原價加半價等於 1.5 倍，120 ÷ 1.5 = 80。
+K 三篇計算：buy one, get a second at half price → 總價 ÷ 1.5
+Q 5 三篇推論 | What is suggested about Mr. Morgan's headphones? | 關於 Morgan 先生的耳機，可以推知什麼？
+= Their warranty will last longer than usual. ~ 保固會比一般更長。
+x They were bought at a TechStore branch. ~ 是在 TechStore 分店買的。
+x They were delivered later than expected. ~ 比預期晚送達。
+x They are a different color from his order. ~ 顏色與訂單不同。
+W 廣告說會員在活動期間購買，保固延長一年；訂單上寫他是 TechStore Club member，11 月 20 日下單，也在活動期間。
+K a one-year extension of the maker's warranty = a longer warranty
+Q 4 推論 | Why is Mr. Morgan unable to get a refund for the headphones? | Morgan 先生為什麼不能退耳機的錢？
+= He opened the package. ~ 他打開了包裝。
+x He lost his receipt. ~ 他弄丟收據。
+x He used a gift coupon. ~ 他用了禮券。
+x He waited more than thirty days. ~ 他等了超過三十天。
+W 廣告說 refunds are available only for unopened products，他在對話中承認盒子開過了。
+K unopened products：開封後只能換貨
+Q 4 細節 | What will Dana send to Mr. Morgan? | Dana 會寄什麼給 Morgan 先生？
+= A list of products ~ 產品清單
+x A new pair of headphones ~ 一副新耳機
+x A coupon for his sister ~ 給他姊妹的優惠券
+x A map of store locations ~ 分店位置圖
+W I can e-mail you a link with the choices，也就是同價位產品的選項清單。
+K a link with the choices = a list of products
+Q 5 三篇推論 | What is true about the tablet cover? | 關於平板保護套，何者正確？
+= Mr. Morgan can get his money back for it. ~ Morgan 先生可以退費。
+x It was a free gift with a tablet he bought. ~ 是買平板的贈品。
+x It must be exchanged before November 24. ~ 必須在 11 月 24 日前換貨。
+x It was damaged while being delivered. ~ 運送時損壞。
+W 保護套還沒拆封（still sealed），符合未拆封可退費的規定，Dana 也說可以選 refund。訂單上是他花 18 美元買的，不是贈品。
+K still sealed = unopened
+
+### R7-43
+[Notice]
+Westside Library — Summer Program
+
+The library will hold free workshops for adults and children throughout July. Places are limited, so please sign up at the front desk or on our Web site. Registration opens on June 15 for holders of a Westside Library card and on June 22 for everyone else.
+
+Each person may register for up to two workshops. If a workshop is full, you can add your name to the waiting list, and we will call you if a place becomes free. Children under eight must be accompanied by an adult.
+
+The second-floor reading room will be closed throughout the month while new lights are installed.
+
+[Schedule]
+July Workshops (all begin at 2 P.M.)
+
+Saturday, July 6 — Make Your Own Comic Book (ages 8–14) — Room 1 — 20 places
+Saturday, July 13 — Growing Herbs at Home (adults) — Garden — 15 places
+Saturday, July 20 — Family Story Time with Music (all ages) — Room 1 — 30 places
+Saturday, July 27 — Repair Your Own Clothes (adults) — Room 3 — 12 places
+
+Materials are provided for all workshops except July 27. For that session, please bring one item that you would like to fix.
+
+[E-mail]
+To: programs@westsidelibrary.example
+From: Karen Olsen
+Date: June 17
+Subject: Summer workshops
+
+Hello,
+
+I registered online this morning for the herb workshop and for the family story time, which I will attend with my son, Ben. He is six. Both registrations were accepted, and I received a confirmation for each.
+
+However, I have since learned that my sister's wedding will be held on the afternoon of July 13, so I need to give up my place that day. I hope that someone on your waiting list will enjoy it. I would like to take the clothing workshop instead. Your Web site says that it is already full. Could you please add me to the list for it? My mobile number is 555-0148, and I can come even if you call at the last minute.
+
+I would also like to offer some help. I play the guitar and used to teach music at an elementary school. If the person leading the story time would like someone to play along, I would be delighted to do so.
+
+Thank you for organizing these events. Ben has been talking about them all week.
+
+Best wishes,
+Karen Olsen
+---
+Q 5 三篇推論 | What is suggested about Ms. Olsen? | 關於 Olsen 女士，可以推知什麼？
+= She has a Westside Library card. ~ 她有 Westside 圖書館借閱證。
+x She works at an elementary school. ~ 她在小學工作。
+x She has attended a workshop before. ~ 她以前參加過工作坊。
+x She registered at the front desk. ~ 她在櫃檯報名。
+W 她 6 月 17 日就報名成功，而沒有借閱證的人要到 6 月 22 日才能報名，所以她一定有借閱證。教音樂是 used to，過去的事。
+K 三篇推論：報名日期對照資格
+Q 5 三篇對照 | Which workshop does Ms. Olsen want to cancel? | Olsen 女士想取消哪個工作坊？
+= Growing Herbs at Home ~ 在家種香草
+x Make Your Own Comic Book ~ 自製漫畫書
+x Family Story Time with Music ~ 音樂親子故事
+x Repair Your Own Clothes ~ 自己補衣服
+W 妹妹婚禮在 7 月 13 日，課程表上那天是 Growing Herbs at Home。
+K give up my place = cancel
+Q 5 三篇對照 | What will Ms. Olsen need to do if she attends the July 27 workshop? | 如果參加 7 月 27 日的工作坊，Olsen 女士需要做什麼？
+= Bring a piece of clothing ~ 帶一件衣物
+x Pay for her materials ~ 付材料費
+x Arrive before 2 P.M. ~ 下午兩點前到
+x Come with her son ~ 和兒子一起來
+W 課程表說 7 月 27 日要 bring one item that you would like to fix，而這堂是補衣服，所以要帶一件衣物。
+K one item that you would like to fix = a piece of clothing
+Q 4 推論 | Why must Ms. Olsen be present at the story time? | Olsen 女士為什麼必須陪同參加故事時間？
+= Her son is too young to go alone. ~ 她兒子年紀太小，不能單獨參加。
+x She is leading the session. ~ 她負責帶領活動。
+x She is in charge of the instruments. ~ 她負責樂器。
+x Her son cannot read yet. ~ 她兒子還不識字。
+W 公告說 Children under eight must be accompanied by an adult，Ben 六歲。
+K be accompanied by an adult = cannot go alone
+Q 4 細節 | What does Ms. Olsen offer to do? | Olsen 女士主動提議做什麼？
+= Perform music ~ 演奏音樂
+x Install some lights ~ 安裝燈具
+x Teach a sewing class ~ 教縫紉課
+x Call people on a list ~ 打電話給名單上的人
+W 她會彈吉他，說 If the person leading the story time would like someone to play along, I would be delighted。
+K play along = perform music

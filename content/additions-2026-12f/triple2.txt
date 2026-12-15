@@ -1,0 +1,304 @@
+### R7-44
+[Company Policy]
+Delvin Engineering — Travel Policy (revised January)
+
+1. Trips must be approved by a department manager at least two weeks before departure.
+2. Employees should travel in economy class. Business class may be booked for flights of more than eight hours.
+3. The company will pay for hotels up to $150 per night. In Tokyo, London, and New York, the limit is $220.
+4. Meals are covered up to $60 per day. Receipts are required for any single expense over $25.
+5. Expense forms must be submitted to the finance office within ten days of returning. Late forms will be paid the following month.
+
+Exceptions to these rules must be approved in writing by the finance director, Martin Cole.
+
+[Request Form]
+Name: Aisha Rahman
+Department: Product Design
+Destination: Tokyo, Japan
+Purpose: Meetings with Kitamura Motors; visit to its testing center
+Departure: March 11     Return: March 15
+Flight: economy class, 3 hours 30 minutes, $410
+Hotel: Hotel Sakura Garden, 4 nights at $240 per night
+Date submitted: February 20
+Manager's approval: Robert Vance, February 21
+
+[E-mail]
+To: Aisha Rahman
+From: Martin Cole
+Date: February 23
+Subject: Your trip in March
+
+Dear Aisha,
+
+Robert has passed your travel request on to me because one item needs my signature. I understand that Kitamura Motors recommended the hotel and that it is a five-minute walk from its testing center. Since you will have to be there by seven every morning, I agree that staying nearby makes sense, and it will save the cost of taxis. I am therefore happy to approve the rate for this trip.
+
+Please note that breakfast is included in the room price, so it should not appear on your expense form. I would also remind you to collect receipts for any larger purchases. Last month, several claims had to be returned because receipts were missing.
+
+The finance office will be closed from March 25 to March 27 while we change to a new accounting system. Please do not leave your form until the last moment. If it reaches us by March 22, you will be paid at the end of that month.
+
+I hope the meetings go well.
+
+Regards,
+Martin Cole
+Finance Director
+---
+Q 5 三篇推論 | Why did the request need Mr. Cole's approval? | 這份申請為什麼需要 Cole 先生核准？
+= The hotel costs more than the limit. ~ 飯店費用超過上限。
+x The flight is longer than eight hours. ~ 飛行超過八小時。
+x The request was submitted too late. ~ 申請太晚送出。
+x The trip was not approved by a manager. ~ 出差沒有經過主管核准。
+W 規定東京的飯店上限是每晚 220 美元，申請單上是 240 美元，超出部分要財務主管書面核准。申請在出發前兩週以上送出，主管也已核准。
+K 三篇整合：規定上限＋申請金額＋核准信
+Q 5 三篇計算 | By how much per night was Ms. Rahman's hotel budget exceeded? | Rahman 女士的飯店每晚超出預算多少？
+= $20 ~ 20 美元
+x $60 ~ 60 美元
+x $70 ~ 70 美元
+x $90 ~ 90 美元
+W 東京的上限是 220，不是一般的 150。240 − 220 = 20。選 90 是用錯上限。
+K 先確認適用哪一條規定，再計算
+Q 4 細節 | What reason does Mr. Cole give for allowing the request? | Cole 先生允許這項申請的理由是什麼？
+= The hotel is in a convenient location. ~ 飯店位置方便。
+x The hotel offers a company discount. ~ 飯店提供公司折扣。
+x The client will pay part of the bill. ~ 客戶會付部分費用。
+x No other rooms are available. ~ 沒有其他房間。
+W 飯店離測試中心走路五分鐘，又可省計程車費，所以 staying nearby makes sense。
+K a five-minute walk from = in a convenient location
+Q 5 三篇推論 | What should Ms. Rahman NOT include on her expense form? | Rahman 女士不該在報帳單上列出什麼？
+= Breakfast at the hotel ~ 飯店早餐
+x A dinner costing $30 ~ 30 美元的晚餐
+x Her hotel room ~ 飯店房間
+x Her flight to Tokyo ~ 飛東京的機票
+W 信中說 breakfast is included in the room price, so it should not appear on your expense form。晚餐 30 美元在每日 60 美元內，附收據即可。
+K should not appear on your expense form = should not be included
+Q 4 推論 | What is suggested about the finance office? | 關於財務部門，可以推知什麼？
+= It recently rejected some claims. ~ 最近退回一些報帳。
+x It is moving to a new building. ~ 要搬到新大樓。
+x It will hire a new director in March. ~ 三月會聘新主管。
+x It pays employees every two weeks. ~ 每兩週付款給員工。
+W Last month, several claims had to be returned because receipts were missing。三月關閉是為了換會計系統，不是搬家。
+K claims had to be returned = claims were rejected
+
+### R7-45
+[Notice]
+PowerFit Gym — Important Information for Members
+
+PowerFit's downtown branch will close for improvements from May 1 to May 31. The changing rooms will be rebuilt, and a second studio will be added so that we can offer more classes.
+
+During this time, members of the downtown branch may use our riverside branch at no extra cost. The riverside branch is open from 6 A.M. to 10 P.M. and has a swimming pool, but it offers fewer evening classes. Members who prefer to pause their membership may do so without a fee by writing to us before April 25.
+
+When we reopen on June 1, our prices will change as shown on the new price list. Members who pay for a full year before that date will keep the current price.
+
+[Price List]
+PowerFit Gym — Monthly Prices from June 1
+
+Basic (gym only, weekdays before 4 P.M.): $30 (now $28)
+Standard (gym at all times): $48 (now $42)
+Plus (gym and all classes): $65 (now $58)
+Family (two adults and up to three children, gym and all classes): $120 (now $110)
+
+Pay for twelve months in advance and receive one month free.
+Towel service: $5 per month. Lockers: $8 per month.
+
+[E-mail]
+To: members@powerfit.example
+From: David Osei
+Date: April 22
+Subject: My membership
+
+Hello,
+
+I have been a member of the downtown branch for almost three years. I work near the gym and usually come to the yoga and cycling classes after I leave the office at six. I have looked at the timetable for the riverside branch, and there is nothing after five except swimming. It would also take me forty minutes to get there, so I would like to stop my membership for the month of May and start again when you reopen.
+
+I would also like to pay for a whole year now. Could you confirm that I would be charged the present price, and that the free month applies as well? I have rented a locker since January, and I would like to keep it.
+
+Finally, my wife is thinking of joining. She only wants to use the gym, but she works from home and can come at any time of the day. If she joined in June, which type of membership would be the cheapest for her? We do not have children, so I do not think the family plan would suit us.
+
+Thank you,
+David Osei
+---
+Q 3 細節 | What will be added to the downtown branch? | 市中心分店會增加什麼？
+= A room for classes ~ 上課用的教室
+x A swimming pool ~ 游泳池
+x A parking area ~ 停車場
+x A shop for members ~ 會員商店
+W a second studio will be added so that we can offer more classes。游泳池在 riverside 分店。
+K a second studio = another room for classes
+Q 5 三篇推論 | What type of membership does Mr. Osei most likely have? | Osei 先生最可能是哪種會員？
+= Plus ~ Plus 方案
+x Basic ~ Basic 方案
+x Standard ~ Standard 方案
+x Family ~ Family 方案
+W 他下班後上瑜伽和飛輪課，價目表中只有 Plus 和 Family 包含 all classes，而他說家庭方案不適合他們，所以是 Plus。
+K gym and all classes：對照他上的課
+Q 5 三篇推論 | What is true about Mr. Osei's request to stop his membership in May? | 關於 Osei 先生五月暫停會籍的請求，何者正確？
+= It was made in time. ~ 提出的時間來得及。
+x It will cost him a fee. ~ 他要付手續費。
+x It must be made in person. ~ 必須親自辦理。
+x It cannot be accepted. ~ 無法接受。
+W 公告說 4 月 25 日以前來信可免費暫停，他 4 月 22 日寫信，所以來得及也不用付費。
+K before April 25：對照信件日期
+Q 5 三篇對照 | What would Mr. Osei's wife probably pay each month if she chose the cheapest suitable plan? | 如果選最便宜又適合的方案，Osei 先生的太太每月大概付多少？
+= $30 ~ 30 美元
+x $28 ~ 28 美元
+x $48 ~ 48 美元
+x $65 ~ 65 美元
+W 她只用健身房，又在家工作、白天都能去，所以 Basic（平日下午 4 點前）就夠。她六月才加入，要看新價格 30 美元，不是現在的 28 美元。
+K 三篇對照：需求 → 方案 → 生效日期的價格
+Q 4 推論 | Why does Mr. Osei not want to use the riverside branch? | Osei 先生為什麼不想去 riverside 分店？
+= It has no suitable classes when he is free. ~ 他有空的時間沒有適合的課。
+x It charges more than the downtown branch. ~ 收費比市中心分店高。
+x It closes before he finishes work. ~ 在他下班前就關門。
+x It does not have any lockers. ~ 沒有置物櫃。
+W 他六點下班後才有空，而那裡 there is nothing after five except swimming，而且路程要四十分鐘。分店開到晚上十點，也不另外收費。
+K nothing after five except swimming = no suitable classes
+
+### R7-46
+[Announcement]
+Future Leaders Scholarship
+
+The Marlow Foundation will award ten scholarships of $5,000 each to university students who have made a difference in their communities. Applicants must be in their second or third year of study and have an average grade of at least 3.2.
+
+Applications must include:
+• a personal statement of no more than 500 words
+• an official record of grades
+• two letters of recommendation, at least one of them from a professor
+
+The deadline is March 31. Twenty finalists will be invited to an interview in the week of May 6, and the winners will be announced on May 20. Students who have won the award before may not apply again.
+
+[Cover Letter]
+March 24
+
+Dear Members of the Committee,
+
+I am a second-year student of environmental science at Kingsley University, and I would like to apply for the Future Leaders Scholarship.
+
+Two years ago, I noticed how much food was thrown away each evening by the cafés near my campus. With three friends, I started a project called Second Serving. We now collect unsold meals from eleven cafés and take them to a shelter for homeless people. Last year we delivered more than nine thousand meals.
+
+If I receive the award, I plan to spend part of it on a small refrigerated van, as we currently make our deliveries by bicycle.
+
+My statement and grades are enclosed. My professor, Dr. Helen Marsh, and the manager of the shelter, Mr. Luis Ortega, have kindly agreed to write on my behalf and will send their letters directly to you.
+
+Yours faithfully,
+Grace Adeyemi
+
+[E-mail]
+To: Grace Adeyemi
+From: Simon Clarke, Marlow Foundation
+Date: April 12
+Subject: Your application
+
+Dear Ms. Adeyemi,
+
+Thank you for your application. The committee was moved by your description of Second Serving, and I am pleased to tell you that you are one of our finalists.
+
+We have received everything we need except the letter from Dr. Marsh. Mr. Ortega's reached us on March 29. As you have met all of the other requirements, we are willing to wait, but we must have it by April 26. Could you please remind her?
+
+Your interview will take place at our office on May 8 at 11 A.M. Three members of the committee will ask you about your project and your plans. You are welcome to bring photographs. We will pay for your train ticket, so please keep your receipt.
+
+Kind regards,
+Simon Clarke
+---
+Q 5 三篇推論 | What is suggested about Ms. Adeyemi's grades? | 關於 Adeyemi 女士的成績，可以推知什麼？
+= Her average is 3.2 or higher. ~ 平均在 3.2 以上。
+x They have not been received yet. ~ 還沒收到。
+x They were sent by Mr. Ortega. ~ 由 Ortega 先生寄出。
+x They have improved since last year. ~ 比去年進步。
+W 公告要求平均至少 3.2；信中說除了一封推薦信，她 met all of the other requirements，所以成績符合標準。
+K at least 3.2 = 3.2 or higher
+Q 5 三篇整合 | Why is Dr. Marsh's letter necessary? | Marsh 博士的推薦信為什麼必要？
+= One recommendation must be from a professor. ~ 至少一封推薦信要來自教授。
+x She is a member of the Marlow Foundation. ~ 她是 Marlow 基金會成員。
+x Mr. Ortega's letter arrived after the deadline. ~ Ortega 先生的信逾期。
+x She has to confirm the number of meals delivered. ~ 她必須確認送餐數量。
+W 公告要求兩封推薦信，at least one of them from a professor。Ortega 先生是收容所主管，不是教授；他的信 3 月 29 日就到了，沒有逾期。
+K 三篇整合：公告的條件＋信中的推薦人身分＋缺少的文件
+Q 4 細節 | What does Ms. Adeyemi plan to buy? | Adeyemi 女士打算買什麼？
+= A vehicle ~ 車輛
+x A bicycle ~ 腳踏車
+x Some meals ~ 一些餐點
+x A camera ~ 相機
+W I plan to spend part of it on a small refrigerated van（小型冷藏車）。腳踏車是目前的送餐方式。
+K a small refrigerated van = a vehicle
+Q 4 字彙 | In the e-mail, the word "moved" in paragraph 1 is closest in meaning to | 電子郵件第一段的 moved 意思最接近
+= touched ~ 感動
+x carried ~ 搬運
+x changed ~ 改變
+x relocated ~ 搬遷
+W The committee was moved by your description 是「委員會被你的描述感動」，所以選 touched。
+K moved by your description = touched by your description
+Q 5 三篇推論 | When will Ms. Adeyemi learn whether she has won? | Adeyemi 女士什麼時候會知道是否得獎？
+= On May 20 ~ 5 月 20 日
+x On April 26 ~ 4 月 26 日
+x On May 6 ~ 5 月 6 日
+x On May 8 ~ 5 月 8 日
+W 5 月 8 日是面試，得獎名單依公告在 5 月 20 日公布。4 月 26 日是補推薦信的期限。
+K 三篇日期很多，先確認每個日期代表什麼
+
+### R7-47
+[Notice]
+Metro Transit — Changes to Route 8
+June 3 to June 21
+
+Because of repairs to Harbor Bridge, Route 8 buses will not cross the river during this period. Buses from the north will end at Market Square, and the stops at Harbor Bridge, City Aquarium, and South Pier will not be served.
+
+Passengers traveling to the south side may take the free shuttle boat from the Market Square dock. It leaves every twenty minutes from 7 A.M. to 8 P.M. and takes ten minutes to reach South Pier. Bicycles are not allowed on the boat.
+
+Monthly passes for June will be sold at half price. Passengers who have already bought one can ask for the difference at any ticket office.
+
+[Timetable]
+Route 8 — Temporary Morning Timetable (Monday to Friday)
+
+Hill Road: 7:10, 7:40, 8:10, 8:40
+University: 7:25, 7:55, 8:25, 8:55
+City Library: 7:35, 8:05, 8:35, 9:05
+Market Square: 7:50, 8:20, 8:50, 9:20
+
+On weekends, buses run once an hour from 8:10 A.M.
+
+[Text-Message Chain]
+Wednesday, June 5
+
+Ryan Cole (6:58 P.M.): Emma, are you still starting at the aquarium tomorrow? How are you getting there with the bridge closed?
+Emma Price (7:01 P.M.): I was going to drive, but there's nowhere to park. I'll catch the 8:10 from Hill Road and then take the boat.
+Ryan Cole (7:03 P.M.): When do they want you there?
+Emma Price (7:04 P.M.): At nine fifteen, for a tour with the other new guides. It's only a five-minute walk from South Pier.
+Ryan Cole (7:06 P.M.): The boat can be crowded in the morning. I had to wait for the second one today. I'd get the bus before that if I were you.
+Emma Price (7:08 P.M.): Really? Then I will. I don't want to be late on my first day.
+Ryan Cole (7:09 P.M.): By the way, did you buy a pass for this month?
+Emma Price (7:10 P.M.): Yes, last Friday, before I heard about any of this. I paid the full $60.
+Ryan Cole (7:12 P.M.): Then stop by a ticket office. You'll be glad you did.
+---
+Q 3 細節 | What is indicated about the shuttle boat? | 關於接駁船，文中提到什麼？
+= It can be used without paying. ~ 可以免費搭乘。
+x It carries bicycles. ~ 可以載腳踏車。
+x It runs all night. ~ 整晚行駛。
+x It stops at City Library. ~ 停靠市立圖書館。
+W free shuttle boat，免費。Bicycles are not allowed，營運時間是早上 7 點到晚上 8 點。
+K free = without paying
+Q 5 三篇對照 | What time will Ms. Price most likely get on the bus? | Price 女士最可能幾點上公車？
+= 7:40 A.M. ~ 上午 7:40
+x 7:10 A.M. ~ 上午 7:10
+x 8:10 A.M. ~ 上午 8:10
+x 8:40 A.M. ~ 上午 8:40
+W 她原本要搭 Hill Road 8:10 的班次，Ryan 建議搭前一班（the bus before that），她說 Then I will。時刻表上前一班是 7:40。
+K the bus before that：回時刻表找前一班
+Q 5 三篇推論 | When will Ms. Price most likely arrive at Market Square? | Price 女士最可能幾點到 Market Square？
+= At 8:20 A.M. ~ 上午 8:20
+x At 7:50 A.M. ~ 上午 7:50
+x At 8:50 A.M. ~ 上午 8:50
+x At 9:20 A.M. ~ 上午 9:20
+W 7:40 從 Hill Road 出發的班次，在時刻表上 8:20 到 Market Square。8:50 是她原本那班的抵達時間。
+K 時刻表：同一班車看同一欄
+Q 5 三篇計算 | How much money can Ms. Price most likely get back? | Price 女士最可能拿回多少錢？
+= $30 ~ 30 美元
+x $15 ~ 15 美元
+x $45 ~ 45 美元
+x $60 ~ 60 美元
+W 公告說六月月票半價，已購買的人可以退差額；她付了全額 60 美元，一半是 30 美元。
+K ask for the difference = get part of the money back
+Q 4 三篇推論 | What is suggested about Ms. Price? | 關於 Price 女士，可以推知什麼？
+= She is starting a new job. ~ 她要開始新工作。
+x She lives near South Pier. ~ 她住在 South Pier 附近。
+x She works for Metro Transit. ~ 她在 Metro Transit 工作。
+x She sold her car last Friday. ~ 她上星期五賣了車。
+W a tour with the other new guides 和 on my first day，表示她明天第一天到水族館當導覽員。
+K my first day = starting a new job

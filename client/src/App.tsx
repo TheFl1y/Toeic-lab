@@ -1,3 +1,4 @@
+import { assignVoices, loadVoices, speakersIn, speechChunks } from "./speech";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -3530,40 +3531,18 @@ export function App() {
       fresh(questionGroups(byPart(part))).slice(0, groupCount).flat();
     const pickPart7 = (target: number): Question[] => {
       const groups = fresh(questionGroups(byPart(7)));
-      const picked: Question[][] = [];
-      let total = 0;
-      for (const g of groups) {
-        if (total + g.length <= target) {
-          picked.push(g);
-          total += g.length;
+      // First combination, freshest groups first, that totals exactly target.
+      const fill = (from: number, left: number): Question[][] | null => {
+        if (left === 0) return [];
+        for (let i = from; i < groups.length; i++) {
+          const g = groups[i];
+          if (!g || g.length > left) continue;
+          const rest = fill(i + 1, left - g.length);
+          if (rest) return [g, ...rest];
         }
-        if (total === target) break;
-      }
-      if (total < target) {
-        const rest = groups.filter((g) => !picked.includes(g));
-        const gap = target - total;
-        // Exact fit: add one group of the missing size, or swap one picked
-        // group for a larger one; otherwise accept the smallest overshoot.
-        const exact = rest.find((g) => g.length === gap);
-        let swapped = false;
-        if (!exact) {
-          outer: for (let i = picked.length - 1; i >= 0; i--) {
-            for (const g of rest) {
-              if (g.length - (picked[i]?.length ?? 0) === gap) {
-                picked[i] = g;
-                swapped = true;
-                break outer;
-              }
-            }
-          }
-        }
-        if (exact) picked.push(exact);
-        else if (!swapped) {
-          const smallest = rest.sort((a, b) => a.length - b.length)[0];
-          if (smallest) picked.push(smallest);
-        }
-      }
-      return picked.flat();
+        return null;
+      };
+      return (fill(0, target) ?? []).flat();
     };
     const perCat = full ? 10 : 3;
     const part5 = (["vocab", "phrase", "grammar"] as Category[]).flatMap((cat) =>
@@ -3970,66 +3949,81 @@ function TtsPlayer({
 }) {
   const [playing, setPlaying] = useState(false);
   const [lineIdx, setLineIdx] = useState(0);
+  const [problem, setProblem] = useState<string | null>(null);
+  const runRef = useRef(0);
   const pulseRef = useRef<number | null>(null);
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
-  const lines = (question.stimulus ?? "")
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean);
+  const transcript = question.stimulus ?? "";
+  const speakers = speakersIn(transcript);
+  const lines = speechChunks(transcript, speakers, question.part ?? 0);
   const limitReached = playLimit !== null && playsUsed >= playLimit && !playing;
 
-  useEffect(
-    () => () => {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        /* ignore */
-      }
-      if (pulseRef.current !== null) clearInterval(pulseRef.current);
-    },
-    [],
-  );
-
-  const stop = () => {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      /* ignore */
-    }
-    setPlaying(false);
+  const halt = () => {
+    runRef.current++;
+    if (supported) window.speechSynthesis.cancel();
     if (pulseRef.current !== null) clearInterval(pulseRef.current);
     pulseRef.current = null;
   };
+  useEffect(() => halt, []);
 
-  const play = () => {
+  const stop = () => {
+    halt();
+    setPlaying(false);
+  };
+
+  const play = async () => {
     if (!supported || limitReached) return;
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const voices = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
-    const speakers = new Map<string, SpeechSynthesisVoice | undefined>();
-    const pick = (name: string) => {
-      if (!speakers.has(name)) speakers.set(name, voices[speakers.size % Math.max(1, voices.length)]);
-      return speakers.get(name);
-    };
-    onPlayStart?.();
-    setPlaying(true);
+    halt();
+    const run = runRef.current;
+    setProblem(null);
     setLineIdx(0);
+    setPlaying(true);
+    const voices = await loadVoices();
+    if (run !== runRef.current) return;
+    if (!voices.some((v) => /^en/i.test(v.lang))) {
+      setProblem("這個瀏覽器沒有英文語音，請改用 Edge 或 Chrome 開啟");
+      setPlaying(false);
+      return;
+    }
+    const chosen = assignVoices(speakers.length > 0 ? speakers : ["Woman"], voices);
     // Counts as activity for the answer-time clock.
     pulseRef.current = window.setInterval(() => document.dispatchEvent(new Event("timeupdate")), 1000);
-    lines.forEach((line, i) => {
-      const m = line.match(/^([A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?):\s*(.*)$/);
-      const u = new SpeechSynthesisUtterance(m ? (m[2] ?? "") : line);
-      u.lang = "en-US";
-      u.rate = 0.92;
-      const v = pick(m ? (m[1] ?? "narrator") : "narrator");
-      if (v) {
-        u.voice = v;
-        u.lang = v.lang;
+    let counted = false;
+    const speak = (i: number, attempt = 0) => {
+      const line = lines[i];
+      if (run !== runRef.current) return;
+      if (!line) {
+        stop();
+        return;
       }
-      u.onstart = () => setLineIdx(i);
-      if (i === lines.length - 1) u.onend = stop;
-      synth.speak(u);
-    });
+      const u = new SpeechSynthesisUtterance(line.text);
+      const choice = chosen.get(line.speaker);
+      u.voice = choice?.voice ?? null;
+      u.lang = choice?.voice?.lang ?? "en-US";
+      u.pitch = choice?.pitch ?? 1;
+      u.rate = 0.92;
+      u.onstart = () => {
+        if (run !== runRef.current) return;
+        setLineIdx(i);
+        if (!counted) onPlayStart?.();
+        counted = true;
+      };
+      u.onend = () => {
+        if (run === runRef.current) setTimeout(() => speak(i + 1), line.pauseMs);
+      };
+      u.onerror = () => {
+        if (run !== runRef.current) return;
+        // Online voices sometimes fail while first connecting.
+        if (attempt < 3) {
+          setTimeout(() => speak(i, attempt + 1), 500 * (attempt + 1));
+          return;
+        }
+        setProblem("語音播放中斷，請再按一次播放");
+        stop();
+      };
+      window.speechSynthesis.speak(u);
+    };
+    speak(0);
   };
 
   if (!supported || lines.length === 0) {
@@ -4043,7 +4037,7 @@ function TtsPlayer({
     <div className="flex items-center gap-3 rounded-2xl bg-[var(--surface-alt)] px-3 py-3">
       <button
         type="button"
-        onClick={playing ? stop : play}
+        onClick={() => (playing ? stop() : void play())}
         disabled={limitReached}
         aria-label={playing ? "停止播放" : "播放聽力"}
         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white ${limitReached ? "bg-[var(--dim)] opacity-60" : "bg-[var(--red)]"}`}
@@ -4061,8 +4055,8 @@ function TtsPlayer({
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--surface)]">
           <div className="h-full rounded-full bg-[var(--red)]" style={{ width: `${playing ? ((lineIdx + 1) / lines.length) * 100 : 0}%` }} />
         </div>
-        <p className="mt-1 text-xs text-[var(--dim)]">
-          {limitReached ? "已達播放次數上限" : `${question.audioError ?? "音檔暫時無法產生"}，先用瀏覽器語音代替。`}
+        <p role={problem ? "alert" : undefined} className="mt-1 text-xs text-[var(--dim)]">
+          {problem ? `${problem}。` : limitReached ? "已達播放次數上限" : `${question.audioError ?? "音檔暫時無法產生"}，先用瀏覽器語音代替。`}
         </p>
       </div>
     </div>
