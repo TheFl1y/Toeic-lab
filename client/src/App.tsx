@@ -44,7 +44,7 @@ import {
 } from "recharts";
 import { ApiError, api, savePassword, type ApiResponse } from "./api";
 import { LearnApp, ModeTabs } from "./Learn";
-import { ReviewApp, useReviewDeck } from "./Review";
+import { ReviewApp, cardsLearned, practiceUpdates, useKnowledgeSaver, useReviewDeck } from "./Review";
 import {
   CATEGORY_LABELS,
   LISTENING_QUESTIONS,
@@ -2814,7 +2814,7 @@ function ReviewScreen({
           )}
           <p className="mt-2 text-center text-xs text-[var(--dim)]">
             {activeTab === "wrong"
-              ? "要在不同天穩穩答對兩次才會移出錯題本；猜對的不算。"
+              ? "要在不同天穩穩答對兩次才會移出錯題本；猜對的不算。如果這題相關的複習卡都已熟記，穩穩答對一次就會移出。"
               : activeTab === "flag"
                 ? "你標記過可能有錯的題目，這些題不會再被排進練習。"
                 : "在詳解裡可以取消收藏。"}
@@ -3362,6 +3362,8 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [estimate],
   );
+  const reviewDeck = useReviewDeck(progress.data?.cards ?? []);
+  const saveKnowledge = useKnowledgeSaver((id) => reviewDeck.items.get(id)?.title);
   const cardByKey = useMemo(
     () => new Map((progress.data?.cards ?? []).map((c) => [c.cardKey, c])),
     [progress.data],
@@ -3646,13 +3648,26 @@ export function App() {
       ...answeredIds,
       ...r.items.map((it) => it.substituteFor).filter((x): x is string => !!x),
     ]);
-    const graduated = [...touched].filter(
-      (id) => statsById.get(id)?.inWrongBook && !belongsInWrongBook(after.get(id)),
-    );
-    const inWrongBook = questions.map((q) => belongsInWrongBook(after.get(q.id)));
+    // Leaves the wrong book after two spaced solid answers, or after one when
+    // every review card behind the question is already learned.
+    const stillWrong = (id: string) => {
+      const st = after.get(id);
+      if (!belongsInWrongBook(st)) return false;
+      return !(reviewDeck.ready && (st?.stableStreak ?? 0) >= 1 && cardsLearned(reviewDeck, id));
+    };
+    const graduated = [...touched].filter((id) => statsById.get(id)?.inWrongBook && !stillWrong(id));
+    const inWrongBook = questions.map((q) => stillWrong(q.id));
     const wrongBookUpdates = [...touched]
       .filter((id) => !answeredIds.has(id))
-      .map((id) => ({ questionId: id, inWrongBook: belongsInWrongBook(after.get(id)) }));
+      .map((id) => ({ questionId: id, inWrongBook: stillWrong(id) }));
+
+    // Solid answers here also count as a review of the cards behind them.
+    if (reviewDeck.ready) {
+      const solid = questions.filter((_, i) => graded[i]?.grade === "stable").map((q) => q.id);
+      const missed = questions.filter((_, i) => graded[i]?.grade !== "stable").map((q) => q.id);
+      const updates = practiceUpdates(reviewDeck, solid, missed, Date.now());
+      if (updates.length > 0) saveKnowledge(updates);
+    }
 
     // Auto review cards for anything not answered solidly.
     const cards = questions

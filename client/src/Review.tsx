@@ -154,8 +154,8 @@ export interface Deck {
 
 function isDue(id: string, st: ItemState | undefined, lastMissed: number | undefined, now: number): boolean {
   if (!st) return true;
-  if (st.status === "dismissed") return false;
   if (lastMissed !== undefined && lastMissed > st.updatedAt + 1000) return true;
+  if (st.status === "dismissed") return false;
   return st.dueAt <= now && (typeOf(id) === "word" ? st.box > 0 : true);
 }
 
@@ -235,6 +235,8 @@ export function useReviewDeck(cards: ReviewCardLike[]): Deck {
     const items = new Map<string, Item>();
     const lastMissed = new Map<string, number>();
     const add = (id: string, missedAt?: number) => {
+      // Paraphrase pairs re-ask the original question, which the wrong book already does.
+      if (id.startsWith("x:")) return;
       if (!items.has(id)) {
         const it = makeItem(id);
         if (!it) return;
@@ -563,6 +565,73 @@ export function ItemCard({ item, questions }: { item: Item; questions?: Map<stri
 
 type View = { name: "home" } | { name: "session"; ids: string[] } | { name: "library" } | { name: "item"; id: string };
 
+/** Saves review states: words go to vocab_progress, everything else to knowledge_progress. */
+export function useKnowledgeSaver(titleOf: (id: string) => string | undefined) {
+  const queryClient = useQueryClient();
+  const saveK = useMutation({
+    mutationFn: (items: Parameters<typeof api.saveKnowledge>[0]["items"]) => api.saveKnowledge({ items }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["knowledge-progress"] }),
+  });
+  const saveV = useMutation({
+    mutationFn: (words: Parameters<typeof api.saveVocab>[0]["words"]) => api.saveVocab({ words }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["vocab-progress"] }),
+  });
+  return (updates: [string, ItemState][]) => {
+    const words = updates.filter(([id]) => typeOf(id) === "word");
+    const others = updates.filter(([id]) => typeOf(id) !== "word");
+    for (let i = 0; i < others.length; i += 80) {
+      saveK.mutate(others.slice(i, i + 80).map(([id, s]) => ({ id, box: s.box, dueAt: s.dueAt, reps: s.reps, lapses: s.lapses, streak: s.streak, status: s.status })));
+    }
+    for (let i = 0; i < words.length; i += 80) {
+      saveV.mutate(
+        words.slice(i, i + 80).map(([id, s]) => ({
+          word: titleOf(id) ?? id.slice(2),
+          box: s.status === "dismissed" ? Math.max(GRADUATE_BOX, s.box) : s.box,
+          dueAt: s.dueAt,
+          reps: s.reps,
+          lapses: s.lapses,
+          learnedAt: Date.now(),
+        })),
+      );
+    }
+  };
+}
+
+/** Knowledge points behind a question that the user has as review cards. */
+export function cardItemsOf(deck: Deck, questionId: string): string[] {
+  return (deck.knowledge?.qmap[questionId] ?? []).filter((id) => deck.items.has(id));
+}
+
+/**
+ * A question answered solidly in practice or a mock exam counts as a correct
+ * review of the knowledge points behind it, so the same point is not drilled
+ * twice. Points also missed in this set, and points already reviewed in the
+ * last 12 hours, are left alone.
+ */
+export function practiceUpdates(deck: Deck, solidIds: string[], missedIds: string[], now: number): [string, ItemState][] {
+  const missed = new Set(missedIds.flatMap((q) => deck.knowledge?.qmap[q] ?? []));
+  const out = new Map<string, ItemState>();
+  for (const qid of solidIds) {
+    for (const id of cardItemsOf(deck, qid)) {
+      if (missed.has(id) || out.has(id)) continue;
+      const prev = deck.states.get(id);
+      if (prev && prev.status !== "active") continue;
+      if (prev && now - prev.updatedAt < 12 * 3600000) continue;
+      out.set(id, grade(prev, true, true, now));
+    }
+  }
+  return [...out];
+}
+
+/** All review cards behind this question are learned (graduated or "我已經會了"). */
+export function cardsLearned(deck: Deck, questionId: string): boolean {
+  const ids = cardItemsOf(deck, questionId);
+  return ids.length > 0 && ids.every((id) => {
+    const s = deck.states.get(id);
+    return !!s && s.status !== "active";
+  });
+}
+
 export function ReviewApp({
   cards,
   questions,
@@ -576,39 +645,11 @@ export function ReviewApp({
 }) {
   const deck = useReviewDeck(cards);
   const [view, setView] = useState<View>({ name: "home" });
-  const queryClient = useQueryClient();
   const qById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
-  const saveK = useMutation({
-    mutationFn: (items: Parameters<typeof api.saveKnowledge>[0]["items"]) => api.saveKnowledge({ items }),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["knowledge-progress"] }),
-  });
-  const saveV = useMutation({
-    mutationFn: (words: Parameters<typeof api.saveVocab>[0]["words"]) => api.saveVocab({ words }),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["vocab-progress"] }),
-  });
+  const persist = useKnowledgeSaver((id) => deck.items.get(id)?.title);
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [view]);
-
-  const persist = (updates: [string, ItemState][]) => {
-    const words = updates.filter(([id]) => typeOf(id) === "word");
-    const others = updates.filter(([id]) => typeOf(id) !== "word");
-    for (let i = 0; i < others.length; i += 80) {
-      saveK.mutate(others.slice(i, i + 80).map(([id, s]) => ({ id, box: s.box, dueAt: s.dueAt, reps: s.reps, lapses: s.lapses, streak: s.streak, status: s.status })));
-    }
-    for (let i = 0; i < words.length; i += 80) {
-      saveV.mutate(
-        words.slice(i, i + 80).map(([id, s]) => ({
-          word: deck.items.get(id)?.title ?? id.slice(2),
-          box: s.status === "dismissed" ? Math.max(GRADUATE_BOX, s.box) : s.box,
-          dueAt: s.dueAt,
-          reps: s.reps,
-          lapses: s.lapses,
-          learnedAt: Date.now(),
-        })),
-      );
-    }
-  };
 
   if (!deck.ready) return <div className="mx-auto max-w-3xl px-4 py-16 text-center text-[var(--dim)]">載入複習資料中…</div>;
 
@@ -670,8 +711,8 @@ export function ReviewApp({
         )}
         {deck.due.length === 0 && <p className="mt-2 text-sm">目前沒有到期的知識點。練習時答錯或猶豫的題目，會自動把考點加進來。</p>}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-        {(["word", "phrase", "grammar", "para"] as const).map((t) => (
+      <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
+        {(["word", "phrase", "grammar"] as const).map((t) => (
           <div key={t} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center">
             <div className="text-xl font-bold">{counts((it) => it.type === t)}</div>
             <div className="text-[var(--dim)]">{TYPE_LABEL[t]}</div>
@@ -684,7 +725,7 @@ export function ReviewApp({
         <ChevronRight size={18} />
       </button>
       <p className="mt-4 text-sm leading-relaxed text-[var(--dim)]">
-        複習以小題目為主：答完會顯示完整的解釋、用法和例句。答對而且很快，下次間隔會拉長；連續答對、間隔超過兩個月就會移到「已熟記」，之後練習時又錯，會自動回到複習。
+        複習以小題目為主：答完會顯示完整的解釋、用法和例句。答對而且很快，下次間隔會拉長；連續答對、間隔超過兩個月就會移到「已熟記」，之後練習時又錯，會自動回到複習（按過「我已經會了」的也一樣）。在練習或模擬考裡穩穩答對相關題目，也算複習一次。
       </p>
     </div>
   );
@@ -696,7 +737,7 @@ function interleave(items: Item[]): Item[] {
   for (const it of items) byType.set(it.type, [...(byType.get(it.type) ?? []), it]);
   const out: Item[] = [];
   while (out.length < items.length) {
-    for (const t of ["grammar", "phrase", "word", "para"] as const) {
+    for (const t of ["grammar", "phrase", "word"] as const) {
       const next = byType.get(t)?.shift();
       if (next) out.push(next);
     }
@@ -890,7 +931,7 @@ function Library({ deck, onBack, onOpen }: { deck: Deck; onBack: () => void; onO
       <Header title="所有知識點" onBack={onBack} />
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜尋英文或中文" className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3" />
       <div className="mt-3 flex flex-wrap gap-2">
-        {(["all", "word", "phrase", "grammar", "para"] as const).map((t) => (
+        {(["all", "word", "phrase", "grammar"] as const).map((t) => (
           <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)} className={chip(type === t)}>
             {t === "all" ? "全部" : TYPE_LABEL[t]}
           </button>
