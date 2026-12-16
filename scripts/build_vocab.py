@@ -5,6 +5,7 @@ Line format (fields split by " | "):
   word | KK | pos | 中文 | 變形 | 片語 | 例句 | 例句中文
   變形: "decision n. 決定 ; decisive adj. 果斷的" (also "chose 過去式")
   片語: "make a decision = 做決定 ; decide on = 決定某事"
+relations.txt adds synonyms and antonyms (format explained in that file).
 "## 情境" lines start a scene; each scene is cut into lessons of about 10 words.
 Files are read in name order; the tier comes from the file name prefix
 (core / advanced / expert).
@@ -31,20 +32,59 @@ def natural(f):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", f.name)]
 
 
+def add_relations(words: list[dict], by_key: dict[str, dict], errors: list[str]) -> list[list[str]]:
+    """relations.txt: "word | synonyms | antonyms", plus "= word | 中文" for words outside the bank.
+
+    Returns the "~" groups: words too close in meaning to be wrong options for each other.
+    """
+    meaning = {}
+    for w in words:
+        for f in w["forms"]:
+            meaning.setdefault(f["w"].lower(), f["zh"])
+    meaning.update({k: w["zh"] for k, w in by_key.items()})
+    lines = list(enumerate((SRC / "relations.txt").read_text(encoding="utf-8").splitlines(), 1))
+    for _, line in lines:
+        if line.startswith("= "):
+            w, zh = line[2:].split(" | ")
+            meaning[w.strip().lower()] = zh.strip()
+    for ln, line in lines:
+        if not line.strip() or line[0] in "#=~":
+            continue
+        where = f"relations.txt:{ln}"
+        parts = [p.strip() for p in line.split("|")]
+        word = by_key.get(parts[0].lower())
+        if len(parts) != 3 or not word or "syn" in word:
+            errors.append(f"{where}: bad, unknown or repeated word '{parts[0]}'")
+            continue
+        seen = {parts[0].lower()}
+        for key, text in (("syn", parts[1]), ("ant", parts[2])):
+            word[key] = []
+            for chunk in filter(None, (c.strip() for c in text.split(","))):
+                m = re.match(r"^([^\[]+?)(?:\[(.+)\])?$", chunk)
+                rel = m.group(1).strip() if m else chunk
+                zh = (m and m.group(2)) or meaning.get(rel.lower())
+                if not zh or rel.lower() in seen:
+                    errors.append(f"{where}: '{rel}' has no Chinese meaning or is listed twice")
+                    continue
+                seen.add(rel.lower())
+                word[key].append({"w": rel, "zh": zh})
+    return [[w.strip().lower() for w in line[2:].split(",")] for _, line in lines if line.startswith("~ ")]
+
+
 def main() -> None:
     errors: list[str] = []
     words: list[dict] = []
     seen: dict[str, str] = {}
     scenes: dict[tuple[str, str], list[str]] = {}
     for f in sorted(SRC.glob("*.txt"), key=natural):
-        if f.stem.startswith("extra"):
+        if f.stem.startswith(("extra", "relations")):
             continue
         tier = next((t for t in TIERS if f.stem.startswith(t)), None)
         if not tier:
             errors.append(f"{f.name}: file name must start with core/advanced/expert")
             continue
         scene = None
-        for ln, line in enumerate(f.read_text().splitlines(), 1):
+        for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             where = f"{f.name}:{ln}"
             if not line.strip() or line.startswith("# "):
                 continue
@@ -86,7 +126,7 @@ def main() -> None:
     # Supplements: "word | 補充變形 | 補充片語" lines add forms and phrases to existing words.
     by_key = {w["w"].lower(): w for w in words}
     for f in sorted(SRC.glob("extra*.txt"), key=natural):
-        for ln, line in enumerate(f.read_text().splitlines(), 1):
+        for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip() or line.startswith("#"):
                 continue
             where = f"{f.name}:{ln}"
@@ -115,6 +155,7 @@ def main() -> None:
                 if pp.strip().lower() not in have_p:
                     word["phr"].append({"p": pp.strip(), "zh": pz.strip()})
                     have_p.add(pp.strip().lower())
+    near = add_relations(words, by_key, errors)
     if errors:
         print("\n".join(errors))
         sys.exit(f"{len(errors)} problems")
@@ -135,8 +176,8 @@ def main() -> None:
             if chunk:
                 lessons.append({"id": f"{tier}-{len(lessons) + 1:03d}", "tier": tier, "scene": scene,
                                 "part": i + 1, "parts": n, "words": chunk})
-    OUT.write_text(json.dumps({"version": 1, "lessons": lessons, "words": words},
-                              ensure_ascii=False, separators=(",", ":")))
+    OUT.write_text(json.dumps({"version": 1, "lessons": lessons, "words": words, "near": near},
+                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     print(f"vocab.json: {len(words)} words, {len(lessons)} lessons, {len(scenes)} scenes")
 
 

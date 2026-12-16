@@ -1,0 +1,1676 @@
+# 同義詞與反義詞：word | 同義詞, 同義詞 | 反義詞, 反義詞（空白表示沒有）
+# 只收和課程主要意思相同、詞性相同的字。中文會自動取自單字庫，單字庫沒有的字寫在檔案最後的 = 行；
+# 要指定中文時寫成 word[中文]，例如 salary | pay[薪資] |。
+applicant | candidate |
+candidate | applicant |
+qualified | competent, eligible | unqualified
+vacancy | opening |
+employee | worker | employer
+employer |  | employee
+personnel | staff, workforce |
+colleague | coworker |
+supervisor | manager | subordinate
+hire | employ, recruit[招募] | dismiss, fire
+recruit | hire, enlist[招募] |
+promote | advance[晉升] | demote
+promotion | advancement | demotion
+resign | quit, step down |
+salary | pay[薪資], wage |
+wage | pay[薪資], salary |
+benefit | perk, advantage | drawback
+compensation | payment[給付、報酬], pay[薪資] |
+experienced | skilled, seasoned | inexperienced
+skill | ability, expertise |
+train | instruct, coach |
+trainee | apprentice, intern | trainer
+evaluate | assess, appraise |
+assign | allocate, allot |
+responsibility | duty, obligation |
+responsible | accountable, liable | irresponsible
+deadline | due date |
+eligible | qualified, entitled | ineligible
+dedicated | committed[投入的], devoted[奉獻的] |
+expertise | skill, knowledge |
+attend | go to | miss
+attendance | turnout | absence
+participant | attendee, entrant |
+participate | take part |
+discuss | talk about |
+propose | suggest, recommend |
+proposal | suggestion |
+approve | authorize, endorse | reject, deny
+approval | consent, permission | rejection
+postpone | delay, defer, put off | advance[提前]
+cancel | call off |
+summary | overview, outline |
+brief | short, concise | lengthy
+consensus | agreement[一致意見] | disagreement
+decide | determine |
+objective | goal, aim |
+issue | problem, matter |
+address | deal with, handle | ignore
+suggestion | proposal, recommendation |
+suggest | propose, recommend |
+recommend | suggest, advise |
+conclude | finish, end | begin, commence
+collaborate | cooperate, work together | compete
+clarify | explain, make clear | confuse
+confirm | verify, validate |
+reservation | booking |
+reserve | book |
+book | reserve |
+accommodate | hold[容納], house |
+departure |  | arrival
+depart | leave, set off | arrive
+arrival |  | departure[出發]
+delay | hold up, postpone |
+luggage | baggage |
+baggage | luggage |
+fare | charge[費用] |
+complimentary | free |
+expense | cost, expenditure | income
+reimburse | pay back, repay |
+abroad | overseas[在海外] |
+overseas | foreign | domestic
+brochure | pamphlet, booklet |
+venue | location, site |
+local | regional | foreign
+journey | trip |
+vehicle | car |
+upgrade | improve | downgrade
+voucher | coupon |
+customer | client, patron |
+client | customer, patron |
+purchase | buy, acquire | sell
+guarantee | warranty, assurance |
+warranty | guarantee |
+complaint |  | compliment[稱讚]
+inquiry | question, query | reply
+inquire | ask | answer
+discount | price cut, rebate | surcharge
+merchandise | goods, products |
+retail |  | wholesale
+wholesale |  | retail
+deliver | ship, transport |
+satisfaction | contentment | dissatisfaction
+satisfied | pleased, content[滿足的] | dissatisfied
+loyal | faithful, devoted[忠誠的] | disloyal
+valid | effective, in effect | invalid, expired
+expire | run out, lapse[失效] |
+assistance | help, aid, support |
+representative | agent, delegate |
+inconvenience | trouble | convenience
+replace | substitute |
+damaged | broken | intact
+defective | faulty, flawed | flawless
+affordable | inexpensive, reasonable | expensive
+reasonable | fair, sensible | unreasonable
+revenue | income | expenditure
+profit | gain, earnings | loss
+profitable | lucrative | unprofitable
+loss |  | gain, profit
+expenditure | spending, expense | income
+estimate | approximate[估算], calculate |
+fund | finance[提供資金], subsidize[補助] |
+financial | monetary, fiscal |
+increase | rise, grow | decrease, decline
+decrease | drop, reduce, diminish | increase
+decline | drop, decrease | increase, rise
+significant | considerable, substantial | insignificant, minor[輕微的]
+substantial | considerable, significant | insubstantial
+withdraw | take out[提領] | deposit[存入]
+asset |  | liability[負債]
+merger | consolidation |
+acquire | obtain, take over[接管] |
+outstanding | unpaid, overdue | paid
+overdue | late[逾期的], outstanding[未付的] |
+economical | cost-effective, thrifty | wasteful
+allocate | assign, distribute |
+reduce | cut, lower, decrease | increase, raise[提高]
+advertise | promote, publicize |
+launch | introduce[推出], release[發行] |
+competitor | rival |
+retain | keep, maintain | lose
+strategy | plan, tactic |
+expand | enlarge, broaden | shrink, reduce
+expansion | growth | reduction
+negotiate | bargain[討價還價] |
+agreement | contract, deal[協議] | dispute
+potential | possible, prospective |
+feature | characteristic |
+innovative | creative, original[有原創性的] | conventional
+reputation | name[名聲], renown |
+attract | draw, appeal to | repel
+generate | produce, create |
+boost | increase, enhance | reduce
+trend | tendency |
+forecast | predict, project |
+analyze | examine, study |
+distribute | hand out, give out | collect
+manufacture | produce[生產], make |
+equipment | gear, apparatus |
+maintain | keep up, preserve | neglect
+maintenance | upkeep | neglect
+repair | fix, mend | damage[損壞]
+inspect | examine, check |
+inspection | examination, check |
+safety | security[安全] | danger
+regulation | rule |
+comply | conform, adhere | violate, disobey
+supply | provide, furnish |
+supplier | vendor, provider |
+vendor | supplier, seller |
+assemble | put together, construct | take apart
+component | part, element |
+efficient | productive, streamlined | inefficient
+efficiency | productivity | inefficiency
+procedure | process |
+install | set up, fit[裝上] | remove
+defect | flaw, fault |
+output | production | input[投入]
+fragile | breakable, delicate | sturdy, durable
+load |  | unload
+malfunction | breakdown, failure |
+compatible |  | incompatible
+secure | safe[安全的] | insecure
+attach | connect[連接], fasten | detach[分開]
+automated | automatic | manual[手動的]
+cutting-edge | state-of-the-art, advanced | outdated
+beverage | drink |
+appetizer | starter |
+organize | arrange[安排], plan[規劃] |
+register | sign up, enroll |
+registration | enrollment |
+admission | entry, entrance |
+donate | give, contribute |
+recognize | honor, acknowledge |
+outdoor |  | indoor
+indoor |  | outdoor
+announce | declare, make public |
+submit | turn in, hand in |
+revise | modify, amend |
+extend | lengthen, prolong | shorten
+available | free[有空的], accessible | unavailable
+urgent | pressing, critical[危急的] |
+convenient | handy | inconvenient
+temporary | interim, provisional | permanent
+permanent | lasting[持久的] | temporary
+regular |  | irregular
+efficiently | effectively | inefficiently
+complete | finish, finalize |
+require | need, demand |
+requirement | necessity, condition |
+provide | supply, offer |
+handle | deal with, manage |
+inform | notify, tell |
+notify | inform, alert |
+respond | reply, answer |
+response | reply, answer |
+permission | authorization[授權], consent |
+authorize | approve, permit | forbid
+confidential | secret, private | public[公開的]
+effective | successful | ineffective
+implement | carry out, put into effect |
+guideline | instruction, rule |
+supervise | oversee, manage |
+oversee | supervise, manage |
+renovate | remodel, refurbish |
+relocate | move |
+approximately | about, roughly | exactly
+considerably | significantly, substantially | slightly
+significantly | considerably, substantially | slightly
+substantially | significantly, considerably | slightly
+promptly | quickly, immediately[立即] |
+immediately | at once, right away | later
+shortly | soon |
+recently | lately |
+currently | at present, now | previously
+previously | formerly, before | subsequently
+originally | initially, at first |
+temporarily | for a while | permanently
+frequently | often | rarely, seldom
+occasionally | sometimes, from time to time | frequently
+regularly | routinely | irregularly
+gradually | little by little | suddenly
+rapidly | quickly, swiftly | slowly
+dramatically | drastically, sharply | slightly
+slightly | a little | considerably
+nearly | almost |
+almost | nearly |
+exclusively | only, solely |
+primarily | mainly, chiefly |
+mainly | primarily, mostly |
+largely | mostly, mainly |
+entirely | completely, totally | partially
+completely | entirely, totally | partially
+fully | completely, entirely | partially
+partially | partly | completely, fully
+extremely | exceptionally | slightly
+particularly | especially |
+especially | particularly |
+individually | separately | collectively
+jointly | together | separately
+separately | apart[分開地], individually | together
+consequently | as a result, therefore |
+therefore | thus, consequently |
+however | nevertheless |
+nevertheless | nonetheless, however |
+moreover | furthermore, in addition |
+furthermore | moreover, in addition |
+meanwhile | in the meantime |
+eventually | finally, ultimately |
+initially | at first, originally | eventually
+finally | at last, eventually |
+soon | shortly |
+lately | recently |
+punctually | on time | late[遲到地]
+carefully | cautiously | carelessly
+thoroughly | completely, in detail | superficially
+briefly | concisely | at length
+easily | effortlessly | with difficulty
+properly | correctly | improperly
+unfortunately | regrettably | fortunately
+accurate | precise, correct | inaccurate
+adequate | sufficient, enough | inadequate, insufficient
+sufficient | adequate, enough | insufficient
+appropriate | suitable, proper | inappropriate
+suitable | appropriate, fitting | unsuitable
+relevant | pertinent, related | irrelevant
+essential | vital, crucial | unnecessary
+necessary | essential, required | unnecessary
+mandatory | compulsory, required | optional, voluntary
+optional | voluntary, elective | mandatory, compulsory
+comprehensive | complete[完整的], thorough | limited
+extensive | wide-ranging, broad | limited
+detailed | thorough, in-depth | brief[簡短的]
+specific | particular | general
+flexible | adaptable | rigid, inflexible
+reliable | dependable, trustworthy | unreliable
+capable | able, competent | incapable
+competent | capable, skilled | incompetent
+proficient | skilled, expert |
+attentive | careful | inattentive
+courteous | polite | rude
+diligent | hardworking, industrious | lazy
+punctual | prompt[準時的], on time | late
+enthusiastic | eager, keen | indifferent
+reluctant | unwilling, hesitant | willing, eager
+willing | ready, prepared | unwilling, reluctant
+aware | conscious | unaware
+familiar |  | unfamiliar
+confident | sure, certain | uncertain
+grateful | thankful | ungrateful
+pleased | happy, glad | displeased
+delighted | thrilled, overjoyed | disappointed
+remarkable | extraordinary, notable | ordinary
+exceptional | outstanding, remarkable | average
+superior | better | inferior[較差的]
+inferior |  | superior
+equivalent | equal |
+similar | alike, comparable | different
+identical | exactly the same | different
+distinct | clear, noticeable | similar
+unique | one-of-a-kind | common
+various | diverse, different |
+numerous | many, countless | few
+multiple | several, many | single
+entire | whole | partial
+complex | complicated, intricate | simple[簡單的]
+straightforward | simple, uncomplicated | complicated
+feasible | practicable, viable | impracticable
+practical | useful, functional | impractical
+valuable | precious | worthless
+beneficial | helpful, advantageous | harmful
+crucial | critical[關鍵的], vital | unimportant
+vital | essential, crucial | unimportant
+critical | crucial, vital |
+preliminary | initial | final
+tentative | provisional | definite
+upcoming | forthcoming | past
+annual | yearly |
+property | real estate |
+tenant | renter, occupant | landlord
+landlord | property owner | tenant
+rent | lease |
+adjacent | adjoining, neighboring | distant
+nearby | close by | distant[遙遠的]
+spacious | roomy | cramped
+vacant | empty, unoccupied | occupied
+remodel | renovate, redo |
+refurbish | renovate |
+downtown | city center | suburb
+proximity | closeness | distance
+recipient | receiver | sender
+sender |  | recipient
+lawyer | attorney |
+attorney | lawyer |
+amend | revise, modify |
+renew | extend[延長] |
+terminate | end, cancel |
+obligation | duty, responsibility |
+consent | agreement[同意], permission | refusal
+dispute | disagreement, argument | agreement[意見一致]
+settle | resolve |
+penalty | fine | reward[獎勵]
+violate | break, breach | comply with, obey
+deduct | subtract | add
+congestion | traffic jam |
+accessible | reachable | inaccessible
+physician | doctor |
+medication | medicine, drug |
+recover | get better |
+obtain | get, acquire | lose
+occupation | job[工作], profession |
+compact | small | bulky
+precede | come before | follow
+coworker | colleague |
+instructor | teacher, trainer |
+impact | effect, influence[影響] |
+prohibit | ban, forbid | permit, allow
+commonly | usually, generally | rarely
+incomplete | unfinished | complete[完整的]
+seldom | rarely, hardly ever | often, frequently
+worldwide | global, international |
+omit | leave out | include
+delete | remove, erase |
+minimize | reduce | maximize
+maximize |  | minimize
+casual | informal | formal
+prediction | forecast |
+enroll | register, sign up |
+definite | certain, clear[明確的] | indefinite
+generous |  | stingy
+interrupt | disturb |
+realistic | practical | unrealistic
+instruct | direct, teach |
+shortage | lack, shortfall | surplus
+accomplishment | achievement | failure
+leisure | free time | work[工作]
+reinforce | strengthen | weaken
+yearly | annual |
+appreciation | gratitude |
+cargo | freight |
+distract | divert[轉移注意力] |
+afterward | later, subsequently | beforehand
+consultation | advice |
+durable | long-lasting, sturdy | fragile
+outdated | obsolete, old-fashioned | up-to-date, modern
+prospective | potential |
+strictly | rigorously | loosely
+lengthy | long, prolonged | brief[簡短的], short
+unfamiliar | strange | familiar
+alternate | alternative, substitute[替代的] |
+inexpensive | cheap, affordable | expensive, costly
+faulty | defective |
+informal | casual | formal
+mislead | deceive |
+unlimited | limitless | limited
+disruption | interruption |
+irregular | uneven | regular[規則的]
+remainder | rest[其餘部分] |
+closure | shutdown | opening
+optimistic | hopeful, positive | pessimistic
+verbal | spoken, oral | written
+plausible | believable, reasonable | implausible
+simplify | streamline | complicate
+unexpected | unforeseen, surprising | expected
+adhere | comply, stick |
+bankrupt | insolvent |
+caution | care[謹慎] | carelessness
+duplicate | copy[副本] | original[正本]
+eager | keen, enthusiastic | reluctant
+fasten | secure[固定], buckle | unfasten
+harmful | damaging | harmless
+removal | elimination | installation
+beforehand | in advance | afterward
+downturn | recession, slump | upturn
+elegant | stylish |
+excessive | extreme, undue | moderate[適度的]
+mild | gentle, moderate[適度的] | severe
+ongoing | continuing, in progress | finished
+periodically | at intervals, regularly |
+detach | separate[使分開], remove | attach[附上]
+smoothly | without problems |
+unavailable |  | available
+compile | put together |
+discontinue | stop, cease | continue
+economize | save, cut back | waste[浪費]
+introductory | opening[開場的], initial[最初的] |
+relieve | ease[減輕] | worsen
+authentic | genuine, real | fake
+disagreement | dispute, conflict | agreement[意見一致]
+hazardous | dangerous, risky | safe
+influential | powerful, important |
+repeatedly | again and again |
+streamline | simplify |
+tidy | neat | messy
+ample | plenty of, abundant | insufficient
+careless | negligent | careful
+conform | comply |
+contrary | opposite | similar
+energetic | lively, active |
+hesitant | reluctant, uncertain |
+junior |  | senior
+outlook | prospects |
+timely | prompt[及時的] |
+uncomfortable |  | comfortable
+dependable | reliable | unreliable
+disconnect | unplug | connect
+dynamic | energetic, lively | static
+invaluable | priceless, extremely useful | worthless
+recur | happen again |
+unusually | exceptionally |
+vacate | leave[離開], move out of | occupy
+wisely | sensibly | foolishly
+amateur | nonprofessional | professional[專業的]
+attain | achieve, reach |
+convey | communicate, express |
+evident | obvious, apparent | unclear
+fortunately | luckily | unfortunately
+hazard | danger, risk |
+inflate |  | deflate
+insert | put in | remove
+meaningful | significant[有意義的] | meaningless
+modification | change, alteration |
+waive | give up | enforce
+activate | turn on | deactivate
+additionally | in addition, moreover |
+affirmative | positive[肯定的] | negative
+consecutive | successive |
+desirable |  | undesirable
+discrepancy | inconsistency, difference | agreement[一致]
+drawback | disadvantage, downside | advantage, benefit[好處]
+excellence | superiority |
+farewell | goodbye | welcome
+fatigue | tiredness, exhaustion |
+formally | officially | informally
+officially | formally | unofficially
+prestigious | respected, renowned |
+reassure | comfort[安慰] | alarm
+superb | excellent, outstanding[傑出的] | terrible
+tremendous | enormous, huge | tiny
+unpleasant | disagreeable | pleasant
+worthwhile | valuable, rewarding | pointless
+advisable | wise, sensible |
+evacuate | leave[撤離] |
+expedite | speed up, hasten | delay
+flaw | defect, fault |
+fluctuate | vary |
+integral | essential, indispensable |
+interfere | meddle |
+lightweight | light | heavy
+merit | advantage, strength |
+probable | likely | unlikely, improbable
+prominent | well-known, leading | obscure
+retrieve | recover, get back |
+sharply | steeply, dramatically | gradually
+suspicious | doubtful |
+demolish | tear down, knock down | construct
+disable |  | enable
+forbid | prohibit, ban | allow, permit
+hardworking | diligent | lazy
+oblige | compel, force |
+occurrence | event[事件], incident |
+reconsider | rethink, think over |
+relaxation | rest[休息] |
+abide | comply |
+apprehensive | anxious, worried |
+broaden | widen, expand | narrow[使變窄]
+considerate | thoughtful | inconsiderate, thoughtless
+discard | throw away, dispose of | keep
+drastically | dramatically, sharply | slightly
+hospitality | warm welcome |
+incoming |  | outgoing[往外的]
+inefficient |  | efficient
+recession | downturn, slump | boom[景氣繁榮]
+unreliable | undependable | reliable
+deteriorate | worsen, get worse | improve
+unauthorized | unapproved | authorized
+acknowledge | admit[承認], recognize[認可] | deny
+anticipate | expect, foresee |
+ensure | make sure, guarantee |
+facilitate | make easier, assist | hinder
+assess | evaluate, appraise |
+commence | begin, start | conclude, finish
+consolidate | combine, merge | separate[分開]
+contribute | give[給予], donate[捐贈] |
+demonstrate | show, illustrate[說明] |
+determine | find out, decide |
+emphasize | stress, highlight |
+enhance | improve, boost |
+establish | set up, found | abolish
+fulfill | meet[達到], satisfy[滿足] |
+pursue | seek |
+resolve | solve, settle |
+undergo | go through, experience |
+withstand | resist, endure |
+accelerate | speed up | slow down
+adjust | adapt[調整以適應], modify |
+comprise | consist of, include[包括] |
+convert | change, transform |
+enable | allow, permit | prevent[阻止]
+encounter | come across, face[面臨] |
+impose | enforce[強制實施] | lift
+incorporate | include, integrate | exclude
+persuade | convince | dissuade
+proceed | go ahead, continue | stop
+restore | return[恢復], reinstate |
+reveal | disclose, expose | conceal, hide
+seek | look for |
+solicit | request, ask for |
+strive | try hard, endeavor |
+substitute | replace[取代] |
+surpass | exceed, outperform |
+sustain | maintain, keep up |
+transform | change, convert |
+incentive | motivation, inducement |
+perk | benefit |
+motivate | encourage, inspire | discourage
+subordinate | junior[下屬的] | superior[上司]
+remote | distant, off-site | on-site
+aptitude | talent, ability |
+commend | praise | criticize
+praise | compliment[稱讚] | criticism
+raise | increase[增加] | pay cut
+successor |  | predecessor
+predecessor |  | successor
+appoint | name[任命], assign[指派] | dismiss
+demote |  | promote
+dismiss | fire, let go | hire
+absence |  | presence, attendance
+commitment | dedication, promise |
+conflict | clash, disagreement | harmony
+regarding | concerning, about |
+reply | answer, response |
+misunderstanding | confusion, mix-up |
+outgoing | sociable, friendly | shy
+courtesy | politeness | rudeness
+mention | refer to |
+renewable |  | nonrenewable
+conserve | save, preserve | waste[浪費]
+consumption | use |
+preserve | protect[保護], conserve | destroy
+disposable | throwaway | reusable
+construct | build | demolish
+upkeep | maintenance |
+abundant | plentiful, ample | scarce
+adopt | accept, take on | reject
+adverse | unfavorable, negative | favorable
+advocate | supporter, proponent | opponent
+aggressive | forceful | passive
+alliance | partnership[合作關係], coalition |
+alter | change, modify |
+ambiguous | unclear, vague | clear[清楚的], unambiguous
+anonymous | unnamed | named
+apparent | obvious, evident |
+appeal | attraction |
+approach | method, way |
+arise | occur |
+array | range, variety |
+articulate | well-spoken | inarticulate
+assume | suppose, presume |
+attribute | credit[歸功於] |
+barrier | obstacle, hurdle |
+bolster | strengthen, support | undermine
+boom | growth, upturn | recession
+boundary | border, limit[界限] |
+breakthrough | advance[進展] | setback
+brisk | busy, lively | slow
+burden | load, strain |
+candid | frank, honest | dishonest
+capture | win, gain[獲得] | lose
+cease | stop, halt | begin
+circumstance | situation, condition |
+cite | quote, refer to |
+coherent | logical, consistent | incoherent
+collective | joint, shared | individual[個別的]
+commodity | product |
+compelling | convincing, persuasive | unconvincing
+complement | go well with |
+concentrate | focus |
+concise | brief, succinct | wordy
+concrete | specific[具體的], tangible | abstract
+conservative | traditional |
+constant | continuous, steady |
+constraint | restriction, limitation |
+contemplate | consider, think about |
+contrast | difference | similarity
+controversy | dispute, debate | agreement[意見一致]
+convene | assemble, call together | adjourn
+conventional | traditional, usual | unconventional, innovative
+cultivate | develop[發展], foster |
+cumbersome | awkward, unwieldy |
+curb | limit[限制], restrain | encourage
+customary | usual, traditional | unusual
+deem | consider[認為], regard as |
+deficit | shortfall | surplus
+definitive | final[最終的], conclusive | provisional
+deliberate | intentional, planned | accidental
+detect | notice[注意到], discover |
+deter | discourage, prevent[阻止] | encourage
+diminish | decrease, lessen | increase
+disclose | reveal, make known | conceal
+displace | replace |
+distinguish | differentiate, tell apart | confuse
+divert | redirect |
+domestic | internal, national | foreign, international
+dominant | leading, main | minor[次要的]
+dwindle | shrink, decrease | grow
+earnest | sincere, serious |
+edge | advantage | disadvantage
+elaborate | detailed, complex[複雜的] | simple
+eliminate | remove, get rid of |
+embrace | accept, welcome | reject
+encompass | include, cover | exclude
+endeavor | effort, attempt |
+enormous | huge, massive | tiny
+enrich | improve, enhance |
+entail | involve, require |
+enterprise | business, company |
+entrust | assign, hand over |
+envision | imagine, foresee |
+erode | wear away, weaken |
+esteem | respect, admiration |
+evolve | develop[發展] |
+exaggerate | overstate | understate
+exclude | leave out, keep out | include
+exhaust | use up |
+exhaustive | thorough, complete[完整的] |
+explicit | clear, specific | implicit, vague
+exploit | make use of[利用] |
+external | outside | internal
+extract | take out[取出], remove[取出] | insert
+flourish | thrive, prosper | decline[衰退]
+forfeit | lose, give up |
+formulate | devise, develop[擬定] |
+forthcoming | upcoming |
+fraction | small part | whole
+fundamental | basic, essential |
+gauge | measure, assess |
+genuine | real, authentic | fake
+halt | stop | start
+hamper | hinder, impede | facilitate
+hasten | speed up, accelerate | delay
+heighten | increase, intensify | lessen
+hinder | hamper, obstruct | facilitate, help
+imminent | approaching, about to happen | distant
+impair | damage, weaken | improve
+impartial | fair[公正的], unbiased | biased
+implication | consequence |
+incidental | minor[次要的], secondary |
+indefinite | unlimited[無期限的] | definite
+indispensable | essential, vital | unnecessary
+inevitable | unavoidable | avoidable
+inherent | built-in, intrinsic |
+insight | understanding |
+integrity | honesty | dishonesty
+intend | plan, mean |
+intensive | concentrated |
+interim | temporary, provisional | permanent
+intervene | step in |
+intricate | complex[複雜的], complicated | simple
+invariably | always, without exception | never
+investigate | look into, examine |
+jeopardize | endanger, threaten | protect
+keen | eager, enthusiastic |
+legitimate | legal, lawful | illegal
+likelihood | probability, chance |
+limitation | restriction, constraint |
+linger | stay, remain[停留] |
+lucrative | profitable | unprofitable
+massive | huge, enormous | tiny
+mature | fully developed | immature
+meager | scanty, insufficient | ample
+minor | small[小的], insignificant | major
+moderate | reasonable | excessive
+modest | moderate, small |
+momentum | drive |
+narrow |  | wide, broad[寬廣的]
+negligible | insignificant, tiny | significant[重大的]
+nominal | small, token |
+notable | remarkable, noteworthy | unremarkable
+novel | new, original[有創意的] |
+obsolete | outdated, out of date | modern
+obstacle | barrier, hindrance |
+offset | balance[使平衡], make up for |
+onset | beginning, start | end
+optimal | best, ideal | worst
+outcome | result |
+outset | start, beginning | end
+overall | general[整體的], total |
+overhaul | renovate, repair |
+overtake | pass, surpass |
+paramount | supreme, most important |
+partnership | alliance, cooperation |
+peak | top, height | low point
+perceive | see, view[看待] |
+persist | continue | stop
+perspective | viewpoint, point of view |
+pertinent | relevant | irrelevant
+phase | stage |
+pivotal | crucial, key | unimportant
+plummet | plunge, drop sharply | soar
+portion | part, share[一份] | whole
+precaution | safeguard |
+precise | exact, accurate | imprecise, vague
+predominantly | mainly, mostly |
+prevail | win, be common |
+procure | obtain, acquire |
+profound | deep, great | superficial
+prolong | extend, lengthen | shorten
+proportion | percentage, share[比例] |
+prosper | thrive, flourish | fail
+rationale | reason, reasoning |
+rebound | recover, bounce back |
+refine | improve, perfect |
+reject | turn down, refuse | accept, approve
+reliance | dependence | independence
+remedy | solution, cure |
+resilient | tough |
+restrict | limit[限制] |
+rigorous | strict, thorough |
+robust | strong | weak
+safeguard | protect | endanger
+scarce | in short supply | abundant, plentiful
+scope | range, extent |
+scrutinize | examine closely, inspect |
+segment | section, part | whole
+seize | grab, take |
+sensible | wise, reasonable | foolish
+sequence | order[順序] |
+setback | problem[問題], reversal | breakthrough
+simultaneous | at the same time |
+skeptical | doubtful | convinced
+sole | only |
+sophisticated | advanced, complex[複雜的] | simple
+stability | steadiness | instability
+stagnant | sluggish | growing
+stringent | strict, tough | lenient
+subsequent | following, later[之後的] | previous, prior
+successive | consecutive |
+superficial | shallow | thorough, profound
+surge | jump, sharp increase | plunge
+surplus | excess | shortage[短缺], deficit
+susceptible | vulnerable, prone | resistant
+suspend | halt, put on hold | resume[重新開始]
+tangible | concrete, real[實際的] | intangible
+tedious | boring, dull | interesting
+threshold | limit[界限] |
+thrive | flourish, prosper | struggle
+transparent | clear, open |
+trigger | cause, set off |
+turnaround | recovery |
+ultimately | in the end, eventually | initially
+unanimous | agreed by everyone | divided
+undertake | take on |
+unprecedented | never seen before |
+uphold | support, maintain | overturn
+versatile | all-purpose, multipurpose |
+viable | feasible, workable | unworkable
+vibrant | lively, energetic | dull
+visible | noticeable | invisible
+volatile | unstable | stable
+volume | amount, quantity |
+vulnerable | at risk, exposed | protected
+widespread | common, extensive | rare
+withhold | hold back | give
+yield | produce[產生], generate |
+tighten |  | loosen
+loosen |  | tighten
+unoccupied | empty, vacant | occupied
+opposite | across from[在……對面] |
+beneath | under, below | above
+applaud | clap for |
+examine | inspect, look at |
+wrap |  | unwrap
+illuminate | light up |
+disembark | get off | board[登上（船、機）]
+despite | in spite of, notwithstanding |
+although | even though, while |
+hence | thus, therefore |
+thus | therefore, hence |
+owing to | because of, due to |
+concerning | regarding, about |
+via | by way of, through |
+besides | in addition to |
+accompany | go with, escort |
+accredited | certified, recognized |
+adjourn | suspend, break off | convene
+allot | allocate, assign |
+ascertain | find out, determine |
+assortment | variety, range |
+augment | increase, add to | reduce
+avert | prevent[防止], avoid | cause
+belongings | possessions, personal items |
+benchmark | standard |
+blend | mix, combine | separate[分開]
+brand-new |  | used
+breach | violation | compliance
+comparable | similar, equivalent |
+concession | compromise[妥協] |
+counterfeit | fake, forged | genuine[真的]
+crowded | packed, busy | empty
+cutback | reduction | increase
+defer | postpone, put off |
+directive | order[命令], instruction |
+disburse | pay out | collect
+display | show[展示], exhibit[展示] | hide
+downgrade | demote | upgrade
+foremost | leading, most important |
+gratuity | tip |
+inception | start, beginning | end
+miscellaneous | assorted, various |
+negotiable | open to discussion | nonnegotiable, fixed
+oversight | mistake, error |
+pledge | promise, commitment[承諾] |
+principal | main, primary | minor[次要的]
+provisional | temporary, tentative | permanent, final
+ratify | approve, confirm | reject
+redeem | exchange, cash in |
+replenish | refill, restock | use up
+shortfall | shortage, deficit | surplus
+stipend | allowance |
+surcharge | extra charge |
+turnout | attendance |
+upscale | high-end, luxury |
+agile | quick, nimble | slow
+amplify | increase, intensify | reduce
+aggregate | total, combined | individual[個別的]
+apprise | inform, notify |
+autonomy | independence | dependence
+refrain | abstain, hold back |
+adjoining | adjacent, neighboring |
+utmost | greatest, maximum[最大的] |
+lodging | accommodation |
+layover | stopover |
+stopover | layover |
+
+# 單字庫沒有的字的中文
+= unqualified | 不合格的
+= opening | 職缺
+= worker | 員工
+= manager | 經理
+= fire | 開除
+= quit | 辭職
+= step down | 下台、辭職
+= advantage | 優勢
+= seasoned | 老練的
+= ability | 能力
+= coach | 指導
+= duty | 職責
+= irresponsible | 不負責任的
+= due date | 到期日
+= entitled | 有權利的
+= go to | 去參加
+= miss | 錯過、缺席
+= take part | 參加
+= talk about | 談論
+= deny | 拒絕
+= put off | 延後
+= call off | 取消
+= goal | 目標
+= aim | 目標
+= problem | 問題
+= matter | 事情
+= deal with | 處理
+= ignore | 忽視
+= finish | 完成
+= end | 結束
+= begin | 開始
+= work together | 合作
+= explain | 解釋
+= make clear | 說清楚
+= confuse | 使困惑
+= set off | 出發
+= hold up | 使延誤
+= free | 免費的
+= income | 收入
+= pay back | 償還
+= repay | 償還
+= foreign | 外國的
+= site | 地點
+= trip | 旅行
+= car | 汽車
+= improve | 改善
+= buy | 購買
+= ask | 詢問
+= answer | 回答
+= price cut | 降價
+= products | 產品
+= contentment | 滿足
+= dissatisfaction | 不滿
+= dissatisfied | 不滿意的
+= faithful | 忠實的
+= disloyal | 不忠的
+= in effect | 有效的
+= invalid | 無效的
+= run out | 到期、用完
+= help | 幫助
+= aid | 援助
+= support | 支持
+= trouble | 麻煩
+= broken | 壞掉的
+= intact | 完好的
+= fair | 合理的
+= unreasonable | 不合理的
+= gain | 收益
+= unprofitable | 不賺錢的
+= spending | 花費
+= monetary | 金錢的
+= rise | 上升
+= drop | 下降
+= insignificant | 不重要的
+= insubstantial | 微小的
+= paid | 已付的
+= cost-effective | 划算的
+= thrifty | 節儉的
+= cut | 削減
+= lower | 降低
+= release | 發行
+= rival | 對手
+= keep | 保留
+= shrink | 縮小
+= possible | 可能的
+= characteristic | 特徵
+= name | 名聲
+= draw | 吸引
+= appeal to | 吸引
+= repel | 使反感
+= tendency | 傾向
+= study | 研究
+= give out | 分發
+= make | 製造
+= gear | 裝備
+= apparatus | 器材
+= mend | 修補
+= danger | 危險
+= rule | 規則
+= disobey | 不遵守
+= seller | 賣家
+= put together | 組裝
+= take apart | 拆開
+= element | 要素
+= inefficiency | 低效率
+= set up | 設置
+= breakable | 易碎的
+= sturdy | 堅固的
+= fill | 裝滿
+= breakdown | 故障
+= failure | 失敗、故障
+= incompatible | 不相容的
+= insecure | 不安全的
+= state-of-the-art | 最先進的
+= drink | 飲料
+= starter | 開胃菜
+= sign up | 報名
+= entrance | 入場
+= give | 給予
+= declare | 宣布
+= make public | 公開
+= turn in | 繳交
+= hand in | 繳交
+= pressing | 緊迫的
+= lasting | 持久的
+= inefficiently | 沒效率地
+= need | 需要
+= secret | 秘密的
+= private | 私人的
+= ineffective | 無效的
+= carry out | 執行
+= put into effect | 實施
+= move | 搬遷
+= about | 大約
+= roughly | 大約
+= exactly | 正好
+= quickly | 快速地
+= at once | 立刻
+= right away | 立刻
+= later | 之後
+= at present | 目前
+= now | 現在
+= formerly | 以前
+= before | 之前
+= at first | 起初
+= for a while | 一陣子
+= often | 經常
+= rarely | 很少
+= sometimes | 有時
+= from time to time | 偶爾
+= irregularly | 不定期地
+= little by little | 一點一點地
+= suddenly | 突然
+= swiftly | 迅速地
+= slowly | 緩慢地
+= a little | 一點點
+= only | 僅
+= chiefly | 主要地
+= mostly | 大部分
+= totally | 完全地
+= partly | 部分地
+= together | 一起
+= apart | 分開地
+= as a result | 因此
+= in addition | 此外
+= in the meantime | 在此期間
+= at last | 終於
+= on time | 準時
+= in detail | 詳細地
+= at length | 詳盡地
+= effortlessly | 輕鬆地
+= with difficulty | 困難地
+= correctly | 正確地
+= improperly | 不當地
+= regrettably | 遺憾地
+= enough | 足夠的
+= fitting | 合適的
+= related | 相關的
+= required | 必須的
+= compulsory | 強制的
+= elective | 可選修的
+= wide-ranging | 廣泛的
+= in-depth | 深入的
+= general | 一般的
+= rigid | 死板的
+= trustworthy | 值得信賴的
+= inattentive | 不專心的
+= polite | 有禮貌的
+= rude | 無禮的
+= industrious | 勤勉的
+= lazy | 懶惰的
+= indifferent | 不在乎的
+= ready | 準備好的
+= prepared | 準備好的
+= conscious | 意識到的
+= sure | 確定的
+= certain | 確定的
+= uncertain | 不確定的
+= thankful | 感謝的
+= ungrateful | 不知感激的
+= happy | 高興的
+= glad | 高興的
+= displeased | 不高興的
+= overjoyed | 非常高興的
+= disappointed | 失望的
+= extraordinary | 非凡的
+= ordinary | 普通的
+= average | 普通的
+= better | 更好的
+= alike | 相像的
+= different | 不同的
+= exactly the same | 完全相同的
+= one-of-a-kind | 獨一無二的
+= many | 許多的
+= countless | 無數的
+= few | 很少的
+= several | 幾個的
+= single | 單一的
+= whole | 整個的
+= uncomplicated | 不複雜的
+= practicable | 可行的
+= impracticable | 不可行的
+= useful | 有用的
+= impractical | 不實用的
+= precious | 珍貴的
+= worthless | 沒有價值的
+= helpful | 有幫助的
+= advantageous | 有利的
+= unimportant | 不重要的
+= past | 過去的
+= property owner | 屋主
+= distant | 遙遠的
+= close by | 在附近的
+= roomy | 寬敞的
+= cramped | 狹窄的
+= empty | 空的
+= redo | 重做、重新裝修
+= city center | 市中心
+= closeness | 接近
+= distance | 距離
+= receiver | 接收者
+= refusal | 拒絕
+= argument | 爭論
+= break | 違反
+= comply with | 遵守
+= obey | 遵守
+= subtract | 減去
+= add | 加上
+= traffic jam | 塞車
+= inaccessible | 無法到達的
+= doctor | 醫生
+= drug | 藥物
+= get better | 好轉
+= get | 得到
+= job | 工作
+= profession | 職業
+= small | 小的
+= come before | 在……之前
+= teacher | 老師
+= ban | 禁止
+= usually | 通常
+= generally | 一般
+= unfinished | 未完成的
+= hardly ever | 幾乎從不
+= global | 全球的
+= leave out | 遺漏
+= erase | 擦除
+= stingy | 小氣的
+= disturb | 打擾
+= unrealistic | 不切實際的
+= teach | 教導
+= lack | 缺乏
+= achievement | 成就
+= free time | 空閒時間
+= work | 工作
+= strengthen | 加強
+= weaken | 削弱
+= long-lasting | 持久的
+= old-fashioned | 過時的
+= up-to-date | 最新的
+= modern | 現代的
+= loosely | 寬鬆地
+= long | 長的
+= strange | 陌生的
+= cheap | 便宜的
+= deceive | 欺騙
+= limitless | 無限的
+= uneven | 不平均的
+= shutdown | 關閉
+= hopeful | 抱持希望的
+= positive | 正面的
+= spoken | 口說的
+= oral | 口頭的
+= written | 書面的
+= believable | 可信的
+= unforeseen | 未預料到的
+= surprising | 令人驚訝的
+= expected | 預期的
+= stick | 堅守
+= insolvent | 無力償債的
+= buckle | 扣上
+= unfasten | 解開
+= damaging | 造成損害的
+= in advance | 事先
+= slump | 衰退
+= upturn | 好轉
+= stylish | 時髦的
+= undue | 過度的
+= gentle | 溫和的
+= severe | 嚴重的
+= continuing | 持續的
+= in progress | 進行中的
+= finished | 已結束的
+= at intervals | 每隔一段時間
+= without problems | 順利地
+= stop | 停止
+= continue | 繼續
+= worsen | 惡化
+= real | 真的
+= fake | 假的
+= dangerous | 危險的
+= risky | 有風險的
+= important | 重要的
+= again and again | 一再地
+= neat | 整齊的
+= messy | 凌亂的
+= plenty of | 充足的
+= negligent | 疏忽的
+= lively | 活潑的
+= prospects | 前景
+= static | 靜止的
+= priceless | 無價的
+= extremely useful | 非常有用的
+= happen again | 再次發生
+= move out of | 搬離
+= sensibly | 明智地
+= foolishly | 愚蠢地
+= nonprofessional | 非職業的
+= achieve | 達成
+= communicate | 傳達
+= obvious | 明顯的
+= unclear | 不清楚的
+= luckily | 幸運地
+= risk | 風險
+= deflate | 洩氣
+= put in | 放入
+= meaningless | 沒有意義的
+= change | 改變
+= give up | 放棄
+= turn on | 打開
+= deactivate | 停用
+= negative | 否定的、負面的
+= undesirable | 不理想的
+= inconsistency | 不一致
+= difference | 差異
+= disadvantage | 缺點
+= downside | 壞處
+= goodbye | 道別
+= welcome | 歡迎
+= tiredness | 疲倦
+= exhaustion | 精疲力盡
+= unofficially | 非正式地
+= respected | 受尊敬的
+= alarm | 使驚慌
+= terrible | 糟糕的
+= huge | 巨大的
+= tiny | 微小的
+= disagreeable | 令人不悅的
+= pointless | 沒有意義的
+= speed up | 加快
+= meddle | 干涉
+= light | 輕的
+= heavy | 重的
+= strength | 長處
+= unlikely | 不太可能的
+= improbable | 不太可能的
+= well-known | 知名的
+= leading | 領先的、主要的
+= obscure | 沒沒無聞的
+= get back | 取回
+= steeply | 急遽地
+= doubtful | 懷疑的
+= tear down | 拆除
+= knock down | 拆除
+= force | 強迫
+= rethink | 重新思考
+= think over | 仔細考慮
+= anxious | 焦慮的
+= worried | 擔心的
+= widen | 擴大
+= thoughtful | 體貼的
+= inconsiderate | 不體貼的
+= thoughtless | 不顧他人的
+= throw away | 丟掉
+= dispose of | 處理掉
+= warm welcome | 熱情招待
+= undependable | 不可靠的
+= get worse | 變糟
+= unapproved | 未經核准的
+= authorized | 經授權的
+= foresee | 預見
+= make sure | 確保
+= make easier | 使更容易
+= start | 開始
+= combine | 結合
+= show | 展示
+= find out | 查明
+= stress | 強調
+= abolish | 廢除
+= solve | 解決
+= go through | 經歷
+= resist | 抵抗
+= endure | 忍受
+= slow down | 減慢
+= consist of | 由……組成
+= come across | 遇到
+= lift | 解除
+= convince | 說服
+= dissuade | 勸阻
+= go ahead | 進行
+= conceal | 隱藏
+= hide | 隱藏
+= look for | 尋找
+= ask for | 要求
+= try hard | 努力
+= inducement | 誘因
+= encourage | 鼓勵
+= discourage | 使打消念頭
+= off-site | 不在現場的
+= on-site | 在現場的
+= talent | 天分
+= pay cut | 減薪
+= let go | 解雇
+= presence | 出席、在場
+= promise | 承諾
+= clash | 衝突
+= harmony | 和諧
+= confusion | 混淆
+= mix-up | 弄錯
+= sociable | 善於交際的
+= friendly | 友善的
+= shy | 害羞的
+= politeness | 禮貌
+= rudeness | 無禮
+= refer to | 提到
+= nonrenewable | 不可再生的
+= destroy | 破壞
+= throwaway | 用完即丟的
+= reusable | 可重複使用的
+= build | 建造
+= plentiful | 豐富的
+= take on | 承接、採用
+= unfavorable | 不利的
+= supporter | 支持者
+= proponent | 擁護者
+= opponent | 反對者
+= forceful | 強勢的
+= passive | 被動的
+= coalition | 聯盟
+= vague | 模糊的
+= unambiguous | 明確的
+= unnamed | 未具名的
+= named | 具名的
+= method | 方法
+= way | 方式
+= come up | 出現
+= range | 範圍、一系列
+= well-spoken | 口才好的
+= inarticulate | 口齒不清的
+= suppose | 假設
+= presume | 推定
+= hurdle | 障礙
+= undermine | 削弱
+= border | 邊界
+= busy | 繁忙的
+= slow | 緩慢的
+= strain | 壓力
+= frank | 坦率的
+= honest | 誠實的
+= dishonest | 不誠實的
+= win | 贏得
+= situation | 情況
+= incoherent | 不連貫的
+= shared | 共同的
+= convincing | 有說服力的
+= unconvincing | 沒有說服力的
+= go well with | 和……很搭
+= focus | 專注
+= succinct | 簡潔的
+= wordy | 囉唆的
+= abstract | 抽象的
+= continuous | 連續的
+= think about | 考慮
+= debate | 辯論
+= call together | 召集
+= unconventional | 非傳統的
+= foster | 培養
+= awkward | 不方便的
+= unwieldy | 笨重難用的
+= restrain | 克制
+= regard as | 視為
+= intentional | 故意的
+= planned | 計畫好的
+= accidental | 意外的
+= discover | 發現
+= lessen | 減輕
+= make known | 公布
+= differentiate | 區分
+= tell apart | 分辨
+= redirect | 使改道
+= internal | 內部的
+= serious | 認真的
+= get rid of | 除去
+= effort | 努力
+= attempt | 嘗試
+= involve | 牽涉
+= business | 企業
+= company | 公司
+= hand over | 交給
+= imagine | 想像
+= wear away | 磨損
+= respect | 尊敬
+= admiration | 欽佩
+= overstate | 誇大
+= understate | 輕描淡寫
+= keep out | 排除在外
+= use up | 用完
+= implicit | 含蓄的
+= make use of | 利用
+= outside | 外面的
+= small part | 一小部分
+= basic | 基本的
+= impede | 妨礙
+= intensify | 加強
+= obstruct | 阻礙
+= approaching | 即將到來的
+= about to happen | 快要發生的
+= unbiased | 沒有偏見的
+= biased | 有偏見的
+= secondary | 次要的
+= unavoidable | 無法避免的
+= avoidable | 可避免的
+= built-in | 內建的
+= intrinsic | 內在的
+= understanding | 理解
+= honesty | 誠實
+= dishonesty | 不誠實
+= mean | 打算
+= concentrated | 集中的
+= step in | 介入
+= always | 總是
+= without exception | 毫無例外
+= never | 從不
+= look into | 調查
+= endanger | 危及
+= threaten | 威脅
+= lawful | 合法的
+= chance | 機會、可能性
+= stay | 停留
+= fully developed | 發展完全的
+= immature | 不成熟的
+= scanty | 不足的
+= major | 主要的
+= drive | 動力
+= wide | 寬的
+= token | 象徵性的
+= noteworthy | 值得注意的
+= unremarkable | 平凡的
+= new | 新的
+= out of date | 過時的
+= make up for | 彌補
+= beginning | 開始
+= best | 最好的
+= worst | 最差的
+= result | 結果
+= total | 總計的
+= pass | 超越
+= supreme | 最高的
+= most important | 最重要的
+= top | 頂端
+= low point | 低點
+= see | 看待
+= viewpoint | 觀點
+= point of view | 觀點
+= stage | 階段
+= key | 關鍵的
+= plunge | 暴跌
+= drop sharply | 急遽下跌
+= soar | 飆升
+= exact | 精確的
+= imprecise | 不精確的
+= be common | 普遍存在
+= deep | 深的
+= great | 極大的
+= percentage | 百分比
+= fail | 失敗
+= reason | 理由
+= reasoning | 推理
+= bounce back | 反彈
+= perfect | 使完美
+= turn down | 拒絕
+= refuse | 拒絕
+= independence | 獨立
+= solution | 解決辦法
+= cure | 療法
+= tough | 堅韌的、嚴格的
+= strong | 強壯的
+= weak | 虛弱的
+= in short supply | 供應不足的
+= extent | 程度
+= examine closely | 仔細檢查
+= section | 部分
+= grab | 抓住
+= take | 拿取
+= foolish | 愚蠢的
+= at the same time | 同時的
+= convinced | 確信的
+= steadiness | 平穩
+= instability | 不穩定
+= sluggish | 遲緩的
+= growing | 成長中的
+= lenient | 寬鬆的
+= shallow | 膚淺的
+= jump | 驟升
+= sharp increase | 大幅增加
+= prone | 容易……的
+= resistant | 有抵抗力的
+= put on hold | 暫停
+= intangible | 無形的
+= boring | 無聊的
+= dull | 乏味的
+= interesting | 有趣的
+= struggle | 苦苦掙扎
+= open | 公開的
+= cause | 造成
+= in the end | 最後
+= agreed by everyone | 全體同意的
+= divided | 意見分歧的
+= never seen before | 前所未見的
+= overturn | 推翻
+= all-purpose | 多用途的
+= multipurpose | 多功能的
+= workable | 可行的
+= unworkable | 不可行的
+= invisible | 看不見的
+= unstable | 不穩定的
+= amount | 數量
+= quantity | 數量
+= at risk | 有風險的
+= exposed | 暴露在外的
+= protected | 受保護的
+= rare | 罕見的
+= hold back | 保留、克制
+= across from | 在……對面
+= under | 在……下面
+= below | 在……下方
+= above | 在……上方
+= clap for | 為……鼓掌
+= look at | 查看
+= unwrap | 拆開包裝
+= light up | 照亮
+= get off | 下（車、船）
+= in spite of | 儘管
+= even though | 雖然
+= while | 雖然
+= because of | 因為
+= due to | 由於
+= by way of | 經由
+= through | 透過
+= in addition to | 除……之外
+= go with | 陪……一起去
+= recognized | 受認可的
+= break off | 中斷
+= add to | 增加
+= avoid | 避免
+= possessions | 擁有物
+= personal items | 個人物品
+= mix | 混合
+= used | 二手的
+= forged | 偽造的
+= packed | 擠滿人的
+= pay out | 支付
+= open to discussion | 可以商量的
+= nonnegotiable | 不可協商的
+= fixed | 固定的
+= mistake | 錯誤
+= error | 錯誤
+= cash in | 兌現
+= refill | 補充
+= extra charge | 額外費用
+= high-end | 高檔的
+= luxury | 奢華的
+= quick | 敏捷的
+= nimble | 靈活的
+= combined | 合計的
+= abstain | 戒除、避免
+= greatest | 最大的
+
+# 意思相近的字：只用來避免出現在彼此題目的錯誤選項裡，不會顯示
+~ damaged, defective, faulty, broken
+~ resilient, robust, durable, tough, strong
+~ solicit, seek, request, inquire, apply, ask for
+~ omit, delete, waive, eliminate, remove, exclude, discard
+~ discount, coupon, refund, rebate, voucher, bargain
+~ colleague, employee, staff, personnel, workforce, assistant, peer, subordinate, counterpart
+~ compensation, bonus, benefit, incentive, allowance, salary, wage, stipend, reward, perk, pension, payment
+~ minor, mere, modest, moderate, nominal, narrow, negligible, meager, compact, incidental
+~ propose, present, submit, suggest, recommend, advocate
+~ inspection, audit, assessment, evaluation, checkup, analysis, examination
+~ agreement, approval, permission, consent, consensus, contract, commitment
+~ reject, cancel, discontinue, terminate, dismiss
+~ delay, disruption, setback, interruption
+~ constant, consistent, consecutive, ongoing, regular, successive, permanent
+~ crucial, essential, vital, critical, pivotal, paramount, significant, indispensable, principal, necessary, fundamental, integral, dominant, foremost, imperative, influential, prominent, notable, valuable, beneficial, meaningful, invaluable, worthwhile
+~ substantial, extensive, enormous, massive, tremendous, ample, abundant, numerous, multiple, various, widespread, significant
+~ rigorous, stringent, intensive, exhaustive, comprehensive, thorough, detailed, precise, accurate, specific
+~ evident, apparent, explicit, definite, distinct, transparent, visible, concrete, specific, tangible, definitive
+~ complex, intricate, elaborate, sophisticated, cumbersome
+~ superb, exceptional, remarkable, impressive, superior, optimal, outstanding, unique, desirable, prestigious, elegant, notable
+~ promptly, immediately, shortly, rapidly, soon, punctually, efficiently
+~ considerably, significantly, substantially, dramatically, drastically, sharply, extremely, highly, particularly, especially, exceptionally, unusually, increasingly, greatly
+~ mainly, primarily, largely, exclusively, entirely, completely, fully, predominantly, especially, specifically, nearly, almost
+~ enhance, improve, boost, refine, enrich, reinforce, bolster, facilitate, upgrade, strengthen, expand, increase, heighten, augment, amplify, generate
+~ launch, commence, establish, introduce, embark, activate, announce
+~ suspend, halt, cease, discontinue, terminate, adjourn, postpone, defer, delay, interrupt, cancel, conclude
+~ curb, restrict, prohibit, forbid, deter, hinder, hamper, interrupt, prevent, avert, withhold, refrain, interfere, impair
+~ disclose, reveal, announce, convey, demonstrate, illustrate, detect, highlight, emphasize, mention, cite, clarify, inform, notify, reflect, acknowledge, signify, publicize, express
+~ adjust, alter, modify, amend, revise, convert, transform, refine, evolve, adapt, align, conform, renovate, remodel, refurbish, replace, displace, substitute, reverse, overhaul, revolutionize
+~ examine, inspect, investigate, scrutinize, verify, confirm, review, assess, evaluate, analyze, monitor, audit, gauge, ascertain, determine, detect, diagnose, skim, browse, measure
+~ safeguard, preserve, secure, sustain, retain, maintain, conserve, uphold, reserve
+~ obtain, acquire, attain, procure, retrieve, seize, capture, recruit, purchase, collect, secure, solicit, seek, pursue, reach
+~ donate, contribute, provide, supply, distribute, allocate, grant, assign, allot, disburse, dispense, entrust, devote, deliver, offer, serve, sponsor, subsidize, fund, invest
+~ eager, keen, enthusiastic, willing, ambitious, dedicated, energetic, dynamic, vibrant, diligent, hardworking, attentive, earnest, aggressive, confident, optimistic
+~ courteous, considerate, attentive, generous, grateful, pleased, delighted, responsive, enthusiastic, loyal
+~ competent, capable, proficient, experienced, qualified, eligible, knowledgeable, articulate, efficient
+~ tentative, provisional, interim, preliminary, temporary
+~ innovative, novel, unique, unprecedented, cutting-edge, versatile, exotic
+~ outdated, obsolete, conventional, customary, conservative, antique
+~ revenue, profit, earnings, asset, surplus, fund, funding, savings, investment
+~ expense, cost, fare, fee, expenditure, toll, surcharge, bill, postage, tuition
+~ strategy, initiative, objective, proposal, tactic, procedure, process, guideline, regulation, policy, priority, agenda, outline, layout, directive, protocol, framework
+~ defect, flaw, malfunction, drawback, setback, obstacle, barrier, hazard, issue, oversight, discrepancy, constraint, limitation, burden, complication
+~ location, venue, site, property, premises, facility, vicinity, neighborhood
+~ dispute, controversy, conflict, disagreement, complaint, misunderstanding, breach
+~ adjacent, nearby, adjoining, opposite, alongside, beside
+~ commend, praise, recognize, acknowledge, celebrate, applaud, honor, endorse, congratulate, reward
+~ deliver, ship, transport, dispatch, distribute, forward, convey, relocate, transfer, carry
+~ arise, encounter, undergo, occur, recur, withstand, incur
+~ persist, linger, proceed, remain, sustain, prolong, extend, last, renew, advance
+~ however, nevertheless, instead, otherwise, meanwhile, alternatively
+~ therefore, consequently, accordingly, thus, hence, thereby, whereby
+~ moreover, furthermore, additionally, likewise, besides
+~ assemble, construct, install, organize, arrange, compile, establish, formulate, produce, manufacture, generate, convene, gather, attach
+~ supervise, oversee, lead, instruct, coordinate, handle, manage, monitor, train, operate
+~ decrease, reduce, decline, minimize, diminish, dwindle, erode, deteriorate, plummet, downsize, shrink, deduct, lower, relieve
+~ collaborate, coordinate, negotiate, participate, cooperate, consolidate, contribute, assist
+~ terminate, dismiss, resign, retire, demote
+~ flexible, versatile, agile, adaptable, compatible
+~ feasible, viable, practical, realistic, plausible, logical, sensible, reasonable, legitimate, appropriate, suitable, relevant, advisable
+~ affordable, reasonable, economical, inexpensive, lucrative, profitable, competitive
+~ reliable, dependable, loyal, secure, stable, consistent, trustworthy, durable
+~ frequently, regularly, occasionally, repeatedly, periodically, routinely, commonly, invariably, traditionally, consistently
+~ carefully, thoroughly, closely, strictly, properly, attentively, securely
+~ previously, originally, initially, formerly, recently, lately, currently, already
+~ eventually, finally, ultimately, soon, shortly, afterward, meanwhile
+~ individually, separately, personally, jointly, mutually, respectively, collectively
+~ vacant, unoccupied, available, spacious, unused
+~ fragile, delicate, perishable, vulnerable, susceptible, volatile, disposable
+~ urgent, critical, imminent, immediate, timely, hazardous
+~ upcoming, imminent, forthcoming, subsequent, prospective, potential
+~ various, miscellaneous, multiple, numerous, diverse, distinct
+~ entire, overall, comprehensive, aggregate, collective, complete
+~ mandatory, necessary, required, essential, binding, imperative, optional
+~ outcome, output, impact, implication, effect, accomplishment
+~ portion, segment, fraction, component, remainder, proportion, sector, phase, aspect, facet
+~ merger, takeover, buyout, alliance, partnership, consolidation, consortium, conglomerate
+~ likelihood, potential, prediction, forecast, projection, outlook, trend
+~ insight, perspective, opinion, aptitude, expertise, skill, experience, qualification
+~ customer, client, patron, consumer, guest, diner, buyer
+~ brochure, pamphlet, booklet, flyer, catalog, handbook, manual, bulletin, newsletter
+~ occupation, position, vacancy, department
+~ candid, sincere, earnest, transparent, genuine, authentic
+~ suspicious, skeptical, apprehensive, hesitant, reluctant
+~ ambiguous, anonymous, obscure
+~ eliminate, discard, demolish, remove, dispose
+~ attend, participate, accompany, encounter
+~ superficially, briefly, partially
+~ public, transparent, visible

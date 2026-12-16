@@ -1,8 +1,8 @@
 // 學習區：練習以外的單字學習。資料來自 /vocab.json（scripts/build_vocab.py
 // 從 content/vocab/*.txt 產生），進度存在 vocab_progress / vocab_lessons。
 //
-// 每一課 = 學習卡（發音、變形、片語、例句）→ 小測驗。測驗題目只用這一課的
-// 內容自動產生，不會用到練習題庫，所以不會讓練習題「先看過答案」。
+// 每一課 = 學習卡（發音、變形、同義詞、反義詞、片語、例句）→ 小測驗。測驗題目只用這一課的
+// 內容（含同義詞、反義詞）自動產生，不會用到練習題庫，所以不會讓練習題「先看過答案」。
 // 學過的字用簡單的間隔複習（1、3、7、14、30、60、120 天）定期再出現。
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -17,6 +17,10 @@ export interface VocabForm {
   pos: string;
   zh: string;
 }
+export interface RelatedWord {
+  w: string;
+  zh: string;
+}
 export interface VocabWord {
   w: string;
   kk: string;
@@ -24,6 +28,9 @@ export interface VocabWord {
   zh: string;
   forms: VocabForm[];
   phr: { p: string; zh: string }[];
+  /** Synonyms and antonyms (content/vocab/relations.txt); missing when there are no common ones. */
+  syn?: RelatedWord[];
+  ant?: RelatedWord[];
   ex: string;
   exZh: string;
   scene: string;
@@ -41,6 +48,8 @@ export interface VocabData {
   version: number;
   lessons: VocabLesson[];
   words: VocabWord[];
+  /** Words too close in meaning to be wrong options for each other. */
+  near: string[][];
 }
 interface WordState {
   word: string;
@@ -223,6 +232,25 @@ export function ModeTabs({ mode, onChange }: { mode: "practice" | "learn"; onCha
 
 /* ---------------- word card ---------------- */
 
+function RelatedWords({ title, words, accent }: { title: string; words: RelatedWord[] | undefined; accent: Accent }) {
+  if (!words?.length) return null;
+  return (
+    <section className="mt-5">
+      <h3 className="text-xs font-bold tracking-wide text-[var(--dim)]">{title}</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {words.map((r) => (
+          <li key={r.w}>
+            <button type="button" onClick={() => speak(r.w, accent)} className="rounded-xl border border-[var(--border)] px-3 py-1.5 text-left">
+              <span className="font-semibold">{r.w}</span>
+              <span className="ml-2 text-sm text-[var(--dim)]">{r.zh}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function WordCard({ word, accent, phonetic }: { word: VocabWord; accent: Accent; phonetic: Phonetic }) {
   const pron = phonetic === "kk" ? `[${word.kk}]` : `/${kkToIpa(word.kk)}/`;
   return (
@@ -256,6 +284,9 @@ export function WordCard({ word, accent, phonetic }: { word: VocabWord; accent: 
           </ul>
         </section>
       )}
+
+      <RelatedWords title="同義詞" words={word.syn} accent={accent} />
+      <RelatedWords title="反義詞" words={word.ant} accent={accent} />
 
       {word.phr.length > 0 && (
         <section className="mt-5">
@@ -331,7 +362,7 @@ export function confusable(a: WordLike, b: WordLike): boolean {
 
 interface QuizItem {
   word: string;
-  kind: "meaning" | "reverse" | "form" | "phrase" | "listen";
+  kind: "meaning" | "reverse" | "form" | "phrase" | "listen" | "synonym" | "antonym";
   prompt: string;
   sub?: string;
   speakText?: string;
@@ -344,8 +375,8 @@ function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** 5–8 questions built only from this lesson's words. */
-export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[] {
+/** 5–10 questions built only from this lesson's words. */
+export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[], near: string[][]): QuizItem[] {
   const pool = lessonWords;
   // Wrong options: words from this lesson first, then other words, never a form or near-synonym of the answer.
   const pick = (exclude: VocabWord, n: number, field: (w: VocabWord) => string) => {
@@ -384,6 +415,25 @@ export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[
       const form = [word, ...word.forms].find((f) => ("w" in f ? f.w : "") === hit);
       return { word: word.w, kind, prompt: sentence, sub: "填入正確的字（注意詞性）", options: opts, answer: opts.indexOf(hit), explain: `${hit}${form ? `（${form.pos} ${form.zh}）` : ""}。${word.exZh}` };
     }
+    if (kind === "synonym" || kind === "antonym") {
+      const listed = kind === "synonym" ? word.syn : word.ant;
+      const right = listed?.length ? listed[Math.floor(Math.random() * listed.length)] : undefined;
+      if (!right) return null;
+      // Wrong options share the part of speech, and must be unrelated to both the word and the answer.
+      const related = new Set([...(word.syn ?? []), ...(word.ant ?? [])].map((r) => r.w.toLowerCase()));
+      const asked = [word.w.toLowerCase(), right.w.toLowerCase()];
+      for (const g of near) if (asked.some((x) => g.includes(x))) for (const x of g) related.add(x);
+      const pos = (p: string) => p.split("/")[0];
+      const linked = (w: VocabWord) =>
+        [w.w, ...w.forms.map((f) => f.w)].some((x) => related.has(x.toLowerCase())) ||
+        [...(w.syn ?? []), ...(w.ant ?? [])].some((r) => r.w.toLowerCase() === word.w.toLowerCase() || related.has(r.w.toLowerCase()));
+      const ok = (w: VocabWord) => w !== word && pos(w.pos) === pos(word.pos) && !linked(w) && !confusable(word, w) && !confusable(right, w);
+      const others = [...shuffle(lessonWords.filter(ok)), ...shuffle(all.filter((w) => !lessonWords.includes(w) && ok(w)))].slice(0, 3).map((w) => w.w);
+      if (others.length < 3) return null;
+      const opts = shuffle([right.w, ...others]);
+      const same = kind === "synonym";
+      return { word: word.w, kind, prompt: word.w, sub: same ? "選出意思最接近的字" : "選出意思相反的字", speakText: word.w, options: opts, answer: opts.indexOf(right.w), explain: `${word.w}（${word.zh}）${same ? "≈" : "↔"} ${right.w}（${right.zh}）` };
+    }
     // phrase
     // Any of the word's phrases can be asked; distractors must not mean the same thing
     // as one of this word's own phrases (e.g. two different "優惠碼" phrases).
@@ -397,7 +447,7 @@ export function buildQuiz(lessonWords: VocabWord[], all: VocabWord[]): QuizItem[
     const opts = shuffle([own.zh, ...others.slice(0, 3)]);
     return { word: word.w, kind, prompt: own.p, sub: "這個片語是什麼意思？", speakText: own.p, options: opts, answer: opts.indexOf(own.zh), explain: `${own.p}＝${own.zh}` };
   };
-  const kinds: QuizItem["kind"][] = ["meaning", "form", "phrase", "reverse", "listen", "meaning", "form", "reverse"];
+  const kinds: QuizItem["kind"][] = ["meaning", "form", "phrase", "reverse", "listen", "synonym", "antonym", "meaning", "form", "reverse"];
   const items: QuizItem[] = [];
   const used = new Set<string>();
   for (const kind of kinds) {
@@ -612,6 +662,7 @@ export function LearnApp({
         lesson={lesson}
         words={lesson.words.map((w) => byWord.get(w)).filter((w): w is VocabWord => !!w)}
         all={vocab.words}
+        near={vocab.near}
         accent={accent}
         phonetic={phonetic}
         onBack={home}
@@ -876,6 +927,7 @@ function LessonScreen({
   lesson,
   words,
   all,
+  near,
   accent,
   phonetic,
   onBack,
@@ -885,6 +937,7 @@ function LessonScreen({
   lesson: VocabLesson;
   words: VocabWord[];
   all: VocabWord[];
+  near: string[][];
   accent: Accent;
   phonetic: Phonetic;
   onBack: () => void;
@@ -975,7 +1028,7 @@ function LessonScreen({
           <button
             type="button"
             onClick={() => {
-              setQuiz(buildQuiz(words, all));
+              setQuiz(buildQuiz(words, all, near));
               setStage("quiz");
             }}
             className="flex-1 rounded-full bg-[var(--accent)] font-bold text-[var(--on-accent)]"
