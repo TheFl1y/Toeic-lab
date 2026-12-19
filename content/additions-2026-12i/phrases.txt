@@ -1,0 +1,361 @@
+# 等級 | 情境 | 類別/topic | 題幹
+# o 正解~中文;錯誤選項~中文（三個）/ t 翻譯 / w 解析 / k 考點（片語 = 中文）
+4 | business | phrase/介系詞片語 | ______ March 1, all expense reports must be submitted through the new online system instead of on paper.
+o As of~自…起;As for~至於;As to~關於;As if~彷彿
+t 自 3 月 1 日起，所有費用報告都必須透過新的線上系統提交，不再用紙本。
+w 句子說明某個日期開始生效的規定，用 as of + 日期「自…起」。as for、as to 是「至於、關於」，用來帶出話題；as if 是連接詞，後面要接子句。
+k as of = 自…起（生效）
+
+5 | education | phrase/介系詞片語 | The museum is hosting the spring lecture series ______ the city university's history department.
+o in conjunction with~與…合作;in comparison with~與…相比;in contrast to~與…相反;in exchange for~以…交換
+t 博物館與市立大學歷史系合辦春季系列講座。
+w 兩個單位一起舉辦活動，用 in conjunction with「與…共同」。in comparison with、in contrast to 是比較，in exchange for 是交換，都和合辦無關。
+k in conjunction with = 與…共同、與…合作
+
+5 | business | phrase/固定搭配 | Final approval of next year's marketing budget is ______ the results of the audit scheduled for next month.
+o contingent on~取決於;consistent with~與…一致;compatible with~與…相容;comparable to~可與…相比
+t 明年行銷預算的最終核准，要取決於下個月的稽核結果。
+w 預算能否通過要看稽核結果，用 be contingent on「取決於」。consistent with 是「一致」，compatible with 是「相容」，comparable to 是「可相比」，都說不出條件關係。
+k be contingent on = 取決於、視…而定
+
+4 | community | phrase/介系詞片語 | All food stalls at the weekend festival must operate ______ local health and safety regulations.
+o in compliance with~遵守;in place of~代替;in honor of~為紀念;in search of~尋找
+t 週末市集的所有小吃攤都必須遵守當地的衛生安全法規。
+w 營業要「遵守」法規，用 in compliance with。in place of 是代替，in honor of 是為了紀念，in search of 是尋找，都和規定不合。
+k in compliance with = 遵守、符合（規定）
+
+4 | entertainment | phrase/介系詞片語 | The outdoor concert was moved to the community hall ______ the heavy rain forecast for Saturday evening.
+o on account of~由於;on top of~除了…還;on the verge of~瀕臨;in front of~在…前面
+t 由於預報週六晚上會下大雨，戶外音樂會改到社區活動中心舉行。
+w 改地點的原因是下雨，用 on account of「由於」（= because of）。on top of 是「除了…之外還」，on the verge of 是「瀕臨」，in front of 是位置。
+k on account of = 由於（= because of）
+
+3 | business | phrase/介系詞片語 | Ms. Rivera will lead Thursday's training workshop ______ Mr. Chen, who is attending a conference in Seoul.
+o in place of~代替;in case of~萬一;in need of~需要;in view of~鑑於
+t Rivera 女士將代替正在首爾開會的 Chen 先生，主持週四的訓練工作坊。
+w Chen 先生不在，由她代為主持，用 in place of「代替」。in case of 是「萬一發生」，in need of 是「需要」，in view of 是「鑑於」，後面都不會接人來表示代班。
+k in place of = 代替（= instead of）
+
+4 | community | phrase/介系詞片語 | Volunteers receive free admission to all festival events ______ working two four-hour shifts during the weekend.
+o in exchange for~以…交換;in response to~回應;in reference to~關於;in keeping with~與…一致
+t 志工週末值兩班、每班四小時，就能免費參加所有音樂節活動。
+w 值班換取免費入場，用 in exchange for「作為…的交換」。in response to 是回應，in reference to 是關於，in keeping with 是「與…一致」。
+k in exchange for = 以…作為交換
+
+4 | shopping | phrase/介系詞片語 | All of our branches will be open on the holiday, ______ the downtown store, which is closed for renovation.
+o with the exception of~除了…之外;with the intention of~打算;with the help of~在…幫助下;with the aim of~目的是
+t 除了正在整修的市中心門市，我們所有分店假日都會營業。
+w 後面說市中心門市沒開，是排除一家店，用 with the exception of「除了」。其他三個說的是目的或協助，和「排除」無關。
+k with the exception of = 除了…之外（= except for）
+
+5 | travel | phrase/介系詞片語 | The hotel has hired thirty temporary employees ______ the large number of guests expected during the trade fair.
+o in anticipation of~預期到;in appreciation of~感謝;in recognition of~表揚;in pursuit of~追求
+t 飯店預期商展期間會有大量房客，因此雇用了三十名臨時員工。
+w 客人還沒來，先做準備，用 in anticipation of「預期、為了…預作準備」。in appreciation of 是感謝，in recognition of 是表揚，in pursuit of 是追求。
+k in anticipation of = 預期到、為…預作準備
+
+3 | shopping | phrase/固定搭配 | Customers who spend more than fifty dollars can have their purchases gift-wrapped ______ at the service desk.
+o free of charge~免費;out of order~故障;in short supply~供應不足;at any rate~無論如何
+t 消費滿五十美元的顧客，可以在服務台免費包裝禮物。
+w 滿額享有的服務是「免費」包裝，用 free of charge。out of order 是故障，in short supply 是缺貨，at any rate 是「無論如何」，放在這裡都不合理。
+k free of charge = 免費（= at no cost）
+
+4 | community | phrase/固定搭配 | Because the main water pipe is being replaced, the public swimming pool will remain closed ______.
+o until further notice~直到另行通知;on short notice~臨時;at first glance~乍看之下;for good measure~額外地
+t 由於正在更換主水管，公共游泳池將關閉，直到另行通知。
+w 關閉多久還不確定，用 until further notice「直到另行通知」。on short notice 是「臨時」，at first glance 是「乍看之下」，for good measure 是「額外加上」。
+k until further notice = 直到另行通知
+
+5 | business | phrase/固定搭配 | Thank you for agreeing to cover the evening shift on such short ______ while Mr. Lopez is away.
+o notice~通知;time~時間;note~便條;period~期間
+t 謝謝你在這麼臨時的情況下答應代 Lopez 先生上晚班。
+w on short notice 是固定說法「臨時通知、事先告知的時間很短」，加 such 加強語氣。short time、short note、short period 都不能放進 on such short ___ 表示「臨時」。
+k on short notice = 臨時、在很短的時間內通知
+
+4 | business | phrase/固定搭配 | Please return the signed contract at your earliest ______ so that the design work can begin next week.
+o convenience~方便;comfort~舒適;availability~有空;opportunity~機會
+t 請在您方便時盡早寄回簽好的合約，以便設計工作下週開始。
+w at your earliest convenience 是商業書信的固定說法「在您方便時盡早」。其他三個字都不和 at your earliest 搭配。
+k at your earliest convenience = 在您方便時盡早
+
+3 | travel | phrase/固定搭配 | Applicants must submit their passport photos ______ at the city office rather than by mail.
+o in person~親自;by heart~憑記憶;on foot~步行;at hand~在手邊
+t 申請人必須親自到市政府辦公室繳交護照照片，不能用郵寄。
+w 和 by mail（郵寄）相對的是「親自到場」，用 in person。by heart 是背下來，on foot 是走路，at hand 是在手邊。
+k in person = 親自（到場）
+
+4 | health | phrase/固定搭配 | A pharmacist will be ______ throughout the health fair to answer visitors' questions about their medication.
+o on hand~在場、可提供協助;on hold~暫停;on board~在車上、加入;on file~存檔
+t 健康博覽會全程都有藥師在場，回答民眾的用藥問題。
+w 有人「在場可以提供協助」用 on hand。on hold 是暫停、等候，on board 是在交通工具上或加入團隊，on file 是存檔。
+k on hand = 在場、隨時可提供
+
+3 | shopping | phrase/固定搭配 | The blue version of this jacket is currently ______, but we expect a new shipment to arrive on Friday.
+o out of stock~缺貨;out of date~過時;out of reach~拿不到;out of order~故障
+t 這件外套的藍色款目前缺貨，但我們預計週五會有新貨到。
+w 後面說週五會補貨，所以是「缺貨」out of stock。out of date 是過時，out of reach 是拿不到，out of order 是機器故障。
+k out of stock = 缺貨（↔ in stock 有現貨）
+
+3 | community | phrase/固定搭配 | Because of delays in the delivery of steel, construction of the new library is about three weeks ______.
+o behind schedule~進度落後;ahead of time~提前;on the whole~大致上;at a loss~不知所措
+t 由於鋼材延遲到貨，新圖書館的工程進度大約落後三週。
+w 延遲到貨造成「進度落後」，用 behind schedule。ahead of time 是提前，和延遲矛盾；on the whole 是大致上，at a loss 是不知所措。
+k behind schedule = 進度落後（↔ ahead of schedule 進度超前）
+
+4 | business | phrase/固定搭配 | Our support team is committed to responding to every customer inquiry ______, usually within one business day.
+o in a timely manner~及時地;in a row~連續地;in a word~總而言之;in the red~虧損
+t 我們的客服團隊承諾及時回覆每一則客戶詢問，通常在一個工作天內。
+w 後面補充「一個工作天內」，說的是回覆很及時，用 in a timely manner。in a row 是連續，in a word 是總而言之，in the red 是虧損。
+k in a timely manner = 及時地（= promptly）
+
+5 | technology | phrase/介系詞片語 | The new model runs on rechargeable batteries, ______ the disposable ones required by the older version.
+o as opposed to~而不是;as a result of~由於;as long as~只要;as far as~就…而言
+t 新機型使用充電電池，而不是舊款所需的拋棄式電池。
+w 前後是兩種電池的對比，用 as opposed to「而不是、相對於」。as a result of 是原因，as long as 是條件連接詞，as far as 要接 be concerned 之類的子句。
+k as opposed to = 而不是、相對於
+
+4 | travel | phrase/介系詞片語 | ______ a sharp rise in fuel prices, the airline has added a surcharge to all of its international tickets.
+o Owing to~由於;Apart from~除了;Instead of~而不是;Prior to~在…之前
+t 由於燃油價格大漲，航空公司對所有國際機票加收附加費。
+w 油價上漲是加收附加費的原因，用 owing to「由於」（= because of）。apart from 是除了，instead of 是而不是，prior to 是在…之前，都說不出因果。
+k owing to = 由於（= because of, due to）
+
+3 | shopping | phrase/介系詞片語 | Please send a copy of your receipt ______ the damaged item to the returns department at the address below.
+o along with~連同;except for~除了;according to~根據;ahead of~在…之前
+t 請將收據影本連同受損的商品，一起寄到下方地址的退貨部門。
+w 收據和商品一起寄，用 along with「連同」。except for 是排除，according to 是根據，ahead of 是在前面，都不合理。
+k along with = 連同、和…一起
+
+4 | business | phrase/介系詞片語 | I am writing ______ the sales associate position that was advertised on your website last week.
+o in reference to~關於;in preference to~而不是;in exchange for~以…交換;in keeping with~與…一致
+t 我來信是關於貴公司上週在網站上刊登的業務專員職缺。
+w 書信開頭說明來信目的「關於」某事，用 in reference to（= regarding）。in preference to 是「而不選」，in exchange for 是交換，in keeping with 是「與…一致」。
+k in reference to = 關於（= regarding, with regard to）
+
+4 | business | phrase/固定搭配 | Employees who have worked here for at least six months are ______ for the company's tuition assistance program.
+o eligible~有資格的;capable~有能力的;responsible~負責的;accessible~可使用的
+t 在這裡工作滿六個月的員工，有資格申請公司的學費補助計畫。
+w 符合條件可以申請，用 be eligible for「有資格」。capable 要接 of，responsible for 是「負責」，accessible 形容地方或資源「可以使用」，主詞不會是人。
+k be eligible for = 有資格（申請、獲得）
+
+5 | travel | phrase/固定搭配 | Guests staying in our suites are ______ to a twenty percent discount on all treatments at the hotel spa.
+o entitled~有權享有;eligible~有資格的;qualified~合格的;deserved~應得的
+t 入住套房的客人可享飯店水療所有療程八折優惠。
+w be entitled to + 名詞「有權享有」。eligible 要接 for（eligible for a discount），qualified 多接 for 或 to V，deserved 是動詞過去分詞，不能這樣用。
+k be entitled to + N = 有權享有
+
+5 | community | phrase/固定搭配 | Registered nonprofit organizations are ______ from the booth fee charged to other vendors at the community fair.
+o exempt~免除的;absent~缺席的;distant~遙遠的;remote~偏遠的
+t 已登記的非營利組織不用付社區市集向其他攤商收的攤位費。
+w be exempt from「免除（費用、義務）」。absent from 是缺席，distant、remote 是距離遠，都不能表示不用付費。
+k be exempt from = 免除（費用、稅、義務）
+
+4 | business | phrase/動詞片語 | All visitors to the factory floor must ______ with the safety rules posted at the main entrance.
+o comply~遵守;obey~服從;follow~遵循;observe~遵守
+t 所有進入工廠作業區的訪客，都必須遵守貼在大門口的安全規定。
+w 空格後有 with，只有 comply with 正確。obey、follow、observe 也是「遵守」，但都是及物動詞，直接接受詞，不加 with。
+k comply with = 遵守（obey / follow / observe 直接接受詞）
+
+5 | business | phrase/動詞片語 | Contractors are expected to ______ to the original budget unless changes are approved in writing.
+o adhere~堅守;insist~堅持;object~反對;respond~回應
+t 除非變更經書面核准，否則承包商應遵守原本的預算。
+w adhere to「堅守、遵守」，符合「除非核准才能改」的意思。insist 要接 on，object to 是反對，respond to 是回應，意思都不合。
+k adhere to = 遵守、堅守（= comply with）
+
+3 | business | phrase/固定搭配 | Every meeting room on the fifth floor is equipped ______ a projector and a video conferencing system.
+o with~配備有;by~被;for~為了;at~在
+t 五樓每間會議室都配備投影機和視訊會議系統。
+w be equipped with「配備有」是固定搭配。by 用在被動語態的動作者，for、at 都不能接設備表示配備。
+k be equipped with = 配備有
+
+4 | business | phrase/固定搭配 | The final day of the conference will be ______ to hands-on workshops on digital marketing and social media.
+o dedicated~專門用於;directed~針對;delivered~遞送;designed~設計
+t 研討會最後一天將專門用於數位行銷和社群媒體的實作工作坊。
+w be dedicated to「專門用於」，主詞是時間或空間也可以。directed to 是寄給、指向，delivered to 是送到，designed 要接 for 或 to V。
+k be dedicated to = 專門用於、致力於
+
+3 | community | phrase/固定搭配 | Paintings by local high school students will be ______ in the library lobby throughout the month of May.
+o on display~展出;on duty~值勤;on leave~休假;on call~待命
+t 當地高中生的畫作整個五月都會在圖書館大廳展出。
+w 畫作「展出」用 on display。on duty、on leave、on call 都用在人身上：值勤、休假、待命。
+k on display = 展出、陳列中
+
+3 | business | phrase/固定搭配 | Mr. Patel is currently ______, so please direct any questions about the account to his assistant until he returns.
+o on leave~休假中;on display~展示中;on purpose~故意地;on sale~特價中
+t Patel 先生目前休假中，在他回來之前，帳戶相關問題請找他的助理。
+w 人不在、until he returns，表示「休假中」on leave。on display 是展出，on purpose 是故意，on sale 是特價。
+k on leave = 休假中（請假）
+
+4 | technology | phrase/固定搭配 | Because the printer is still ______ warranty, the manufacturer will repair it at no cost to you.
+o under~在…之下（保固期內）;below~低於;over~超過;beneath~在…底下
+t 這台印表機還在保固期內，所以製造商會免費維修。
+w under warranty「在保固期內」是固定搭配，under 也用在 under construction、under review。below、beneath 是位置較低，over 是超過，都不和 warranty 搭配。
+k under warranty = 在保固期內
+
+4 | business | phrase/固定搭配 | Your application for a business permit is currently ______, and a decision will be made within ten business days.
+o under review~審查中;out of reach~拿不到;at large~逍遙法外;in vain~白費
+t 您的營業許可申請目前審查中，十個工作天內會做出決定。
+w 申請還在「審查中」，用 under review。out of reach 是拿不到，at large 是逍遙法外或「整體」，in vain 是白費。
+k under review = 審查中
+
+4 | dining | phrase/固定搭配 | Restaurants that buy rice ______ can save up to fifteen percent compared with those that buy smaller bags.
+o in bulk~大量地;in total~總共;in brief~簡言之;in turn~依次
+t 大量採購白米的餐廳，比買小包裝的最多可省一成五。
+w 和「買小包裝」相對的是「大量購買」in bulk。in total 是總計，in brief 是簡言之，in turn 是依次、轉而。
+k in bulk = 大量（購買）
+
+5 | transport | phrase/固定搭配 | The station parking garage is usually ______ by nine a.m., so visitors are encouraged to take the train.
+o at capacity~客滿;at random~隨機;at length~詳細地;at stake~有風險
+t 車站的停車場通常早上九點就停滿了，所以建議訪客搭火車。
+w 停車場滿了才會建議改搭火車，用 at capacity「達到最大容量、客滿」。at random 是隨機，at length 是詳細地，at stake 是處於危險中。
+k at capacity = 客滿、滿載
+
+4 | business | phrase/動詞片語 | Ms. Okafor will ______ for the receptionist while he is on vacation next week.
+o fill in~代班;fill out~填寫;fill up~裝滿;turn in~繳交
+t 接待員下週休假期間，由 Okafor 女士代班。
+w fill in for + 人「代替某人的工作」。fill out 是填寫表格，fill up 是裝滿，turn in 是繳交，都不接 for + 人。
+k fill in for = 代替…（代班）
+
+4 | transport | phrase/動詞片語 | Many commuters ______ for the express bus because it reaches the city center twenty minutes faster.
+o opt~選擇;select~挑選;prefer~偏好;pick~挑選
+t 許多通勤者選擇搭快速公車，因為它早二十分鐘到市中心。
+w 空格後有 for，opt for「選擇」才對。select、prefer、pick 都直接接受詞，不加 for。
+k opt for = 選擇（= choose）
+
+5 | business | phrase/動詞片語 | Online orders now ______ for nearly half of the bookstore's total sales, up from a quarter two years ago.
+o account~占（比例）;count~計算;amount~總計;calculate~計算
+t 線上訂單現在占這家書店總銷售額將近一半，兩年前只占四分之一。
+w account for + 比例「占…」。amount 要接 to（amount to 總計達），count for 是「有價值」，calculate 是及物動詞，不接 for。
+k account for = 占（比例）；解釋
+
+4 | daily | phrase/動詞片語 | Please ______ of used batteries in the collection box near the elevator, not in the regular trash.
+o dispose~處理掉;discard~丟棄;remove~移除;throw~丟
+t 用過的電池請丟到電梯旁的回收箱，不要丟進一般垃圾。
+w 空格後有 of，只有 dispose of「處理掉、丟棄」正確。discard、remove 直接接受詞，throw 要接 away 或 out。
+k dispose of = 處理掉、丟棄
+
+4 | health | phrase/動詞片語 | The new scheduling software helps small clinics ______ with the growing number of patients each winter.
+o cope~應付;handle~處理;treat~治療;face~面對
+t 新的排班軟體幫助小診所應付每年冬天越來越多的病患。
+w 空格後有 with，cope with「應付、處理」正確。handle、treat、face 都直接接受詞。
+k cope with = 應付、處理（= deal with）
+
+4 | education | phrase/動詞片語 | More than two hundred employees have ______ in the free online course on data security this month.
+o enrolled~報名;attended~參加;entered~進入;applied~申請
+t 本月有兩百多名員工報名了免費的資料安全線上課程。
+w enroll in + 課程「報名、註冊」。attend、enter 直接接受詞，apply 要接 for 或 to。
+k enroll in = 報名、註冊（課程）
+
+4 | business | phrase/動詞片語 | The consulting firm ______ in helping small restaurants design their menus and manage online reviews.
+o specializes~專精於;focuses~專注;concentrates~集中;consists~組成
+t 這家顧問公司專門協助小餐廳設計菜單、管理網路評論。
+w 空格後有 in，specialize in「專精於」正確。focus、concentrate 要接 on，consist 要接 of。
+k specialize in = 專精於、專門從事
+
+5 | business | phrase/動詞片語 | A member of our staff will ______ to your request as soon as this morning's meeting is over.
+o attend~處理;handle~處理;address~處理;treat~對待
+t 今天早上的會議一結束，我們就會有工作人員處理您的要求。
+w 空格後有 to，attend to「處理、照料」才對。handle 和 address 也是「處理」，但直接接受詞，不加 to；treat 是對待、治療。
+k attend to = 處理、照料（注意：attend 會議不加 to）
+
+5 | daily | phrase/動詞片語 | All tenants must ______ by the building rules regarding noise after ten p.m. on weeknights.
+o abide~遵守;obey~服從;comply~遵守;respect~尊重
+t 所有住戶在平日晚上十點後都必須遵守大樓的噪音規定。
+w 空格後有 by，abide by「遵守」正確。comply 要接 with，obey、respect 直接接受詞。
+k abide by = 遵守（規則、決定）
+
+4 | transport | phrase/動詞片語 | Most of last month's delivery delays ______ from a shortage of qualified drivers rather than from bad weather.
+o resulted~起因於;caused~造成;led~導致;brought~帶來
+t 上個月的配送延誤，大多起因於合格司機不足，而不是天氣不好。
+w result from + 原因「起因於」；result in + 結果「導致」。caused、brought 是及物動詞，要直接接受詞；led 要接 to。
+k result from = 起因於（↔ result in 導致）
+
+5 | business | phrase/動詞片語 | The merger ______ through at the last minute when the two companies could not agree on a price.
+o fell~落空;broke~突破;went~完成;ran~瀏覽
+t 由於兩家公司談不攏價格，合併案在最後一刻告吹。
+w 談不攏，所以合併「落空」fall through。go through 是「完成、通過」，和談不攏矛盾；break through 是突破，run through 是瀏覽、排練。
+k fall through = （計畫、交易）落空、告吹
+
+5 | transport | phrase/動詞片語 | The city plans to ______ out paper parking tickets and replace them with a mobile app by next year.
+o phase~逐步淘汰;pass~分發;give~分發;take~取出
+t 市政府計畫在明年前逐步淘汰紙本停車券，改用手機應用程式。
+w 「逐步淘汰」是 phase out。pass out、give out 是分發，和「改用 app」相反；take out 是取出或申請（貸款、保險）。
+k phase out = 逐步淘汰（↔ phase in 逐步引進）
+
+5 | business | phrase/動詞片語 | The two teams met on Friday afternoon to ______ out the remaining details of the shared budget.
+o iron~解決;hand~分發;wear~磨損;break~爆發
+t 兩個團隊週五下午開會，解決共同預算剩下的細節。
+w iron out「解決（問題、細節）」。hand out 是分發，wear out 是磨損，break out 是爆發，都不合理。
+k iron out = 解決、消除（細節、問題）
+
+4 | business | phrase/動詞片語 | Our lawyer will ______ up a new contract once both parties agree on the payment terms.
+o draw~擬定;bring~提起;pick~撿起;look~查詢
+t 雙方談妥付款條件後，我們的律師就會擬一份新合約。
+w draw up「擬定（文件、合約）」。bring up 是提起話題，pick up 是撿起、接人，look up 是查詢。
+k draw up = 擬定（合約、計畫）
+
+4 | community | phrase/動詞片語 | The committee has ______ aside ten thousand dollars for repairs to the community center's roof.
+o set~撥出;taken~拿走;stood~站開;turned~轉開
+t 委員會已撥出一萬美元，用來修理社區中心的屋頂。
+w set aside「撥出、保留（錢、時間）」。take aside 是把人拉到一旁，stand aside 是讓開，turn aside 是轉向一旁。
+k set aside = 撥出、保留（金錢、時間）
+
+4 | business | phrase/動詞片語 | Before leaving the company, Mr. Diaz will ______ over all of his client files to his successor.
+o hand~移交;take~接管;run~輾過;get~熬過
+t Diaz 先生離職前，會把所有客戶檔案移交給接任者。
+w hand over A to B「把 A 移交給 B」。take over 是「接管」，主詞是接手的人，後面不接 to + 人；run over 是輾過，get over 是克服。
+k hand over = 移交（↔ take over 接管）
+
+5 | dining | phrase/動詞片語 | Unfortunately, the new restaurant did not ______ up to the high expectations created by its advertising.
+o live~符合;keep~跟上;catch~趕上;make~彌補
+t 可惜這家新餐廳沒有達到廣告帶來的高度期待。
+w live up to + 期待、標準「符合、不辜負」。keep up with 是跟上，catch up with 是趕上，make up for 是彌補，介系詞和意思都不對。
+k live up to = 符合、達到（期待、標準）
+
+5 | business | phrase/動詞片語 | Unused vacation days can be ______ over to the following year, up to a maximum of five days.
+o carried~延續到;thrown~推翻;gone~檢查;fallen~跌倒
+t 沒休完的年假可以延到隔年，最多五天。
+w carry over「延續到（下一期）」。throw over 是拋棄，go over 是檢查，fall over 是跌倒。
+k carry over = 延續、轉入（下一期）
+
+3 | community | phrase/介系詞片語 | The city held a dinner ______ the volunteers who organized this year's river cleanup.
+o in honor of~向…致敬;in charge of~負責;in danger of~有…的危險;in search of~尋找
+t 市政府舉辦晚宴，向籌辦今年河川清潔活動的志工致敬。
+w 為了感謝志工舉辦晚宴，用 in honor of「向…致敬」。in charge of 是負責，in danger of 是有危險，in search of 是尋找。
+k in honor of = 向…致敬、為紀念
+
+4 | business | phrase/介系詞片語 | Staff at the new branch will receive extra training next week ______ the store's grand opening.
+o in preparation for~為…做準備;in accordance with~依照;in contrast to~與…相反;in danger of~有…的危險
+t 新分店員工下週會接受額外訓練，為盛大開幕做準備。
+w 訓練是為了開幕，用 in preparation for「為…做準備」。in accordance with 是依照，in contrast to 是相反，in danger of 是有危險。
+k in preparation for = 為…做準備
+
+5 | business | phrase/介系詞片語 | ______ several customer complaints about hidden fees, the company has revised its refund policy.
+o In the wake of~在…之後（因為）;In the course of~在…過程中;In the middle of~在…中間;In the hands of~在…手中
+t 在接到多起顧客抱怨隱藏費用之後，公司修改了退款政策。
+w 先有抱怨，公司隨後修改政策，用 in the wake of「在…之後、由於」。in the course of 是在過程中，in the middle of 是在中間，in the hands of 是由…掌握。
+k in the wake of = 在…之後（常帶因果）
+
+4 | transport | phrase/固定搭配 | The Harbor Line is ______ far the fastest way to get to the airport from downtown.
+o by~（by far 遠遠地）;so~如此;as~同樣地;too~太
+t 港灣線是從市中心到機場最快的方式，快得多。
+w by far + 最高級「遠遠地、最…」用來加強。so far 是「到目前為止」，as far as 是「就…而言」，too far 是太遠，都不能修飾 the fastest。
+k by far + 最高級 = 遠遠地（加強最高級）
+
+3 | business | phrase/固定搭配 | Visitors must wear their identification badges ______ while they are inside the laboratory.
+o at all times~隨時;at one time~曾經;at that time~那時;at no time~絕不
+t 訪客在實驗室裡必須隨時配戴識別證。
+w 規定要「隨時」配戴，用 at all times。at one time 是曾經，at that time 是那時，at no time 是「絕不」，和 must wear 矛盾。
+k at all times = 隨時、始終
+
+4 | health | phrase/固定搭配 | Experienced nurses are in high ______, so many hospitals now offer signing bonuses to new staff.
+o demand~需求;request~要求;need~需要;supply~供應
+t 有經驗的護理師需求很高，因此許多醫院提供簽約獎金給新進人員。
+w be in high demand「需求很高」是固定搭配。in high supply 意思相反，request、need 都不這樣搭配。
+k be in (high) demand = 需求很高、很搶手
+
+4 | transport | phrase/固定搭配 | Thanks to a long stretch of dry weather, the bridge repairs were finished two weeks ______ of schedule.
+o ahead~提前;before~之前;early~早;prior~在先
+t 由於連續好幾週天氣乾燥，橋梁維修提前兩週完成。
+w ahead of schedule「比預定提前」是固定搭配，空格後已有 of。before、early 後面不接 of；prior 要接 to。
+k ahead of schedule = 比預定提前（↔ behind schedule）

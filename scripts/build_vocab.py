@@ -71,13 +71,35 @@ def add_relations(words: list[dict], by_key: dict[str, dict], errors: list[str])
     return [[w.strip().lower() for w in line[2:].split(",")] for _, line in lines if line.startswith("~ ")]
 
 
+def read_glossary(by_key: dict[str, dict], errors: list[str]) -> dict[str, str]:
+    """Chinese for words outside the course: glossary.txt, plus the "=" lines of relations.txt."""
+    gloss: dict[str, str] = {}
+    for ln, line in enumerate((SRC / "glossary.txt").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        for chunk in filter(None, (c.strip() for c in line.split(";"))):
+            word, _, zh = chunk.partition(" ")
+            if not zh or word in gloss:
+                errors.append(f"glossary.txt:{ln}: '{chunk}' has no meaning or is listed twice")
+            gloss[word] = zh.strip()
+    for word, zh in gloss.items():
+        if zh.startswith("=") and zh[1:] not in by_key and gloss.get(zh[1:], "=").startswith("="):
+            errors.append(f"glossary.txt: '{word}' points to unknown '{zh[1:]}'")
+    for line in (SRC / "relations.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("= "):
+            word, zh = line[2:].split(" | ")
+            if " " not in word:
+                gloss.setdefault(word.strip(), zh.strip())
+    return gloss
+
+
 def main() -> None:
     errors: list[str] = []
     words: list[dict] = []
     seen: dict[str, str] = {}
     scenes: dict[tuple[str, str], list[str]] = {}
     for f in sorted(SRC.glob("*.txt"), key=natural):
-        if f.stem.startswith(("extra", "relations")):
+        if f.stem.startswith(("extra", "relations", "glossary")):
             continue
         tier = next((t for t in TIERS if f.stem.startswith(t)), None)
         if not tier:
@@ -156,6 +178,7 @@ def main() -> None:
                     word["phr"].append({"p": pp.strip(), "zh": pz.strip()})
                     have_p.add(pp.strip().lower())
     near = add_relations(words, by_key, errors)
+    gloss = read_glossary(by_key, errors)
     if errors:
         print("\n".join(errors))
         sys.exit(f"{len(errors)} problems")
@@ -176,7 +199,7 @@ def main() -> None:
             if chunk:
                 lessons.append({"id": f"{tier}-{len(lessons) + 1:03d}", "tier": tier, "scene": scene,
                                 "part": i + 1, "parts": n, "words": chunk})
-    OUT.write_text(json.dumps({"version": 1, "lessons": lessons, "words": words, "near": near},
+    OUT.write_text(json.dumps({"version": 1, "lessons": lessons, "words": words, "near": near, "gloss": gloss},
                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     print(f"vocab.json: {len(words)} words, {len(lessons)} lessons, {len(scenes)} scenes")
 

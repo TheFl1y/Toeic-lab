@@ -32,13 +32,13 @@ import {
   type Question,
 } from "./bank";
 import { hasMisconception, misconceptionOf } from "./misconception";
+import type { ConceptBook } from "./concepts";
 import {
   CATEGORY_WEIGHTS,
   difficultyOf,
   eventBudgetSec,
   gradeOfEvent,
   markGroupStarts,
-  levelForB,
   paceBudgetSec,
   pickNext,
   type Estimate,
@@ -598,6 +598,8 @@ export interface Engine {
   setLength: SetLengthAdvice;
   estimate: Estimate;
   statsById: Map<string, StatLike & { flagged?: boolean }>;
+  /** Knowledge points across questions; absent until knowledge.json has loaded. */
+  concepts?: ConceptBook;
 }
 
 export function buildEngine(
@@ -605,7 +607,7 @@ export function buildEngine(
   stats: (StatLike & { flagged?: boolean })[],
   estimate: Estimate,
   now: Date = new Date(),
-  extra: { cards?: CardLike[]; lookups?: LookupLike[]; target?: number | null } = {},
+  extra: { cards?: CardLike[]; lookups?: LookupLike[]; target?: number | null; concepts?: ConceptBook } = {},
 ): Engine {
   const topics = topicMastery(events, now);
   return {
@@ -620,17 +622,20 @@ export function buildEngine(
     setLength: recommendedSetLength(events),
     estimate,
     statsById: new Map(stats.map((s) => [s.questionId, s])),
+    concepts: extra.concepts,
   };
 }
 
-export function selectionContext(engine: Engine): SelectionContext {
+export function selectionContext(engine: Engine, served?: Set<string>): SelectionContext {
   return {
+    served,
     estimate: engine.estimate,
     statsById: engine.statsById,
     strategyOffset: 0,
     now: engine.now,
     states: engine.states,
     graduatedTopics: engine.graduated,
+    concepts: engine.concepts,
   };
 }
 
@@ -688,6 +693,12 @@ export function reasonForDue(st: QState, now: number): string {
 /* ------------------------------------------------------------------ */
 /* Set building                                                         */
 /* ------------------------------------------------------------------ */
+
+/** Share of a vocab / phrase / grammar practice set given to due reviews. */
+export const SINGLE_CATEGORY_DUE_SHARE = 0.2;
+
+/** Reason prefix of a new question on a concept the learner already knows. */
+export const KNOWN_PREFIX = "複習：你已熟練的考點";
 
 export interface PlannedItem {
   q: Question;
@@ -790,13 +801,86 @@ export interface SmartSetOptions {
   phase?: Phase;
   /** Coming back after a break: easier new items first. */
   warmup?: boolean;
+  /** Questions shown recently, answered or not (served.ts): used last. */
+  served?: Set<string>;
+}
+
+/** Answers needed in a section before its difficulty follows its own level. */
+const CALIBRATED = 12;
+
+/** Target difficulty for listening / reading groups. The section's own
+ *  ability counts, not the overall one; a section with few answers starts
+ *  in the middle instead of at the level of the other sections. */
+function groupTargetB(engine: Engine, category: Category): number {
+  const c = engine.estimate.categories.find((x) => x.category === category);
+  const own = (c?.theta ?? 0) - 0.5;
+  const b = (c?.seen ?? 0) < CALIBRATED ? Math.min(own, -0.3) : own;
+  // The group bank spans roughly Lv1 (-1.45) to Lv5 (0.55).
+  return Math.max(-1.45, Math.min(0.55, b));
+}
+
+/** Spread around the target inside one Part of a mock exam, so a paper has
+ *  slightly easier and harder groups like a real one. */
+const MOCK_OFFSETS = [0, -0.3, 0.3, -0.5, 0.1];
+
+/**
+ * Orders the groups of one Part for a mock exam, best choice first: unseen
+ * groups, then the difficulty that fits the learner's level in that section,
+ * then settings not used yet. The level is recomputed after every set, so
+ * the next mock gets harder (or easier) with the results of this one.
+ */
+export function mockGroupOrder(engine: Engine, groups: Question[][], served?: Set<string>): Question[][] {
+  const first = groups[0]?.[0];
+  if (!first) return [];
+  const target = groupTargetB(engine, first.category);
+  const left = groups
+    .filter((g) => !g.some((q) => isFlagged(engine, q.id)))
+    .map((g) => {
+      const seen = g.some((q) => (engine.states.get(q.id)?.seen ?? 0) > 0);
+      const recent = g.some((q) => served?.has(q.id));
+      return {
+        g,
+        b: g.reduce((n, q) => n + difficultyOf(q).b, 0) / g.length,
+        base: (seen ? -4 : 0) - (recent ? 3 : 0) - 0.3 * Math.log(-Math.log(Math.random() || 1e-9)),
+      };
+    });
+  const out: Question[][] = [];
+  const scenes = new Map<string, number>();
+  while (left.length > 0) {
+    const want = Math.min(0.55, target + (MOCK_OFFSETS[out.length % MOCK_OFFSETS.length] ?? 0));
+    let best = 0;
+    let bestScore = -Infinity;
+    left.forEach((x, i) => {
+      const scene = x.g[0] ? sceneOf(x.g[0]) : "";
+      const score = x.base - 3 * Math.abs(x.b - want) - 0.4 * (scenes.get(scene) ?? 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    });
+    const picked = left.splice(best, 1)[0];
+    if (!picked) break;
+    out.push(picked.g);
+    const scene = picked.g[0] ? sceneOf(picked.g[0]) : "";
+    scenes.set(scene, (scenes.get(scene) ?? 0) + 1);
+  }
+  return out;
+}
+
+/** Questions set aside for listening and reading in a mixed set, so reviews
+ *  and Part 5 drills cannot crowd them out. */
+function sectionQuota(size: number, mix: Record<Category, number>): { listening: number; reading: number } {
+  if (size < 8) return { listening: 0, reading: 0 };
+  const share = (c: Category, min: number) => Math.max(min, Math.min(Math.round(size * 0.3), Math.round(size * mix[c])));
+  return { listening: share("listening", 3), reading: share("reading", 3) };
 }
 
 /**
- * Builds one practice set: due reviews first (up to ~40%), a trap drill
- * when a trap keeps catching the user, a few spot checks of mastered
- * items, then new material at the target difficulty, weighted toward
- * weak topics/categories. Every item carries the reason it was picked.
+ * Builds one practice set. In a mixed set listening and reading first get
+ * their own share (due groups, then new ones). The rest goes to due Part 5
+ * reviews, a trap drill when a trap keeps catching the user, a few spot
+ * checks of mastered items, then new material at the target difficulty,
+ * weighted toward weak topics/categories. Every item carries the reason it was picked.
  */
 export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedItem[] {
   const now = engine.now.getTime();
@@ -810,8 +894,6 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
   };
   const allowPart5 = opts.scope === "all" || opts.scope === "part5" ||
     opts.scope === "vocab" || opts.scope === "phrase" || opts.scope === "grammar";
-  const allowListening = opts.scope === "all" || opts.scope === "listening";
-  const allowReading = opts.scope === "all" || opts.scope === "reading";
   const count = () => items.length;
   const addGroup = (group: Question[], reason: string) => {
     for (const q of group) {
@@ -831,10 +913,24 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     .filter((r): r is { st: QState; q: Question } => !!r.q && inScope(r.q) && !isFlagged(engine, r.q.id))
     .sort((a, b) => priority(b.st) - priority(a.st));
   const phase = opts.phase ?? "none";
-  const dueCap = Math.ceil(size * PHASE_INFO[phase].dueShare);
+  const mix = planMix(engine, weeklyTrend(opts.events, engine.now));
+  const mixed = opts.scope === "all";
+  const quota = mixed ? sectionQuota(size, mix) : { listening: 0, reading: 0 };
+  const p5Size = size - quota.listening - quota.reading;
+  // A single Part 5 category (vocab / phrase / grammar practice) is for new
+  // material: reviews there take at most a fifth of the set. The rest stay
+  // due and come back in later sets and in the daily set.
+  const singleCategory = opts.scope === "vocab" || opts.scope === "phrase" || opts.scope === "grammar";
+  const dueCap = singleCategory
+    ? Math.round(size * SINGLE_CATEGORY_DUE_SHARE)
+    : Math.ceil(size * PHASE_INFO[phase].dueShare);
+  const p5DueCap = mixed ? Math.ceil(p5Size * PHASE_INFO[phase].dueShare) : dueCap;
+  const countOf = (c: "listening" | "reading" | "part5") =>
+    items.filter((i) => (c === "part5" ? (i.q.part ?? 5) === 5 : i.q.category === c)).length;
   for (const { st, q } of due) {
     if (count() >= dueCap || used.has(q.id)) continue;
     if ((q.part ?? 5) === 5) {
+      if (countOf("part5") >= p5DueCap) continue;
       // Swap in an unseen same-topic sibling: re-answering the very same
       // item mostly tests memory of its options. The sibling's result also
       // counts for the original.
@@ -860,9 +956,95 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
         return !!xs && !xs.mastered && xs.seen > 0 && xs.dueAt <= now && !isFlagged(engine, x.id);
       });
       if (group.length === 0 || count() + group.length > dueCap + 2) continue;
+      const section = q.category === "listening" ? "listening" : "reading";
+      if (mixed && countOf(section) + group.length > quota[section] + 1) continue;
       addGroup(group, reasonForDue(st, now));
     }
   }
+
+  // 2a. New listening / reading groups.
+  // When each part was last practised: groups are taken round-robin
+  // across parts, stalest first, so every Part keeps coming up.
+  const partLast = new Map<number, number>();
+  for (const e of opts.events) {
+    const p = QUESTION_BY_ID.get(e.questionId)?.part;
+    if (p) partLast.set(p, Math.max(partLast.get(p) ?? 0, new Date(e.createdAt).getTime()));
+  }
+  const fillGroups = (category: "listening" | "reading", target: number, requiredParts: number[]) => {
+    if (target <= 0) return;
+    const pool = category === "listening" ? LISTENING_QUESTIONS : READING_QUESTIONS;
+    const groups = questionGroups(pool.filter((q) => inScope(q) && !isFlagged(engine, q.id)))
+      .filter((g) => g.every((q) => !used.has(q.id)))
+      .filter((g) =>
+        g.every((q) => {
+          const st = engine.states.get(q.id);
+          return !st || st.seen === 0 || (!st.mastered && st.dueAt <= now);
+        }),
+      );
+    const fresh = (g: Question[]) => g.every((q) => (engine.states.get(q.id)?.seen ?? 0) === 0);
+    const targetB = groupTargetB(engine, category) - (opts.warmup ? 0.5 : 0);
+    const gapOf = (g: Question[]) => Math.abs(g.reduce((n, q) => n + difficultyOf(q).b, 0) / g.length - targetB);
+    const byPart = new Map<number, Question[][]>();
+    for (const g of shuffled(groups)) {
+      const p = g[0]?.part ?? 0;
+      byPart.set(p, [...(byPart.get(p) ?? []), g]);
+    }
+    const inSet = new Map<number, number>();
+    for (const it of items) {
+      const p = it.q.part ?? 0;
+      inSet.set(p, (inSet.get(p) ?? 0) + 1);
+    }
+    const scenes = new Map<string, number>();
+    let added = 0;
+    const takeFrom = (part: number): boolean => {
+      const list = byPart.get(part) ?? [];
+      // Unseen first, then difficulty (one level is 0.5), then a setting not
+      // used yet. The random term (Gumbel noise) draws from everything that
+      // fits about as well, so the same few best matches do not come up
+      // every time.
+      const scored = list.map((g) => ({
+        g,
+        score:
+          (fresh(g) ? 4 : 0) -
+          (g.some((q) => opts.served?.has(q.id)) ? 3 : 0) -
+          2 * gapOf(g) -
+          0.4 * (scenes.get(g[0] ? sceneOf(g[0]) : "") ?? 0) -
+          0.4 * Math.log(-Math.log(Math.random() || 1e-9)),
+      }));
+      const best = scored.sort((a, b) => b.score - a.score)[0];
+      if (!best) return false;
+      const g = best.g;
+      byPart.set(part, list.filter((x) => x !== g));
+      const unit = g.length > 1 ? "題組" : "題";
+      addGroup(g, fresh(g) ? `新${unit}` : `上次沒做穩的${unit}`);
+      inSet.set(part, (inSet.get(part) ?? 0) + 1);
+      const sc = g[0] ? sceneOf(g[0]) : "";
+      scenes.set(sc, (scenes.get(sc) ?? 0) + 1);
+      added += g.length;
+      return true;
+    };
+    // Practising one section: every Part of it at least once.
+    for (const p of requiredParts) if ((inSet.get(p) ?? 0) === 0) takeFrom(p);
+    // Then round-robin: fewest in this set first, then least recently
+    // practised (stop one short of the target: a group would overshoot it).
+    while (added < Math.max(1, target - 1)) {
+      const parts = shuffled([...byPart.keys()].filter((p) => (byPart.get(p)?.length ?? 0) > 0));
+      if (parts.length === 0) break;
+      parts.sort((a, b) => (inSet.get(a) ?? 0) - (inSet.get(b) ?? 0) || (partLast.get(a) ?? 0) - (partLast.get(b) ?? 0));
+      if (!takeFrom(parts[0] as number)) break;
+    }
+  };
+  if (mixed) {
+    fillGroups("listening", quota.listening - countOf("listening"), []);
+    fillGroups("reading", quota.reading - countOf("reading"), []);
+  } else if (opts.scope === "listening") {
+    fillGroups("listening", size - count(), [1, 2, 3, 4]);
+  } else if (opts.scope === "reading") {
+    fillGroups("reading", size - count(), [6, 7]);
+  }
+  // Reviews and drills leave some room for new Part 5 items.
+  const newMin = phase === "sprint" || phase === "taper" ? 0 : Math.ceil(p5Size * 0.2);
+  const drillCap = size - newMin;
 
   // 2. Trap drill.
   const trap = allowPart5 && size >= 10 && phase !== "taper" ? engine.traps.find((t) => t.active) : undefined;
@@ -882,7 +1064,7 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
       const fa = (engine.states.get(a.id)?.seen ?? 0) - (engine.states.get(b.id)?.seen ?? 0);
       return fa || Math.abs(difficultyOf(a).b - target) - Math.abs(difficultyOf(b).b - target);
     });
-    for (const q of shuffled(pool.slice(0, 12)).slice(0, 4)) {
+    for (const q of shuffled(pool.slice(0, 12)).slice(0, Math.min(4, Math.max(0, drillCap - count())))) {
       used.add(q.id);
       items.push({
         q,
@@ -902,7 +1084,7 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
       (engine.states.get(q.id)?.seen ?? 0) === 0;
     const take = (pool: Question[], n: number, reason: (q: Question) => string) => {
       for (const q of shuffled(pool).slice(0, n)) {
-        if (count() >= size) break;
+        if (count() >= drillCap) break;
         used.add(q.id);
         items.push({ q, reason: reason(q) });
       }
@@ -924,11 +1106,13 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     for (const e of recent) {
       if (effectiveCause(e) !== "vocab") continue;
       const q = QUESTION_BY_ID.get(e.questionId);
-      const w = q ? (q.options[q.answer] ?? "").toLowerCase() : "";
-      if (/^[a-z-]+$/.test(w)) words.add(w);
+      // Only real vocabulary answers: a phrase item's answer can be a bare
+      // particle ("in", "of"), which matches almost every sentence.
+      const w = q && q.category === "vocab" ? (q.options[q.answer] ?? "").toLowerCase() : "";
+      if (/^[a-z-]{4,}$/.test(w)) words.add(w);
     }
     const hasWord = (q: Question, w: string) =>
-      new RegExp(`\\b${w}\\b`, "i").test(`${q.stem} ${q.options.join(" ")}`);
+      w.length >= 3 && new RegExp(`\\b${w}\\b`, "i").test(`${q.stem} ${q.options.join(" ")}`);
     let vocabAdded = 0;
     for (const w of shuffled([...words])) {
       if (vocabAdded >= 3) break;
@@ -953,105 +1137,22 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
     .sort((a, b) => a.st.dueAt - b.st.dueAt)
     .slice(0, Math.max(1, Math.floor(size * 0.1)));
   for (const { st, q } of checks) {
-    if (count() >= size) break;
+    if (count() >= drillCap) break;
     used.add(q.id);
     items.push({ q, reason: `抽查：${agoLabel(st.lastAt, now)}已掌握，確認還記得` });
   }
 
   // 4. New material.
-  const remaining = size - count();
-  if (remaining > 0) {
-    const mix = planMix(engine, weeklyTrend(opts.events, engine.now));
-    let lShare = allowListening ? mix.listening : 0;
-    let rShare = allowReading ? mix.reading : 0;
-    let pShare = allowPart5 ? mix.vocab + mix.phrase + mix.grammar : 0;
-    const tot = lShare + rShare + pShare || 1;
-    lShare /= tot;
-    rShare /= tot;
-    pShare /= tot;
-    let lTarget = Math.round(remaining * lShare);
-    let rTarget = Math.round(remaining * rShare);
-    // A grouped share smaller than one group still gets one group when the
-    // set is long enough to hold it.
-    if (allowListening && lTarget === 0 && remaining >= 12 && lShare > 0) lTarget = 3;
-    if (allowReading && rTarget === 0 && remaining >= 15 && rShare > 0) rTarget = 4;
-    if (!allowPart5) {
-      if (allowListening && !allowReading) lTarget = remaining;
-      if (allowReading && !allowListening) rTarget = remaining;
-    }
-
-    const targetLevel = levelForB(engine.estimate.targetB);
-    // When each part was last practised: groups are taken round-robin
-    // across parts, stalest first, so every Part keeps coming up.
-    const partLast = new Map<number, number>();
-    for (const e of opts.events) {
-      const p = QUESTION_BY_ID.get(e.questionId)?.part;
-      if (p) partLast.set(p, Math.max(partLast.get(p) ?? 0, new Date(e.createdAt).getTime()));
-    }
-    const fillGroups = (pool: Question[], target: number, requiredParts: number[]) => {
-      if (target <= 0) return;
-      const groups = questionGroups(pool.filter((q) => inScope(q) && !isFlagged(engine, q.id)))
-        .filter((g) => g.every((q) => !used.has(q.id)))
-        .filter((g) =>
-          g.every((q) => {
-            const st = engine.states.get(q.id);
-            return !st || st.seen === 0 || (!st.mastered && st.dueAt <= now);
-          }),
-        );
-      const fresh = (g: Question[]) => g.every((q) => (engine.states.get(q.id)?.seen ?? 0) === 0);
-      const levelGap = (g: Question[]) =>
-        Math.abs(g.reduce((n, q) => n + difficultyOf(q).level, 0) / g.length - targetLevel);
-      const byPart = new Map<number, Question[][]>();
-      for (const g of shuffled(groups)) {
-        const p = g[0]?.part ?? 0;
-        byPart.set(p, [...(byPart.get(p) ?? []), g]);
-      }
-      const inSet = new Map<number, number>();
-      for (const it of items) {
-        const p = it.q.part ?? 0;
-        inSet.set(p, (inSet.get(p) ?? 0) + 1);
-      }
-      const scenes = new Map<string, number>();
-      const takeFrom = (part: number): boolean => {
-        const list = byPart.get(part) ?? [];
-        if (list.length === 0) return false;
-        list.sort((a, b) => {
-          const sa = scenes.get(a[0] ? sceneOf(a[0]) : "") ?? 0;
-          const sb = scenes.get(b[0] ? sceneOf(b[0]) : "") ?? 0;
-          return Number(fresh(b)) - Number(fresh(a)) || sa - sb || levelGap(a) - levelGap(b);
-        });
-        const g = list.shift();
-        if (!g) return false;
-        const unit = g.length > 1 ? "題組" : "題";
-        addGroup(g, fresh(g) ? `新${unit}` : `上次沒做穩的${unit}`);
-        inSet.set(part, (inSet.get(part) ?? 0) + 1);
-        const sc = g[0] ? sceneOf(g[0]) : "";
-        scenes.set(sc, (scenes.get(sc) ?? 0) + 1);
-        added += g.length;
-        return true;
-      };
-      let added = 0;
-      // Practising one section: every Part of it at least once.
-      for (const p of requiredParts) if ((inSet.get(p) ?? 0) === 0) takeFrom(p);
-      // Then round-robin: fewest in this set first, then least recently
-      // practised.
-      // (stop one short of the target: a group would overshoot it)
-      while (added < target - 1) {
-        const parts = [...byPart.keys()].filter((p) => (byPart.get(p)?.length ?? 0) > 0);
-        if (parts.length === 0) break;
-        parts.sort((a, b) => (inSet.get(a) ?? 0) - (inSet.get(b) ?? 0) || (partLast.get(a) ?? 0) - (partLast.get(b) ?? 0));
-        if (!takeFrom(parts[0] as number)) break;
-      }
-    };
-    fillGroups(LISTENING_QUESTIONS, lTarget, opts.scope === "listening" ? [1, 2, 3, 4] : []);
-    fillGroups(READING_QUESTIONS, rTarget, opts.scope === "reading" ? [6, 7] : []);
-
+  if (count() < size) {
     if (allowPart5) {
-      const ctx = selectionContext(engine);
+      const ctx = selectionContext(engine, opts.served);
       if (opts.warmup) ctx.estimate = { ...engine.estimate, targetB: engine.estimate.targetB - 0.5 };
       const pool = PART5_QUESTIONS.filter(
         (q) =>
           inScope(q) && !used.has(q.id) && !isFlagged(engine, q.id) &&
+          // Vocab / phrase / grammar practice: reviews beyond their share
+          // wait for a later set instead of coming back in as "new".
+          !(singleCategory && (engine.states.get(q.id)?.seen ?? 0) > 0) &&
           // Sprint / taper: no new topics, only ones already practised.
           (phase !== "sprint" && phase !== "taper" ? true : engine.topics.has(`${q.category}:${q.topic}`)),
       );
@@ -1069,8 +1170,15 @@ export function buildSmartSet(engine: Engine, opts: SmartSetOptions): PlannedIte
         counts[next.category]++;
         const weak = engine.topics.get(`${next.category}:${next.topic}`);
         const st = engine.states.get(next.id);
+        const book = engine.concepts;
+        const known = book?.familiarity(next);
+        const missed = book && !known ? book.weak(next) : undefined;
         const reason =
-          st && st.seen > 0
+          known && (!st || st.seen === 0)
+            ? `${KNOWN_PREFIX}（${book!.label(next)}）`
+            : missed && (!st || st.seen === 0)
+              ? `新題・最近錯過的考點：${missed.title}`
+              : st && st.seen > 0
             ? st.mastered
               ? `抽查：${agoLabel(st.lastAt, now)}已掌握`
               : reasonForDue(st, now)
@@ -1257,12 +1365,12 @@ function rawCause(
   if (ctx.mode === "exam" && ctx.timedOut && ctx.position >= 0.85 && ratio !== null && ratio < 0.35) {
     return { cause: "time", confidence: "high", detail: `最後趕著作答，只用了 ${Math.round(sec ?? 0)} 秒` };
   }
-  // A looked-up word that appears in this question (stem or options) is
+  // A marked (unknown) word that appears in this question (stem or options) is
   // strong evidence; one elsewhere in the passage is only a hint.
   const qText = `${q.stem} ${q.options.join(" ")}`.toLowerCase();
   const inQuestion = ctx.lookedUp.filter((w) => new RegExp(`\\b${w.toLowerCase()}\\b`).test(qText));
   if (inQuestion.length > 0) {
-    return { cause: "vocab", confidence: "high", detail: `作答時查了「${inQuestion.slice(0, 2).join("、")}」` };
+    return { cause: "vocab", confidence: "high", detail: `你標記了不懂的字「${inQuestion.slice(0, 2).join("、")}」` };
   }
   const chosen = q.options[a.answer] ?? "";
   const trap = trapTypeOf(q, a.answer);
@@ -1299,7 +1407,7 @@ function rawCause(
     return { cause: "concept", confidence: "low", detail: `「${q.topic}」的用法` };
   }
   if (ctx.lookedUp.length > 0) {
-    return { cause: "vocab", confidence: "low", detail: `作答時查了「${ctx.lookedUp.slice(0, 2).join("、")}」` };
+    return { cause: "vocab", confidence: "low", detail: `你標記了不懂的字「${ctx.lookedUp.slice(0, 2).join("、")}」` };
   }
   return { cause: "unknown", confidence: "low", detail: "系統判斷不出原因" };
 }

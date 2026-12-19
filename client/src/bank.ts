@@ -25,6 +25,8 @@ export interface BankPayload {
     graphic: string | null;
     graphicTitle: string | null;
     scene: string | null;
+    /** Ready-made clip shipped with the site (scripts/build_audio.py). */
+    audio?: string;
   }[];
   questions: {
     id: string;
@@ -251,27 +253,6 @@ if (fam) return fam;
 return null;
 }
 
-/** Plain-text family block embedded into review-card backs. */
-export function familyText(fam: WordFamily): string {
-const lines: string[] = [
-`原型 ${fam.base}（${fam.basePos} ${fam.baseGloss}）`,
-];
-if (fam.forms.length > 0) {
-lines.push(
-`變形：${fam.forms.map((f) => `${f.word} ${f.pos} ${f.gloss}`).join("；")}`,
-);
-}
-if (fam.related.length > 0) {
-lines.push(
-`相關：${fam.related.map((f) => `${f.word} ${f.pos} ${f.gloss}`).join("；")}`,
-);
-}
-if (fam.collocations.length > 0) {
-lines.push(`搭配：${fam.collocations.join("；")}`);
-}
-return lines.join("\n");
-}
-
 /* ---------------- bank collections ---------------- */
 
 export const QUESTIONS: Question[] = [];
@@ -299,6 +280,7 @@ const rows = byGroup.get(q.groupId);
 if (!rows) continue;
 for (const m of rows) {
 if (m.kind === "audio") {
+if (q.audio && !m.url) continue;
 q.audioStatus = m.status;
 q.audioError = m.error ?? undefined;
 if (m.url) q.audio = m.url;
@@ -331,6 +313,8 @@ groupId: q.groupId?? undefined,
 groupLabel: q.groupLabel?? undefined,
 stimulus: group?.stimulus,
 stimulusTitle: group?.stimulusTitle,
+audio: group?.audio,
+audioStatus: group?.audio ? "ready" : undefined,
 graphic: group?.graphic?? undefined,
 graphicTitle: group?.graphicTitle?? undefined,
 blankIndex: q.blankIndex?? undefined,

@@ -1,0 +1,132 @@
+# 文法：多益 Part 5 常考、題庫較少的句型
+5 | business | grammar/假設語氣 | ______ you need any further information about the order, please contact our sales team.
+o Should~（倒裝）萬一;Had~（倒裝）如果當時;Were~（倒裝）如果是;Unless~除非
+t 若您需要訂單的進一步資訊，請與我們的業務團隊聯繫。
+w Should you need ... = If you should need ...，商業書信常用的倒裝「萬一、如果」。Had 要接過去分詞（Had you needed）；Were 要接 to V 或形容詞；Unless 意思相反。
+k Should + S + V（= If S should V）倒裝假設
+
+5 | business | grammar/假設語氣 | ______ the shipment arrived on time, we would have been able to open the store last weekend.
+o Had~（倒裝）如果當時;Should~（倒裝）萬一;If~如果;Were~（倒裝）如果是
+t 如果貨當初準時到，我們上週末就能開店了。
+w 主句 would have been 是與過去事實相反，條件句要用 had + p.p.，倒裝成 Had the shipment arrived。If 後面要接 had arrived，這裡動詞是 arrived，所以 If 不對；Should、Were 時態不合。
+k Had + S + p.p. = If S had p.p.（與過去事實相反）
+
+5 | business | grammar/原形動詞 | The manager requested that each team member ______ a short progress report every Friday.
+o submit~提交（原形）;submits~提交（第三人稱）;submitted~提交（過去式）;submitting~提交（V-ing）
+t 經理要求每位組員每週五交一份簡短的進度報告。
+w request、suggest、recommend、require that + S + (should) + 原形動詞，所以用 submit，即使主詞是 each team member 也不加 s。
+k request / suggest / require that + S + 原形 V
+
+5 | business | grammar/原形動詞 | It is essential that the factory ______ the new safety standards by the end of the year.
+o meet~符合（原形）;meets~符合（第三人稱）;met~符合（過去式）;will meet~將會符合
+t 工廠務必在年底前達到新的安全標準。
+w It is essential / important / necessary that + S + (should) + 原形動詞。主詞 the factory 是單數，仍用原形 meet。
+k It is essential that + S + 原形 V
+
+5 | business | grammar/倒裝句 | Not only ______ the new model use less fuel, but it also costs less to maintain.
+o does~（倒裝助動詞）;is~是;has~有;it~它
+t 新款不只省油，維修費也比較低。
+w Not only 放句首要倒裝：Not only + 助動詞 + 主詞 + 原形動詞。use 是原形，所以用 does。is、has 不能接原形 use；it 沒有倒裝。
+k Not only + 助動詞 + S + V, but (also)...
+
+5 | business | grammar/倒裝句 | Rarely ______ the company received so many applications for a single position.
+o has~（倒裝）;have~（倒裝，複數）;did~（倒裝，過去）;is~是
+t 公司很少為單一職缺收到這麼多應徵。
+w 否定副詞 Rarely 放句首要倒裝，received 是過去分詞，配現在完成式，主詞 the company 單數，所以用 has。have 是複數；did 要接原形 receive；is 不合。
+k Rarely / Seldom / Never + 助動詞 + S + V（倒裝）
+
+5 | business | grammar/倒裝句 | Only after the inspection is complete ______ the restaurant be allowed to reopen.
+o will~（倒裝）將;it~它;does~（倒裝）;has~（倒裝）
+t 只有在檢查完成後，這家餐廳才會獲准重新營業。
+w Only + 副詞子句放句首，主要子句要倒裝，be allowed 是原形，所以用 will。does 不接 be；has 要接 been；it 沒有倒裝。
+k Only after / when ... + 助動詞 + S + V（倒裝）
+
+4 | business | grammar/比較級 | The ______ the order is placed, the sooner the items will be delivered.
+o earlier~越早;early~早;earliest~最早;more early~（錯誤用法）
+t 越早下訂，商品就越早送到。
+w The + 比較級..., the + 比較級...「越…就越…」，後半是 the sooner，前半也要比較級 earlier。early 是原級；earliest 是最高級；more early 不是正確比較級。
+k The + 比較級 ..., the + 比較級 ...（越…越…）
+
+4 | business | grammar/比較級 | The new office is twice ______ the old one, so every team now has its own meeting room.
+o as large as~是…的兩倍大;larger as~（錯誤用法）;as larger than~（錯誤用法）;the largest~最大的
+t 新辦公室是舊辦公室的兩倍大，所以現在每個團隊都有自己的會議室。
+w 倍數 + as + 原級 + as「是…的幾倍」，twice as large as。larger as、as larger than 結構錯誤；the largest 不能放在 twice 後。
+k 倍數 + as + 原級 + as
+
+5 | business | grammar/比較級 | Of all the candidates we interviewed, Ms. Wright is the ______ qualified for the role.
+o most~最;more~更;much~很;very~非常
+t 在我們面試的所有應徵者中，Wright 女士最符合這個職位的資格。
+w Of all ... 表示在全部之中比較，用最高級 the most qualified。more 是比較級，前面不加 the（除非兩者比較）；much、very 不和 the 連用。
+k Of all + 群體, ... the most + 形容詞（最高級）
+
+4 | business | grammar/關係子句 | The supplier ______ products we ordered last month has offered us a ten percent discount.
+o whose~其（所有格）;who~誰;whom~誰（受格）;which~那個
+t 我們上個月訂購產品的那家供應商，給了我們九折優惠。
+w 空格後直接接名詞 products，表示「供應商的產品」，用所有格關係代名詞 whose。who、whom、which 後面不直接接名詞當主詞所有物。
+k whose + 名詞（所有格關係代名詞）
+
+5 | business | grammar/關係子句 | The conference room, ______ was renovated last year, can hold up to eighty people.
+o which~（非限定）那個;that~那個;what~…的東西;where~在那裡
+t 那間去年整修過的會議室，最多可容納八十人。
+w 逗號後的非限定關係子句，修飾物要用 which，不能用 that。what 本身含先行詞；where 後面要接完整子句，這裡缺主詞。
+k 逗號 + which（非限定子句不用 that）
+
+5 | business | grammar/關係子句 | The training center ______ new employees receive their orientation is located on the third floor.
+o where~在那裡（關係副詞）;which~那個;whose~其;what~…的東西
+t 新進員工接受新人訓練的訓練中心在三樓。
+w 空格後是完整子句（new employees receive their orientation），修飾地點要用關係副詞 where（= in which）。which 後面要缺主詞或受詞；whose 要接名詞；what 不能有先行詞。
+k 地點 + where + 完整子句
+
+5 | business | grammar/名詞子句 | ______ the project will be finished on time depends on the weather next month.
+o Whether~是否;If~如果;That~（名詞子句）;What~什麼
+t 這個專案能否準時完成，取決於下個月的天氣。
+w 名詞子句當主詞，表示「是否」要用 whether，不能用 if（if 引導的名詞子句不放句首當主詞）。That 表示確定的事，和 depends on 不合；What 後面要缺東西。
+k Whether ... 當主詞（if 不可）
+
+5 | business | grammar/分詞構句 | ______ by the high demand, the bakery decided to open a second location downtown.
+o Encouraged~受到鼓勵;Encouraging~鼓勵著;To encourage~為了鼓勵;Encourage~鼓勵（原形）
+t 受到旺盛需求的鼓舞，麵包店決定在市中心開第二家店。
+w 麵包店是「被」需求鼓勵，加上 by，要用過去分詞 Encouraged 開頭的分詞構句。Encouraging 是主動；To encourage 是目的；原形放句首變成祈使句。
+k 過去分詞構句（被動）：p.p. + by ..., S + V
+
+5 | business | grammar/分詞構句 | ______ the report, Ms. Lin noticed several errors in the sales figures.
+o Reviewing~在審閱時;Reviewed~被審閱;To be reviewed~將被審閱;Review~審閱
+t 林女士在審閱報告時，發現業績數字有幾個錯誤。
+w 林女士「主動」審閱報告，後面有受詞 the report，用現在分詞 Reviewing。Reviewed 是被動，後面不會接受詞；To be reviewed 是被動不定詞；原形 Review 會變成祈使句。
+k 現在分詞構句（主動）：V-ing + 受詞, S + V
+
+4 | business | grammar/動名詞 | We look forward to ______ with you on the new advertising campaign.
+o working~合作（動名詞）;work~合作（原形）;worked~合作（過去式）;be working~正在合作
+t 我們期待與您合作新的廣告活動。
+w look forward to 的 to 是介系詞，後面接動名詞 working。同類還有 be committed to、be used to、object to。
+k look forward to + V-ing（to 是介系詞）
+
+5 | business | grammar/動名詞 | The company is committed to ______ its carbon emissions by thirty percent over the next five years.
+o reducing~減少（動名詞）;reduce~減少（原形）;reduced~減少（過去式）;have reduced~已經減少
+t 公司致力於在未來五年內將碳排放減少三成。
+w be committed to 的 to 是介系詞，後面接動名詞 reducing。不要看到 to 就選原形。
+k be committed / dedicated to + V-ing
+
+4 | business | grammar/主詞動詞一致 | Neither the manager nor the assistants ______ aware of the change in the delivery schedule.
+o were~是（複數）;was~是（單數）;is~是（單數現在）;being~是（V-ing）
+t 經理和助理們都不知道送貨時程改了。
+w Neither A nor B 的動詞跟著靠近的 B（the assistants，複數），用 were。was、is 是單數；being 不能當主要動詞。
+k Neither A nor B / Either A or B：動詞跟 B 一致
+
+4 | business | grammar/主詞動詞一致 | A number of customers ______ asked for the store to stay open later on weekends.
+o have~（複數）;has~（單數）;is~（單數）;having~（V-ing）
+t 很多顧客要求這家店週末晚一點關門。
+w a number of + 複數名詞「很多」，動詞用複數 have。the number of 才用單數動詞。
+k a number of + 複數（動詞複數）/ the number of（動詞單數）
+
+5 | business | grammar/時態 | By the time the new CEO arrives next month, the board ______ the budget for the coming year.
+o will have approved~將已經核准;has approved~已經核准;approved~核准了;had approved~當時已經核准
+t 等新任執行長下個月到任時，董事會將已經核准好明年的預算。
+w By the time + 現在式（表未來）, 主句用未來完成式 will have + p.p.。has approved 是現在完成式；approved 是過去式；had approved 用在過去的時間點。
+k By the time + 現在式, S + will have p.p.（未來完成式）
+
+5 | business | grammar/時態 | Mr. Ahmed ______ for the company for twelve years when he was promoted to vice president.
+o had worked~當時已經工作了;has worked~已經工作了;works~工作;will have worked~將已經工作了
+t Ahmed 先生升任副總裁時，已經在公司工作十二年了。
+w when he was promoted 是過去時間點，在那之前已經持續的事要用過去完成式 had worked。has worked 是到現在；works 是現在式；will have worked 是未來。
+k 過去某時之前已持續 → had + p.p.（過去完成式）

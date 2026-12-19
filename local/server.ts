@@ -21,6 +21,7 @@ const TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".mp3": "audio/mpeg",
 };
 
 // The database address is a placeholder: LocalDatabase answers every query.
@@ -67,7 +68,16 @@ const server = createServer(async (req, res) => {
     const target = resolve(SITE, `.${path === "/" ? "/index.html" : path}`);
     if (!target.startsWith(SITE + sep)) return send(403, "text/plain", "forbidden");
     try {
-      return send(200, TYPES[extname(target)] ?? "application/octet-stream", readFileSync(target));
+      const body = readFileSync(target);
+      const type = TYPES[extname(target)] ?? "application/octet-stream";
+      // Browsers ask for parts of an audio file when replaying or seeking.
+      const range = type === "audio/mpeg" ? /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "") : null;
+      if (!range) return send(200, type, body);
+      const start = Number(range[1]);
+      const end = Math.min(range[2] ? Number(range[2]) : body.length - 1, body.length - 1);
+      if (start > end) return send(416, "text/plain", "bad range");
+      res.writeHead(206, { "content-type": type, "cache-control": "no-cache", "accept-ranges": "bytes", "content-range": `bytes ${start}-${end}/${body.length}` });
+      return void res.end(body.subarray(start, end + 1));
     } catch {
       return send(404, "text/plain", "not found");
     }

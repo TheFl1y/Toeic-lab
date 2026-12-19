@@ -1,0 +1,50 @@
+# 易混淆字組。欄位以 " | " 分隔：id | 標題 | 成員（逗號分隔，要和選項完全相同才算） | 怎麼分辨
+# 一題的選項裡出現同一組的兩個以上成員、而且正解也是成員，這題就歸到這一組。
+c-affect-effect | affect / effect | affect, affects, affected, effect, effects | affect 是動詞「影響」；effect 多半是名詞「影響、效果」，have an effect on。
+c-rise-raise | rise / raise | rise, rises, rose, risen, rising, raise, raises, raised, raising | rise 不及物（自己上升），後面不接受詞；raise 及物（提高某物），後面要有受詞。
+c-lie-lay | lie / lay | lie, lies, lying, lay, lain, lays, laid, laying | lie 不及物「位於、躺」（lie-lay-lain）；lay 及物「放置」（lay-laid-laid）。
+c-despite-although | despite / although | despite, in spite of, although, though, even though | despite、in spite of 是介系詞，接名詞或 V-ing；although、though 是連接詞，接完整子句。
+c-during-while | during / while | during, while | during 是介系詞，接名詞（during the meeting）；while 是連接詞，接子句或省略後的 V-ing。
+c-by-until | by / until | by, until, till | by 是「最晚在…之前完成」（一次性動作）；until 是「持續到…為止」（持續狀態）。
+c-beside-besides | beside / besides | beside, besides | beside 是「在旁邊」；besides 是「除了…之外還有」，也可當副詞「此外」。
+c-economic | economic / economical | economic, economical, economically | economic 是「經濟的（與經濟相關）」；economical 是「節省的、划算的」。
+c-considerable | considerable / considerate | considerable, considerate, considerably | considerable 是「相當多的、大量的」；considerate 是「體貼的」，形容人。
+c-successive | successful / successive | successful, successive, successfully | successful 是「成功的」；successive 是「連續的」，常用 for three successive years。
+c-respective | respective / respectful / respectable | respective, respectful, respectable, respectively | respective「各自的」；respectful「有禮貌的」；respectable「值得尊敬的、體面的」。
+c-personnel | personal / personnel | personal, personnel | personal 是形容詞「個人的」；personnel 是名詞「全體員工、人事」。
+c-complement | complement / compliment | complement, compliment, complementary, complimentary | complement「互補、搭配」；compliment「稱讚」；complimentary 也有「免費招待的」。
+c-advice | advice / advise | advice, advise, advised | advice 是不可數名詞「建議」；advise 是動詞「建議、通知」。
+c-precede | precede / proceed | precede, precedes, preceded, proceed, proceeds, proceeded | precede「在…之前」（及物）；proceed「繼續進行、前往」（不及物，proceed to / with）。
+c-ensure | ensure / insure / assure | ensure, insure, assure | ensure「確保某事」；insure「為…投保」；assure「向某人保證」，受詞是人（assure you that）。
+c-adapt-adopt | adapt / adopt | adapt, adapted, adopt, adopted | adapt「適應、改編」（adapt to）；adopt「採用、收養」。
+c-continual | continual / continuous | continual, continuous, continually, continuously | continuous 是「不間斷的」；continual 是「一再發生的、反覆的」。
+c-late-lately | late / lately | late, lately, later | late 是「晚」；lately 是「最近」，常配現在完成式。
+c-hard-hardly | hard / hardly | hard, hardly | hard 當副詞是「努力地」；hardly 是「幾乎不」，本身就有否定意思。
+c-near-nearly | near / nearly | near, nearly | near 是「在附近」；nearly 是「幾乎、將近」，修飾數字或動詞。
+c-high-highly | high / highly | high, highly | high 當副詞指實際高度；highly 是「非常、高度地」（highly recommended）。
+c-most-almost | most / almost | most, almost, mostly | almost「幾乎」，修飾 all、every、形容詞或動詞；most「大部分」接名詞；mostly「主要地」。
+c-each-every | each / every | each, every | each 可以單獨當代名詞（each of the…）；every 一定要接單數名詞，不能接 of。
+c-few-little | few / little | few, little, a few, a little | few、a few 接可數複數名詞；little、a little 接不可數名詞。沒有 a 時偏否定「很少」。
+c-amount-number | amount / number | amount, number | the number of + 可數複數名詞；the amount of + 不可數名詞。
+c-another | another / other / others | another, other, others, the other, the others | another + 單數名詞；other + 複數名詞；others 是代名詞，後面不接名詞。
+c-like-alike | like / alike | like, alike, likely | alike 不放在名詞前，常用 A and B are alike、employees and customers alike；like 是介系詞「像」。
+c-so-such | so / such | so, such | so + 形容詞／副詞（so busy）；such + (a) + 形容詞 + 名詞（such a busy day）。
+c-too-enough | too / enough | too, enough, very | too + 形容詞 + to V（太…而不能）；形容詞 + enough + to V（夠…可以）。
+c-already-yet | already / yet / still | already, yet, still | already 用在肯定句「已經」；yet 用在否定句、疑問句「還（沒）」；still 是「仍然」。
+c-since-for | since / for | since, for | since + 時間點（since 2020）；for + 一段時間（for three years），都常配完成式。
+c-ago-before | ago / before | ago, before, earlier | ago 從現在往回算，配過去式；before 從過去某時往回算，配過去完成式。
+c-remind | remind / remember | remind, reminded, remember, remembered | remind 是「提醒某人」（remind you to / of）；remember 是自己「記得」。
+c-borrow-lend | borrow / lend | borrow, borrowed, lend, lent | borrow「向別人借入」（borrow from）；lend「借出給別人」（lend sb sth）。
+c-sensible | sensible / sensitive | sensible, sensitive | sensible「明智的」；sensitive「敏感的、需謹慎處理的」（sensitive information）。
+c-comprehensive | comprehensive / comprehensible | comprehensive, comprehensible | comprehensive「全面的」；comprehensible「可以理解的」。
+c-access-excess | access / excess | access, excess, excessive | access「使用權、進入」；excess「超出的量」，excessive「過度的」。
+c-stationery | stationary / stationery | stationary, stationery | stationary 是形容詞「靜止的」；stationery 是名詞「文具」。
+c-alternate | alternate / alternative | alternate, alternative, alternately, alternatively | alternative「替代的、另一個選擇」；alternate「交替的、輪流的」，也指候補。
+c-eligible | eligible / legible | eligible, legible | eligible「有資格的」（eligible for）；legible「字跡清楚可讀的」。
+c-historic | historic / historical | historic, historical | historic「有歷史意義的」（a historic building）；historical「歷史上的、與歷史有關的」（historical records）。
+c-dependent | dependent / dependable | dependent, dependable | dependent「依賴的」（dependent on）；dependable「可靠的」。
+c-industrious | industrial / industrious | industrial, industrious | industrial「工業的」；industrious「勤奮的」，形容人。
+c-seasonal | seasonal / seasoned | seasonal, seasoned | seasonal「季節性的」；seasoned「經驗豐富的」（a seasoned reporter）。
+c-prospective | prospective / perspective | prospective, perspective | prospective 是形容詞「潛在的、未來的」（prospective clients）；perspective 是名詞「觀點」。
+c-conscious | conscious / conscientious | conscious, conscientious | conscious「意識到的」（conscious of）；conscientious「盡責的、認真的」。
+c-expect-except | expect / except | expect, except, expected | expect 是動詞「預期」；except 是介系詞「除了…之外」。

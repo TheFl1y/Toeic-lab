@@ -1,0 +1,628 @@
+# @題號 |，接著是要換掉的錯誤選項：字母: 英文 ~ 中文。只加長原本就錯的選項，不改正解。
+# Part 3
+@L308 |
+C: Some of the new employees cannot attend on Monday. ~ 有些新員工週一無法參加。
+D: The name badges cost more than the company expected. ~ 名牌的費用比公司預期的高。
+@L332 |
+B: He does not like the food in the dining room. ~ 他不喜歡餐廳的食物。
+D: He would rather eat with a client on the train. ~ 他比較想和客戶在火車上吃。
+@L337 |
+A: A new schedule for the local school ~ 當地學校的新時間表
+C: Moving the whole team to a new building ~ 把整個團隊搬到新大樓
+@L345 |
+A: Buy a new computer for his office ~ 為辦公室買一台新電腦
+B: Cancel the meeting until next week ~ 把會議取消，下週再開
+@L348 |
+B: Pay for two extra hours in the room ~ 多付兩小時的房費
+C: Change her flight to the next day ~ 把班機改到隔天
+@L349 |
+A: The marketing budget for next year ~ 明年的行銷預算
+B: Hiring photographers for an event ~ 為活動聘請攝影師
+@L351 |
+A: Meet the marketing team for lunch ~ 和行銷團隊吃午餐
+C: Take new photos of all the products ~ 為所有產品拍新照片
+@L352 |
+B: A small table by the window ~ 靠窗的小桌
+C: A large table on the terrace ~ 露台上的大桌
+@L355 |
+A: She lives in an apartment close to the airport. ~ 她住在機場附近的公寓。
+D: She will miss the appointment because of her flight. ~ 她會因為班機錯過預約。
+@L357 |
+A: Tuesday morning at nine ~ 週二早上九點
+B: Thursday morning at ten ~ 週四早上十點
+@L359 |
+A: He must retake the whole course. ~ 他必須重修整門課。
+D: He must pay extra for each one. ~ 每錯過一堂都要額外付費。
+@L360 |
+B: Attend every live class on time ~ 每堂直播課都準時出席
+C: Pass a final interview in Spanish ~ 通過西班牙語期末口試
+@L363 |
+C: She wants to change to a different train line. ~ 她想改搭另一條火車路線。
+D: She is tired of waiting on the platform. ~ 她不想再在月台上等了。
+@L364 |
+B: A presentation for a client ~ 給客戶的簡報
+D: A colleague's retirement party ~ 同事的退休派對
+@L365 |
+A: Give the new designer a tour of the office ~ 帶新設計師參觀辦公室
+C: Meet some clients in the conference room ~ 在會議室和客戶見面
+@L368 |
+B: His Internet at home is very slow. ~ 他家的網路很慢。
+D: He has no television in his home. ~ 他家裡沒有電視。
+@L371 |
+A: Teach a gardening class to children ~ 教兒童園藝課
+D: Build a new shed for the tools ~ 為工具蓋一間新棚子
+@L372 |
+B: His own tools from home ~ 家裡的工具
+C: Seeds and soil for the beds ~ 花圃用的種子和土
+@L373 |
+A: The design of a new line of products ~ 新產品線的設計
+B: The construction of a new warehouse ~ 新倉庫的興建
+@L374 |
+A: The packages are too heavy to carry. ~ 包裹太重，搬不動。
+B: The website is down several times a week. ~ 網站每週當機好幾次。
+@L375 |
+A: Raise delivery fees for customers in the city ~ 調漲市區客戶的運費
+D: Stop all city deliveries for the next two months ~ 未來兩個月停止市區配送
+@L382 |
+A: An unusually high water bill ~ 異常高的水費帳單
+B: The price of cleaning services ~ 清潔服務的價格
+@L383 |
+A: Next week, after the holiday ~ 下週假期過後
+C: Friday morning between nine and ten ~ 週五早上九點到十點之間
+@L384 |
+B: Turn off all the water in the building ~ 關掉整棟樓的水
+C: Leave the apartment for the day ~ 當天離開公寓
+@L387 |
+A: Book flights for the whole team ~ 幫全團隊訂機票
+C: Attend a trade show in another city ~ 到別的城市參加商展
+@L390 |
+A: They live in a house near the museum. ~ 他們住在博物館附近。
+B: They work in an office at the museum. ~ 他們在博物館的辦公室工作。
+@L392 |
+B: The gym closes at nine on weekdays. ~ 健身房平日九點關門。
+C: His bus to the city leaves at nine. ~ 他去市區的公車九點開。
+@L394 |
+A: To close the factory for a short time ~ 短期關閉工廠
+B: To cancel the order and find a new supplier ~ 取消訂單，另找供應商
+@L396 |
+B: Call the supplier again about the delay ~ 再打電話向供應商詢問延誤
+D: Visit the factory with the manager ~ 和經理一起參觀工廠
+@L397 |
+A: Borrow some books ~ 借幾本書
+B: Join an evening class ~ 參加晚間課程
+@L3100 |
+B: The shoes she received are the wrong size. ~ 她收到的鞋子尺寸不對。
+D: The website is not accepting her credit card. ~ 網站不接受她的信用卡。
+@L3101 |
+A: No one was home to sign for the delivery. ~ 送貨時沒有人在家簽收。
+B: The shoes were damaged in the warehouse. ~ 鞋子在倉庫裡損壞了。
+@L3103 |
+C: The picnic should be canceled this weekend. ~ 這週末的野餐應該取消。
+D: The hall is large enough for every guest. ~ 會館夠大，容納得下所有客人。
+@L3104 |
+C: It is too expensive for their budget. ~ 對他們的預算來說太貴了。
+D: It has no kitchen for preparing food. ~ 沒有可以準備食物的廚房。
+@L3108 |
+B: Fly to Singapore for a job interview ~ 飛到新加坡參加面試
+D: Reserve a room for the candidate to visit ~ 為應徵者的來訪預訂會議室
+@L3110 |
+A: The delivery was more than an hour late. ~ 外送晚了一個多小時。
+B: The price on the receipt was too high. ~ 收據上的價格太高。
+@L3111 |
+A: Send a new sandwich free of charge tonight ~ 今晚免費補送一份新三明治
+D: Offer a free dessert with the next order ~ 下次訂餐送免費甜點
+@L3112 |
+B: Hiring two more accountants ~ 再聘兩位會計
+D: Ordering new office equipment ~ 訂購新的辦公設備
+@L3114 |
+A: Turn off the old system tonight ~ 今晚關閉舊系統
+D: Train the whole team by himself ~ 自己訓練整個團隊
+@L3116 |
+B: It is unavailable on those days. ~ 那幾天沒有車。
+C: It uses too much fuel in the city. ~ 在市區太耗油。
+@L3120 |
+B: Order lunch for everyone at the meeting ~ 幫與會的所有人訂午餐
+D: Move the presentation to another day ~ 把簡報改到另一天
+@L3121 |
+A: Donate food to a local school ~ 捐食物給當地學校
+B: Work part-time at a grocery store ~ 在雜貨店兼差
+@L3126 |
+A: A signed copy of her contract ~ 簽好的合約副本
+B: A list of questions for the team ~ 要問團隊的問題清單
+@L3129 |
+B: Pay the driver for the delivery in cash ~ 用現金付運費給司機
+C: Take photos of the room for the store ~ 幫店家拍房間的照片
+@L3130 |
+A: How to register for a course ~ 如何報名課程
+B: The rules of an essay contest ~ 作文比賽的規則
+@L3133 |
+A: Checkout was too slow for most users. ~ 對多數使用者來說結帳太慢。
+B: Prices were too high for students. ~ 價格對學生來說太高。
+@L3134 |
+A: The budget for the project is finished. ~ 專案預算已經用完。
+B: Competitors have launched already. ~ 競爭對手已經推出了。
+@L3136 |
+C: She wants to buy a new bike from the same shop. ~ 她想在同一家店買新腳踏車。
+D: She enjoys taking the bus to work. ~ 她喜歡搭公車上班。
+@L3137 |
+A: Broken brakes and a loose seat ~ 煞車壞了，座椅鬆動
+B: A bent wheel and a broken light ~ 輪子彎了，車燈壞了
+@L3140 |
+B: Lights are too bright for the staff. ~ 燈光對員工來說太亮。
+D: The last electricity bill was lost. ~ 上一張電費帳單弄丟了。
+@L3150 |
+A: Order coffee and snacks for the meeting ~ 幫會議訂咖啡和點心
+B: Reserve a larger room for the vendors ~ 為廠商預訂較大的會議室
+@L3153 |
+A: Take two tablets at once with a large glass of water ~ 配一大杯水一次吃兩顆
+D: Call the doctor immediately and stop taking the medicine ~ 立刻打給醫師並停藥
+@L3155 |
+A: Get a full refund and shop at another store ~ 全額退款，改去別家店買
+D: Wait for the next sale before buying a new coat ~ 等下次特賣再買新外套
+@L3161 |
+A: Return both of the books early ~ 提早歸還兩本書
+C: Join a study group for exams ~ 參加準備考試的讀書會
+@L3163 |
+A: She cancels it and asks for a refund ~ 她取消訂位並要求退費
+D: She changes the date to the next day ~ 她把日期改到隔天
+@L3167 |
+A: Restarting the computer before each call ~ 每次通話前重新啟動電腦
+D: Canceling the recording of the meeting ~ 取消會議錄影
+@L3171 |
+C: The course is extended by one more week ~ 課程延長一週
+D: She must repeat the course the next year ~ 她明年必須重上課程
+@L3174 |
+B: To ask the man to call the landlord for approval ~ 請男子打電話給房東取得同意
+C: To complain that the rent has gone up this year ~ 抱怨今年房租上漲
+@L3179 |
+A: It has a special discount for new clients this week ~ 本週對新客戶有特別折扣
+C: The client has agreed to pay for half of the shipping ~ 客戶同意支付一半運費
+@L3180 |
+A: Pack the order and take it to the airport ~ 包裝訂單並送到機場
+D: Renegotiate the contract with the client ~ 和客戶重新談合約
+@L3181 |
+A: Canceling a wedding because of the bad weather ~ 因天氣不好取消婚禮
+D: Hiring musicians to perform on an outdoor stage ~ 聘請樂手在戶外舞台表演
+@L3190 |
+A: A Spanish exam for beginners ~ 初級西班牙語考試
+C: A part-time job at the café ~ 咖啡廳的兼差工作
+@L3191 |
+A: One hour of conversation in Spanish only ~ 一小時只用西班牙語對話
+C: Two hours of lessons with a teacher ~ 由老師上兩小時的課
+@L3192 |
+A: Register online before Wednesday ~ 週三前上網報名
+B: Buy a set of picture cards ~ 買一組圖卡
+@N3007 |
+B: Her credit card was declined at the front desk. ~ 她的信用卡在櫃檯被拒。
+D: She arrived at the hotel on the wrong date. ~ 她在錯誤的日期抵達飯店。
+@N3008 |
+A: To request a wake-up call for tomorrow morning ~ 要求明早的晨喚服務
+D: To book a meeting room for tomorrow afternoon ~ 預訂明天下午的會議室
+@N3011 |
+B: She has already booked Room 5 for another team. ~ 她已經幫別的團隊訂了 5 號室。
+C: She wants to cancel the afternoon presentation. ~ 她想取消下午的簡報。
+@N3018 |
+A: Set up laptops for new staff ~ 幫新員工設定筆電
+B: Visit a supplier's warehouse ~ 參觀供應商的倉庫
+@N3021 |
+C: Ask her manager to let her work from home ~ 請主管讓她在家工作
+D: Change her work schedule for next week ~ 更改下週的上班時間
+@N3024 |
+A: Call back next week for the results ~ 下週再打來問結果
+C: Bring his insurance card to the desk ~ 帶保險卡到櫃檯
+@N3027 |
+A: Attend a class at the gym ~ 參加健身房的課
+B: Fill out a form at the desk ~ 在櫃檯填表
+@N3037 |
+A: At a food stand near the gate ~ 入口旁的小吃攤
+B: At the main ticket office ~ 主售票處
+@N3038 |
+A: She plays an instrument in a band. ~ 她在樂團演奏樂器。
+C: She volunteered at the event last year. ~ 她去年在這個活動當志工。
+@N3039 |
+B: A party for festival staff ~ 音樂節工作人員派對
+C: The final concert of the festival ~ 音樂節的最後一場音樂會
+# Part 4
+@L401 |
+A: A new policy on carry-on bags ~ 手提行李的新規定
+C: An extra security inspection ~ 額外的安全檢查
+@L404 |
+A: To confirm that a payment arrived ~ 確認款項已收到
+C: To offer a discount on brochures ~ 提供小冊子折扣
+@L416 |
+B: The launch of a new product in July ~ 七月推出新產品
+C: A reduction in the number of staff ~ 裁減員工人數
+@L424 |
+B: All members who live near the library branch ~ 所有住在分館附近的會員
+D: Members who pay an extra fee of five dollars ~ 多付五美元的會員
+@L433 |
+A: The elevator near platform three ~ 三號月台附近的電梯
+C: A shuttle bus outside the station ~ 車站外的接駁車
+@L434 |
+A: Everyone must come in daily to meet with clients. ~ 每個人都必須每天進辦公室見客戶。
+B: The office will close when there are no client visits. ~ 沒有客戶來訪時辦公室就會關閉。
+@L443 |
+A: All appointments are canceled today. ~ 今天的預約全部取消。
+D: Vaccines are dangerous for children. ~ 疫苗對兒童有危險。
+@L445 |
+A: All patients who book online ~ 所有上網預約的病人
+C: Only patients new to the clinic ~ 只有第一次來診所的病人
+@L446 |
+A: Announcing a museum closure ~ 宣布博物館閉館
+B: Describing how to build a ship ~ 說明如何造船
+@L449 |
+A: To cancel an order for samples ~ 取消樣品訂單
+B: To apply for a design job ~ 應徵設計工作
+@L454 |
+A: Road construction near the market ~ 市場附近道路施工
+D: Ice on bridges on Saturday ~ 週六橋面結冰
+@L455 |
+A: It came only from sales in physical stores. ~ 獲利只來自實體店面。
+C: It doubled because of online sales. ~ 因為線上銷售而倍增。
+@L457 |
+B: Hire more drivers for deliveries ~ 多聘送貨司機
+C: Raise the prices of all products ~ 調漲所有產品價格
+@L458 |
+A: A coding book for beginners ~ 給初學者的程式設計書
+B: A monthly business magazine ~ 商業月刊
+@L459 |
+A: Printed textbooks by mail ~ 郵寄的紙本教科書
+D: Help with finding a new job ~ 協助找新工作
+@L465 |
+A: Pottery classes for beginners ~ 初級陶藝課
+C: Cooking classes on Saturdays ~ 週六烹飪課
+@L472 |
+B: Leave the building for the whole day ~ 整天離開大樓
+D: Pay a repair fee at the main office ~ 到管理室繳修理費
+@L474 |
+A: Reply with their current password ~ 回覆目前的密碼
+D: Click the link and check the sender ~ 點連結並確認寄件人
+@L475 |
+A: Offer online banking services ~ 提供網路銀行服務
+D: Call customers about accounts ~ 打電話給客戶談帳戶
+@L480 |
+B: As quickly as possible by hand ~ 盡快徒手搬
+C: By one person wearing a safety vest ~ 由一位穿安全背心的人搬
+@L482 |
+A: Breakfast is free for guests who call early. ~ 早點打電話的客人早餐免費。
+B: The hotel has no phone service after ten p.m. ~ 飯店晚上十點後沒有電話服務。
+@L485 |
+A: To report the results of a blood test ~ 告知抽血結果
+B: To cancel an appointment on Tuesday ~ 取消週二的預約
+@L486 |
+A: Exercise for an hour ~ 運動一小時
+B: Take some medication ~ 吃一些藥
+@L487 |
+A: Payment in cash for the blood test ~ 抽血檢查的現金費用
+D: A referral letter from another doctor ~ 其他醫師的轉診信
+@L491 |
+A: The building has no parking spaces for employees. ~ 大樓沒有給員工的停車位。
+C: Parking at the new office will be free. ~ 新辦公室停車免費。
+@L496 |
+B: A campus tour led by the faculty ~ 由教師帶領的校園導覽
+C: An admissions test in the main hall ~ 主廳的入學測驗
+@L4100 |
+B: Customers prefer gifts to clear solutions. ~ 比起明確的解決辦法，顧客更喜歡禮物。
+D: Every company needs a loyalty program. ~ 每家公司都需要會員優惠計畫。
+@L4101 |
+A: Offer a refund for the delayed delivery ~ 為延誤的配送退款
+B: Explain the reason for the long delay ~ 說明延誤很久的原因
+@L4102 |
+B: A discount on an order next year ~ 明年訂單的折扣
+D: A vague promise to do better ~ 模糊地承諾會改進
+@L4103 |
+A: A cooking class for residents ~ 給居民的烹飪課
+D: Road repairs in the town center ~ 鎮中心的道路維修
+@L4104 |
+B: Newspapers, paper, and cardboard ~ 報紙、紙張和紙板
+C: Food waste from household kitchens ~ 家庭廚房的廚餘
+@L4106 |
+A: Transferring money abroad ~ 匯款到國外
+D: Checking account balances ~ 查詢帳戶餘額
+@L4107 |
+A: Apply for a home loan by phone ~ 用手機申請房貸
+C: Open a new account for a child ~ 幫孩子開新帳戶
+@L4108 |
+B: It must be entered again by the user. ~ 使用者必須重新輸入。
+D: It is sent to customers by mail. ~ 會郵寄給客戶。
+@L4110 |
+A: The garden behind the restaurant ~ 餐廳後面的菜園
+B: A large wholesale market ~ 大型批發市場
+@L4113 |
+A: Fully remote, with one meeting a month ~ 完全遠端，每月開會一次
+B: Five days a week in the main office ~ 每週五天在總公司上班
+@L4117 |
+A: Pay a small fine in the app ~ 在應用程式付少許罰款
+B: Call the city to ask for more time ~ 打給市府要求延長時間
+@L4118 |
+A: Work is not important to the company. ~ 工作對公司不重要。
+B: Gym memberships are mandatory for staff. ~ 員工一定要加入健身房。
+@L4119 |
+C: The full amount of the monthly fee ~ 每月費用全額
+D: Up to ten dollars for each visit ~ 每次最多十美元
+@L4123 |
+A: Free delivery on weekdays ~ 平日免費送貨
+C: A free meal at the food court ~ 美食街免費餐點
+@L4126 |
+A: To invite more charities to the run ~ 邀請更多慈善團體參加路跑
+D: To hold two charity runs in one year ~ 一年舉辦兩場慈善路跑
+@L4127 |
+A: A new flight schedule for Terminal Three ~ 第三航廈的新班表
+C: Job openings in airport construction ~ 機場工程的職缺
+@L4129 |
+A: Passengers who need help with several pieces of luggage ~ 有好幾件行李、需要協助的乘客
+D: Passengers who lost their tickets on the shuttle bus ~ 在接駁車上遺失機票的乘客
+@L4130 |
+A: Attend product training in Room 204 ~ 在 204 室參加產品訓練
+C: Present a summary to their team ~ 向團隊報告摘要
+@L4133 |
+A: The renovation of a library ~ 圖書館整修
+D: New opening hours for members ~ 會員的新開放時間
+@L4134 |
+A: Seats cost five dollars for members ~ 會員座位要五美元
+C: The author requested a list of names ~ 作者要求提供名單
+@L4136 |
+B: To announce that a new doctor has arrived ~ 宣布有新醫師到任
+C: To change the clinic hours on weekdays ~ 更改平日看診時間
+@L4141 |
+A: Full refunds within thirty days of purchase ~ 購買三十天內全額退款
+D: Refunds only for members with a voucher ~ 只退款給持有禮券的會員
+@L4144 |
+A: An application form for next year ~ 明年的入學申請表
+D: A free lunch at the student center ~ 學生中心的免費午餐
+@L4145 |
+A: The opening of a new hotel by the sea ~ 海邊新飯店開幕
+C: An increase in room rates next week ~ 下週房價調漲
+@L4149 |
+A: Reply to the sender and ask for proof of identity ~ 回覆寄件人，要求身分證明
+D: Print it and show it to their department manager ~ 印出來給部門主管看
+@L4156 |
+A: A small payment at the end of each completed shift ~ 每次值班結束後的少許酬勞
+C: Reserved seats at all of the evening screenings ~ 所有晚場的保留座位
+@L4159 |
+A: Close two stores that are losing money every month ~ 關閉兩家每月虧損的店
+D: Hire a new sales team to increase online revenue ~ 聘請新業務團隊提升線上營收
+@L4160 |
+A: An increase in the rent ~ 房租調漲
+C: New rules for the laundry ~ 洗衣間的新規定
+@L4162 |
+A: Move their cars out of the basement ~ 把車移出地下室
+D: Clean the laundry room on their floor ~ 打掃自己樓層的洗衣間
+@L4168 |
+A: The ticket costs less than the express one ~ 車票比快車便宜
+C: The local train is faster in the morning ~ 早上普通車比較快
+@L4170 |
+C: For all orders placed before noon ~ 所有中午前下的訂單
+D: For every order in the first month ~ 第一個月的所有訂單
+@L4171 |
+A: Go to the service desk on the first floor of the store ~ 到店內一樓的服務台
+D: Show their receipt to a cashier near the main entrance ~ 在大門附近向收銀員出示收據
+@N4001 |
+B: They won an award from the industry. ~ 他們得到業界獎項。
+C: They hired several new staff members. ~ 他們聘了幾位新員工。
+@N4009 |
+A: A photo ID issued by the city ~ 市政府核發的附照片證件
+D: A signed copy of the contract ~ 簽好的合約副本
+@N4022 |
+B: To introduce a new employee to the team ~ 向團隊介紹新員工
+D: To advertise a product to new customers ~ 向新客戶宣傳產品
+@N4024 |
+B: It improves the security of the account. ~ 提高帳戶安全。
+D: It is required before logging in. ~ 登入前一定要上傳。
+@N4029 |
+B: The budget is too small for the work. ~ 預算不足以完成工程。
+D: The client has changed the design again. ~ 客戶又改了設計。
+@N4030 |
+A: Contact the client by e-mail ~ 用電子郵件聯絡客戶
+C: Order new flooring materials ~ 訂購新的地板材料
+# Part 7
+@R704 |
+A: A room with an ocean view ~ 海景房
+D: Free parking at the hotel ~ 飯店免費停車
+@R710 |
+A: The history of office design in cities ~ 城市辦公室設計的歷史
+C: Advice on how to find a remote job ~ 如何找到遠端工作的建議
+@R711 |
+A: More interruptions from coworkers ~ 同事打擾變多
+B: Longer commuting time on some days ~ 有些日子通勤時間變長
+@R713 |
+B: Tom lost his laptop and needs a new one. ~ Tom 弄丟筆電，需要新的。
+D: The meeting room was already in use then. ~ 會議室那時已有人使用。
+@R716 |
+B: A cover letter with two recommendations ~ 求職信和兩封推薦信
+D: A short video introduction in English ~ 一段簡短的英文自我介紹影片
+@R717 |
+B: She worked at BrightMedia as a student intern. ~ 她當學生時在 BrightMedia 實習過。
+D: She has only two years of experience in retail. ~ 她只有兩年零售業經驗。
+@R724 |
+B: They include unlimited group classes at no extra cost. ~ 包含無限次團體課程，不另收費。
+C: They allow access to all FitZone locations in the city. ~ 可以使用市內所有 FitZone 分店。
+@R731 |
+C: the total sales that a company makes in a year ~ 公司一年的總銷售額
+D: the number of new products sold each month ~ 每月賣出的新產品數量
+@R735 |
+A: It is the date when he will check out. ~ 那是他退房的日期。
+C: It is the day his flight arrives in the city. ~ 那是他的班機抵達當地的日子。
+@R738 |
+A: At the front desk on Monday ~ 週一在櫃檯
+D: On a list by the loading dock ~ 裝卸區旁的名單上
+@R758 |
+A: In the evening after the last class ends ~ 晚上最後一堂課結束後
+D: During general admission on weekdays ~ 平日一般開放時段
+@R767 |
+A: They commute longer than older employees. ~ 他們通勤時間比年長員工長。
+C: They dislike hybrid work and fixed schedules. ~ 他們不喜歡混合辦公和固定班表。
+@R768 |
+B: Banning remote work for teams with many new members ~ 禁止新成員多的團隊遠端工作
+C: Letting workers choose their own office days each week ~ 讓員工每週自行選擇進辦公室的日子
+@R769 |
+A: A refund to her credit card ~ 退款到信用卡
+B: A repair by a technician ~ 由技術人員維修
+@R770 |
+A: She wants to visit the store this weekend. ~ 她這週末想去店裡。
+B: The coffee maker is small enough to carry. ~ 咖啡機夠小，可以隨身帶。
+@R773 |
+A: To buy their paper tickets ~ 購買紙本車票
+B: To wait for the elevator ~ 等候電梯
+@R777 |
+A: Pay an extra fee at the front desk ~ 在櫃檯付額外費用
+C: Arrive one hour before the class ~ 上課前一小時到
+@R780 |
+B: It is too easy for most learners. ~ 對多數學習者來說太簡單。
+D: It is suitable only for beginners. ~ 只適合初學者。
+@R781 |
+A: Recorded lessons online ~ 線上預錄課程
+B: The lists of phrases ~ 片語清單
+@R783 |
+A: They finish the course much faster. ~ 他們完成課程快很多。
+D: They receive extra feedback each week. ~ 他們每週得到額外回饋。
+@R789 |
+A: He does not want to go outside. ~ 他不想出門。
+B: The festival has been canceled. ~ 慶典已經取消。
+@R7164 |
+A: She should take the elevator to the top. ~ 她應該搭電梯到頂樓。
+B: It is closed to visitors on Fridays. ~ 週五不開放訪客進入。
+@R7190 |
+A: It runs all night on weekends. ~ 週末整晚行駛。
+C: It stops next to the City Library. ~ 停靠在市立圖書館旁。
+@R7199 |
+A: The meeting room and time conflict with another booking ~ 會議室和時間與另一個預約衝突
+C: The budget copies are insufficient for all attendees ~ 預算表份數不夠所有出席者使用
+@R7200 |
+A: Call the client directly before the meeting ~ 開會前直接打給客戶
+D: Review the contract and return it to Marcus ~ 看完合約後交還給 Marcus
+@R7206 |
+A: Screens that crack after being dropped ~ 摔落後破裂的螢幕
+D: Battery replacement at any time ~ 隨時更換電池
+@R7208 |
+A: It has never changed since opening ~ 開幕以來從未改變
+C: It is printed in Italian and English ~ 用義大利文和英文印製
+@R7210 |
+A: The chairs were out of stock for a week ~ 椅子缺貨一週
+C: The address on the order was wrong ~ 訂單上的地址有誤
+@R7213 |
+A: Every morning before the first group class ~ 每天早上第一堂團體課前
+C: On weekends, when the gym closes early ~ 健身房提早關門的週末
+@R7214 |
+A: A visit to the gym with a doctor ~ 和醫師一起到健身房
+C: Payment of three months' fees in advance ~ 預付三個月費用
+@R7216 |
+A: Experience with a programming language ~ 使用程式語言的經驗
+D: Several years of business experience ~ 多年商務經驗
+@R7220 |
+A: A free helmet and a set of lights for riding ~ 免費安全帽和一組車燈
+D: A two-year warranty on all of the parts ~ 所有零件兩年保固
+@R7221 |
+B: Where the nearest store is located ~ 最近的門市在哪裡
+D: Which of the bicycles is the fastest ~ 哪一款腳踏車最快
+@R7223 |
+A: Park in the garage and pay at the machine ~ 停在車庫並用機器付費
+C: Call the shuttle driver from the entrance ~ 在入口打電話給接駁車司機
+@R7228 |
+A: Pay a registration fee for both of them ~ 付兩人的報名費
+D: Bring gloves and bags for the whole group ~ 為全組帶手套和袋子
+@R7233 |
+A: Mail the purifier to a service center abroad ~ 把清淨機寄到國外的服務中心
+D: Subscribe to filter deliveries for one year ~ 訂閱一年的濾網配送
+@R7235 |
+A: At the café near the library ~ 圖書館附近的咖啡廳
+C: At Grace's house on Saturday ~ 週六在 Grace 家
+@R7236 |
+B: The length of the first chapter ~ 第一章的長度
+D: The family tree on the first page ~ 第一頁的家族樹
+@R7243 |
+A: Unlimited devices for one year ~ 一年內不限裝置數
+C: Offline access to all of the notes ~ 離線存取所有筆記
+@R7246 |
+C: Weekday evenings in May ~ 五月的平日晚上
+D: Any day, by appointment ~ 任何一天，需預約
+@R7247 |
+B: How much the health screening costs ~ 健康檢查要多少錢
+D: Whether parking at the clinic is free ~ 診所停車是否免費
+@R7249 |
+A: They are turned away at the museum entrance. ~ 他們在博物館入口被拒絕入場。
+C: They pay double the normal admission price. ~ 他們要付兩倍的一般票價。
+@R7253 |
+B: It is too late to return it, even with a receipt ~ 就算有收據也來不及退
+C: It can be exchanged only for credit at the store ~ 只能換成店內購物金
+@N7002 |
+B: Employees must volunteer on weekends twice a year. ~ 員工每年必須有兩次在週末當志工。
+C: The program will be limited to department managers. ~ 計畫只限部門主管參加。
+@N7007 |
+B: Registering the bike a few days late ~ 晚幾天登記腳踏車
+D: Replacing the tires at another store ~ 在別家店換輪胎
+@N7010 |
+A: He has already finished the slides for today. ~ 他已經做完今天的投影片。
+D: The presentation will be shorter than expected. ~ 簡報會比預期短。
+@N7011 |
+A: It will be held online this week. ~ 這週會在線上舉行。
+C: It has been postponed by a day. ~ 延後了一天。
+@N7013 |
+A: To invite residents to a festival in the park ~ 邀請居民參加公園的慶典
+C: To announce the opening of a new library ~ 宣布新圖書館開幕
+@N7017 |
+A: To report the results of this year's sales ~ 報告今年的銷售結果
+D: To announce the arrival of a new director ~ 宣布新主管到任
+@N7022 |
+A: The battery died quickly when he was on the train. ~ 他在火車上時，電池很快就沒電。
+B: The sound was unclear when he made phone calls. ~ 他打電話時聲音不清楚。
+@N7030 |
+A: On April 16, before the movers come in ~ 4 月 16 日搬家公司來之前
+B: On April 21, after they arrive at work ~ 4 月 21 日到公司後
+@N7031 |
+B: It will start in May for part-time employees. ~ 五月起適用於兼職員工。
+D: It requires the approval of every manager. ~ 需要每位主管同意。
+@N7040 |
+B: Students who register a month early ~ 提早一個月報名的學生
+D: Former students and their families ~ 校友和他們的家人
+@N7046 |
+A: She plans to move abroad after one year. ~ 她打算一年後搬到國外。
+C: They are listed as required for the job. ~ 職缺要求列出了這些能力。
+@N7061 |
+A: Her current printer is broken and cannot be fixed. ~ 她目前的印表機壞了，修不好。
+C: She is planning a conference for her clients. ~ 她正在為客戶籌辦會議。
+@N7063 |
+B: It cannot be arranged on weekdays. ~ 平日無法安排。
+C: It will be free of charge this month. ~ 本月免費。
+@N7069 |
+A: A second traveler to the reservation ~ 在預訂中加第二位旅客
+D: A guided tour of the castle on Friday ~ 週五的城堡導覽
+@N7072 |
+A: He failed the exam last year and must retake it. ~ 他去年考試沒過，必須重考。
+C: It is not required for the job he is applying for. ~ 他應徵的工作不需要這項證照。
+@N7076 |
+A: It is unused and still in its original box. ~ 帳篷沒用過，還在原包裝盒裡。
+D: She is a Rewards member with a gold card. ~ 她是持金卡的會員。
+@N7082 |
+B: He lives a long way from the center. ~ 他住得離中心很遠。
+C: He has another class just before it. ~ 他在這之前有另一堂課。
+@N7084 |
+A: It is too expensive for him. ~ 對他來說太貴了。
+B: He has taken it once before. ~ 他以前上過一次。
+@N7086 |
+B: It was printed incorrectly the last time. ~ 上次印錯了。
+C: It is too expensive for his new budget. ~ 對他的新預算來說太貴。
+@N7098 |
+A: She was charged twice for the same room. ~ 同一間房她被收了兩次費用。
+C: She canceled a meal the day before she came. ~ 她在抵達前一天取消了一餐。
+@N7104 |
+B: Cancel a meeting with a client ~ 取消和客戶的會議
+C: Choose a less expensive hotel ~ 選比較便宜的飯店
+@N7110 |
+A: To collect warm clothing for children ~ 為兒童募集保暖衣物
+B: To recruit paid staff for the holidays ~ 招募假期的有薪員工
+@N7114 |
+B: They will drive Owen to the center. ~ 他們會開車載 Owen 到中心。
+D: They have already registered online. ~ 他們已經上網登記了。
+@N7116 |
+A: She works at a store in Hillside Mall. ~ 她在 Hillside Mall 的商店上班。
+D: She drives to work when it is raining. ~ 下雨時她開車上班。
+@N7118 |
+A: He missed the last bus of the evening. ~ 他錯過了晚上的末班車。
+C: He has to pay more for his bus pass. ~ 他的公車月票變貴了。
+@M7001 |
+B: The success of a software company ~ 一家軟體公司的成功
+C: A new tax on businesses in the city ~ 市內對企業的新稅
+@M7015 |
+A: On the corner of their own desks ~ 自己辦公桌的角落
+D: In the green bins for compost waste ~ 綠色的堆肥桶

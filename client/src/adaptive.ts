@@ -22,6 +22,7 @@
 
 import { QUESTION_BY_ID, sceneOf, type Category, type Question } from "./bank";
 import type { QState } from "./mastery";
+import type { ConceptBook } from "./concepts";
 
 export interface StatLike {
   questionId: string;
@@ -471,7 +472,9 @@ export function computeEstimate(
     ),
   );
   const confidence: Estimate["confidence"] =
-    overall.effectiveN < 25
+    // A total score needs answers from both sections; without them one side
+    // is only extrapolated from the other.
+    overall.effectiveN < 25 || categories.some((c) => (c.category === "listening" || c.category === "reading") && c.seen < 10)
       ? "診斷中"
       : overall.effectiveN < 100 || missingCats > 0 || hardSeen < 25
         ? "中"
@@ -605,8 +608,12 @@ export interface SelectionContext {
   /** Per-question mastery schedule (mastery.ts); when given, it replaces
    *  the plain seen/cooldown heuristics below. */
   states?: Map<string, QState>;
+  /** Shown recently but maybe never answered: used after the others. */
+  served?: Set<string>;
   /** Topics already mastered: new items there get less room. */
   graduatedTopics?: Set<string>;
+  /** Knowledge points across questions (concepts.ts). */
+  concepts?: ConceptBook;
 }
 
 /**
@@ -702,9 +709,10 @@ export function candidateScore(
   }
 
   if (ctx.graduatedTopics?.has(`${q.category}:${q.topic}`)) score -= 0.6;
+  if (ctx.concepts && (q.part ?? 5) === 5) score += conceptTerm(q, ctx.concepts, selectedQuestions);
   const st = ctx.states?.get(q.id);
   if (ctx.states) {
-    if (!st || st.seen === 0) return score + 2.4;
+    if (!st || st.seen === 0) return score + (ctx.served?.has(q.id) ? 0.4 : 2.4);
     const nowMs = now.getTime();
     if (st.mastered) {
       // Mastered items stay out; only an overdue spot check comes back.
@@ -742,6 +750,38 @@ export function candidateScore(
     }
     if (stat.favorite) score += 0.15;
   }
+  return score;
+}
+
+/**
+ * Knowledge-point terms. A new question on a concept the learner has already
+ * proven is held back: it scores about like an already-answered question, and
+ * once a set holds one such review per ten questions, further ones are pushed
+ * out. A concept due for review gets only a small penalty. Two questions on
+ * the same phrase / word / confusable set rarely share a set; a grammar rule
+ * is broad, so sharing it costs little. A concept missed recently makes its
+ * unseen questions (parallel items) a little more likely, and wrong options
+ * the learner met in the last week (or already knows) make a question less
+ * useful: the same phrases kept turning up as distractors.
+ */
+export function conceptTerm(q: Question, book: ConceptBook, selected: Question[]): number {
+  let score = 0;
+  const fam = book.familiarity(q);
+  if (fam === "familiar") score -= 2.6;
+  else if (fam === "due") score -= 0.6;
+  if (fam) {
+    const inSet = selected.filter((s) => (s.part ?? 5) === 5 && book.familiarity(s)).length;
+    if (inSet >= 1 + Math.floor(selected.length / 10)) score -= 3;
+  }
+  const mine = book.main(q.id);
+  if (mine.length > 0) {
+    const ids = new Set(mine.map((c) => c.id));
+    const grammarOnly = mine.every((c) => c.kind === "grammar");
+    const dup = selected.filter((s) => book.main(s.id).some((c) => ids.has(c.id))).length;
+    score -= Math.min(2.4, dup * (grammarOnly ? 0.3 : 1.2));
+  }
+  if (!fam && book.weak(q)) score += 0.5;
+  score -= Math.min(1.2, book.staleDistractors(q) * 0.3);
   return score;
 }
 
@@ -937,8 +977,6 @@ export interface AnswerSignals {
   guessed?: boolean | null;
   audioPlays?: number | null;
   mode?: string;
-  /** A word in this question's passage was looked up before answering. */
-  lookedUp?: boolean;
   /** First question of a passage / conversation: its time includes
    *  reading the passage or listening to the audio. */
   firstInGroup?: boolean;
@@ -988,7 +1026,6 @@ export function gradeAnswer(
 ): { grade: Grade; reason: string | null } {
   if (!a.correct) return { grade: "wrong", reason: null };
   if (a.guessed) return { grade: "guess", reason: "你標記為猜的" };
-  if (a.lookedUp) return { grade: "shaky", reason: "查了單字才答對" };
   const budget = paceBudgetSec(q) + (a.firstInGroup ? intakeSec(q) : 0);
   const sec =
     a.responseMs !== null && a.responseMs >= 800 && a.responseMs <= 900000

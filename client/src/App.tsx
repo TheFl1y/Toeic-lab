@@ -44,7 +44,8 @@ import {
 } from "recharts";
 import { ApiError, api, savePassword, type ApiResponse } from "./api";
 import { LearnApp, ModeTabs } from "./Learn";
-import { ReviewApp, cardsLearned, practiceUpdates, useKnowledgeSaver, useReviewDeck } from "./Review";
+import { ReviewApp, cardsLearned, practiceUpdates, useKnowledgeData, useKnowledgeSaver, useReviewDeck } from "./Review";
+import { ConceptBook, conceptSource } from "./concepts";
 import {
   CATEGORY_LABELS,
   LISTENING_QUESTIONS,
@@ -55,7 +56,6 @@ import {
   SCENE_LABELS,
   applyMedia,
   familyForWord,
-  familyText,
   initBank,
   isBankLoaded,
   type BankPayload,
@@ -83,6 +83,7 @@ import {
 import {
   CAUSE_LABELS,
   PHASE_INFO,
+  KNOWN_PREFIX,
   TRAP_LABELS,
   belongsInWrongBook,
   causeFor,
@@ -96,10 +97,10 @@ import {
   buildEngine,
   buildRetrySet,
   buildSmartSet,
+  mockGroupOrder,
   changeStats,
   dailyPlan,
   masteryCounts,
-  orderGroupsByScene,
   reasonForDue,
   replayStates,
   selectionContext,
@@ -109,6 +110,10 @@ import {
   type Engine,
   type PlannedItem,
 } from "./mastery";
+
+import { MarkedWords, MyWords, OpenText, SetWords, TapText, WordBookProvider, fillBlanks, myWordCards, useWordBook, type SeenWord } from "./wordbook";
+
+import { markServed, servedIds } from "./served";
 
 type Progress = ApiResponse<typeof api, "getProgress">;
 type Stat = Progress["stats"][number];
@@ -155,9 +160,7 @@ interface QuizResult {
   audioPlays: number[];
   guessed: boolean[];
   explainMs: (number | null)[];
-  /** Words looked up in passages (practice mode). */
-  lookups: { word: string; questionId: string }[];
-  /** Per question: words looked up in its passage before it was answered. */
+  /** Per question: words marked as unknown before it was answered. */
   lookedUp: string[][];
   durationSec: number;
 }
@@ -202,7 +205,7 @@ type Screen =
   | { name: "result"; result: GradedResult }
   | { name: "browse" }
   | { name: "review"; tab: "wrong" | "fav" | "flag" }
-  | { name: "cards" }
+  | { name: "cards"; ids?: string[] }
   | { name: "learn" };
 
 function shuffle<T>(arr: T[]): T[] {
@@ -532,158 +535,46 @@ function AudioPlayer({
   );
 }
 
-/* ---------- 文章查字 ---------- */
+/* ---------- 文章 ---------- */
 
-// Built-in glossary: every single-word option in the bank with its gloss,
-// plus word families (base, forms, related words). Covers the vocabulary
-// the bank itself teaches; other words say so honestly.
-let GLOSS_INDEX: Map<string, { gloss: string; pos: string }> | null = null;
-
-function glossFor(word: string): { gloss: string; pos: string } | null {
-  if (!GLOSS_INDEX) {
-    GLOSS_INDEX = new Map();
-    for (const q of QUESTIONS) {
-      q.options.forEach((o, i) => {
-        const w = o.trim().toLowerCase();
-        const g = (q.glosses[i] ?? "").trim();
-        if (/^[a-z][a-z-]*$/.test(w) && g && !GLOSS_INDEX?.has(w)) GLOSS_INDEX?.set(w, { gloss: g, pos: "" });
-      });
-    }
-  }
-  const w = word.toLowerCase();
-  const fam = familyForWord(w);
-  if (fam) {
-    if (fam.base.toLowerCase() === w) return { gloss: fam.baseGloss, pos: fam.basePos };
-    const f = [...fam.forms, ...fam.related].find((x) => x.word.toLowerCase() === w);
-    if (f) return { gloss: f.gloss, pos: f.pos };
-  }
-  return GLOSS_INDEX.get(w) ?? (fam ? { gloss: `${fam.base}（${fam.baseGloss}）的變化形`, pos: "" } : null);
-}
-
-function lookupCard(word: string, q: Question, sentence: string): CardPayload {
-  const g = glossFor(word);
-  const fam = familyForWord(word);
-  const back = `${g ? `${g.pos ? `${g.pos} ` : ""}${g.gloss}` : "（題庫內沒有這個字的解釋，複習時可自行查詢）"}${fam ? `\n\n${familyText(fam)}` : ""}`;
-  return {
-    cardKey: `look:${word.toLowerCase()}`,
-    questionId: q.id,
-    kind: "vocab",
-    front: word,
-    back,
-    example: sentence,
-  };
-}
-
-/** Reading passage with the current Part 6 blank(s) highlighted. With
- *  onLookup, every word can be tapped to see its meaning and save it. */
+/** Reading passage or transcript with the current Part 6 blank(s)
+ *  highlighted. Words can be tapped: to mark them before answering
+ *  (onMark), to see their meaning afterwards. */
 function StimulusBox({
   question,
   highlightBlanks,
-  onLookup,
-  cardKeys,
-  onAddCards,
+  marked,
+  onMark,
 }: {
   question: Question;
   highlightBlanks?: number[];
-  onLookup?: (word: string) => void;
-  cardKeys?: Set<string>;
-  onAddCards?: (cards: CardPayload[]) => void;
+  marked?: Set<string>;
+  onMark?: (word: string, sentence: string) => void;
 }) {
   const q = question;
-  const [picked, setPicked] = useState<{ word: string; sentence: string } | null>(null);
   if (!q.stimulus) return null;
-  const parts = q.stimulus.split(/(\(\d\) ______)/g);
-  const sentenceAround = (text: string, idx: number) => {
-    const startIdx = Math.max(text.lastIndexOf(".", idx), text.lastIndexOf("\n", idx)) + 1;
-    const ends = [text.indexOf(".", idx), text.indexOf("\n", idx)].filter((x) => x >= 0);
-    const endIdx = ends.length ? Math.min(...ends) + 1 : text.length;
-    return text.slice(startIdx, endIdx).trim();
-  };
-  const renderText = (text: string, key: number) => {
-    if (!onLookup) return <span key={key}>{text}</span>;
-    const tokens = text.split(/([A-Za-z][A-Za-z'-]*)/g);
-    let offset = 0;
+  const blank = (n: number) => {
+    const isCurrent = highlightBlanks ? highlightBlanks.includes(n) : n === q.blankIndex;
     return (
-      <span key={key}>
-        {tokens.map((t, j) => {
-          const at = offset;
-          offset += t.length;
-          if (!/^[A-Za-z]/.test(t)) return <span key={j}>{t}</span>;
-          const active = picked?.word.toLowerCase() === t.toLowerCase();
-          return (
-            <span
-              key={j}
-              role="button"
-              tabIndex={-1}
-              onClick={() => {
-                const word = t.replace(/'s$/, "");
-                setPicked({ word, sentence: sentenceAround(text, at) });
-                onLookup(word);
-              }}
-              className={active ? "rounded bg-[var(--amber-bg)] text-[var(--amber)]" : "cursor-pointer"}
-            >
-              {t}
-            </span>
-          );
-        })}
+      <span className={isCurrent ? "rounded bg-[var(--red)] px-1 font-bold text-white" : "rounded bg-[var(--surface)] px-1 font-semibold"}>
+        ({n}) ______
       </span>
     );
   };
-  const g = picked ? glossFor(picked.word) : null;
-  const card = picked ? lookupCard(picked.word, q, picked.sentence) : null;
-  const saved = card ? (cardKeys?.has(card.cardKey) ?? false) : false;
   return (
     <div className="rounded-2xl bg-[var(--surface-alt)] px-4 py-3">
       {q.stimulusTitle && (
         <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--dim)]">
           <FileText size={13} /> {q.stimulusTitle}
-          {onLookup && <span className="font-normal">・點單字可查意思</span>}
         </p>
       )}
       <div className="font-exam max-h-[58dvh] overflow-y-auto whitespace-pre-line text-[15px] leading-relaxed md:max-h-[70dvh]">
-        {parts.map((part, i) => {
-          const m = part.match(/^\((\d)\) ______$/);
-          if (m) {
-            const isCurrent = highlightBlanks
-              ? highlightBlanks.includes(Number(m[1]))
-              : Number(m[1]) === q.blankIndex;
-            return (
-              <span
-                key={i}
-                className={
-                  isCurrent
-                    ? "rounded bg-[var(--red)] px-1 font-bold text-white"
-                    : "rounded bg-[var(--surface)] px-1 font-semibold"
-                }
-              >
-                ({m[1]}) ______
-              </span>
-            );
-          }
-          return renderText(part, i);
-        })}
+        {onMark ? (
+          <TapText text={q.stimulus} marked={marked} onTap={onMark} blank={blank} />
+        ) : (
+          <OpenText text={q.stimulus} questionId={q.id} blank={blank} />
+        )}
       </div>
-      {picked && card && (
-        <div role="status" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-[var(--surface)] px-3 py-2.5">
-          <span className="font-exam text-lg font-bold">{picked.word}</span>
-          <span className="text-sm">{g ? `${g.pos ? `${g.pos} ` : ""}${g.gloss}` : "題庫內沒有這個字的解釋"}</span>
-          <span className="ml-auto flex gap-2">
-            {onAddCards && (
-              <button
-                type="button"
-                disabled={saved}
-                onClick={() => onAddCards([card])}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold ${saved ? "text-[var(--green)]" : "bg-[var(--accent)] text-[var(--on-accent)]"}`}
-              >
-                {saved ? "已在單字卡" : "加入單字卡"}
-              </button>
-            )}
-            <button type="button" aria-label="關閉查字" onClick={() => setPicked(null)} className="px-1.5">
-              <X size={16} />
-            </button>
-          </span>
-        </div>
-      )}
     </div>
   );
 }
@@ -788,6 +679,12 @@ function Explanation({
       ) : null}
       {q.graphic && !hideStimulus && <GraphicBox question={q} />}
       {q.stimulus && !hideStimulus && <StimulusBox question={q} />}
+      {/* Outside a set the stem sits in a button, so repeat it here where its words can be tapped. */}
+      {!hideAudio && q.part !== 1 && q.part !== 2 && (
+        <p className="font-exam text-lg leading-relaxed">
+          <OpenText text={filledStem(q)} questionId={q.id} />
+        </p>
+      )}
 
       <div>
         <p className="text-xs font-semibold tracking-wide text-[var(--dim)]">中文翻譯</p>
@@ -811,7 +708,9 @@ function Explanation({
               }`}
             >
               <span className="font-bold">({LETTERS[i]})</span>
-              <span className="font-exam">{opt}</span>
+              <span className="font-exam">
+                <OpenText text={opt} questionId={q.id} />
+              </span>
               <span className="text-[var(--dim)]">{q.glosses[i]}</span>
               {isAnswer && <Check size={15} className="text-[var(--green)]" />}
               {!isAnswer && isUser && <X size={15} className="text-[var(--red)]" />}
@@ -1594,7 +1493,9 @@ function QuizScreen({
   const [answerChanges, setAnswerChanges] = useState<number[]>(() => Array(n).fill(0) as number[]);
   const [guessed, setGuessed] = useState<boolean[]>(() => Array(n).fill(false) as boolean[]);
   const [explainMs, setExplainMs] = useState<(number | null)[]>(() => Array(n).fill(null) as null[]);
-  const [lookups, setLookups] = useState<{ word: string; questionId: string; block: string; before: boolean }[]>([]);
+  const book = useWordBook();
+  // Words marked as unknown before answering; their meaning shows only afterwards.
+  const [marks, setMarks] = useState<(SeenWord & { block: string })[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const [audioPlays, setAudioPlays] = useState<Record<string, number>>({});
   const [confirmQuit, setConfirmQuit] = useState(false);
@@ -1653,6 +1554,21 @@ function QuizScreen({
     };
   }, []);
 
+  useEffect(() => {
+    book.startSet();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const blockMarks = marks.filter((m) => m.block === block.key);
+  const markedSet = new Set(blockMarks.map((m) => m.word.toLowerCase()));
+  const toggleMark = (questionId: string) => (word: string, sentence: string) =>
+    setMarks((prev) => {
+      const same = (m: SeenWord & { block: string }) => m.block === block.key && m.word.toLowerCase() === word.toLowerCase();
+      return prev.some(same) ? prev.filter((m) => !same(m)) : [...prev, { word, sentence, questionId, block: block.key }];
+    });
+  /** Marked words with the blanks of their sentences filled in. */
+  const filledMarks = (list: (SeenWord & { block: string })[]): SeenWord[] =>
+    list.map((m) => ({ word: m.word, sentence: fillBlanks(m.sentence, m.questionId), questionId: m.questionId }));
+
   /** Explanation time for the current block, split across its questions. */
   const closeExplanation = (base: (number | null)[]): (number | null)[] => {
     if (!isPractice || revealAtRef.current === null) return base;
@@ -1665,26 +1581,30 @@ function QuizScreen({
     return next;
   };
 
-  const finish = (finalAnswers: (number | null)[]) => {
+  /** Hands in the set, or only the questions at `keep` when leaving early. */
+  const finish = (finalAnswers: (number | null)[], keep?: number[]) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     const ex = closeExplanation(explainMs);
+    // Practice saves each question's words as it is answered.
+    if (!isPractice && marks.length > 0) book.save(filledMarks(marks));
+    const part = <T,>(all: T[]): T[] => (keep ? keep.map((i) => all[i] as T) : all);
     onFinish({
       setup,
-      items,
-      answers: finalAnswers,
-      responseMs,
-      firstActionMs,
-      firstChoice,
-      answerChanges,
-      audioPlays: selected.map((qq) => audioPlays[qq.groupId ?? qq.id] ?? 0),
-      guessed,
-      explainMs: ex,
-      lookups: lookups.map((l) => ({ word: l.word, questionId: l.questionId })),
-      lookedUp: selected.map((_, i) => {
+      items: part(items),
+      answers: part(finalAnswers),
+      responseMs: part(responseMs),
+      firstActionMs: part(firstActionMs),
+      firstChoice: part(firstChoice),
+      answerChanges: part(answerChanges),
+      audioPlays: part(selected.map((qq) => audioPlays[qq.groupId ?? qq.id] ?? 0)),
+      guessed: part(guessed),
+      explainMs: part(ex),
+      lookedUp: part(selected.map((_, i) => {
         const key = blocks.find((b) => b.indices.includes(i))?.key;
-        return [...new Set(lookups.filter((l) => l.block === key && l.before).map((l) => l.word))];
-      }),
+        // A word guessed right did not get in the way.
+        return marks.filter((m) => m.block === key && (!isPractice || book.isSaved(m.word))).map((m) => m.word);
+      })),
       durationSec: Math.round((Date.now() - startRef.current) / 1000),
     });
   };
@@ -1698,6 +1618,7 @@ function QuizScreen({
     markRef.current = activeRef.current;
     lastInputRef.current = Date.now();
     idleRef.current = idleLimitMs(firstQ);
+    markServed(block.indices.map((i) => (selected[i] as Question).id));
     window.scrollTo({ top: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentBlock]);
@@ -1729,6 +1650,7 @@ function QuizScreen({
       return next;
     });
     revealAtRef.current = activeRef.current;
+    if (blockMarks.length > 0) book.save(filledMarks(blockMarks));
   };
 
   const choose = (qIndex: number, optIdx: number) => {
@@ -1788,6 +1710,7 @@ function QuizScreen({
   };
 
   const unitLabel = isGroup ? "組" : "題";
+  const doneIdx = isPractice ? selected.map((_, i) => i).filter((i) => revealed[i]) : [];
   const lastIndex = block.indices[block.indices.length - 1] ?? firstIndex;
   const reasonFor = (i: number) => (setup.showReasons ? items[i]?.reason : undefined);
 
@@ -1796,8 +1719,10 @@ function QuizScreen({
       <div className="flex flex-wrap items-center gap-2 pt-4">
         {confirmQuit ? (
           <>
-            <span className="text-sm font-semibold">結束這組？還沒交卷的作答不會記錄。</span>
-            <button type="button" className="rounded-full bg-[var(--red)] px-3 py-1 text-sm font-semibold text-white" onClick={onQuit}>
+            <span className="text-sm font-semibold">
+              {doneIdx.length > 0 ? `結束這組？做完的 ${doneIdx.length} 題會記錄。` : isPractice ? "結束這組？" : "結束考試？還沒交卷，這次的作答不會記錄。"}
+            </span>
+            <button type="button" className="rounded-full bg-[var(--red)] px-3 py-1 text-sm font-semibold text-white" onClick={() => (doneIdx.length > 0 ? finish(answers, doneIdx) : onQuit())}>
               結束
             </button>
             <button type="button" className="rounded-full border border-[var(--border)] px-3 py-1 text-sm" onClick={() => setConfirmQuit(false)}>
@@ -1901,17 +1826,8 @@ function QuizScreen({
           <StimulusBox
             question={firstQ}
             highlightBlanks={block.indices.map((i) => selected[i]?.blankIndex).filter((x): x is number => x !== undefined)}
-            onLookup={
-              isPractice
-                ? (word) =>
-                    setLookups((prev) => [
-                      ...prev,
-                      { word, questionId: firstQ.id, block: block.key, before: !blockRevealed },
-                    ])
-                : undefined
-            }
-            cardKeys={cardKeys}
-            onAddCards={onAddCards}
+            marked={markedSet}
+            onMark={blockRevealed ? undefined : toggleMark(firstQ.id)}
           />
         )}
 
@@ -1926,6 +1842,14 @@ function QuizScreen({
               </div>
             )}
           </div>
+        )}
+        {blockRevealed && isGroup && <MarkedWords words={filledMarks(blockMarks)} />}
+        {!blockRevealed && !(firstQ.part === 1 || firstQ.part === 2) && (
+          <p className="mt-3 text-xs text-[var(--dim)]" aria-live="polite">
+            {blockMarks.length > 0
+              ? `已標記 ${blockMarks.length} 個字，先猜猜看意思，${isPractice ? "答完" : "交卷後"}再對答案。`
+              : "不懂的單字點一下做記號，先從上下文猜。"}
+          </p>
         )}
 
         {block.indices.map((qIndex, posInBlock) => {
@@ -1944,7 +1868,6 @@ function QuizScreen({
                   guessed: guessed[qIndex] ?? false,
                   audioPlays: audioPlays[q.groupId ?? q.id] ?? 0,
                   mode: setup.mode,
-                  lookedUp: lookups.some((l) => l.block === block.key && l.before),
                   firstInGroup: !!q.groupId && posInBlock === 0,
                 })
               : null;
@@ -1987,7 +1910,13 @@ function QuizScreen({
                   )}
                 </p>
               ) : (
-                <p className="font-exam mt-2 text-xl leading-relaxed">{q.stem}</p>
+                <p className="font-exam mt-2 text-xl leading-relaxed">
+                  {qRevealed ? (
+                    <OpenText text={q.stem} questionId={q.id} />
+                  ) : (
+                    <TapText text={q.stem} marked={markedSet} onTap={toggleMark(q.id)} />
+                  )}
+                </p>
               )}
 
               <div className="mt-5 space-y-2.5">
@@ -2062,6 +1991,7 @@ function QuizScreen({
                       </span>
                     )}
                   </p>
+                  {!isGroup && <MarkedWords words={filledMarks(blockMarks)} />}
                   <Explanation
                     question={q}
                     userAnswer={answers[qIndex] ?? null}
@@ -2316,6 +2246,8 @@ function ResultScreen({
           </>
         )}
       </section>
+
+      <SetWords />
 
       {/* 系統安排：講結果與接下來會發生什麼，不講機制 */}
       <section aria-label="接下來的安排" className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4">
@@ -2979,7 +2911,11 @@ function StatsScreen({
               </p>
             )}
             {estimate.confidence !== "高" && (
-              <p className="mt-1 text-xs text-[var(--dim)]">做更多難題和模擬考後，範圍會縮小。</p>
+              <p className="mt-1 text-xs text-[var(--dim)]">
+                {estimate.confidence === "診斷中"
+                  ? "作答還不夠，這個分數只是暫時推估。聽力和閱讀都至少做 10 題後才會比較有根據。"
+                  : "做更多難題和模擬考後，範圍會縮小。"}
+              </p>
             )}
           </>
         )}
@@ -3224,9 +3160,12 @@ function HelpScreen({ onBack }: { onBack: () => void }) {
     ["同一天重做不算學會", "剛看完詳解就重做答對，多半只是記得答案，所以不會因此移出錯題本。重練時，單題會換成同考點的新題。"],
     ["弱點和陷阱", "系統會統計每個考點的穩定度，弱的多排、已經很穩的少排。同一種陷阱（例如詞性變化）30 天內錯 3 次以上，會自動插入特訓題；如果其中一種錯法特別多（例如「該用副詞卻選形容詞」），特訓就只練這一種。"],
     ["每天該做多少", "依你設定的每日時間換算題數；每組的題數依你的專注時間調整：常在第 N 題後變慢，之後每組就出 N 題左右。"],
-    ["答錯的原因", "系統會從時間、選了哪種錯誤選項、這個考點的歷史、讀題時間和查過的單字，判斷是觀念不懂、單字不熟、被陷阱騙、看錯題意、粗心還是時間不夠，並安排對應的練習。判斷不對時在結果頁點一下修正；同一種修正累積 3 次以上，系統之後就會照你的修正來判斷。"],
-    ["點單字查意思", "練習模式下，閱讀文章裡的單字點一下就能看意思、存成單字卡。查過的字會在之後的題目再出現；作答前查了字才答對，會算成「不熟」。"],
-    ["依考試日期調整", "距離考試 4 週以上：新題為主。2–4 週：新題減少，每週提醒做一次完整模擬考。最後 2 週：不再開新考點，以複習為主。最後 3 天：每日量減半，輕量複習。"],
+    ["答錯的原因", "系統會從時間、選了哪種錯誤選項、這個考點的歷史、讀題時間和標記的單字，判斷是觀念不懂、單字不熟、被陷阱騙、看錯題意、粗心還是時間不夠，並安排對應的練習。判斷不對時在結果頁點一下修正；同一種修正累積 3 次以上，系統之後就會照你的修正來判斷。"],
+    ["標記不懂的單字", "作答前點一下不懂的字只會做記號，不會顯示意思，先從上下文猜；再點一下可以取消。答完後會列出這些字的中文，猜對的按「猜對了」，其他的記到「學習 → 我的生字」並排進複習，之後也會在別的題目再出現。模擬考也能標記，交卷後一起看。答完的題目，點任何單字都能直接看意思。"],
+    ["每組都有聽力和閱讀", "8 題以上的今日題組會先留名額給聽力和閱讀，其餘才排 Part 5 的複習、補強和新題。聽力和閱讀依各自的程度挑難度；還沒做幾題時，先從中等難度開始。14 天內出現過的題組會排到後面，到期的複習除外。"],
+    ["模擬考會跟著你變難", "每次作答後都會重新估計程度，下一次模擬考的每個 Part 都依新的程度挑題。因為難度會變，兩次模擬考的答對題數不能直接比較，請看預估分數。"],
+    ["中途離開", "練習做到一半按「結束」，已經對過答案的題目會記錄。模擬考和限時測驗沒交卷就不記錄。"],
+    ["依考試日期調整", "距離考試 4 週以上：新題為主。2–4 週：新題減少，每週提醒做一次完整模擬考。最後 2 週：Part 5 不再開新考點，以複習為主；聽力和閱讀照常練習。最後 3 天：每日量減半，輕量複習。"],
     ["依目標分數分配", "系統估算每個類別再進步一點能加多少分、每題要花多久，優先排每分鐘最能加分、離目標最遠的部分。"],
     ["暖身與每日量", "隔了 3 天以上回來，第一組題數較少、難度較低。連續一週明顯少於或多於每日目標時，首頁會建議調整每日時間。"],
     ["複習卡和題目連動", "題目答錯、猜的或不熟，對應的複習卡會立刻到期；複習卡按「忘記」，對應的題目也會提早出現。"],
@@ -3361,15 +3300,18 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [progress.data, events, bankReady],
   );
+  const knowledgeData = useKnowledgeData();
+  const conceptSrc = useMemo(() => (knowledgeData.data ? conceptSource(knowledgeData.data) : null), [knowledgeData.data]);
   const engine = useMemo(
     () =>
       buildEngine(events, stats, estimate, new Date(), {
         cards: progress.data?.cards ?? [],
         lookups: progress.data?.lookups ?? [],
         target: progress.data?.settings.targetScore ?? null,
+        concepts: conceptSrc ? ConceptBook.build(conceptSrc, events, QUESTION_BY_ID) : undefined,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [estimate],
+    [estimate, conceptSrc],
   );
   const reviewDeck = useReviewDeck(progress.data?.cards ?? []);
   const saveKnowledge = useKnowledgeSaver((id) => reviewDeck.items.get(id)?.title);
@@ -3484,7 +3426,7 @@ export function App() {
     });
     startSet(
       { mode: "practice", title: "今日題組", timeLimitSec: null, showReasons: true, again: { kind: "today" } },
-      buildSmartSet(engine, { size: plan.nextSetSize, scope: "all", events, phase: plan.phase, warmup: plan.warmup }),
+      buildSmartSet(engine, { size: plan.nextSetSize, scope: "all", events, phase: plan.phase, warmup: plan.warmup, served: servedIds() }),
     );
   };
 
@@ -3507,7 +3449,15 @@ export function App() {
     } else if (pool === "fav") {
       items = listItems(QUESTIONS.filter((q) => statsById.get(q.id)?.favorite), size);
     } else {
-      items = buildSmartSet(engine, { size, scope: pool === "smart" ? "all" : pool, events });
+      items = buildSmartSet(engine, { size, scope: pool === "smart" ? "all" : pool, events, served: servedIds() });
+      // Never fill up with known material silently: say so when the new
+      // questions on concepts not yet proven have run out in this pool.
+      const known = items.filter((i) => i.reason.startsWith(KNOWN_PREFIX)).length;
+      if (known > Math.max(1, Math.floor(size / 10))) {
+        setNotice(
+          `「${poolLabel(pool)}」裡你還沒熟練的新考點不夠，這組有 ${known} 題是已熟練考點的複習。想多做新題，可以改做每日題組或其他類別。`,
+        );
+      }
     }
     const timeLimitSec = mode === "exam" ? items.reduce((n, it) => n + timedSeconds(it.q), 0) : null;
     startSet(
@@ -3527,22 +3477,16 @@ export function App() {
   // 200: L 100 (P1×6, P2×25, P3 13 sets, P4 10 sets) + R 100 (P5×30, P6 4 sets, P7 ≈54)
   const startMock = (size: 50 | 200) => {
     const full = size === 200;
-    const ctx = selectionContext(engine);
-    const fresh = (groups: Question[][]) => {
-      const seenOf = (g: Question[]) => g.reduce((n, q) => n + (engine.states.get(q.id)?.seen ?? 0), 0);
-      return orderGroupsByScene(
-        shuffle(groups.filter((g) => !g.some((q) => statsById.get(q.id)?.flagged))).sort(
-          (a, b) => seenOf(a) - seenOf(b),
-        ),
-      );
-    };
+    const served = servedIds();
+    const ctx = selectionContext(engine, served);
+    const fresh = (groups: Question[][]) => mockGroupOrder(engine, groups, served);
     const byPart = (part: number) =>
       LISTENING_QUESTIONS.concat(READING_QUESTIONS).filter((q) => q.part === part);
     const pickGroups = (part: number, groupCount: number) =>
       fresh(questionGroups(byPart(part))).slice(0, groupCount).flat();
     const pickPart7 = (target: number): Question[] => {
       const groups = fresh(questionGroups(byPart(7)));
-      // First combination, freshest groups first, that totals exactly target.
+      // First combination, best-fitting groups first, that totals exactly target.
       const fill = (from: number, left: number): Question[][] | null => {
         if (left === 0) return [];
         for (let i = from; i < groups.length; i++) {
@@ -3598,7 +3542,6 @@ export function App() {
         guessed: r.guessed[i] ?? false,
         audioPlays: r.audioPlays[i] ?? 0,
         mode: r.setup.mode,
-        lookedUp: (r.lookedUp[i]?.length ?? 0) > 0,
         firstInGroup: !!q.groupId && (i === 0 || questions[i - 1]?.groupId !== q.groupId),
       });
       return { ...g, reason: answer === null ? "沒有作答" : g.reason };
@@ -3701,7 +3644,10 @@ export function App() {
         xs.reduce((n, x) => n + Math.min(3, x.ms / 1000 / Math.max(1, timedSeconds(x.q))), 0) / xs.length;
       fatigue = acc(half) - acc(tail) >= 0.15 || ratio(tail) - ratio(half) >= 0.35;
     }
-    const nextEngine = buildEngine([...events, ...newEvents], stats, estimate);
+    const allEvents = [...events, ...newEvents];
+    const nextEngine = buildEngine(allEvents, stats, estimate, new Date(), {
+      concepts: conceptSrc ? ConceptBook.build(conceptSrc, allEvents, QUESTION_BY_ID) : undefined,
+    });
 
     nonceRef.current += 1;
     const token = nonceRef.current;
@@ -3728,7 +3674,6 @@ export function App() {
         causeConfidence: causes[i]?.confidence,
       })),
       wrongBookUpdates,
-      lookups: r.lookups.slice(0, 200).map((l) => ({ word: l.word.slice(0, 40), questionId: l.questionId })),
     } });
     setPending((prev) => ({
       base: prev.events.length > 0 ? prev.base : serverEvents.length,
@@ -3791,6 +3736,7 @@ export function App() {
   };
 
   return (
+    <WordBookProvider cards={progress.data?.cards ?? []} deck={reviewDeck} bankReady={bankReady} onError={setNotice}>
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       {notice && (
         <div role="status" className="mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-3xl items-center gap-2 rounded-xl bg-[var(--red-bg)] px-4 py-2.5 text-sm text-[var(--red)]">
@@ -3863,6 +3809,16 @@ export function App() {
             goHome();
           }}
           onReview={() => setScreen({ name: "cards" })}
+          myWordCount={myWordCards(progress.data?.cards ?? []).length}
+          renderMyWords={(onBack) => (
+            <MyWords
+              cards={progress.data?.cards ?? []}
+              lookups={progress.data?.lookups ?? []}
+              deck={reviewDeck}
+              onBack={onBack}
+              onReview={(ids) => setScreen({ name: "cards", ids })}
+            />
+          )}
         />
       ) : screen.name === "goal" ? (
         <GoalScreen
@@ -3926,6 +3882,7 @@ export function App() {
           cards={progress.data?.cards ?? []}
           questions={QUESTIONS}
           seenIds={seenIds}
+          startIds={screen.ids}
           onBack={goHome}
         />
       ) : (
@@ -3941,6 +3898,7 @@ export function App() {
         />
       )}
     </div>
+    </WordBookProvider>
   );
 }
 

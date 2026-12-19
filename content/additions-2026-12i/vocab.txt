@@ -1,0 +1,240 @@
+# 新單字：題庫裡還沒當選項考過的多益字
+4 | business | vocab/動詞 | The annual shareholders' meeting will ______ at 10 a.m. sharp in the main auditorium.
+o commence~開始;consume~消耗;postpone~延期;convert~轉換
+t 年度股東大會將在上午十點整於主禮堂開始。
+w 時間 + 地點，說的是會議「開始」，commence 是 begin 的正式說法。consume 是消耗，要接受詞；postpone 要接受詞或 until；convert 意思不合。
+k commence = 開始（= begin，正式用語）
+
+5 | travel | vocab/動詞 | Guests who cancel less than 24 hours before arrival will ______ their deposit.
+o forfeit~喪失（權利、押金）;refund~退還;deposit~存放;transfer~轉帳
+t 在抵達前不到 24 小時取消的客人，將失去訂金。
+w 晚取消的後果是「喪失」訂金，forfeit。refund 是退還，主詞應是飯店；deposit、transfer 意思不合。
+k forfeit = 喪失、被沒收（押金、權利）
+
+5 | business | vocab/形容詞 | It is ______ that all staff complete the safety training before the new equipment is installed.
+o imperative~絕對必要的;optional~選擇性的;tentative~暫定的;preventive~預防的
+t 所有員工都務必在新設備安裝前完成安全訓練。
+w It is ___ that 所有人都要完成，表示「非做不可」，imperative。optional 是可選擇的，和 all staff complete 的語氣不合；tentative 是暫定；preventive 是預防的，不接 that 子句。
+k It is imperative that + S + (should) V = 務必
+
+5 | health | vocab/形容詞 | Food factories must follow ______ hygiene standards to prevent contamination.
+o stringent~嚴格的;lenient~寬鬆的;fragrant~芳香的;vacant~空的
+t 食品工廠必須遵守嚴格的衛生標準，以防汙染。
+w 為了防汙染，標準要「嚴格」，stringent。lenient 是寬鬆，意思相反；fragrant、vacant 和標準無關。
+k stringent = 嚴格的（= strict）
+
+5 | business | vocab/形容詞 | Ms. Bauer will serve as ______ director until a permanent replacement is hired.
+o interim~臨時的;former~以前的;eventual~最終的;annual~每年的
+t 在找到正式接任人選前，Bauer 女士將擔任代理主任。
+w until a permanent replacement「直到找到正式人選」，表示她是「臨時、代理」的，interim。former 是前任；eventual 是最終的；annual 是每年的。
+k interim = 臨時的、代理的（= temporary）
+
+5 | business | vocab/形容詞 | Ms. Oyelaran is known as a ______ worker who double-checks every figure in her reports.
+o meticulous~一絲不苟的;reluctant~不情願的;spontaneous~自發的;negligent~疏忽的
+t Oyelaran 女士是出了名的一絲不苟，報告裡每個數字都會再三核對。
+w 每個數字都核對兩次，表示非常細心，meticulous。negligent 是疏忽，意思相反；reluctant、spontaneous 不合。
+k meticulous = 一絲不苟的、極細心的
+
+4 | business | vocab/形容詞 | The company rewards ______ employees who consistently meet their deadlines with an extra day off each quarter.
+o diligent~勤奮的;hesitant~猶豫的;arrogant~傲慢的;absent~缺席的
+t 公司每季會多給一天假，獎勵總是準時完成工作的勤奮員工。
+w 獎勵準時完成工作的員工，形容詞要正面「勤奮的」，diligent。hesitant、arrogant 是負面特質；absent 是缺席。
+k diligent = 勤奮的（= hardworking）
+
+5 | technology | vocab/形容詞 | After the merger, several positions became ______ because two employees were doing the same job.
+o redundant~多餘的、被裁撤的;indispensable~不可或缺的;vacant~空缺的;promising~有前途的
+t 合併後，有些職位因為兩人做同樣的工作而變得多餘。
+w 兩人做同樣工作，職位就「多餘」，redundant。indispensable 意思相反；vacant 是沒人做的空缺，和「兩人做」矛盾；promising 不合。
+k redundant = 多餘的；（英式）被裁員的
+
+5 | education | vocab/名詞 | Summer interns receive a monthly ______ of $800 to cover housing and transportation.
+o stipend~津貼;tuition~學費;penalty~罰款;deposit~押金
+t 暑期實習生每月可領 800 美元津貼，用來支付住宿和交通。
+w 實習生「領取」用來付生活開銷的錢，是 stipend。tuition 是學費，是學生付出的；penalty 是罰款；deposit 是押金。
+k stipend = 津貼、生活補助
+
+5 | business | vocab/名詞 | Before signing the lease, the company asked its lawyer to explain its ______ for damage to the building.
+o liability~（法律）責任;ability~能力;facility~設施;utility~水電
+t 簽租約前，公司請律師解釋公司對建物損壞要負的責任。
+w 損壞要承擔的「法律責任」是 liability（liability for）。ability、facility、utility 拼法相近，但意思不合。
+k liability for = 對…負（法律）責任
+
+4 | business | vocab/名詞 | Business ______ is required at the awards dinner, so please do not wear jeans or sneakers.
+o attire~服裝;attitude~態度;altitude~高度;attendance~出席
+t 頒獎晚宴要求穿著商務服裝，請勿穿牛仔褲或運動鞋。
+w 後面說不要穿牛仔褲，講的是「服裝」，business attire。attitude、altitude、attendance 拼法相近，意思不合。
+k business attire = 商務服裝（dress code）
+
+5 | shopping | vocab/名詞 | We thank all of our customers for their ______ over the past twenty years.
+o patronage~光顧、惠顧;heritage~遺產;percentage~百分比;shortage~短缺
+t 感謝所有顧客二十年來的支持惠顧。
+w 店家感謝顧客的「光顧」，patronage。heritage 是遺產；percentage 是百分比；shortage 是短缺。
+k patronage = （顧客的）光顧、惠顧
+
+5 | business | vocab/名詞 | The board approved an ______ to the contract that extends the delivery deadline by two weeks.
+o amendment~修正條款;appointment~約會、任命;assignment~任務;agreement~協議
+t 董事會通過合約修正條款，交貨期限延長兩週。
+w 對合約做的「修改」是 amendment（amendment to the contract）。appointment、assignment 不合；agreement 本身就是協議，不說 an agreement to the contract 表示修改。
+k amendment to = 對…的修正
+
+5 | business | vocab/名詞 | The ______ of a smaller rival allowed Vexta Foods to enter the frozen dessert market.
+o acquisition~收購;admission~入場;accusation~指控;adoption~採用
+t 收購一家較小的競爭對手，讓 Vexta 食品得以進入冷凍甜點市場。
+w 買下競爭對手是「收購」acquisition。admission、accusation 意思不合；adoption 是採用（政策）或收養。
+k acquisition = 收購（merger and acquisition 併購）
+
+5 | business | vocab/名詞 | Please include your invoice number with your ______ so that we can process the payment quickly.
+o remittance~匯款;resignation~辭職;reference~推薦信;residence~住所
+t 匯款時請附上發票號碼，以便我們快速處理付款。
+w 和 payment 有關、附上發票號碼的是「匯款」remittance。resignation、reference、residence 都不是付款。
+k remittance = 匯款
+
+4 | shopping | vocab/動詞 | Customers can ______ about the status of their orders by calling our toll-free number.
+o inquire~詢問;require~要求;acquire~獲得;inspire~激勵
+t 顧客可以撥打免付費電話詢問訂單狀態。
+w inquire about「詢問」。require、acquire、inspire 拼法相近，但不接 about，意思也不對。
+k inquire about = 詢問（= ask about）
+
+5 | business | vocab/動詞 | The new purchasing manager will ______ office supplies from three local vendors instead of one.
+o procure~採購;produce~生產;provoke~激怒;proclaim~宣布
+t 新的採購經理將向三家在地廠商採購辦公用品，而不是一家。
+w 向廠商取得物品是「採購」procure（= obtain, purchase）。produce 是自己生產；provoke、proclaim 意思不合。
+k procure = 採購、取得
+
+4 | business | vocab/動詞 | Staff are encouraged to ______ the new project management software for all team assignments.
+o utilize~使用;utter~說出;update~更新;undergo~經歷
+t 公司鼓勵員工所有團隊任務都使用新的專案管理軟體。
+w 使用軟體 = utilize（= use）。utter 是說出口；update 是更新軟體本身，意思不同；undergo 是經歷（檢查、手術）。
+k utilize = 利用、使用（= use）
+
+5 | entertainment | vocab/動詞 | The mural on the side of the library ______ the history of the town's fishing industry.
+o depicts~描繪;deducts~扣除;deposits~存入;depletes~耗盡
+t 圖書館外牆的壁畫描繪了小鎮漁業的歷史。
+w 壁畫「描繪」歷史，depicts。deduct、deposit、deplete 拼法相近，但都說不出圖畫呈現內容。
+k depict = 描繪
+
+4 | transport | vocab/動詞 | Orders placed before noon are usually ______ the same day from our main warehouse.
+o dispatched~發送;dismissed~解散;disputed~爭論;displayed~展示
+t 中午前下的訂單，通常當天就會從主倉庫出貨。
+w 訂單從倉庫「發送」是 dispatch（= send out）。dismiss、dispute、display 拼法相近，意思不合。
+k dispatch = 發送、派遣
+
+5 | transport | vocab/動詞 | The city hopes the new bus lanes will ______ traffic congestion during rush hour.
+o alleviate~減輕;aggravate~惡化;accelerate~加速;allocate~分配
+t 市政府希望新的公車專用道能減輕尖峰時段的交通壅塞。
+w 新公車道是希望「減輕」壅塞，alleviate。aggravate 是使惡化，意思相反；accelerate 是加速；allocate 是分配。
+k alleviate = 減輕、緩和（= ease, relieve）
+
+5 | transport | vocab/動詞 | Heavy snow ______ the efforts of road crews to clear the highway on Tuesday.
+o hindered~阻礙;handled~處理;honored~表揚;hired~雇用
+t 週二的大雪阻礙了道路工作人員清理高速公路。
+w 大雪讓清理工作變困難，是「阻礙」hindered。handled、honored、hired 意思都不合。
+k hinder = 阻礙（= hamper, impede）
+
+5 | technology | vocab/形容詞 | The company is investing in ______ security systems that can protect its servers against cyberattacks.
+o robust~強健的;fragile~脆弱的;obsolete~過時的;vacant~空的
+t 公司投資強大的資安系統，保護伺服器不受網路攻擊。
+w 能抵擋攻擊的系統是「強健、穩固的」，robust。fragile 是脆弱，obsolete 是過時，都和投資保護的目的矛盾；vacant 不合。
+k robust = 強健的、穩固的
+
+5 | business | vocab/形容詞 | Investors want to see ______ results, such as higher profits, before they provide more funding.
+o tangible~具體的、實際的;invisible~看不見的;tentative~暫定的;temporary~暫時的
+t 投資人想先看到具體成果，例如獲利提升，才會提供更多資金。
+w such as higher profits 是看得到的「具體」成果，tangible。invisible 意思相反；tentative 是暫定；temporary 是暫時的。
+k tangible = 具體的、實際的（= concrete）
+
+5 | business | vocab/形容詞 | After a careful review, the bank concluded that the proposed hotel project was not financially ______.
+o viable~可行的;visible~看得見的;vital~重要的;valid~有效的
+t 經過仔細審查，銀行認為這個飯店計畫在財務上不可行。
+w financially viable「在財務上可行」，是固定搭配。visible 是看得見；vital 是極重要；valid 是有效（證件、理由）。
+k financially viable = 財務上可行的
+
+5 | business | vocab/形容詞 | Demand for home office furniture reached ______ levels last year as more people began working remotely.
+o unprecedented~前所未有的;unchanged~沒有改變的;unfinished~未完成的;unemployed~失業的
+t 去年隨著更多人開始遠距工作，居家辦公家具的需求達到前所未有的高峰。
+w 需求「達到前所未有的水準」，unprecedented levels。unchanged 和 reached 的增長語意矛盾；unfinished、unemployed 意思不合。
+k unprecedented = 前所未有的
+
+3 | business | vocab/形容詞 | Please review the agenda for the ______ meeting, which will take place next Tuesday.
+o upcoming~即將到來的;previous~之前的;overdue~逾期的;outgoing~外向的、即將離職的
+t 請先看一下下週二即將召開的會議議程。
+w 會議在下週二，所以是「即將到來的」upcoming。previous 是之前的，和 next Tuesday 矛盾；overdue 是逾期；outgoing 用來形容人。
+k upcoming = 即將到來的
+
+4 | shopping | vocab/形容詞 | These ______ folding tables can hold up to 150 kilograms and are easy to carry.
+o sturdy~堅固的;slender~纖細的;steep~陡峭的;stale~不新鮮的
+t 這些堅固的折疊桌最多能承重 150 公斤，而且好搬運。
+w 能承重 150 公斤，表示「堅固」，sturdy。slender 是纖細；steep 是陡峭；stale 是食物不新鮮。
+k sturdy = 堅固的、結實的
+
+4 | education | vocab/形容詞 | Participants found the workshop on contract law very ______ and asked for a follow-up session.
+o informative~提供許多資訊的;informal~非正式的;inactive~不活躍的;ineffective~無效的
+t 參加者覺得合約法工作坊很有收穫，並要求再辦一場後續課程。
+w 想再上一次，表示覺得課程內容「很有資訊量」，informative。informal 是非正式；inactive、ineffective 是負面，和要求加開矛盾。
+k informative = 提供有用資訊的、有收穫的
+
+5 | dining | vocab/形容詞 | Fresh seafood is ______ in the coastal town, so most restaurants change their menus daily.
+o abundant~豐富的;scarce~稀少的;absent~不在的;abrupt~突然的
+t 海邊小鎮的新鮮海鮮很豐富，所以大部分餐廳每天換菜單。
+w 海邊小鎮，海鮮「豐富」，abundant。scarce 意思相反；absent、abrupt 不合。
+k abundant = 豐富的、充足的（= plentiful）
+
+4 | business | vocab/名詞 | All employees will receive a performance ______ from their supervisor at the end of the year.
+o appraisal~評估;approval~核准;arrival~抵達;appliance~家電
+t 所有員工年底都會收到主管給的績效考核。
+w performance appraisal「績效考核」是固定說法。approval 是核准；arrival 是抵達；appliance 是家電。
+k performance appraisal = 績效考核（= performance review）
+
+5 | business | vocab/名詞 | The airline's on-time rate of 92 percent has become the ______ for other carriers in the region.
+o benchmark~基準;bookmark~書籤;landmark~地標;trademark~商標
+t 這家航空公司 92% 的準點率已成為該地區其他航空公司的標竿。
+w 其他公司拿來比較的「基準、標竿」是 benchmark。bookmark、landmark、trademark 都是 -mark 結尾的字，意思不合。
+k benchmark = 基準、標竿
+
+4 | business | vocab/名詞 | Applicants must meet the following ______: a university degree and three years of sales experience.
+o criteria~標準（複數）;crisis~危機;critics~評論家;credit~信用
+t 應徵者必須符合以下條件：大學學歷和三年業務經驗。
+w 後面列出學歷和經驗，是審核的「標準」criteria（單數 criterion）。crisis、critics、credit 意思不合。
+k criteria = 標準、條件（criterion 的複數）
+
+5 | business | vocab/名詞 | A ______ of five managers from the Tokyo office will visit our factory next week.
+o delegation~代表團;delegate~代表（個人）;declaration~宣言;decoration~裝飾
+t 東京辦公室一個由五位經理組成的代表團下週會來參觀我們的工廠。
+w A ___ of five managers「五人組成的一團」，是 delegation。delegate 是單一代表，不接 of five managers；declaration、decoration 不合。
+k delegation = 代表團（delegate = 一位代表）
+
+4 | travel | vocab/名詞 | The cruise package includes a half-day ______ to a local vineyard on the third day.
+o excursion~短程旅行;exclusion~排除;extension~延長;exception~例外
+t 郵輪套裝行程包含第三天到當地葡萄園的半日遊。
+w half-day ___ to a vineyard 是「短程遊覽」，excursion。exclusion、extension、exception 拼法相近，意思不合。
+k excursion = 短程旅行、遠足
+
+5 | business | vocab/名詞 | To reduce ______, the company has moved its customer service team to a smaller office.
+o overhead~營運費用;overview~概要;overtime~加班;overlap~重疊
+t 為了降低營運開銷，公司把客服團隊搬到較小的辦公室。
+w 搬到小辦公室是為了減少房租等「固定營運費用」，overhead。overview 是概要；overtime 是加班；overlap 是重疊。
+k overhead (costs) = 營運費用、固定開銷
+
+4 | community | vocab/名詞 | Residents are asked to complete a short ______ about the proposed changes to the park.
+o questionnaire~問卷;quotation~報價;qualification~資格;quantity~數量
+t 請居民填寫一份關於公園改造提案的簡短問卷。
+w complete a ___ about「填一份關於…的問卷」，questionnaire。quotation 是報價；qualification 是資格；quantity 是數量。
+k questionnaire = 問卷
+
+5 | business | vocab/名詞 | Higher ______ on imported steel have increased the cost of building new factories.
+o tariffs~關稅;tenants~房客;tactics~戰術;tributes~致敬
+t 進口鋼鐵的關稅提高，使興建新工廠的成本增加。
+w 進口商品要付的「關稅」是 tariffs。tenants、tactics、tributes 都說不出進口成本。
+k tariff = 關稅
+
+4 | daily | vocab/名詞 | Rent for the apartment includes ______ such as water and electricity, but not Internet service.
+o utilities~水電瓦斯;facilities~設施;amenities~便利設施;securities~證券
+t 公寓租金包含水電等費用，但不包含網路。
+w such as water and electricity 是「水電瓦斯」等公用事業，utilities。facilities、amenities 是設施；securities 是證券。
+k utilities = 水電瓦斯等公用事業費
+
+5 | education | vocab/名詞 | Students who cannot afford the registration fee may apply for a fee ______.
+o waiver~（費用）免除;wager~賭注;waver~猶豫;wafer~薄餅
+t 付不起報名費的學生可以申請免除費用。
+w fee waiver「費用減免」。wager 是賭注；waver 是動搖、猶豫；wafer 是薄餅，都是拼法相近的干擾。
+k fee waiver = 費用減免

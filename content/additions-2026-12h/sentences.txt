@@ -1,0 +1,308 @@
+# @題組 ｜ 段落處理（keep 不動、prev 併入前段、new:文字 自成一段、next:文字 併入後段）
+# 四行選項，* 是正解：英文 ~ 中文；最後一行 = 解析
+@R6-02 | keep
+*We believe these improvements will be worth the wait. ~ 我們相信這些改善值得等待。
+They will remain open to the public during that time. ~ 那段期間它們會繼續對外開放。
+However, the computer area will not be part of the project. ~ 不過，電腦區不在這次工程範圍內。
+Please reserve them at the counter before August 1. ~ 請在 8 月 1 日前到櫃檯預約。
+= 前兩句先為不便致歉，再介紹整修後的新設施，接著用 these improvements 統稱這些設施。新設施還沒完工，不能「繼續開放」或在 8 月 1 日前預約；前句明說有新的電腦區，所以也不能說不包含電腦區。
+@R6-04 | keep
+*To take advantage of this offer, visit our website today. ~ 想享有這項優惠，請今天就上我們的網站。
+This fee will be charged again at the end of the week. ~ 這筆費用會在週末再收一次。
+As a result, the offer is open only to long-term members. ~ 因此，這項優惠只提供給長期會員。
+These rooms must be booked through our community manager. ~ 這些房間必須向社群經理預約。
+= this offer 指前句的「第一週免費」。前句沒有提到費用，This fee 沒有對象；優惠是給新加入的人，不是長期會員；前句也沒有提到房間。
+@R6-06 | keep
+*If you have questions about these changes, please call me directly. ~ 若您對這些變更有疑問，請直接打電話給我。
+Because of this increase, smaller orders will no longer be accepted. ~ 由於這次調漲，我們不再接受小量訂單。
+Since fuel prices have fallen, we expect to lower our rates again. ~ 由於油價下跌，我們預計會再調降費率。
+Customers who collect their own orders will pay the same surcharge. ~ 自行取貨的客戶要付同樣的附加費。
+= these changes 指信中說明的附加費與最低訂購量。最低訂購量是降低，所以小量訂單更容易；信中說油價上漲；自行取貨的客戶不用付附加費。
+@R6-07 | keep
+This discount applies only to members who join for the first time. ~ 這項折扣只適用於第一次加入的會員。
+Once the renovation ends, the discount will be offered again. ~ 整修結束後會再次提供這項折扣。
+Your membership will then expire two weeks earlier than usual. ~ 您的會籍屆時會比平常早兩週到期。
+*After that date, the regular annual fee of $480 will apply. ~ 該日期之後適用一般年費 480 美元。
+= that date 指前句的 3 月 15 日，優惠期限過後恢復原價。折扣是給續約的會員，不是新會員；前文沒有提到整修；提早續約也不會讓會籍提早到期。
+@R6-09 | keep
+This rule does not apply to families with young children. ~ 這項規定不適用於有幼兒的家庭。
+*In addition, lifeguards will be on duty during all opening hours. ~ 此外，開放時間內都有救生員值勤。
+Therefore, they may swim alone in the shallow children's area. ~ 因此，他們可以獨自在兒童淺水區游泳。
+Otherwise, the pool will be closed to adults on weekday mornings. ~ 否則，泳池平日上午不開放給成人。
+= 前句以安全為由要求兒童由成人陪同，In addition 再補充一項安全措施。這項規定正是針對有幼兒的家庭；兒童必須有人陪同，不能獨自游泳；成人不能入場和前句沒有因果關係。
+@R6-11 | new:To work well from home, you will need a reliable computer and a secure Internet connection.
+These will no longer be needed once you begin working from home. ~ 開始在家工作後就不再需要這些。
+*If you lack either of these, contact the IT team before you begin. ~ 若缺少其中一項，請在開始前聯絡資訊團隊。
+Both of them must be returned to the office at three p.m. each day. ~ 兩者每天下午三點都必須歸還辦公室。
+Neither of them may be used outside core hours without permission. ~ 未經允許，核心時段以外兩者都不能使用。
+= either of these 指前句的電腦與網路連線。前句說在家工作需要它們，所以不會「不再需要」；網路連線無法歸還；前段說核心時段以外可以自行安排工作，不需要許可。
+@R6-12 | next:The new version is available now.
+After that date, customers must use the previous version instead. ~ 該日期之後，客戶必須改用舊版。
+*You can download it from your app store in just a few minutes. ~ 您只要幾分鐘就能從應用程式商店下載。
+It will be released once the home screen has been redesigned. ~ 等主畫面重新設計後就會推出。
+However, it does not allow customers to pay bills or check balances. ~ 不過，它不能讓客戶繳帳單或查餘額。
+= it 指前句已經推出的新版本，接著說明如何取得。前句沒有提到日期，That date 沒有對象；新版已經可以使用，不是「將會推出」；首段說新版更方便查餘額和繳帳單。
+@R6-13 | prev
+Because of this, guests must bring their own towels from home. ~ 因此，客人必須從家裡帶毛巾。
+These vegetables are flown in from overseas several times a week. ~ 這些蔬菜每週數次從國外空運。
+*Efforts like these reduced our waste by forty percent last year. ~ 這些努力讓我們去年的廢棄物減少了四成。
+For this reason, bicycles can be rented for a small fee at the café. ~ 因此，可以在咖啡廳付少許費用租腳踏車。
+= Efforts like these 統稱前面提到的重複使用毛巾、補水站等環保做法。飯店有提供毛巾；蔬菜來自五十公里內的農場，不是國外；腳踏車是免費的。
+@R6-14 | prev
+This fee covers the cost of the prepaid label and packaging. ~ 這筆費用包含預付標籤與包裝的成本。
+You will then have thirty days to choose a payment method. ~ 之後您有三十天可以選擇付款方式。
+*Please keep the tracking number until your refund appears. ~ 在收到退款前，請保留追蹤號碼。
+Until then, the order cannot be selected in your account. ~ 在那之前，您無法在帳戶中選取訂單。
+= 前句說明收到商品後幾天內退款，接著提醒在退款入帳前保留寄件追蹤號碼。前文沒有提到收費；退款會退回原付款方式，不用再選；退貨的第一步就是在帳戶選取訂單。
+@R6-15 | new:Not sure whether online learning is right for you?
+If so, you may submit your assignments up to three days late. ~ 若是如此，您可以晚三天交作業。
+*You can take a free trial lesson before you decide to enroll. ~ 您可以先上一堂免費試聽課，再決定是否報名。
+In that case, your certificate will arrive by mail in March. ~ 那樣的話，您的證書會在三月寄到。
+All of our live sessions are held at our downtown classrooms. ~ 我們所有的直播課都在市中心教室上課。
+= 前句問「不確定線上學習適不適合你？」，提供免費試聽正好回應這個疑慮。遲交作業和證書都是報名之後的事；課程是線上課，不在教室上課。
+@R6-16 | new:The app can be used for more than making appointments.
+Therefore, please download it again before each visit to us. ~ 因此，每次看診前請重新下載。
+*For example, you can request prescription refills at any time. ~ 例如，您可以隨時申請續領處方藥。
+However, it cannot show the times when doctors are available. ~ 不過，它無法顯示醫師的可預約時段。
+Otherwise, you will not receive a reminder before your visit. ~ 否則，您在看診前不會收到提醒。
+= 前句說應用程式不只能預約，For example 舉出另一項功能。重新下載和前句沒有因果關係；首段說系統會顯示醫師的可預約時段，也會寄送提醒。
+@R6-17 | prev
+These items must be placed in your checked bags at the counter. ~ 這些物品必須在櫃檯放進託運行李。
+This is why carry-on bags are no longer allowed on our flights. ~ 這就是我們的航班不再允許手提行李的原因。
+*It is also wise to pack a change of clothes in case this happens. ~ 最好也帶一套換洗衣物，以防發生這種情況。
+If they are, you will be charged the higher fee at the airport. ~ 如果是這樣，您在機場要付較高的費用。
+= this 指前句的「託運行李可能延誤」，also 表示除了筆電與藥品，再建議帶換洗衣物。前句要求把這些物品放手提行李，不是託運；手提行李仍然可以帶；較高費用是加購行李，不是行李延誤。
+@R6-18 | new:Volunteering also has benefits for those who give their time.
+However, they must pay for their own training in advance. ~ 不過，他們必須事先自付訓練費用。
+*University students, for example, may receive course credit. ~ 例如，大學生可以獲得課程學分。
+As a result, the center is no longer accepting applications. ~ 因此，中心不再接受申請。
+Children under six, for instance, may join the programs too. ~ 例如，六歲以下的兒童也可以參加課程。
+= 前句說志工也能得到好處，for example 舉出大學生可得學分。前段說訓練免費；下一段請有興趣的人申請，所以仍在招募；兒童參加課程不是志工得到的好處，而且對象是六到十二歲。
+@R6-19 | prev
+Monthly subscribers will not be affected by the increase. ~ 月繳訂閱戶不受漲價影響。
+The price of both plans has risen every year since then. ~ 從那時起，兩種方案每年都漲價。
+*Students can save even more with a school e-mail address. ~ 學生使用學校信箱可以省更多。
+In other words, paying monthly is the cheaper of the two options. ~ 換句話說，月繳是兩者中較便宜的。
+= 前句說年繳可省兩成，even more 接著說學生可以省更多。漲價的正是月繳方案；這是三年來第一次調整價格；年繳比較便宜，不是月繳。
+@R6-20 | new:We will keep track of who has finished the training.
+It has therefore been postponed until the end of next month. ~ 因此，訓練延到下個月底。
+*Managers will receive a weekly list of those who have not. ~ 主管每週會收到尚未完成者的名單。
+These employees will be asked to share their passwords with IT. ~ 這些員工會被要求把密碼告訴資訊部。
+None of them will have access to public Wi-Fi in the meantime. ~ 在這段期間，他們都不能使用公共 Wi-Fi。
+= those who have not 後面省略 finished the training，對應前句的 who has finished。訓練必須在本月底前完成，沒有延期；資訊部不會要求提供密碼；完成訓練的人沒有理由被限制使用 Wi-Fi。
+@R6-21 | new:Our staff check each charging point every morning.
+They have not yet been installed near the elevators, however. ~ 不過，它們還沒有安裝在電梯附近。
+*If one stops working during the day, report it through the app. ~ 若有充電樁在白天故障，請透過應用程式回報。
+For this reason, drivers may leave their vehicles there all day. ~ 因此，駕駛可以把車停在那裡一整天。
+Payment for them can be made only at the elevators upstairs. ~ 只能在樓上電梯旁付費。
+= one 指前句的 charging point：工作人員早上檢查，白天故障就請駕駛回報。首段說充電樁已安裝在電梯附近；充電超過四小時要收費，是為了避免久停；付費是用應用程式或一樓的繳費機。
+@R6-22 | prev
+This mode allows groups to speak freely on the third floor. ~ 這個模式讓小組可以在三樓自由交談。
+Reservations for these seats open two weeks in advance online. ~ 這些座位可在兩週前上網預約。
+*Food and drinks are not allowed, except water in closed bottles. ~ 除了有蓋瓶裝水，禁止攜帶飲食。
+If they do not, the seat will be reserved for another three hours. ~ 如果沒有，座位會再保留三小時。
+= 前句列出自習區的規定（保持安靜、手機靜音），接著補充飲食規定。靜音是要求安靜，不是讓人交談；個人座位不需要預約；they do not 找不到可以對應的動作。
+@R6-23 | new:For members who prefer one-on-one guidance, personal training is also available.
+These classes are limited to groups of twenty or more people. ~ 這些課程限二十人以上的團體。
+*Sessions can be booked through the app or at the front desk. ~ 可透過應用程式或在櫃檯預約時段。
+As a result, members must now pay to join the yoga classes. ~ 因此，會員現在要付費才能上瑜伽課。
+However, trainers do not work with only one member at a time. ~ 不過，教練不會只帶一位會員。
+= 前句介紹個人訓練，接著說明如何預約。one-on-one 是一對一，所以「二十人以上」和「不會只帶一位」都矛盾；瑜伽課包含在會籍內，不用另外付費。
+@R6-24 | new:We would also like to recommend our seasonal menu.
+It is no longer served, as the season ended several weeks ago. ~ 它已不再供應，因為季節在幾週前結束了。
+*This month it features dishes made with fresh local vegetables. ~ 本月主打以當地新鮮蔬菜製作的料理。
+They must be cancelled at least three hours before you arrive. ~ 必須在您抵達前至少三小時取消。
+Your guests have already ordered from it for Saturday evening. ~ 您的客人已經點好週六晚上的餐點。
+= it 指前句推薦的 seasonal menu，接著介紹菜色。已經不供應就不會推薦；They 沒有對應的複數名詞；如果客人已經點好餐，就不需要再推薦菜單。
+@R6-25 | prev
+That person will not be allowed to take part in any decisions. ~ 那個人不能參與任何決定。
+For this reason, lunch will not be offered to those who attend. ~ 因此，不會為出席者提供午餐。
+*Managers who are traveling may join the meeting by video instead. ~ 出差的主管也可以改用視訊參加會議。
+Otherwise, the budget report will be discussed before the meeting. ~ 否則，會在開會前討論預算報告。
+= 前句說無法出席時可以派代表，這句用 instead 提出另一個做法：視訊參加。代表必須能代替部門做決定；前文說會提供午餐；預算報告是會前先閱讀，和能否出席沒有關係。
+@R6-26 | prev
+For this reason, members may bring as many guests as they like. ~ 因此，會員想帶多少客人都可以。
+After that, the exhibition will no longer be open to the public. ~ 在那之後，展覽不再對外開放。
+*We therefore recommend that you sign up as early as possible. ~ 因此，我們建議您盡早報名。
+There is no need to register, as seats are always available. ~ 不需要報名，因為隨時都有座位。
+= 前句說名額只有兩百人，therefore 帶出結論：盡早報名。會員只能帶一位客人；展覽週六起對外開放；前文要求上網報名。
+@R6-27 | prev
+They will be washed and returned to residents every Tuesday. ~ 它們會洗好，每週二送還住戶。
+Until then, residents may continue to use the new machines. ~ 在那之前，住戶可以繼續使用新機器。
+*After that, anything that has not been claimed will be donated. ~ 之後，沒有領回的物品會捐出去。
+This fee must be paid before the renovation begins in August. ~ 這筆費用必須在八月整修開始前付清。
+= After that 指前句的「保管一個月」之後。遺留物品是放在管理室保管，不是清洗送還；新機器要等整修後才有；前句沒有提到費用。
+@R6-28 | prev
+The furniture should therefore arrive no earlier than October. ~ 因此，家具最早應在十月送達。
+Your proposal will be compared with others before that date. ~ 您的提案會在該日期前與其他提案比較。
+*Once you do, our facilities team will contact you with details. ~ 您確認後，我們的設施團隊會聯絡您說明細節。
+Until then, they will be working at the desks you have sent. ~ 在那之前，他們會使用您已送來的桌子。
+= Once you do 的 do 代替前句的 confirm。家具要在九月一日前送達，不是十月；對方已經被選為供應商，不用再比較；家具還沒有送來，員工無法使用。
+@R6-29 | new:CloudNest also saves a new copy of your work every few minutes.
+Even so, your files can be opened on only one device at a time. ~ 即使如此，您的檔案一次只能在一台裝置開啟。
+*That way, you never have to worry about losing important files. ~ 這樣一來，您永遠不必擔心遺失重要檔案。
+For this reason, deleted files cannot be recovered by our staff. ~ 因此，我們的人員無法救回刪除的檔案。
+Unlike the basic plan, it includes no storage free of charge. ~ 和基本方案不同，它不包含免費空間。
+= That way 指前句的「每幾分鐘自動存一份」，結果就是不怕遺失檔案。首段說檔案可在所有裝置使用；常常備份不會是「無法救回」的原因；前句談的是備份功能，不是和基本方案比較。
+@R6-30 | prev
+However, we are unable to accept money from local businesses. ~ 不過，我們無法接受當地企業捐款。
+They should be placed on the shelves next to the canned vegetables. ~ 請把它們放在蔬菜罐頭旁的架上。
+*Local supermarkets have agreed to match these gifts this month. ~ 當地超市同意本月捐出同樣金額。
+As a result, fresh food is no longer needed at the food bank. ~ 因此，食物銀行不再需要生鮮食品。
+= these gifts 指前句的 financial contributions（捐款），match 是「捐出相同金額」。首段請當地企業捐助；捐款不能放在架上；捐款正是用來買生鮮食品。
+@R6-31 | prev
+These periods will be reimbursed at up to thirty dollars per month. ~ 這些時段每月最多補助三十美元。
+Otherwise, gym memberships will be paid for by the managers. ~ 否則，健身房會費由主管支付。
+*Even a short walk can help employees return to work refreshed. ~ 即使短暫散步，也能讓員工恢復精神再工作。
+Breaks should therefore be avoided until the project is done. ~ 因此，專案完成前應避免休息。
+= 前句要主管確保員工定時休息，接著說明休息的好處。每月三十美元補助的是健身房會費，由公司支付；前句鼓勵休息，不是避免休息。
+@R6-32 | prev
+This means that a policy must be bought at least a week early. ~ 這表示必須至少提早一週購買保單。
+They can also be filed by phone, but only before you buy a plan. ~ 也可以用電話申請，但只能在購買方案之前。
+*You will receive a message as soon as yours has been approved. ~ 您的申請一核准，就會收到訊息。
+For this reason, we do not cover baggage that has been lost. ~ 因此，我們不理賠遺失的行李。
+= yours 代替 your claim（您的理賠申請），接著說明核准後會通知。五個工作天是處理理賠的時間，和提早買保單無關；買保險之前不可能申請理賠；首段說有理賠遺失行李。
+@R6-33 | prev
+If yours is late, simply include a short note explaining the delay. ~ 若您遲交，只要附上簡短說明即可。
+*We therefore advise you to submit everything well in advance. ~ 因此，我們建議您提早交齊所有資料。
+They will be reviewed by the committee at the end of April. ~ 委員會會在四月底審查它們。
+This means that students may still apply after the ceremony. ~ 這表示學生在典禮後仍可申請。
+= 前句說逾期不受理，therefore 帶出建議：提早交件。逾期的申請不會被考慮，所以附上說明、之後審查、典禮後再申請都和前句矛盾。
+@R6-34 | prev
+This fee is added to your bill when the groceries are delivered. ~ 這筆費用會在送貨時加入帳單。
+To earn them, you must pick up the groceries at the store yourself. ~ 要獲得點數，您必須親自到店取貨。
+*These points can be used toward groceries in any of our stores. ~ 這些點數可在我們任何一家門市折抵購物。
+However, members may not place delivery orders until next month. ~ 不過，會員要到下個月才能訂外送。
+= These points 指前句的雙倍點數，接著說明用途。前句沒有提到費用；點數是外送訂單才有，不是自取；本月就有外送優惠，所以會員現在就能訂。
+@R6-35 | keep
+It will therefore be sold to other gardeners at the end of the season. ~ 因此，它會在季末賣給其他園友。
+However, vegetables may not be taken out of the garden for any reason. ~ 不過，蔬菜無論如何都不能帶出菜園。
+*Last year, these donations helped feed more than two hundred families. ~ 去年，這些捐贈幫助兩百多個家庭獲得食物。
+The food bank has asked gardeners to stop bringing it fresh vegetables. ~ 食物銀行請園友不要再送新鮮蔬菜。
+= these donations 指前句捐給食物銀行的收成，接著說明成果。收成是捐贈，不是出售；要捐給食物銀行就必須帶出菜園；食物銀行也沒有停止接受捐贈。
+@R6-36 | keep
+For example, each employee will be given two spaces in the garage. ~ 例如，每位員工會分到兩個車位。
+*We therefore encourage staff to use public transportation instead. ~ 因此，我們鼓勵員工改搭大眾運輸。
+As a result, the move has been completed earlier than expected. ~ 因此，搬遷比預期更早完成。
+Otherwise, staff would have to leave their cars at the old office. ~ 否則，員工就得把車停在舊辦公室。
+= 前句說車位有限，therefore 帶出建議：改搭大眾運輸。每人兩個車位和車位有限矛盾；搬遷在六月二日，還沒完成；Otherwise 的意思是「若車位不是有限的」，那就更不需要把車停在舊址。
+@R6-37 | keep
+They are reserved for the family that runs the guesthouse. ~ 它們只供經營民宿的家人使用。
+Only guests who have checked out may make use of them. ~ 只有已經退房的客人可以使用。
+Similarly, breakfast is served there until 9:30 each day. ~ 同樣地，每天在那裡供應早餐到九點半。
+*However, please keep your voices low there after 10 p.m. ~ 不過，晚上十點後在那裡請放低音量。
+= there 指花園與露台：所有客人都能使用，However 再提醒一項限制。只給家人或已退房的客人使用，都和「所有客人」矛盾；早餐是在餐廳供應，不在花園。
+@R6-38 | keep
+For that reason, this version no longer works without Internet. ~ 因此，這個版本沒有網路就無法使用。
+As a result, the update will not be available until next year. ~ 因此，這次更新要到明年才會推出。
+*This update fixes the problem, so alerts now appear instantly. ~ 這次更新修正了問題，現在通知會立即出現。
+They were pleased that their alerts had appeared so quickly. ~ 他們很高興通知出現得這麼快。
+= the problem 指前句的通知延遲，接著說已經修正。新版新增離線模式，所以沒有網路也能用；更新已經可以下載；使用者回報的是通知太慢，不是很快。
+@R6-39 | keep
+Our doctors will then cancel your appointment for the next day. ~ 我們的醫師接著會取消您隔天的預約。
+*The staff there need one business day to fill each request. ~ 那裡的人員需要一個工作天處理每份申請。
+The pharmacy, however, is not able to refill any prescriptions. ~ 不過，藥局無法續領任何處方藥。
+You should therefore request them from our front desk instead. ~ 因此，您應改向我們的櫃檯申請。
+= there 指前句的藥局，接著說明處理時間。續領處方和取消預約無關；前句就是請病人找藥局續領，所以藥局可以辦理，也不用改找診所櫃檯。
+@R6-40 | keep
+For this reason, the sale will be open only to non-members. ~ 因此，特賣只開放給非會員。
+It ended last month, but the discounts are still available. ~ 它上個月結束了，但折扣仍然有效。
+Your current store will be closed to members until that day. ~ 您目前的門市在那天之前不對會員開放。
+*Watch your inbox next week for an invitation to this event. ~ 請留意下週的信箱，會有這場活動的邀請。
+= this event 指前句的開幕特賣，接著說明會員如何收到邀請。會員可以提早入場，所以不會只開放給非會員；新店這個秋天才開幕，特賣還沒結束；目前的門市會繼續營業。
+@R6-41 | keep
+Neither of these, however, will be considered by the selection panel. ~ 不過，評審小組不會考慮這兩項。
+These two documents should be uploaded along with your essay. ~ 這兩份文件應和短文一起上傳。
+*Finalists will also be interviewed by a panel of local artists. ~ 入圍者還會由當地藝術家小組面試。
+For this reason, every applicant will receive the scholarship. ~ 因此，每位申請者都會得到獎學金。
+= 前句說明評選標準，also 補充評選的另一個步驟。標準就是會被考慮的項目；藝術表現與經濟需求不是文件；有評選就不會人人得獎。
+@R6-42 | keep
+They are not accepted on Saturdays, when we are very busy. ~ 週六很忙，我們不接受訂位。
+*Guests without one may have to wait thirty minutes or more. ~ 沒有訂位的客人可能要等三十分鐘以上。
+This is because the restaurant is usually empty on those days. ~ 這是因為餐廳那幾天通常沒什麼人。
+On weekdays, for example, every table must be booked in advance. ~ 例如，平日每張桌子都必須事先預訂。
+= one 代替 a reservation，說明週末建議訂位的原因。前句建議週末訂位，所以週六不會不接受；人少就不需要訂位；for example 應舉週末的例子，不是平日。
+@R6-43 | keep
+Until then, cyclists may ride along it as usual at any time. ~ 在那之前，騎士可以隨時照常通行。
+Since it has already reopened, the detour is no longer needed. ~ 由於已重新開放，不再需要改道。
+The work will therefore begin after the path has been reopened. ~ 因此，工程會在車道重新開放後開始。
+*We will post updates on the city website if this date changes. ~ 若日期有變，我們會在市府網站公告。
+= this date 指前句預計重新開放的時間。車道封閉期間不能照常通行；三週後才開放，所以還需要改道；工程是在開放之前進行。
+@R6-44 | keep
+However, they are not permitted to attend any rehearsals. ~ 不過，他們不能參加任何排練。
+*There they can see how a production comes together on stage. ~ 他們可以在那裡看到一齣戲如何在舞台上成形。
+In other words, they must perform in at least one production. ~ 換句話說，他們必須至少演出一齣戲。
+Without them, guests may exchange their tickets free of charge. ~ 沒有它們，客人可以免費換票。
+= There 指前句的公開排練，they 指季票持有人，接著說明可以看到什麼。季票持有人受邀參加排練，所以不會被禁止；受邀觀看不等於要上台；免費換票和排練邀請無關。
+@N6-01 | keep
+It will not stop at the Carver Street lot during this period. ~ 這段期間它不會停靠卡佛街停車場。
+Passengers must buy a ticket from the driver before boarding. ~ 乘客上車前必須向司機買票。
+*The ride takes about five minutes, even in heavy traffic. ~ 即使塞車，車程也只要約五分鐘。
+This service will begin once the north lot has been reopened. ~ 北側停車場重新開放後才會開始這項服務。
+= The ride 指前句的接駁車，接著說明車程。接駁車就是往返卡佛街停車場；它是免費的，不用買票；接駁是在北側停車場關閉期間提供，不是重新開放後。
+@N6-02 | keep
+These items will also be delayed by approximately three weeks. ~ 這些商品也會延遲大約三週。
+We will ship them as soon as the lamp is back in our warehouse. ~ 檯燈一到貨，我們就會寄出它們。
+Unfortunately, both of them are out of stock at the moment. ~ 很遺憾，兩者目前都缺貨。
+*You should receive them within the next three to five days. ~ 您應該會在三到五天內收到。
+= them 指前句今天早上已寄出的毛巾與踏墊。既然已經寄出，就不會延遲三週、不用等檯燈到貨，也不是缺貨。
+@N6-03 | keep
+He will continue to do so until he leaves our company in March. ~ 他會繼續這樣做，直到三月離開本公司。
+These agencies will be managed by Altavista Media from now on. ~ 這些代理商今後由 Altavista Media 管理。
+*In this role, he will work closely with me and the sales team. ~ 擔任這個職務時，他會與我和業務團隊密切合作。
+Since then, he has doubled the revenue of our department twice. ~ 從那時起，他兩度讓本部門營收倍增。
+= In this role 指前句描述的行銷總監職務。他三月是到職，不是離職；與代理商的關係由他負責；他還沒到職，不可能已經讓本部門營收成長。
+@N6-04 | keep
+Unfortunately, no events are planned after that. ~ 可惜之後沒有安排任何活動。
+*The fun does not end when the challenge is over. ~ 挑戰結束後，樂趣還在繼續。
+The challenge will begin a week after this date. ~ 挑戰會在這個日期一週後開始。
+Only library staff are allowed to attend events. ~ 只有圖書館員工可以參加活動。
+= 挑戰到 8 月 15 日結束，後句說 8 月 22 日還有慶祝活動，所以「樂趣還沒結束」最連貫。「之後沒有活動」「只限員工」都和後句矛盾；挑戰從 6 月 15 日開始，前句也沒有日期可指。
+@N6-05 | keep
+*We recommend that you save your work before that time. ~ 我們建議您在那之前先存檔。
+You can continue to use the software while this happens. ~ 這段期間您可以繼續使用軟體。
+The new features will be removed as soon as it is over. ~ 一結束就會移除新功能。
+During these hours, your files can be shared as usual. ~ 這幾個小時您可以照常分享檔案。
+= 前句說十月一日早上軟體會停用兩小時，所以建議事先存檔，that time 指停用時間。停用期間不能繼續使用，也不能分享檔案；更新是為了加入新功能，不會移除。
+@N6-06 | keep
+Rooms cannot be held for guests who arrive in the afternoon. ~ 無法為下午抵達的客人保留房間。
+*You can reach our front desk at any hour by phone or e-mail. ~ 您可以隨時用電話或電子郵件聯絡櫃檯。
+Guests who arrive before that time will not be given a room. ~ 在那之前抵達的客人不會有房間。
+Your reservation has therefore been moved to a later date. ~ 因此，您的訂房已改到較晚的日期。
+= 前句請晚到的客人通知飯店，接著說明聯絡方式。下午三點就能入住，所以下午或十點前抵達都有房間；這封信是確認原訂日期，沒有改期。
+@N6-07 | keep
+None of these tasks will be performed by the new supervisor. ~ 新主管不會負責這些工作。
+These procedures apply only to staff on the morning shift. ~ 這些程序只適用於早班員工。
+*The supervisor will also train new members of the team. ~ 主管也要訓練團隊的新成員。
+As a result, the position does not involve managing others. ~ 因此，這個職位不需要管理他人。
+= 前句列出主管的職責，also 再補充一項。列出的工作正是由新主管負責；這個職位是晚班；首段說要帶領約二十人的團隊。
+@N6-08 | keep
+She has never cooked food from either of these regions. ~ 她從來沒有做過這兩個地區的料理。
+However, she plans to serve only Italian dishes there. ~ 不過，她打算在那裡只供應義大利菜。
+*Many of the recipes were passed down by her grandmother. ~ 許多食譜是祖母傳給她的。
+The restaurant has been one of the city's favorites since 2019. ~ 這家餐廳從 2019 年起就是本市的人氣餐廳。
+= 前句引述她想做從小吃到大的料理，接著說食譜來自祖母。她從小就吃這些料理，新餐廳主打北非與中東菜，不是義大利菜；2019 年起受歡迎的是 Olive & Thyme，不是即將開幕的新餐廳。
+@N6-09 | keep
+They can still be handed in at the Finance office after July. ~ 七月以後仍可交到財務部。
+The system will remain closed to employees until next year. ~ 系統到明年才會開放給員工。
+*Any that arrive after that date will be returned to the sender. ~ 在那之後送到的都會退回給寄件人。
+For this reason, receipts no longer need to be kept or scanned. ~ 因此，收據不再需要保留或掃描。
+= Any 指前句的 paper forms，that date 指七月一日。不再接受紙本，就不能再交到財務部；系統七月一日起就要使用；下一段說收據要掃描或拍照上傳。
+@N6-10 | keep
+Please use the new number if you need to reach us by phone. ~ 若要打電話給我們，請使用新號碼。
+*You will not need to update our contact details in your phone. ~ 您不需要更新手機裡我們的聯絡資料。
+We will let you know as soon as the new number is available. ~ 新號碼一確定，我們就會通知您。
+Evening hours, however, will no longer be offered to patients. ~ 不過，我們不再提供夜間看診。
+= 前句說電話、信箱與看診時間都不變，所以不用更新聯絡資料。電話沒有換，就沒有「新號碼」；看診時間不變，也不會取消夜間看診。
+@N6-11 | keep
+*We understand how uncomfortable this must have been. ~ 我們了解這一定讓您很不舒服。
+We are pleased that your room met your expectations. ~ 我們很高興房間符合您的期待。
+Unfortunately, the unit cannot be repaired until May. ~ 很遺憾，這台冷氣要到五月才能修好。
+Please tell us which floor your room was located on. ~ 請告訴我們您的房間在哪一樓。
+= this 指住宿期間冷氣故障，先表達理解，再接著提出補償。客人是來抱怨的，不會「符合期待」；前段說冷氣已經修好；信中已經知道是 412 號房。
+@N6-12 | keep
+She will be the last of the speakers to appear this spring. ~ 她會是今年春天最後一位講者。
+The lecture is open only to employees of her own company. ~ 講座只開放給她公司的員工。
+*She will also share advice for first-time business owners. ~ 她也會分享給初次創業者的建議。
+In her talk, she will explain why she never started a business. ~ 她會在演講中說明自己為什麼從未創業。
+= 前句說明演講內容，also 再補充一項。系列講座由她開場，不是最後一位；講座開放給大眾；她是 StyleLoop 的創辦人，不是從未創業。

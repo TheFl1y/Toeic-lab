@@ -70,6 +70,7 @@ export interface KnowledgeData {
   paraphrases: ParaItem[];
   words: ExtraWord[];
   wordExamples: Record<string, Example[]>;
+  confusables?: { id: string; title: string; members: string[]; rule: string }[];
   qmap: Record<string, string[]>;
 }
 
@@ -88,6 +89,8 @@ export interface ReviewCardLike {
   cardKey: string;
   questionId: string;
   front: string;
+  back: string;
+  example: string;
   updatedAt: string;
 }
 
@@ -95,7 +98,7 @@ type ItemType = "word" | "phrase" | "grammar" | "para";
 const TYPE_LABEL: Record<ItemType, string> = { word: "單字", phrase: "片語", grammar: "文法", para: "換句話說" };
 
 type Item =
-  | { type: "word"; id: string; title: string; zh: string; vocab: VocabWord | null; extra: ExtraWord | null; examples: Example[] }
+  | { type: "word"; id: string; title: string; zh: string; vocab: VocabWord | null; extra: ExtraWord | null; examples: Example[]; /** 我的生字: the sentence it was marked in, with [[word]]. */ context?: string }
   | { type: "phrase"; id: string; title: string; zh: string; data: PhraseItem }
   | { type: "grammar"; id: string; title: string; zh: string; data: GrammarItem }
   | { type: "para"; id: string; title: string; zh: string; data: ParaItem };
@@ -202,9 +205,9 @@ function makeItemFactory(k: KnowledgeData, v: VocabData): (id: string) => Item |
 
 }
 
-/** Loads everything the review needs and works out what is due. */
-export function useReviewDeck(cards: ReviewCardLike[]): Deck {
-  const knowledge = useQuery({
+/** knowledge.json: knowledge points and the questions that test each one. */
+export function useKnowledgeData() {
+  return useQuery({
     queryKey: ["knowledge-data"],
     queryFn: async (): Promise<KnowledgeData> => {
       const res = await fetch("/knowledge.json");
@@ -213,6 +216,11 @@ export function useReviewDeck(cards: ReviewCardLike[]): Deck {
     },
     staleTime: Infinity,
   });
+}
+
+/** Loads everything the review needs and works out what is due. */
+export function useReviewDeck(cards: ReviewCardLike[]): Deck {
+  const knowledge = useKnowledgeData();
   const vocab = useQuery({
     queryKey: ["vocab-data"],
     queryFn: async (): Promise<VocabData> => {
@@ -246,7 +254,15 @@ export function useReviewDeck(cards: ReviewCardLike[]): Deck {
     };
     for (const c of cards) {
       const at = Date.parse(c.updatedAt);
-      if (c.cardKey.startsWith("look:")) add(`w:${c.front.toLowerCase()}`, at);
+      if (c.cardKey.startsWith("look:")) {
+        const id = `w:${c.front.toLowerCase()}`;
+        const known = makeItem(id);
+        const zh = c.back.split("\n")[0]!.replace(/^[a-z./]+\.\s/, "");
+        const word: Item | null = known ?? (zh.startsWith("（題庫內沒有") ? null : { type: "word", id, title: c.front, zh, vocab: null, extra: null, examples: [] });
+        if (word?.type !== "word") continue;
+        items.set(id, { ...word, context: c.example.includes("[[") ? c.example : undefined });
+        lastMissed.set(id, Math.max(at, lastMissed.get(id) ?? 0));
+      }
       else for (const id of k.qmap[c.questionId] ?? []) add(id, at);
     }
     const states = new Map<string, ItemState>();
@@ -322,6 +338,22 @@ export function buildItemQuiz(
     const others = [...v.words.map((w) => ({ w: w.w, zh: w.zh, forms: w.forms })), ...k.words.map((w) => ({ w: w.w, zh: w.zh, forms: [] }))].filter(
       (w) => !confusable(self, w),
     );
+    if (it.context && Math.random() < 0.7) {
+      // Same as in the test: work the meaning out from the sentence.
+      const o = withDistractors(it.zh, others.map((w) => w.zh));
+      return (
+        o && {
+          ...o,
+          prompt: (
+            <span className="font-exam text-xl leading-relaxed">
+              <ContextSentence text={it.context} word={it.title} />
+            </span>
+          ),
+          sub: "從句子判斷，標示的字是什麼意思？",
+          fastMs: 15000,
+        }
+      );
+    }
     const r = Math.random();
     const forms = it.vocab ? it.vocab.forms.filter((f) => !/過去|分詞/.test(f.pos) && !f.w.includes(" ")).map((f) => f.w) : [];
     const ex = it.examples.find((e) => blankRe(it.title).test(e.en));
@@ -399,6 +431,19 @@ export function buildItemQuiz(
   };
 }
 
+/** A saved sentence; the word is wrapped in [[ ]] (older cards have no mark). */
+export function ContextSentence({ text, word }: { text: string; word: string }) {
+  const m = text.match(/^([\s\S]*?)\[\[(.+?)\]\]([\s\S]*)$/);
+  if (!m) return <Marked text={text} mark={word} />;
+  return (
+    <>
+      {m[1]}
+      <mark className="rounded bg-[var(--amber-bg)] px-0.5 font-semibold text-inherit">{m[2]}</mark>
+      {m[3]}
+    </>
+  );
+}
+
 /** The sentence with the original wording marked. */
 function Marked({ text, mark }: { text: string; mark: string }) {
   const low = text.toLowerCase();
@@ -460,6 +505,22 @@ function ExampleList({ examples }: { examples: Example[] }) {
 }
 
 export function ItemCard({ item, questions }: { item: Item; questions?: Map<string, ReviewQuestion> }) {
+  return (
+    <>
+      <ItemBody item={item} questions={questions} />
+      {item.type === "word" && item.context && (
+        <div className="mt-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <h3 className="text-xs font-bold tracking-wide text-[var(--dim)]">你標記它時的句子</h3>
+          <p className="font-exam mt-2 leading-relaxed">
+            <ContextSentence text={item.context} word={item.title} />
+          </p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ItemBody({ item, questions }: { item: Item; questions?: Map<string, ReviewQuestion> }) {
   const { accent, phonetic } = pronunciationPrefs();
   const box = "rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5";
   if (item.type === "word") {
@@ -636,15 +697,18 @@ export function ReviewApp({
   cards,
   questions,
   seenIds,
+  startIds,
   onBack,
 }: {
   cards: ReviewCardLike[];
   questions: ReviewQuestion[];
   seenIds: Set<string>;
+  /** Starts a session on these items right away. */
+  startIds?: string[];
   onBack: () => void;
 }) {
   const deck = useReviewDeck(cards);
-  const [view, setView] = useState<View>({ name: "home" });
+  const [view, setView] = useState<View>(startIds?.length ? { name: "session", ids: startIds } : { name: "home" });
   const qById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const persist = useKnowledgeSaver((id) => deck.items.get(id)?.title);
   useEffect(() => {

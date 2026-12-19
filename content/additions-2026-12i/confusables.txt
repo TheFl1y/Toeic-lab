@@ -1,0 +1,414 @@
+# 易混淆字：每組兩題，正解和至少一個錯誤選項屬於 content/knowledge/confusables.txt 的同一組
+4 | business | vocab/易混淆字 | The new overtime policy will ______ about two hundred employees at the Denver factory.
+o affect~影響（動詞）;effect~影響（名詞）;effective~有效的;affection~喜愛
+t 新的加班政策將影響丹佛工廠約兩百名員工。
+w 空格前有助動詞 will，需要動詞 affect「影響」。effect 多半當名詞（have an effect on），effective 是形容詞，affection 是「喜愛」。
+k affect（動詞）/ effect（名詞）
+
+4 | business | vocab/易混淆字 | The longer opening hours had a positive ______ on sales at all three of our downtown locations.
+o effect~影響、效果;affect~影響（動詞）;efficient~有效率的;affective~情感的
+t 延長營業時間對我們市中心三家店的業績都有正面影響。
+w a positive ___ 需要名詞，have an effect on「對…有影響」。affect 是動詞，efficient 是形容詞，affective 是「情感的」。
+k have an effect on = 對…有影響
+
+4 | business | vocab/易混淆字 | Online sales have ______ steadily since the company redesigned its website last spring.
+o risen~上升（不及物）;raised~提高（及物）;arisen~出現;aroused~激起
+t 自從公司去年春天改版網站後，線上銷售穩定成長。
+w 後面沒有受詞，要用不及物的 rise（rise-rose-risen）。raise 是及物「提高某物」，後面一定要接受詞；arise 是「（問題）出現」，arouse 是「激起」。
+k rise（不及物）/ raise（及物）
+
+4 | dining | vocab/易混淆字 | Because of higher costs for coffee beans, the café will ______ its prices by ten percent next month.
+o raise~提高;rise~上升;arise~發生;lift~舉起
+t 由於咖啡豆成本上漲，這家咖啡館下個月會調漲一成價格。
+w 空格後有受詞 its prices，要用及物動詞 raise。rise、arise 都不及物，不能接受詞；lift 是實際把東西舉高，不說 lift prices 表示漲價。
+k raise + 受詞 = 提高（價格、薪水）
+
+5 | travel | vocab/易混淆字 | The historic hotel ______ at the foot of the mountain, just a short walk from the cable car station.
+o lies~位於;lays~放置;lie~位於（原形）;laid~放置（過去式）
+t 這間歷史悠久的飯店位於山腳下，走一小段路就到纜車站。
+w 「位於」是不及物的 lie，主詞是單數第三人稱、現在式，用 lies。lay 是及物「放置」，要接受詞；lie 原形主詞不合；laid 是 lay 的過去式。
+k lie（位於，lie-lay-lain）/ lay（放置，lay-laid-laid）
+
+5 | business | vocab/易混淆字 | The workers carefully ______ the new carpet in the lobby over the weekend so the office could open on Monday.
+o laid~鋪設（lay 的過去式）;lay~躺（lie 的過去式）;lied~說謊;lain~躺（過去分詞）
+t 工人週末小心地在大廳鋪好新地毯，讓辦公室週一能開門。
+w 有受詞 the new carpet，要用及物的 lay「放置、鋪設」，過去式 laid。lay 在這裡會被看成 lie 的過去式「躺」，不及物；lied 是說謊；lain 是 lie 的過去分詞。
+k lay + 受詞 = 放置、鋪設（過去式 laid）
+
+4 | business | grammar/易混淆字 | ______ the delay in shipping, the store was able to fill most of its holiday orders on time.
+o Despite~儘管（介系詞）;Although~雖然（連接詞）;However~然而;Even though~即使（連接詞）
+t 儘管出貨延誤，這家店還是準時完成了大部分的假日訂單。
+w 空格後是名詞片語 the delay in shipping，要用介系詞 despite。although、even though 是連接詞，後面要接完整子句；however 是副詞，不能直接接名詞。
+k despite + 名詞 / although + 子句
+
+4 | business | grammar/易混淆字 | ______ the conference room was booked for the whole morning, the team held its meeting in the cafeteria.
+o Because~因為;Because of~因為（介系詞）;Despite~儘管;Due to~由於
+t 因為會議室整個早上都被預約了，團隊改在員工餐廳開會。
+w 空格後是完整子句（the conference room was booked），要用連接詞 because。because of、due to、despite 都是介系詞，後面接名詞。
+k because + 子句 / because of + 名詞
+
+4 | business | grammar/易混淆字 | Please turn off your mobile phones ______ the presentation so that the speakers are not interrupted.
+o during~在…期間（介系詞）;while~當…時（連接詞）;when~當…時;as~當…時
+t 簡報期間請將手機關機，以免打斷講者。
+w 空格後是名詞 the presentation，要用介系詞 during。while、when、as 都是連接詞，要接子句（while the speakers are presenting）。
+k during + 名詞 / while + 子句
+
+4 | business | grammar/易混淆字 | Mr. Kim answered several urgent e-mails ______ waiting for his flight at the airport.
+o while~當…時;during~在…期間;meanwhile~同時;since~自從
+t Kim 先生在機場候機時，回覆了幾封緊急郵件。
+w waiting 前要用連接詞 while（while he was waiting 省略後變成 while waiting）。during 只接名詞，meanwhile 是副詞，since 意思不合。
+k while + V-ing（省略主詞和 be 動詞）
+
+4 | business | grammar/易混淆字 | All candidates must submit their portfolios ______ Friday, May 10, to be considered for the position.
+o by~最晚在…之前;until~持續到;since~自從;within~在…之內
+t 所有應徵者必須在 5 月 10 日星期五前繳交作品集，才會被列入考慮。
+w 繳交是一次性動作，「最晚在某日前完成」用 by。until 表示動作一直持續到某時，submit 不是持續動作；since 配完成式；within 接一段時間（within three days）。
+k by（期限前完成）/ until（持續到）
+
+4 | shopping | grammar/易混淆字 | The bakery on Elm Street will remain closed ______ the end of the month while its kitchen is renovated.
+o until~直到;by~最晚在;at~在;in~在…之內
+t Elm 街的麵包店會關到月底，期間整修廚房。
+w remain closed 是持續狀態，「一直到月底」用 until。by 表示期限前完成；at、in 意思不合。
+k remain + 狀態 + until = 一直維持到
+
+4 | business | vocab/易混淆字 | ______ the annual bonus, employees receive two extra vacation days for every five years of service.
+o Besides~除了…之外還;Beside~在…旁邊;Except~除…之外（排除）;Without~沒有
+t 除了年終獎金之外，員工每服務滿五年還多兩天假。
+w 年終獎金之外「還有」額外假期，是加上去的意思，用 besides。beside 是「在旁邊」；except 是排除，意思相反；without 不合理。
+k besides（除…之外還有）/ beside（在旁邊）
+
+3 | dining | vocab/易混淆字 | Guests can park their cars in the lot right ______ the restaurant's main entrance.
+o beside~在…旁邊;besides~除…之外;between~在兩者之間;among~在…之中
+t 客人可以把車停在餐廳正門旁邊的停車場。
+w 位置「在旁邊」用 beside。besides 是「除了…還有」；between 要接兩個東西；among 接三個以上的群體。
+k beside = 在…旁邊
+
+4 | transport | vocab/易混淆字 | For families with three or more children, a minivan is the most ______ choice for long road trips.
+o economical~划算的;economic~經濟的;economy~經濟;economist~經濟學家
+t 對有三個以上小孩的家庭來說，小型廂型車是長途旅行最划算的選擇。
+w 選擇「省錢划算」用 economical。economic 是「與經濟相關的」（economic growth）；economy、economist 是名詞，不能放在 the most ___ choice 中當形容詞。
+k economical（划算的）/ economic（經濟的）
+
+4 | business | vocab/易混淆字 | The report predicts slower ______ growth in the region because of falling demand for exports.
+o economic~經濟的;economical~划算的;economically~在經濟上;economize~節省
+t 報告預測該地區經濟成長會放緩，因為出口需求下滑。
+w economic growth「經濟成長」，說的是整體經濟。economical 是省錢；economically 是副詞，不能修飾名詞；economize 是動詞。
+k economic growth = 經濟成長
+
+5 | business | vocab/易混淆字 | The new warehouse system has saved the company a ______ amount of time and money over the past year.
+o considerable~相當多的;considerate~體貼的;considering~考慮到;considered~經過深思的
+t 新的倉儲系統過去一年替公司省下了可觀的時間和金錢。
+w 修飾 amount「大量的」用 considerable。considerate 是「體貼的」，形容人；considering 是介系詞或連接詞；considered 是「經過深思熟慮的」。
+k considerable（相當多的）/ considerate（體貼的）
+
+5 | dining | vocab/易混淆字 | It was very ______ of the staff to prepare a separate meal for the guest with food allergies.
+o considerate~體貼的;considerable~相當多的;consideration~考慮;considerably~相當地
+t 員工為食物過敏的客人另外準備餐點，真的很貼心。
+w It is + 形容詞 + of + 人，用來稱讚人的特質，要用 considerate「體貼的」。considerable 形容數量；consideration 是名詞；considerably 是副詞。
+k It is considerate of sb to V = 某人很體貼
+
+5 | business | vocab/易混淆字 | Harbor Logistics has reported record profits for five ______ years thanks to steady growth in online shopping.
+o successive~連續的;successful~成功的;succeeding~接著的;succession~連續
+t 由於網購穩定成長，Harbor 物流連續五年創下獲利紀錄。
+w for five ___ years 表示「連續五年」用 successive。successful 是成功的，放這裡意思怪；succeeding 是「接下來的」，指之後的時間；succession 是名詞。
+k for + 數字 + successive + 時間 = 連續
+
+5 | business | vocab/易混淆字 | Ms. Huang and Mr. Ortiz will present the sales figures for their ______ regions at Monday's meeting.
+o respective~各自的;respectful~有禮的;respectable~體面的;respected~受尊敬的
+t Huang 女士和 Ortiz 先生將在週一會議上報告各自負責區域的業績。
+w 兩人各報告「各自的」區域，用 respective。respectful 是有禮貌，respectable 是體面、可敬，respected 是受尊敬，都不能修飾 regions 表示分屬。
+k respective = 各自的（respectively 分別地）
+
+4 | business | vocab/易混淆字 | Questions about health insurance and vacation days should be directed to the ______ department.
+o personnel~人事;personal~個人的;personality~個性;personally~親自
+t 健保和休假的問題請洽人事部門。
+w the ___ department 處理員工保險和休假，是 personnel（人事）。personal 是「個人的」；personality 是個性；personally 是副詞。
+k personnel department = 人事部
+
+4 | business | vocab/易混淆字 | Employees may not use company laptops for ______ purposes such as online shopping or gaming.
+o personal~個人的;personnel~人事;personable~和藹的;personalized~客製化的
+t 員工不得把公司筆電用於個人用途，例如網購或玩遊戲。
+w for ___ purposes「個人用途」用 personal。personnel 是人事、員工；personable 是「討人喜歡的」，形容人；personalized 是客製化。
+k for personal use / purposes = 個人用途
+
+5 | dining | vocab/易混淆字 | The chef chose a light white wine to ______ the delicate flavor of the grilled fish.
+o complement~搭配、使完美;compliment~稱讚;implement~實施;supplement~補充
+t 主廚挑了一款清爽的白酒來搭配烤魚細緻的味道。
+w 酒和菜「互相搭配」用 complement。compliment 是稱讚；implement 是實施計畫；supplement 是補充不足的部分。
+k complement（搭配）/ compliment（稱讚）
+
+5 | travel | vocab/易混淆字 | All guests receive a ______ breakfast and free use of the fitness center during their stay.
+o complimentary~免費招待的;complementary~互補的;compliant~服從的;complicated~複雜的
+t 所有房客住宿期間都享有免費早餐，健身中心也能免費使用。
+w 飯店「招待的、免費的」用 complimentary。complementary 是互補的；compliant 是遵守規定的；complicated 是複雜的。
+k complimentary = 免費招待的（= free of charge）
+
+4 | business | vocab/易混淆字 | Our advisors can offer ______ on choosing the right insurance plan for your small business.
+o advice~建議（名詞）;advise~建議（動詞）;advisor~顧問;advisable~明智的
+t 我們的顧問可以針對小型企業挑選合適保險方案提供建議。
+w offer 後面要接名詞當受詞，advice 是不可數名詞「建議」。advise 是動詞；advisor 是人，要加冠詞；advisable 是形容詞。
+k advice（名詞，不可數）/ advise（動詞）
+
+4 | travel | vocab/易混淆字 | Travelers are ______ to arrive at the airport at least three hours before international flights.
+o advised~被建議;advice~建議;advisory~諮詢的;advisable~明智的
+t 建議旅客在國際航班起飛前至少三小時抵達機場。
+w be advised to V「被建議做…」，要用動詞 advise 的過去分詞。advice 是名詞；advisory 是形容詞「諮詢的」；advisable 用在 It is advisable to V。
+k be advised to V = 被建議…
+
+5 | business | vocab/易混淆字 | Once the contracts are signed, we will ______ with the construction of the new distribution center.
+o proceed~繼續進行;precede~在…之前;process~處理;proceeds~收益
+t 合約一簽好，我們就會繼續進行新物流中心的興建。
+w proceed with「著手、繼續進行」，空格後的 with 是提示。precede 是「在…之前發生」，及物不接 with；process 是處理；proceeds 是名詞「收益」或第三人稱單數。
+k proceed with = 繼續進行（precede = 在…之前）
+
+5 | entertainment | vocab/易混淆字 | A short reception for the cast will ______ the opening night performance of the play.
+o precede~在…之前;proceed~繼續進行;proceeding~進行中的;process~處理
+t 戲劇首演前會先為演員們舉行一場簡短的招待會。
+w 招待會「在演出之前」舉行，用及物的 precede + 受詞。proceed 不及物，後面要接 with 或 to；proceeding 不能接在 will 後；process 意思不合。
+k precede + 受詞 = 在…之前（發生）
+
+5 | business | vocab/易混淆字 | Please check every box carefully to ______ that all items are packed before the truck leaves.
+o ensure~確保;insure~投保;assure~向人保證;endure~忍受
+t 卡車出發前，請仔細檢查每個箱子，確保所有品項都裝箱了。
+w ensure that + 子句「確保某事」。insure 是為財物投保；assure 的受詞是人（assure you that）；endure 是忍受。
+k ensure（確保）/ insure（投保）/ assure（向人保證）
+
+5 | business | vocab/易混淆字 | We ______ you that your personal information will never be shared with other companies.
+o assure~向…保證;ensure~確保;insure~投保;secure~取得
+t 我們向您保證，您的個人資料絕不會提供給其他公司。
+w assure + 人 + that「向某人保證」。ensure 後面直接接 that 子句，不接人；insure 是投保；secure 是取得、使安全。
+k assure sb that = 向某人保證
+
+5 | business | vocab/易混淆字 | After reviewing several proposals, the board voted to ______ the new four-day work schedule.
+o adopt~採用;adapt~適應、改編;adept~熟練的;adjust~調整
+t 審閱了幾份提案後，董事會表決採用新的每週四天工作制。
+w 投票通過「採用」一個制度用 adopt。adapt 是適應、改編（adapt to）；adept 是形容詞「熟練的」；adjust 是調整。
+k adopt（採用）/ adapt（適應）
+
+5 | business | vocab/易混淆字 | New employees usually need a few weeks to ______ to the fast pace of the newsroom.
+o adapt~適應;adopt~採用;adept~熟練的;adhere~堅持
+t 新員工通常需要幾週時間來適應新聞編輯室的快節奏。
+w adapt to「適應」，空格後有 to。adopt 是採用，不接 to；adept 是形容詞；adhere to 是遵守，意思不合。
+k adapt to = 適應
+
+5 | technology | vocab/易混淆字 | The server room needs a ______ supply of electricity, so a backup generator starts automatically during outages.
+o continuous~不間斷的;continual~反覆的;continuing~持續中的;continuation~延續
+t 伺服器機房需要不間斷的電力供應，所以停電時備用發電機會自動啟動。
+w 電力「完全不能中斷」用 continuous。continual 是一再反覆發生、中間有停頓；continuing 是仍在進行中的；continuation 是名詞。
+k continuous（不間斷）/ continual（反覆發生）
+
+4 | daily | vocab/易混淆字 | Many residents have complained about the ______ interruptions caused by construction on Main Street.
+o continual~一再發生的;continuous~不間斷的;continue~繼續;continuity~連續性
+t 許多居民抱怨 Main 街施工一再造成的干擾。
+w interruptions 本身是一次次中斷，「一再發生」用 continual。continuous 指毫無間斷，和「中斷」矛盾；continue 是動詞；continuity 是名詞。
+k continual + 複數 = 一再發生的
+
+4 | business | vocab/易混淆字 | Sales at the airport shop have been unusually strong ______, mainly because of the holiday travel season.
+o lately~最近;late~晚;later~之後;latest~最新的
+t 機場商店最近業績特別好，主要是因為假期旅遊旺季。
+w 現在完成式 have been 搭配「最近」lately。late 是晚；later 是之後；latest 是形容詞最新的。
+k lately = 最近（常配現在完成式）
+
+4 | business | vocab/易混淆字 | Because of the snowstorm, the train arrived two hours ______, and several passengers missed their connections.
+o late~晚;lately~最近;lateness~遲到;latter~後者
+t 因為暴風雪，火車晚了兩小時到，好幾名乘客錯過轉乘。
+w 「晚到」用副詞 late（arrive late）。lately 是「最近」，不是「晚」；lateness 是名詞；latter 是後者。
+k arrive late = 晚到（lately 是最近）
+
+4 | business | vocab/易混淆字 | The new manager has worked very ______ to improve communication between the two departments.
+o hard~努力地;hardly~幾乎不;harder~更努力;hardness~硬度
+t 新經理非常努力改善兩個部門之間的溝通。
+w very ___ 修飾 worked，「努力地」用副詞 hard。hardly 是「幾乎不」，意思相反；harder 是比較級，不和 very 連用；hardness 是名詞。
+k work hard = 努力工作（hardly = 幾乎不）
+
+4 | community | vocab/易混淆字 | There was ______ any traffic on the highway this morning because of the national holiday.
+o hardly~幾乎沒有;hard~困難的;harshly~嚴厲地;hardy~耐寒的
+t 因為國定假日，今天早上高速公路上幾乎沒有車。
+w 放假所以車很少，hardly any「幾乎沒有」。hard 不能放在 any 前；harshly 是嚴厲地；hardy 是耐寒的。
+k hardly any = 幾乎沒有
+
+4 | business | vocab/易混淆字 | The renovation of the main office is ______ complete, so staff will move back in next week.
+o nearly~幾乎;near~附近;nearby~附近的;nearest~最近的
+t 總部整修幾乎完成了，員工下週就會搬回去。
+w 修飾形容詞 complete「幾乎完成」用 nearly。near 是位置「附近」；nearby 是附近的；nearest 是最近的。
+k nearly + 形容詞／數字 = 幾乎、將近
+
+5 | business | vocab/易混淆字 | Dr. Fischer's new book on workplace communication has been ______ recommended by several business journals.
+o highly~高度地;high~高的;height~高度;higher~較高的
+t Fischer 博士談職場溝通的新書受到好幾家商業期刊大力推薦。
+w highly recommended「大力推薦」，highly 是「非常、高度地」。high 當副詞只指實際高度；height 是名詞；higher 是比較級。
+k highly + 過去分詞 = 非常、高度地（highly recommended）
+
+4 | business | vocab/易混淆字 | ______ all of the seats for Saturday's workshop have been reserved, so please register soon.
+o Almost~幾乎;Most~大部分;Mostly~主要地;The most~最
+t 週六工作坊的座位幾乎全被訂滿了，請盡快報名。
+w 修飾 all「幾乎全部」用 almost。most 不能放在 all 前（most of the seats 才對）；mostly 是主要地；the most 是最高級。
+k almost all = 幾乎全部（most = 大部分）
+
+4 | business | vocab/易混淆字 | ______ of the employees who attended the training said it was useful for their daily work.
+o Most~大部分;Almost~幾乎;Mostly~主要地;Utmost~極度
+t 參加訓練的員工大部分表示訓練對日常工作有幫助。
+w ___ of the employees「大部分的員工」用 most of。almost 是副詞，不能直接接 of；mostly 是副詞；utmost 是名詞或形容詞「最大的」。
+k most of the + 名詞 = 大部分的
+
+4 | business | grammar/易混淆字 | ______ of the five branch managers will give a short presentation at the regional meeting.
+o Each~每一個;Every~每一個;All~全部;Whole~整個
+t 五位分店經理每人都會在區域會議上做簡短報告。
+w ___ of the + 複數名詞，動詞 will give 單數意思，用 each of。every 不能接 of；all of 後面動詞要用複數，且語意通常是全體；whole 不接 of the + 複數。
+k each of the + 複數名詞 = 每一個（every 不接 of）
+
+4 | community | grammar/易混淆字 | Recycling is collected on Tuesday morning ______ week, except during national holidays.
+o every~每一;each~每一;all~全部;whole~整個
+t 每週二早上收回收，國定假日除外。
+w 「每週」固定說 every week，強調規律的頻率。each 較強調個別；all week 是一整週；whole 要加 the（the whole week），意思也不同。
+k every week / day = 每週、每天（固定頻率）
+
+4 | business | grammar/易混淆字 | Only ______ applicants had the experience required for the senior engineer position.
+o a few~幾個;a little~一些（不可數）;much~很多（不可數）;little~很少（不可數）
+t 只有幾位應徵者具備資深工程師職位所需的經驗。
+w applicants 是可數複數名詞，用 a few。a little、much、little 都接不可數名詞。
+k a few + 可數複數 / a little + 不可數
+
+4 | business | grammar/易混淆字 | There is still ______ room in the budget for new equipment, so we can buy one more printer.
+o a little~一些;a few~幾個;few~很少（可數）;many~很多（可數）
+t 預算還有一點空間可以買新設備，所以我們可以再買一台印表機。
+w room 在這裡是「空間、餘地」，不可數，所以用 a little。a few、few、many 都接可數複數名詞。
+k a little + 不可數名詞 = 一些
+
+4 | business | grammar/易混淆字 | The ______ of customers using the mobile app has doubled since the update was released.
+o number~數目;amount~數量（不可數）;total~總額;quantity~數量
+t 自從更新發布後，使用手機應用程式的顧客人數增加了一倍。
+w customers 是可數複數，用 the number of。amount of 接不可數名詞；total、quantity 一般不用來說「人數」。
+k the number of + 可數複數 / the amount of + 不可數
+
+4 | business | grammar/易混淆字 | The new filters greatly reduce the ______ of water needed to clean each machine.
+o amount~數量;number~數目;count~計數;several~幾個
+t 新的濾網大幅減少清洗每台機器需要的用水量。
+w water 是不可數名詞，用 the amount of。number of 接可數複數；count 不這樣用；several 是限定詞，不能放在 the ___ of 中。
+k the amount of + 不可數名詞
+
+4 | shopping | grammar/易混淆字 | If this sweater does not fit, you may exchange it for ______ one of the same price within thirty days.
+o another~另一個;other~其他的;others~其他人／物;the others~其餘的
+t 這件毛衣如果不合身，三十天內可以換一件同價位的。
+w another + 單數名詞（one）「另一個」。other 後接複數名詞或 the other + 單數；others、the others 是代名詞，後面不能再接名詞。
+k another + 單數名詞
+
+4 | business | grammar/易混淆字 | Some employees prefer to work from home, while ______ enjoy the social atmosphere of the office.
+o others~其他人;another~另一個;other~其他的;each other~彼此
+t 有些員工喜歡在家工作，其他人則喜歡辦公室的社交氣氛。
+w Some ..., while others ...「有些…，有些…」，others 當代名詞當主詞。another 是單數，動詞會是 enjoys；other 後面要接名詞；each other 是受詞「彼此」。
+k some ..., others ... = 有些…，有些…
+
+4 | business | grammar/易混淆字 | The training session was ______ useful that the company decided to offer it to every department.
+o so~如此;such~如此的;too~太;very~非常
+t 這場訓練非常有用，所以公司決定提供給每個部門。
+w so + 形容詞 + that「如此…以致於」。such 要接名詞（such a useful session）；too 配 to V；very 不接 that 子句表示結果。
+k so + 形容詞 + that（such + 名詞 + that）
+
+4 | travel | grammar/易混淆字 | It was ______ a popular tour that the travel agency added three more dates in July.
+o such~如此的;so~如此;very~非常;too~太
+t 這個行程非常受歡迎，所以旅行社七月又加開了三個梯次。
+w 後面是 a popular tour（冠詞 + 形容詞 + 名詞），要用 such a + 形 + 名 + that。so 要放在形容詞前（so popular a tour 較少見）；very、too 不接 that 結果子句。
+k such a + 形容詞 + 名詞 + that
+
+4 | business | grammar/易混淆字 | The lecture hall is not large ______ to hold all of the conference participants.
+o enough~足夠;too~太;so~如此;very~非常
+t 演講廳不夠大，容納不了所有研討會的參加者。
+w 形容詞 + enough + to V「夠…可以」，enough 要放在形容詞後面。too 要放在形容詞前（too small to）；so、very 不接 to V。
+k 形容詞 + enough + to V
+
+4 | daily | grammar/易混淆字 | The boxes were ______ heavy for one person to carry, so two movers lifted them together.
+o too~太;enough~足夠;such~如此的;so~如此
+t 箱子太重，一個人搬不動，所以兩名搬家工人一起抬。
+w too + 形容詞 + for 人 + to V「太…以致於不能」。enough 要放形容詞後；such 要接名詞；so 要配 that 子句。
+k too + 形容詞 + to V = 太…而不能
+
+4 | business | grammar/易混淆字 | We have not received the signed contract ______, so the project cannot begin this week.
+o yet~還（沒）;already~已經;still~仍然;ever~曾經
+t 我們還沒收到簽好的合約，所以專案這週無法開始。
+w 否定句句尾用 yet「還沒」。already 用在肯定句；still 放在否定詞前（still have not）；ever 用在疑問句或比較。
+k not ... yet = 還沒
+
+4 | business | grammar/易混淆字 | Although it is only the second week of December, the store has ______ sold out of its holiday gift sets.
+o already~已經;yet~還（沒）;still~仍然;ever~曾經
+t 雖然才十二月第二週，這家店的節日禮盒已經賣完了。
+w 肯定句裡「已經」用 already，放在 has 和過去分詞之間。yet 用在否定句、疑問句；still 意思不合；ever 不用在肯定陳述句。
+k already（肯定句）/ yet（否定句、疑問句）
+
+4 | business | grammar/易混淆字 | Ms. Torres has worked in the accounting department ______ 2019, when she moved from the Lisbon office.
+o since~自從;for~長達;during~在…期間;from~從
+t Torres 女士從 2019 年調離里斯本辦公室後，一直在會計部工作。
+w 現在完成式 + 時間點 2019，用 since。for 接一段時間（for five years）；during 接期間名詞；from 要配 to 或 until。
+k since + 時間點 / for + 一段時間
+
+4 | business | grammar/易混淆字 | The bakery has been owned by the same family ______ more than sixty years.
+o for~長達;since~自從;during~在…期間;ago~以前
+t 這家麵包店六十多年來一直屬於同一個家族。
+w 完成式 + 一段時間 more than sixty years，用 for。since 接時間點；during 不接「多少年」；ago 要放在時間後面（sixty years ago），而且配過去式。
+k for + 一段時間（常配完成式）
+
+5 | business | grammar/易混淆字 | When Mr. Gray joined the firm in 2015, the company had opened its first overseas office five years ______.
+o before~在那之前;ago~（從現在算）以前;since~從那以後;after~之後
+t Gray 先生 2015 年加入公司時，公司已在那之前五年開了第一家海外辦公室。
+w 從過去某時點（2015 年）往回算，配過去完成式 had opened，用 before。ago 是從現在往回算，配過去式；since、after 意思不合。
+k 時間 + before（從過去往回算）/ 時間 + ago（從現在往回算）
+
+5 | business | vocab/易混淆字 | Please ______ Mr. Sato that the budget meeting has been moved to Thursday afternoon.
+o remind~提醒;remember~記得;remark~評論;recall~回想
+t 請提醒佐藤先生，預算會議已經改到週四下午。
+w remind + 人 + that「提醒某人某事」。remember、recall 是自己記得、想起，不接「人 + that」；remark 是評論。
+k remind sb that / to V / of = 提醒某人
+
+4 | business | vocab/易混淆字 | The library will ______ laptops to students for up to two weeks at a time.
+o lend~借出;borrow~借入;rent~租用;owe~欠
+t 圖書館會把筆電借給學生，每次最多兩週。
+w 圖書館「借出給」學生，lend sth to sb。borrow 是向別人借入（borrow from）；rent 是付費租用；owe 是欠。
+k lend（借出）/ borrow（借入）
+
+5 | business | vocab/易混淆字 | Employees must not discuss ______ client information on their mobile phones in public places.
+o sensitive~機密的、敏感的;sensible~明智的;sensational~轟動的;senseless~無意義的
+t 員工不得在公共場所用手機談論機密的客戶資料。
+w sensitive information「敏感、需保密的資料」。sensible 是明智的；sensational 是轟動的；senseless 是無意義的。
+k sensitive information = 機密、敏感資料
+
+5 | business | vocab/易混淆字 | Wearing comfortable shoes is a ______ idea if you plan to walk around the trade show all day.
+o sensible~明智的;sensitive~敏感的;sensory~感官的;sensual~感官享受的
+t 如果你打算整天逛商展，穿舒服的鞋子是明智的做法。
+w 「明智、合理的」想法用 sensible。sensitive 是敏感的；sensory 是感官的；sensual 是肉體享受的。
+k sensible = 明智的、合理的
+
+5 | business | vocab/易混淆字 | The consultant's ______ report covers every stage of the production process, from purchasing to delivery.
+o comprehensive~全面的;comprehensible~可理解的;comprehension~理解;comprehend~理解
+t 顧問的全面報告涵蓋生產流程的每個階段，從採購到出貨。
+w 涵蓋每個階段，表示「全面的」comprehensive。comprehensible 是「可以理解的」；comprehension 是名詞；comprehend 是動詞。
+k comprehensive（全面的）/ comprehensible（可理解的）
+
+5 | education | vocab/易混淆字 | The instructions were rewritten in plain language to make them ______ to first-time users.
+o comprehensible~可理解的;comprehensive~全面的;compressed~壓縮的;compulsory~強制的
+t 說明書用淺白的文字重寫，讓第一次使用的人也看得懂。
+w 改寫成淺白文字是為了讓人「看得懂」，用 comprehensible。comprehensive 是全面的；compressed 是壓縮的；compulsory 是強制的。
+k comprehensible to sb = 對某人來說可理解的
+
+5 | technology | vocab/易混淆字 | Only members of the finance team have ______ to the payroll database.
+o access~使用權;excess~過量;assess~評估;accessible~可使用的
+t 只有財務團隊成員有權限使用薪資資料庫。
+w have access to「有使用權」。excess 是超過的量；assess 是動詞評估；accessible 是形容詞，不能接在 have 後面當受詞。
+k have access to = 有使用…的權限
+
+5 | travel | vocab/易混淆字 | Passengers will be charged a fee for any baggage in ______ of the twenty-three-kilogram limit.
+o excess~超過;access~進入;exceed~超過（動詞）;success~成功
+t 行李超過二十三公斤上限的部分，旅客需另外付費。
+w in excess of「超過」是固定說法。access 是使用權；exceed 是動詞，不能放在 in ___ of 中間；success 意思不合。
+k in excess of = 超過（= more than）
+
+5 | business | vocab/易混淆字 | The office supply store sells printer paper, envelopes and other ______ at discounted prices for businesses.
+o stationery~文具;stationary~靜止的;station~車站;statement~聲明
+t 這家辦公用品店以優惠價格賣企業用的印表紙、信封和其他文具。
+w 和紙、信封並列的是名詞「文具」stationery。stationary 是形容詞「靜止的」；station 是車站；statement 是聲明、帳單。
+k stationery（文具，名詞）/ stationary（靜止的，形容詞）
+
+5 | health | vocab/易混淆字 | The fitness center has added ten new ______ bicycles for members who prefer to exercise indoors.
+o stationary~固定式的;stationery~文具;station~車站;stationed~駐紮的
+t 健身中心新增了十台固定式腳踏車，給喜歡在室內運動的會員使用。
+w stationary bicycles「固定式（不會移動的）腳踏車」，stationary 是形容詞。stationery 是文具；station 是名詞；stationed 是「駐紮的」。
+k stationary = 靜止的、固定的

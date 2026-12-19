@@ -50,6 +50,8 @@ export interface VocabData {
   words: VocabWord[];
   /** Words too close in meaning to be wrong options for each other. */
   near: string[][];
+  /** Chinese for words outside the course (content/vocab/glossary.txt). */
+  gloss: Record<string, string>;
 }
 interface WordState {
   word: string;
@@ -566,16 +568,21 @@ type View =
   | { name: "home" }
   | { name: "lesson"; lessonId: string }
   | { name: "word"; word: string }
-  | { name: "search" };
+  | { name: "search" }
+  | { name: "mine" };
 
 export function LearnApp({
   targetScore,
   examDate,
+  myWordCount,
+  renderMyWords,
   onPractice,
   onReview,
 }: {
   targetScore: number | null;
   examDate: string | null;
+  myWordCount: number;
+  renderMyWords: (onBack: () => void) => ReactNode;
   onPractice: () => void;
   onReview: () => void;
 }) {
@@ -689,6 +696,7 @@ export function LearnApp({
       </div>
     );
   }
+  if (view.name === "mine") return renderMyWords(home);
   if (view.name === "search") {
     return <SearchScreen vocab={vocab} states={states} onBack={home} onOpen={(word) => setView({ name: "word", word })} />;
   }
@@ -708,6 +716,8 @@ export function LearnApp({
       onLesson={(id) => setView({ name: "lesson", lessonId: id })}
       onReview={onReview}
       onSearch={() => setView({ name: "search" })}
+      myWordCount={myWordCount}
+      onMyWords={() => setView({ name: "mine" })}
     />
   );
 }
@@ -755,6 +765,8 @@ function LearnHome({
   onLesson,
   onReview,
   onSearch,
+  myWordCount,
+  onMyWords,
 }: {
   vocab: VocabData;
   states: Map<string, WordState>;
@@ -769,6 +781,8 @@ function LearnHome({
   onLesson: (id: string) => void;
   onReview: () => void;
   onSearch: () => void;
+  myWordCount: number;
+  onMyWords: () => void;
 }) {
   const tiers = tiersFor(targetScore);
   const byWord = new Map(vocab.words.map((w) => [w.w, w]));
@@ -776,7 +790,7 @@ function LearnHome({
   const next = nextLesson(vocab, lessonBest, tiers);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const learnedToday = [...states.values()].filter((s) => s.learnedAt !== null && s.learnedAt >= today.getTime()).length;
+  const learnedToday = [...states.values()].filter((s) => byWord.has(s.word) && s.learnedAt !== null && s.learnedAt >= today.getTime()).length;
   const daily = dailyNewWords(vocab, states, tiers, examDate);
   const learned = vocab.words.filter((w) => (states.get(w.w)?.box ?? 0) > 0).length;
   const mastered = vocab.words.filter((w) => (states.get(w.w)?.box ?? 0) >= 4).length;
@@ -842,6 +856,19 @@ function LearnHome({
           <div className="text-[var(--dim)]">已熟記</div>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={onMyWords}
+        className="mt-3 flex w-full items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 text-left"
+      >
+        <span className="flex-1">
+          <span className="block font-semibold">我的生字</span>
+          <span className="text-sm text-[var(--dim)]">做題時標記的字</span>
+        </span>
+        <span className="text-sm text-[var(--dim)]">{myWordCount} 個</span>
+        <ChevronRight size={18} />
+      </button>
 
       <h2 className="mt-6 mb-2 text-sm font-bold text-[var(--dim)]">課程</h2>
       <div className="space-y-2">

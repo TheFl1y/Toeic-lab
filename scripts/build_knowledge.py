@@ -109,7 +109,7 @@ def build_phrases(questions):
 
 def build_grammar(questions):
     rules = []
-    for ln, line in enumerate((ROOT / "content" / "knowledge" / "grammar.txt").read_text().splitlines(), 1):
+    for ln, line in enumerate((ROOT / "content" / "knowledge" / "grammar.txt").read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         p = [x.strip() for x in line.split(" | ")]
@@ -133,6 +133,30 @@ def build_grammar(questions):
         qmap[q["id"]].append(hit["id"])
     out = [{k: v for k, v in r.items() if k not in ("kp", "topics")} for r in rules]
     return out, qmap
+
+
+def build_confusables(questions):
+    """易混淆字組：選項裡有同一組兩個以上成員、而且正解是成員的題目。"""
+    sets = []
+    for ln, line in enumerate((ROOT / "content" / "knowledge" / "confusables.txt").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        p = [x.strip() for x in line.split(" | ")]
+        if len(p) != 4:
+            sys.exit(f"confusables.txt:{ln}: expected 4 fields, got {len(p)}")
+        cid, title, members, rule = p
+        sets.append({"id": f"c:{cid[2:]}", "title": title, "members": [norm(m) for m in members.split(",")],
+                     "rule": rule, "qids": []})
+    qmap = defaultdict(list)
+    for q in questions:
+        if q["part"] not in (5, 6) or not q["options"]:
+            continue
+        opts = [norm(o) for o in q["options"]]
+        for s in sets:
+            if opts[q["answer"]] in s["members"] and sum(o in s["members"] for o in opts) >= 2:
+                s["qids"].append(q["id"])
+                qmap[q["id"]].append(s["id"])
+    return sets, qmap
 
 
 def context_sentence(stimulus, phrase):
@@ -188,8 +212,8 @@ def build_words(questions, vocab_words):
 
 
 def main():
-    bank = json.loads((PUB / "bank.json").read_text())
-    vocab = json.loads((PUB / "vocab.json").read_text())
+    bank = json.loads((PUB / "bank.json").read_text(encoding="utf-8"))
+    vocab = json.loads((PUB / "vocab.json").read_text(encoding="utf-8"))
     groups = {g["id"]: g for g in bank["groups"]}
     questions = bank["questions"]
     for q in questions:
@@ -198,15 +222,16 @@ def main():
     grammar, gm = build_grammar(questions)
     paras, xm = build_paraphrases(questions)
     words, wex, wm = build_words(questions, vocab["words"])
+    confusables, cm = build_confusables(questions)
     qmap = defaultdict(list)
-    for m in (pm, gm, xm, wm):
+    for m in (cm, pm, gm, xm, wm):
         for k, v in m.items():
             qmap[k] += [x for x in v if x not in qmap[k]]
     out = {"version": 1, "phrases": phrases, "grammar": grammar, "paraphrases": paras,
-           "words": words, "wordExamples": wex, "qmap": qmap}
-    (PUB / "knowledge.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+           "words": words, "wordExamples": wex, "confusables": confusables, "qmap": qmap}
+    (PUB / "knowledge.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     print(f"knowledge.json: {len(phrases)} phrases, {len(grammar)} grammar rules, {len(paras)} paraphrases, "
-          f"{len(words)} extra words, {len(qmap)} questions mapped")
+          f"{len(words)} extra words, {len(confusables)} confusable sets, {len(qmap)} questions mapped")
 
 
 if __name__ == "__main__":

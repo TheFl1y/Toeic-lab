@@ -437,6 +437,47 @@ export const actions = {
     return { ok: true, added: [...added].filter((i) => firstOfKey.has(i)).length };
   }),
 
+  /** 我的生字: a card per word (look:<word>) plus a record of where it was seen. */
+  saveWords: action(
+    z.object({
+      words: z
+        .array(
+          z.object({
+            word: z.string().trim().min(1).max(40),
+            questionId: z.string().min(1).max(10),
+            zh: z.string().trim().min(1).max(200),
+            sentence: z.string().max(1200),
+          }),
+        )
+        .min(1)
+        .max(40),
+    }),
+    async (ctx, args) => {
+      const now = Date.now();
+      await ctx.db.batch(
+        args.words.flatMap((w) => [
+          {
+            sql: `INSERT INTO review_cards (card_key, question_id, kind, front, back, example, ease, interval_days, reps, lapses, due_at, created_at, updated_at)
+                  VALUES (?, ?, 'vocab', ?, ?, ?, 2.5, 0, 0, 0, ?, ?, ?) ON CONFLICT(card_key) DO UPDATE SET updated_at = excluded.updated_at`,
+            args: [`look:${w.word.toLowerCase()}`, w.questionId, w.word, w.zh, w.sentence, now, now, now],
+          },
+          { sql: "INSERT INTO word_lookups (word, question_id, created_at) VALUES (?, ?, ?)", args: [w.word.toLowerCase(), w.questionId, now] },
+        ]),
+      );
+      return { ok: true };
+    },
+  ),
+
+  removeWords: action(z.object({ words: z.array(z.string().trim().min(1).max(40)).min(1).max(40) }), async (ctx, args) => {
+    await ctx.db.batch(
+      args.words.flatMap((w) => [
+        { sql: "DELETE FROM review_cards WHERE card_key = ?", args: [`look:${w.toLowerCase()}`] },
+        { sql: "DELETE FROM word_lookups WHERE word = ?", args: [w.toLowerCase()] },
+      ]),
+    );
+    return { ok: true };
+  }),
+
   gradeCard: action(
     z.object({ id: z.number().int().positive(), grade: z.union([z.literal(0), z.literal(1), z.literal(2)]) }),
     async (ctx, args) => {
